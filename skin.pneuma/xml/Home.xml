@@ -82,6 +82,8 @@
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),home)</usealttexture>
+					<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<label>$LOCALIZE[31913]</label>
 					<altlabel>$LOCALIZE[31913]</altlabel>
 					<visible>true</visible>
@@ -103,6 +105,8 @@
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)</usealttexture>
+					<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.1.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.1.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id))</visible>
@@ -126,6 +130,8 @@
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)</usealttexture>
+					<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.2.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.2.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id))</visible>
@@ -149,6 +155,8 @@
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)</usealttexture>
+					<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.3.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.3.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id))</visible>
@@ -172,6 +180,8 @@
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)</usealttexture>
+					<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.4.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.4.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id))</visible>
@@ -195,6 +205,8 @@
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)</usealttexture>
+					<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.5.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.5.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id))</visible>
@@ -218,6 +230,8 @@
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)</usealttexture>
+					<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.6.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.6.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id))</visible>
@@ -241,6 +255,8 @@
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),search)</usealttexture>
+					<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<label>$LOCALIZE[137]</label>
 					<altlabel>$LOCALIZE[137]</altlabel>
 					<visible>true</visible>
@@ -262,6 +278,8 @@
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)</usealttexture>
+					<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<label>$LOCALIZE[5]</label>
 					<altlabel>$LOCALIZE[5]</altlabel>
 					<visible>true</visible>
@@ -820,6 +838,8 @@
 					<label>$LOCALIZE[31951]</label>
 				</control>
 				<control type="button" id="6113">
+					<animation effect="zoom" start="100" end="102" center="auto" time="300" tween="back" easing="out">Focus</animation>
+					<animation effect="zoom" start="102" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 					<top>488</top>
 					<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(6122) | Control.HasFocus(6123) | Control.HasFocus(6131) | Control.HasFocus(6132) | Control.HasFocus(6133)">Conditional</animation>
 					<onup>6104</onup>
@@ -950,8 +970,9 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>96</left>
-				<top>190</top>
+				<!-- Centered in the space left of the settings -->
+				<left>102</left>
+				<top>300</top>
 				<control type="image">
 					<left>110</left>
 					<width>300</width>
