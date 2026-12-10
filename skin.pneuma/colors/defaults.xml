@@ -24,7 +24,11 @@
 	<color name="pneuma_dim">B3F5F5F7</color>
 	<color name="pneuma_faint">66F5F5F7</color>
 	<color name="pneuma_ink">FF111114</color>
+	<!-- The accent, which the colors files beside this one change. Keep ACCENTS in the helper's settings.py in step. -->
 	<color name="pneuma_accent">FFAA5CC3</color>
+	<color name="pneuma_accent_soft">CCC48DD5</color>
+	<color name="pneuma_accent_tint">30AA5CC3</color>
+	<color name="pneuma_accent_glow">40AA5CC3</color>
 	<color name="pneuma_card">FF24242A</color>
 	<color name="pneuma_glass">33FFFFFF</color>
 	<color name="pneuma_glass_focus">F2F5F5F7</color>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The orange accent, over defaults.xml. -->
+<colors>
+	<color name="secondary_background">33F2711C</color>
+	<color name="blue">FFF69C60</color>
+	<color name="button_focus">FFF2711C</color>
+	<color name="button_alt_focus">80F2711C</color>
+	<color name="selected">FFF2711C</color>
+	<color name="pneuma_accent">FFF2711C</color>
+	<color name="pneuma_accent_soft">CCF69C60</color>
+	<color name="pneuma_accent_tint">30F2711C</color>
+	<color name="pneuma_accent_glow">40F2711C</color>
+</colors>

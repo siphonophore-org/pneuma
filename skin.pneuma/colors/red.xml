@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The red accent, over defaults.xml. -->
+<colors>
+	<color name="secondary_background">33E5484D</color>
+	<color name="blue">FFED7F82</color>
+	<color name="button_focus">FFE5484D</color>
+	<color name="button_alt_focus">80E5484D</color>
+	<color name="selected">FFE5484D</color>
+	<color name="pneuma_accent">FFE5484D</color>
+	<color name="pneuma_accent_soft">CCED7F82</color>
+	<color name="pneuma_accent_tint">30E5484D</color>
+	<color name="pneuma_accent_glow">40E5484D</color>
+</colors>

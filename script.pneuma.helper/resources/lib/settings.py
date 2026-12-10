@@ -8,6 +8,8 @@ how the app looks and plays. Each row is a dict:
     value    the current value's label, or ""
     on       for toggles, whether it is on
 """
+import json
+
 import xbmc
 import xbmcaddon
 import xbmcgui
@@ -24,10 +26,15 @@ SORTS = [("name", 32131), ("added", 32132), ("released", 32133), ("rating", 3213
 BITRATES = ["0.5 Mbps", "1 Mbps", "1.5 Mbps", "2 Mbps", "2.5 Mbps", "3 Mbps", "4 Mbps", "5 Mbps", "6 Mbps",
             "7 Mbps", "8 Mbps", "9 Mbps", "10 Mbps", "12 Mbps", "14 Mbps", "16 Mbps", "18 Mbps", "20 Mbps",
             "25 Mbps", "30 Mbps", "35 Mbps", "40 Mbps", "100 Mbps", "1000 Mbps", None]
+# Appearance's place in the section list on the Settings page.
+SECTION_APPEARANCE = 2
 JUMP_BACK = [0, 5, 10, 15, 30]
 SUBTITLE_PROMPT = [32150, 32151, 32152]
 # JellyCon's skip actions, in its own order: ask, skip, do nothing.
 SKIP_ACTIONS = [32165, 32166, 32167]
+# The accent colors, each a colors file of the skin (SKINDEFAULT is defaults.xml): file, name, color.
+# Keep in step with skin.pneuma/colors.
+ACCENTS = [("SKINDEFAULT", 32191, "AA5CC3"), ("blue", 32192, "00A4DC"), ("cyan", 32193, "22B8CF"), ("green", 32194, "30A46C"), ("yellow", 32195, "F5B800"), ("orange", 32196, "F2711C"), ("red", 32197, "E5484D"), ("pink", 32198, "E5609A")]
 SKIPS = [("intro", 32160), ("recap", 32161), ("credit", 32162), ("preview", 32163), ("commercial", 32164)]
 
 
@@ -58,6 +65,28 @@ def _action(key, label, value=""):
     return {"key": key, "label": text(label), "kind": "action", "value": value, "on": False}
 
 
+def _kodi_setting(key, value=None):
+    """Reads one of Kodi's own settings, or sets it when value is given."""
+    method = "Settings.GetSettingValue" if value is None else "Settings.SetSettingValue"
+    params = {"setting": key} if value is None else {"setting": key, "value": value}
+    reply = json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})))
+    result = reply.get("result")
+    return result.get("value") if isinstance(result, dict) else result
+
+
+def accent():
+    """The chosen accent: its colors file, name and color."""
+    chosen = _kodi_setting("lookandfeel.skincolors") or "SKINDEFAULT"
+    return next((a for a in ACCENTS if a[0] == chosen), ACCENTS[0])
+
+
+def _swatch(entry):
+    """A choice in the accent list, led by a circle of its color."""
+    item = xbmcgui.ListItem(text(entry[1]))
+    item.setArt({"icon": "special://home/addons/script.pneuma.helper/resources/media/accent/{}.png".format(entry[0])})
+    return item
+
+
 def _bitrate_label(index):
     names = [b or text(32153) for b in BITRATES]
     return names[index] if 0 <= index < len(names) else names[-2]
@@ -75,6 +104,8 @@ def rows(section):
     if section == "home":
         return [_toggle("home." + key, label, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)))
                 for key, label in HOME_ROWS]
+    if section == "appearance":
+        return [_choice("accent", 32190, text(accent()[1]))]
     if section == "libraries":
         current = xbmc.getInfoLabel("Skin.String(pneuma.sort)") or "name"
         return [
@@ -134,6 +165,27 @@ def _apply(key):
         xbmc.executebuiltin("Skin.SetString(pneuma.sort,{})".format(keys[chosen]))
         for n in range(1, 8):
             HOME.clearProperty("Pneuma.Grid.{}".format(n))
+    elif key == "accent":
+        current = accent()
+        chosen = xbmcgui.Dialog().select(text(32190), [_swatch(a) for a in ACCENTS], preselect=ACCENTS.index(current),
+                                         useDetails=True)
+        if chosen < 0 or ACCENTS[chosen] == current:
+            return False
+        position = int(xbmc.getInfoLabel("Container(6002).CurrentItem") or 1) - 1
+        # Kodi reloads the skin for a new colors file, which brings Home back on its first tab. Once it
+        # has, focus goes back to this row.
+        _kodi_setting("lookandfeel.skincolors", ACCENTS[chosen][0])
+        for _ in range(100):
+            if HOME.getProperty("Pneuma.Tab") != "settings" and xbmc.getCondVisibility("Control.IsVisible(9030)"):
+                break
+            xbmc.sleep(100)
+        xbmc.sleep(300)
+        xbmc.executebuiltin("SetFocus(9030)")
+        xbmc.sleep(400)
+        xbmc.executebuiltin("SetFocus(6001,{},absolute)".format(SECTION_APPEARANCE))
+        xbmc.sleep(400)
+        xbmc.executebuiltin("SetFocus(6002,{},absolute)".format(position))
+        return False
     elif key == "bitrate":
         names = [b or text(32153) for b in BITRATES]
         chosen = _pick(text(32140), names, int(_jc_get("max_stream_bitrate", "23")))

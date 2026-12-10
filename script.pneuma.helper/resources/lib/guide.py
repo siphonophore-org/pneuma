@@ -10,6 +10,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 
+from . import settings
 from .items import text
 from .jellyfin import Jellyfin
 from .source import play_path
@@ -45,7 +46,6 @@ INK = "0xFF111114"
 CARD = "0xFF24242A"
 AIRING = "0xFF34343C"
 FOCUS = "0xF2F5F5F7"
-ACCENT = "0xFFAA5CC3"
 
 
 def _parse(stamp):
@@ -206,7 +206,7 @@ class Guide(xbmcgui.WindowXML):
         if self.start <= now < end:
             x = int(self._x(now))
             controls.append(xbmcgui.ControlImage(x - 1, GRID_TOP - 12, 3,
-                                                 ROWS * (ROW_HEIGHT + ROW_GAP) + 4, WHITE, colorDiffuse=ACCENT))
+                                                 ROWS * (ROW_HEIGHT + ROW_GAP) + 4, WHITE, colorDiffuse="0xFF" + settings.accent()[2]))
         self.addControls(controls)
         self.drawn = controls
         self._light(True)

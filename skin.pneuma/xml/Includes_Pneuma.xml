@@ -1122,7 +1122,7 @@
 				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
 				<lefttexture />
 				<righttexture />
-				<midtexture colordiffuse="CCC08ADB" border="8,0,8,0">pneuma/bar.png</midtexture>
+				<midtexture colordiffuse="pneuma_accent_soft" border="8,0,8,0">pneuma/bar.png</midtexture>
 			</control>
 			<control type="progress">
 				<top>$PARAM[top]</top>

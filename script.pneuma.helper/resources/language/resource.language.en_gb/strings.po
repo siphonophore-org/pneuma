@@ -80,6 +80,10 @@ msgctxt "#32105"
 msgid "System"
 msgstr ""
 
+msgctxt "#32106"
+msgid "Appearance"
+msgstr ""
+
 msgctxt "#32110"
 msgid "Server"
 msgstr ""
@@ -250,6 +254,42 @@ msgstr ""
 
 msgctxt "#32182"
 msgid "Sign out of %s?"
+msgstr ""
+
+msgctxt "#32190"
+msgid "Accent color"
+msgstr ""
+
+msgctxt "#32191"
+msgid "Purple"
+msgstr ""
+
+msgctxt "#32192"
+msgid "Blue"
+msgstr ""
+
+msgctxt "#32193"
+msgid "Cyan"
+msgstr ""
+
+msgctxt "#32194"
+msgid "Green"
+msgstr ""
+
+msgctxt "#32195"
+msgid "Yellow"
+msgstr ""
+
+msgctxt "#32196"
+msgid "Orange"
+msgstr ""
+
+msgctxt "#32197"
+msgid "Red"
+msgstr ""
+
+msgctxt "#32198"
+msgid "Pink"
 msgstr ""
 
 msgctxt "#32153"

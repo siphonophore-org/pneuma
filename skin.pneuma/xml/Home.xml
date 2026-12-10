@@ -1076,6 +1076,11 @@
 						<onclick>SetFocus(6002)</onclick>
 					</item>
 					<item>
+						<label>$ADDON[script.pneuma.helper 32106]</label>
+						<property name="section">appearance</property>
+						<onclick>SetFocus(6002)</onclick>
+					</item>
+					<item>
 						<label>$ADDON[script.pneuma.helper 32102]</label>
 						<property name="section">libraries</property>
 						<onclick>SetFocus(6002)</onclick>

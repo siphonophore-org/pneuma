@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The yellow accent, over defaults.xml. -->
+<colors>
+	<color name="secondary_background">33F5B800</color>
+	<color name="blue">FFF8CD4C</color>
+	<color name="button_focus">FFF5B800</color>
+	<color name="button_alt_focus">80F5B800</color>
+	<color name="selected">FFF5B800</color>
+	<color name="pneuma_accent">FFF5B800</color>
+	<color name="pneuma_accent_soft">CCF8CD4C</color>
+	<color name="pneuma_accent_tint">30F5B800</color>
+	<color name="pneuma_accent_glow">40F5B800</color>
+</colors>

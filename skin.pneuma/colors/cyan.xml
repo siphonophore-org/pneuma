@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The cyan accent, over defaults.xml. -->
+<colors>
+	<color name="secondary_background">3322B8CF</color>
+	<color name="blue">FF64CDDD</color>
+	<color name="button_focus">FF22B8CF</color>
+	<color name="button_alt_focus">8022B8CF</color>
+	<color name="selected">FF22B8CF</color>
+	<color name="pneuma_accent">FF22B8CF</color>
+	<color name="pneuma_accent_soft">CC64CDDD</color>
+	<color name="pneuma_accent_tint">3022B8CF</color>
+	<color name="pneuma_accent_glow">4022B8CF</color>
+</colors>
