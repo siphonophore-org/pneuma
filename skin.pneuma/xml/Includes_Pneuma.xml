@@ -214,6 +214,7 @@
 		<value>$INFO[ListItem.Label]</value>
 	</variable>
 	<variable name="PneumaPosterSubtitle">
+		<value condition="String.IsEqual(ListItem.Property(pneuma.type),TvChannel)">$INFO[ListItem.Property(pneuma.subtitle)]</value>
 		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode)">$INFO[ListItem.Property(pneuma.code)]</value>
 		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Season) + !Window.IsActive(1150)">$INFO[ListItem.Label]</value>
 		<value>$INFO[ListItem.Year]</value>
@@ -276,6 +277,66 @@
 					</itemlayout>
 					<focusedlayout width="262" height="430">
 						<include content="PneumaPosterCard">
+							<param name="focused" value="Control.HasFocus($PARAM[id])" />
+						</include>
+					</focusedlayout>
+					<content>$PARAM[content]$VAR[PneumaRefresh]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- Music on Home: the poster row with square cards. -->
+	<include name="PneumaSquareRow">
+		<param name="id" />
+		<param name="header" />
+		<param name="content" />
+		<param name="visible" default="true" />
+		<param name="passed" default="false" />
+		<param name="header_hidden" default="false" />
+		<param name="onup" />
+		<param name="ondown" />
+		<param name="onback" />
+		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
+		<definition>
+			<control type="group">
+				<height>376</height>
+				<visible>$PARAM[visible]</visible>
+				<!-- Fades out once a row below has focus, so rows above the focused one never show under the hero. -->
+				<animation effect="fade" start="100" end="0" time="200" condition="$PARAM[passed]">Conditional</animation>
+				<control type="label">
+					<left>96</left>
+					<width>1400</width>
+					<height>44</height>
+					<font>pneuma_header</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$PARAM[header]</label>
+					<animation effect="fade" start="100" end="0" time="200" condition="$PARAM[header_hidden]">Conditional</animation>
+				</control>
+				<!-- Focus stays on the first visible card and the row scrolls under it, both ways. -->
+				<control type="fixedlist" id="$PARAM[id]">
+					<focusposition>0</focusposition>
+					<!-- Near the end the row stops scrolling and focus walks right, so no empty space follows
+					     the last card. Right from the last card loops back to the first. -->
+					<movement>6</movement>
+					<onright>SetFocus($PARAM[id],0,absolute)</onright>
+					<top>40</top>
+					<left>60</left>
+					<width>1860</width>
+					<height>336</height>
+					<orientation>horizontal</orientation>
+					<onup>$PARAM[onup]</onup>
+					<ondown>$PARAM[ondown]</ondown>
+					<onback>$PARAM[onback]</onback>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<preloaditems>2</preloaditems>
+					<onclick>$PARAM[onclick]</onclick>
+					<itemlayout width="262" height="336">
+						<include content="PneumaSquareCard">
+							<param name="focused" value="false" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="262" height="316">
+						<include content="PneumaSquareCard">
 							<param name="focused" value="Control.HasFocus($PARAM[id])" />
 						</include>
 					</focusedlayout>
@@ -777,36 +838,26 @@
 	</include>
 	<!-- The hero follows the focused Home card. Off the rows it shows the title the service holds:
 	     the first row's card from the tab bar, or the last card focused from the Play button. -->
+	<!-- The hero shows the title the service publishes once focus rests on it, as the backdrop does,
+	     so holding an arrow key doesn't flash every logo it passes. -->
 	<variable name="PneumaHeroLogo">
-		<value condition="ControlGroup(2001).HasFocus()">$INFO[ListItem.Art(clearlogo)]</value>
 		<value>$INFO[Window(Home).Property(Pneuma.Hero.Logo)]</value>
 	</variable>
 	<variable name="PneumaHeroMeta">
-		<value condition="ControlGroup(2001).HasFocus()">$INFO[ListItem.Property(pneuma.meta)]</value>
 		<value>$INFO[Window(Home).Property(Pneuma.Hero.Meta)]</value>
 	</variable>
 	<variable name="PneumaHeroPlot">
-		<value condition="ControlGroup(2001).HasFocus()">$INFO[ListItem.Plot]</value>
 		<value>$INFO[Window(Home).Property(Pneuma.Hero.Plot)]</value>
 	</variable>
 	<variable name="PneumaHeroName">
-		<value condition="ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Property(pneuma.subtitle))">$INFO[ListItem.Property(pneuma.subtitle)]</value>
-		<value condition="ControlGroup(2001).HasFocus()">$INFO[ListItem.Label]</value>
 		<value>$INFO[Window(Home).Property(Pneuma.Hero.Name)]</value>
 	</variable>
 	<variable name="PneumaHeroPlayLabel">
 		<value condition="Integer.IsGreater(Window(Home).Property(Pneuma.Hero.Progress),0)">$LOCALIZE[13404]</value>
 		<value>$LOCALIZE[208]</value>
 	</variable>
-	<expression name="PneumaHeroHasLogo">[ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Art(clearlogo))] | [!ControlGroup(2001).HasFocus() + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))]</expression>
-	<expression name="PneumaHeroHasPlot">[ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Plot)] | [!ControlGroup(2001).HasFocus() + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Plot))]</expression>
-	<!-- Home's first row shown. Down from the tab bar lands here, so Home always opens at its top. -->
-	<variable name="PneumaHomeFirstRow">
-		<value condition="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]">2101</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]">2102</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]">2111</value>
-		<value>2112</value>
-	</variable>
+	<expression name="PneumaHeroHasLogo">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))</expression>
+	<expression name="PneumaHeroHasPlot">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Plot))</expression>
 	<!-- The tab bar button for the tab on screen. Up and Back from a tab's body land on it, never on another tab. -->
 	<variable name="PneumaTabButton">
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">9011</value>
@@ -815,8 +866,16 @@
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">9014</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">9015</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">9016</value>
+		<!-- A folder opened from a library's own tab keeps that tab's button. -->
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib1)">9011</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib2)">9012</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib3)">9013</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib4)">9014</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib5)">9015</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib6)">9016</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) | String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">9025</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">9020</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),live)">9018</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">9030</value>
 		<value>9001</value>
 	</variable>
@@ -835,56 +894,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">6001</value>
 		<value>9000</value>
 	</variable>
-	<!-- A Home row is passed once focus is on a row below it. Passed rows slide up and fade. On the
-	     last row, the row above it stays, so Home never scrolls past its end. -->
-	<expression name="PneumaHomeOnLast">Control.HasFocus(2112) | [Control.HasFocus(2111) + ![!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Shows),0)]] | [Control.HasFocus(2102) + ![!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Shows),0)] + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]</expression>
-	<expression name="PneumaHomePassedContinue">[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] + [Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112)] + ![$EXP[PneumaHomeOnLast] + [Control.HasFocus(2102) | [Control.HasFocus(2111) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]] | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]]</expression>
-	<expression name="PneumaHomePassedNextUp">[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + [Control.HasFocus(2111) | Control.HasFocus(2112)] + ![$EXP[PneumaHomeOnLast] + [Control.HasFocus(2111) | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]]</expression>
-	<!-- The row just above the focused last row. It rises far enough to tuck its header under the tab bar, so that header fades. -->
-	<expression name="PneumaHomeAboveLastContinue">$EXP[PneumaHomeOnLast] + [Control.HasFocus(2102) | [Control.HasFocus(2111) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]] | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]</expression>
-	<expression name="PneumaHomeAboveLastNextUp">$EXP[PneumaHomeOnLast] + [Control.HasFocus(2111) | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]</expression>
-	<!-- True once focus is on a Home row below the first one shown. The hero then gives its space to the rows. -->
-	<expression name="PneumaHomePastFirst">[Control.HasFocus(2102) + [!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]] | [Control.HasFocus(2111) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]]] | [Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]</expression>
-	<expression name="PneumaHeroHasLogo">[ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Art(clearlogo))] | [!ControlGroup(2001).HasFocus() + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))]</expression>
-	<expression name="PneumaHeroHasPlot">[ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Plot)] | [!ControlGroup(2001).HasFocus() + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Plot))]</expression>
-	<!-- Home's first row shown. Down from the tab bar lands here, so Home always opens at its top. -->
-	<variable name="PneumaHomeFirstRow">
-		<value condition="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]">2101</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]">2102</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]">2111</value>
-		<value>2112</value>
-	</variable>
 	<!-- The tab bar button for the tab on screen. Up and Back from a tab's body land on it, never on another tab. -->
-	<variable name="PneumaTabButton">
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">9011</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">9012</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">9013</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">9014</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">9015</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">9016</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) | String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">9025</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">9020</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">9030</value>
-		<value>9001</value>
-	</variable>
-	<variable name="PneumaTabBody">
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">$VAR[PneumaHomeFirstRow]</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">3001</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">3002</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">3003</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">3004</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">3005</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">3006</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Square))">3008</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">3007</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">4010</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">7001</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">6001</value>
-		<value>9000</value>
-	</variable>
-	<!-- A Home row is passed once focus is on a row below it. Passed rows slide up and fade. -->
-	<expression name="PneumaHomePassedContinue">[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] + [Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112)]</expression>
-	<expression name="PneumaHomePassedNextUp">[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + [Control.HasFocus(2111) | Control.HasFocus(2112)]</expression>
 	<variable name="PneumaPlayedLabel">
 		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$LOCALIZE[31904]</value>
 		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Played))">$LOCALIZE[31904]</value>

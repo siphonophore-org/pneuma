@@ -14,6 +14,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 
+from .home_rows import ROWS
 from .items import text
 
 HOME = xbmcgui.Window(10000)
@@ -21,7 +22,7 @@ JELLYCON = "plugin.video.jellycon"
 REV = "Pneuma.Settings.Rev"
 
 # Home rows are on unless hidden, so a fresh install shows everything.
-HOME_ROWS = [("continue", 32120), ("nextup", 32121), ("movies", 32124), ("shows", 32125), ("heroplot", 32123)]
+HOME_ROWS = [(key, label) for key, _, _, label, _ in ROWS] + [("heroplot", 32123)]
 # The marks on posters, each on unless hidden.
 MARKS = [("played", 32136), ("unplayed", 32137), ("favorite", 32138), ("progress", 32139)]
 SORTS = [("name", 32131), ("added", 32132), ("released", 32133), ("rating", 32134)]
@@ -29,7 +30,7 @@ BITRATES = ["0.5 Mbps", "1 Mbps", "1.5 Mbps", "2 Mbps", "2.5 Mbps", "3 Mbps", "4
             "7 Mbps", "8 Mbps", "9 Mbps", "10 Mbps", "12 Mbps", "14 Mbps", "16 Mbps", "18 Mbps", "20 Mbps",
             "25 Mbps", "30 Mbps", "35 Mbps", "40 Mbps", "100 Mbps", "1000 Mbps", None]
 # Appearance's place in the section list on the Settings page.
-SECTION_APPEARANCE = 2
+SECTION_APPEARANCE = 3
 JUMP_BACK = [0, 5, 10, 15, 30]
 SUBTITLE_PROMPT = [32150, 32151, 32152]
 # JellyCon's skip actions, in its own order: ask, skip, do nothing.
@@ -106,6 +107,11 @@ def rows(section):
     if section == "home":
         return [_toggle("home." + key, label, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)))
                 for key, label in HOME_ROWS]
+    if section == "tabs":
+        from . import tabs
+        return [_toggle("tab.live", 32012, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_live)"))] + [
+            dict(_toggle("tab." + view["Id"], 32012, tabs.shown(view)), label=view.get("Name", ""))
+            for view in tabs.libraries()]
     if section == "appearance":
         return [_choice("accent", 32190, text(accent()[1]))]
     if section == "libraries":
@@ -154,7 +160,13 @@ def change(key):
 def _apply(key):
     """Makes the change. Returns False when nothing changed, so the list isn't reloaded."""
     from . import actions, signin
-    if key.startswith("home."):
+    if key == "tab.live":
+        xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_live)")
+    elif key.startswith("tab."):
+        from . import tabs
+        tabs.toggle(key[4:])
+        tabs.publish()
+    elif key.startswith("home."):
         xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key[5:]))
     elif key == "titles" or key in dict(MARKS):
         xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key))

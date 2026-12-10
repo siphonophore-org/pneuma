@@ -108,6 +108,10 @@ msgctxt "#32106"
 msgid "Appearance"
 msgstr ""
 
+msgctxt "#32107"
+msgid "Tab bar"
+msgstr ""
+
 msgctxt "#32110"
 msgid "Server"
 msgstr ""
@@ -142,6 +146,26 @@ msgstr ""
 
 msgctxt "#32125"
 msgid "Recently added shows"
+msgstr ""
+
+msgctxt "#32126"
+msgid "Recently added music"
+msgstr ""
+
+msgctxt "#32127"
+msgid "Recently added books"
+msgstr ""
+
+msgctxt "#32128"
+msgid "Recently added collections"
+msgstr ""
+
+msgctxt "#32129"
+msgid "Recently added music videos"
+msgstr ""
+
+msgctxt "#32119"
+msgid "Recently added home videos"
 msgstr ""
 
 msgctxt "#32123"

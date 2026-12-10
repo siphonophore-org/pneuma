@@ -247,11 +247,12 @@ def letter(n, chosen, init=False):
 # albums open in the same grid, and Back walks out one level at a time.
 OTHER = 7
 FOLDERS = ("BoxSet", "Playlist", "MusicAlbum", "Folder", "CollectionFolder")
-DIRECT = ("Audio", "AudioBook")
+DIRECT = ("Audio", "AudioBook", "TvChannel")
 STACK = "Pneuma.Library.7.Stack"
+CAME_FROM = "Pneuma.Library.7.From"
 
 
-SQUARE_LIBRARIES = ("music", "playlists")
+SQUARE_LIBRARIES = ("music", "playlists", "livetv")
 SQUARE_FOLDERS = ("MusicAlbum", "Playlist")
 
 
@@ -279,32 +280,43 @@ def _show_other(item_id, kind, square):
     HOME.setProperty("Pneuma.Letter.{}".format(OTHER), "")
     HOME.setProperty("Pneuma.Letter.Current", "")
     HOME.setProperty("Pneuma.Grid.{}".format(OTHER), library_path(OTHER))
-    HOME.setProperty("Pneuma.Tab", "lib{}".format(OTHER))
-    focus_when_shown(grid_control(OTHER))
+    _switch_grid("lib{}".format(OTHER), grid_control(OTHER))
+
+
+def _switch_grid(tab, control):
+    """Moves between library grids. The letter bar holds focus while one grid hides, or focus
+    would fall to the tab bar and leave for Home."""
+    if xbmc.getCondVisibility("Control.IsVisible(3100)"):
+        xbmc.executebuiltin("SetFocus(3100)", True)
+    HOME.setProperty("Pneuma.Tab", tab)
+    focus_when_shown(control)
 
 
 def open_library(view_id, kind):
     """Every library opens in grid 7 inside the Libraries tab, so Back returns there.
-    Live TV opens the guide."""
-    if kind == "livetv":
-        from . import guide
-        guide.show()
-        return
+    Live TV lists its channels, each with what it's showing now."""
+    HOME.setProperty(CAME_FROM, "")
     HOME.setProperty(STACK, "")
     _show_other(view_id, kind, kind in SQUARE_LIBRARIES)
 
 
 def open_item(item_id):
-    """Opens a grid card: folders open in grid 7, music plays, anything else gets its page."""
-    if HOME.getProperty("Pneuma.Tab") != "lib{}".format(OTHER):
+    """Opens a grid card: folders open in grid 7, music and channels play, anything else gets its page."""
+    tab = HOME.getProperty("Pneuma.Tab")
+    if tab not in ["lib{}".format(n) for n in range(1, OTHER + 1)]:
         return open_details(item_id)
     item = Jellyfin().item(item_id)
     if not item:
         return
     kind = item.get("Type")
     if kind in FOLDERS:
-        here = ":".join(HOME.getProperty("Pneuma.Library.7." + key) for key in ("Id", "Type", "Square"))
-        HOME.setProperty(STACK, "|".join(x for x in (HOME.getProperty(STACK), here) if x))
+        if tab == "lib{}".format(OTHER):
+            here = ":".join(HOME.getProperty("Pneuma.Library.7." + key) for key in ("Id", "Type", "Square"))
+            HOME.setProperty(STACK, "|".join(x for x in (HOME.getProperty(STACK), here) if x))
+        else:
+            # A folder in a library's own tab opens in grid 7, and Back returns to that tab.
+            HOME.setProperty(STACK, "")
+            HOME.setProperty(CAME_FROM, tab)
         _show_other(item_id, "folder", kind in SQUARE_FOLDERS)
     elif kind in DIRECT:
         xbmc.executebuiltin("PlayMedia({})".format(play_path(item_id)))
@@ -315,12 +327,16 @@ def open_item(item_id):
 
 
 def library_back():
-    """Back in grid 7: up one folder, or out to the Libraries tab."""
+    """Back in grid 7: up one folder, or out to the tab it was opened from."""
     stack = [x for x in HOME.getProperty(STACK).split("|") if x]
     if stack:
         item_id, kind, square = stack.pop().split(":", 2)
         HOME.setProperty(STACK, "|".join(stack))
         _show_other(item_id, kind, square)
+        return
+    came_from = HOME.getProperty(CAME_FROM)
+    if came_from:
+        _switch_grid(came_from, grid_control(came_from[3:]))
         return
     HOME.setProperty("Pneuma.Tab", "libraries")
     focus_when_shown(7001)

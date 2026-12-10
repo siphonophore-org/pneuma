@@ -149,6 +149,28 @@ class Jellyfin:
             "Fields": FIELDS, "EnableTotalRecordCount": "false",
         }).get("Items", [])
 
+    def recent(self, types, limit=24):
+        """The newest titles of these kinds across every library."""
+        return self.get("/Items", {
+            "userId": self.user, "IncludeItemTypes": types, "Recursive": "true",
+            "SortBy": "DateCreated", "SortOrder": "Descending", "Limit": limit,
+            "Fields": FIELDS, "EnableTotalRecordCount": "false",
+        }).get("Items", [])
+
+    def home_row(self, key):
+        """The titles on one of Home's rows."""
+        from .home_rows import ROWS
+        if key == "continue":
+            return self.resume()
+        if key == "nextup":
+            return self.next_up()
+        if key == "movies":
+            return self.latest_movies()
+        if key == "shows":
+            return self.latest_shows()
+        types = next((r[4] for r in ROWS if r[0] == key), None)
+        return self.recent(types) if types else []
+
     def items(self, parent_id, sort="SortName", order="Ascending", types=None, letter=""):
         """A whole library in one request. Without cast and streams, thousands of items take a second or two."""
         query = {
@@ -170,13 +192,20 @@ class Jellyfin:
         query["IncludeItemTypes"] = types or "Movie,Series,BoxSet,MusicVideo,Video"
         return self.get("/Items", query).get("Items", [])
 
-    def channels(self):
+    def channels(self, cache=False):
         """Live TV channels, in the server's channel order."""
         return self.get("/LiveTv/Channels", {
             "userId": self.user, "EnableTotalRecordCount": "false", "EnableImageTypes": "Primary",
+        }, cache=cache).get("Items", [])
+
+    def channels_now(self):
+        """Live TV channels with what each is showing now."""
+        return self.get("/LiveTv/Channels", {
+            "userId": self.user, "EnableTotalRecordCount": "false", "EnableImageTypes": "Primary",
+            "AddCurrentProgram": "true", "Fields": FIELDS,
         }, cache=False).get("Items", [])
 
-    def programs(self, channel_ids, start, end):
+    def programs(self, channel_ids, start, end, cache=False):
         """Programs on these channels that end after start and begin before end."""
         return self.get("/LiveTv/Programs", {
             "userId": self.user, "ChannelIds": ",".join(channel_ids),
@@ -184,7 +213,7 @@ class Jellyfin:
             "MaxStartDate": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "Fields": "Overview", "EnableImages": "false", "SortBy": "StartDate",
             "EnableTotalRecordCount": "false",
-        }, cache=False).get("Items", [])
+        }, cache=cache).get("Items", [])
 
     def item(self, item_id):
         return self.get("/Items/{}".format(item_id), {"userId": self.user, "Fields": DETAIL_FIELDS}, cache=False)

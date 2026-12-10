@@ -68,7 +68,7 @@ def load():
     """Channels and their programs from the server, from now through the next few hours."""
     api = Jellyfin()
     channels = []
-    for item in api.channels():
+    for item in api.channels(cache=True):
         logo = ""
         if (item.get("ImageTags") or {}).get("Primary"):
             logo = api.image(item["Id"], "Primary", item["ImageTags"]["Primary"], 200)
@@ -76,10 +76,12 @@ def load():
                          "number": item.get("ChannelNumber") or item.get("Number") or "", "logo": logo})
     programs = {}
     if channels:
+        # Rounded to the half hour, so the Live tab and the guide share one cached request.
         now = time.time()
+        now -= now % 1800
         start = datetime.datetime.fromtimestamp(now - 3600, datetime.timezone.utc)
         end = datetime.datetime.fromtimestamp(now + HOURS_LOADED * 3600, datetime.timezone.utc)
-        for item in api.programs([c["id"] for c in channels], start, end):
+        for item in api.programs([c["id"] for c in channels], start, end, cache=True):
             programs.setdefault(item.get("ChannelId"), []).append({
                 "id": item["Id"],
                 "name": item.get("Name", ""),
@@ -101,9 +103,14 @@ def cell(x, y, width, height, color):
             xbmcgui.ControlImage(x + width - CAP, y, CAP, height, RIGHT_CAP, colorDiffuse=color)]
 
 
-class Guide(xbmcgui.WindowXML):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+class Grid:
+    """Draws the guide's channels, programs and time line. The guide window moves focus over it.
+    The Live tab draws the same grid on Home, with nothing focused, so Down into the guide
+    only lights a program."""
+
+    focusable = True
+
+    def _setup(self):
         self.channels = []
         self.programs = {}
         self.top = 0          # first channel shown
@@ -118,10 +125,16 @@ class Guide(xbmcgui.WindowXML):
         self.channels = channels
         self.programs = programs
 
-    # Setup
+    def _add(self, controls):
+        self.addControls(controls)
 
-    def onInit(self):
-        self.setProperty("empty", "" if self.channels else "true")
+    def _remove(self, controls):
+        self.removeControls(controls)
+
+    def _prop(self, key, value=""):
+        self.setProperty(key, value)
+
+    def _begin(self):
         now = time.time()
         self.start = now - now % 1800
         self.row, self.top = 0, 0
@@ -155,9 +168,9 @@ class Guide(xbmcgui.WindowXML):
 
     def _draw(self):
         if self.focus_text:
-            self.removeControls(self.focus_text)
+            self._remove(self.focus_text)
         if self.drawn:
-            self.removeControls(self.drawn)
+            self._remove(self.drawn)
         self.drawn, self.cells, self.focus_text = [], {}, []
         if not self.channels:
             return
@@ -207,9 +220,10 @@ class Guide(xbmcgui.WindowXML):
             x = int(self._x(now))
             controls.append(xbmcgui.ControlImage(x - 1, GRID_TOP - 12, 3,
                                                  ROWS * (ROW_HEIGHT + ROW_GAP) + 4, WHITE, colorDiffuse="0xFF" + settings.accent()[2]))
-        self.addControls(controls)
+        self._add(controls)
         self.drawn = controls
-        self._light(True)
+        if self.focusable:
+            self._light(True)
 
     @staticmethod
     def _text(left, y, width, program, title_color, time_color):
@@ -231,28 +245,28 @@ class Guide(xbmcgui.WindowXML):
             for label in (title, when):
                 label.setVisible(not on)
             if self.focus_text:
-                self.removeControls(self.focus_text)
+                self._remove(self.focus_text)
                 self.focus_text = []
             if on:
                 x, y = box[0].getPosition()
                 width = sum(piece.getWidth() for piece in box)
                 self.focus_text = list(self._text(x, y, width, program, INK, INK))
-                self.addControls(self.focus_text)
+                self._add(self.focus_text)
         program = self._focused()
         if not on:
             return
         if not program:
             for key in ("title", "time", "overview", "live"):
-                self.clearProperty(key)
-            self.setProperty("title", self.channels[self.row]["name"])
+                self._prop(key)
+            self._prop("title", self.channels[self.row]["name"])
             return
         channel = self.channels[self.row]
-        self.setProperty("title", program["name"])
-        self.setProperty("time", "  ·  ".join(x for x in (
+        self._prop("title", program["name"])
+        self._prop("time", "  ·  ".join(x for x in (
             "{} – {}".format(clock(program["start"]), clock(program["end"])),
             program["episode"], channel["name"]) if x))
-        self.setProperty("overview", program["overview"])
-        self.setProperty("live", "true" if program["start"] <= time.time() < program["end"] else "")
+        self._prop("overview", program["overview"])
+        self._prop("live", "true" if program["start"] <= time.time() < program["end"] else "")
 
     # Moving
 
@@ -287,9 +301,22 @@ class Guide(xbmcgui.WindowXML):
         program = self._focused()
         return max(program["start"], self.start) if program else self.start
 
+
+class Guide(Grid, xbmcgui.WindowXMLDialog):
+    """The Live tab's guide with focus in it. It opens over Home with a clear top, so the tab bar
+    stays in view, and Up from the first channel or Back returns to the tab."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._setup()
+
+    def onInit(self):
+        self._prop("empty", "" if self.channels else "true")
+        self._begin()
+
     def onAction(self, action):
         action_id = action.getId()
-        if action_id in BACK_ACTIONS:
+        if action_id in BACK_ACTIONS or (action_id == ACTION_UP and self.row == 0):
             self.close()
             return
         if not self.channels:
@@ -317,6 +344,37 @@ class Guide(xbmcgui.WindowXML):
             return
         self.close()
         xbmc.executebuiltin("PlayMedia({})".format(play_path(channel["id"])))
+
+
+class Preview(Grid):
+    """The guide drawn on Home under the Live tab, shown while the tab is and the guide isn't open."""
+
+    focusable = False
+    SHOWN = "String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + !Window.IsVisible(PneumaGuide.xml)"
+
+    def __init__(self):
+        self._setup()
+        self.loaded = 0
+
+    def _add(self, controls):
+        self.window = xbmcgui.Window(10000)
+        self.window.addControls(controls)
+        for control in controls:
+            control.setVisibleCondition(self.SHOWN)
+
+    def _remove(self, controls):
+        try:
+            self.window.removeControls(controls)
+        except Exception:  # a skin reload already took them
+            pass
+
+    def tick(self):
+        """Redraws each minute while the tab shows, so the time line keeps up."""
+        if time.time() - self.loaded < 60:
+            return
+        self.loaded = time.time()
+        self.show_listing(*load())
+        self._begin()
 
 
 def show(channels=None, programs=None):

@@ -5,7 +5,8 @@
     ?row=libraries                the user's libraries, for the tab bar
     ?row=views                    every library, for the Libraries tab
     ?row=settings&section=home    one section of the Settings page
-    ?row=latest&type=movies|shows Recently added movies, or shows by their newest episode
+    ?row=home&key=movies          one of Home's rows, by its key in home_rows.py
+    ?row=library&type=livetv      each Live TV channel, with what it's showing now
     ?row=library&id=library&sort= every item in one library
     ?row=seasons&id=series
     ?row=episodes&id=series&season=season
@@ -120,12 +121,22 @@ def run(argv):
         xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
         return
 
+    if row == "library" and params.get("type") == "livetv":
+        for channel in api.channels_now():
+            li = list_item(api, channel)
+            now = (channel.get("CurrentProgram") or {}).get("Name", "")
+            li.setProperty("pneuma.subtitle", now)
+            entries.append((open_path(channel["Id"]), li, False))
+        xbmcplugin.addDirectoryItems(handle, entries)
+        xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+        return
+
     if row == "continue":
         items = api.resume()
     elif row == "nextup":
         items = api.next_up(series_id=item_id or None)
-    elif row == "latest":
-        items = api.latest_shows() if params.get("type") == "shows" else api.latest_movies()
+    elif row == "home":
+        items = api.home_row(params.get("key", ""))
     elif row == "library":
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
         items = api.items(item_id, sort, order, types=LIBRARY_TYPES.get(params.get("type", "")),

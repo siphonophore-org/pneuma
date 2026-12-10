@@ -2,15 +2,13 @@
 import xbmc
 import xbmcgui
 
-from resources.lib import actions
+from resources.lib import actions, guide, tabs
+from resources.lib.home_rows import ROWS
 from resources.lib.jellyfin import Jellyfin
 from resources.lib.player import NowPlaying
 from resources.lib.source import Source
 
 HOME = xbmcgui.Window(10000)
-LIBRARY_SLOTS = 6
-# Tabs are real libraries. Jellyfin's Collections view (boxsets) is left out.
-LIBRARY_TYPES = ("movies", "tvshows", "homevideos", "musicvideos", "mixed", "")
 
 
 class Monitor(xbmc.Monitor):
@@ -35,30 +33,12 @@ def update_status():
     HOME.setProperty("Pneuma.Server", source.server if source.ready else "")
 
 
-def update_libraries():
-    """Publishes up to six libraries for the tab bar."""
-    views = []
-    api = Jellyfin()
-    if api.ready:
-        views = [v for v in api.views() if (v.get("CollectionType") or "") in LIBRARY_TYPES]
-    for slot in range(1, LIBRARY_SLOTS + 1):
-        view = views[slot - 1] if slot <= len(views) else {}
-        prefix = "Pneuma.Library.{}.".format(slot)
-        HOME.setProperty(prefix + "Id", view.get("Id", ""))
-        HOME.setProperty(prefix + "Name", view.get("Name", ""))
-        HOME.setProperty(prefix + "Type", view.get("CollectionType") or "")
-
-
 def update_counts():
     """How many titles each Home row holds, so the skin shows a row only once it has some.
     The rows then load these same requests from the cache."""
     api = Jellyfin()
-    counts = {"Continue": 0, "NextUp": 0, "Movies": 0, "Shows": 0}
-    if api.ready:
-        counts["Continue"] = len(api.resume())
-        counts["NextUp"] = len(api.next_up())
-        counts["Movies"] = len(api.latest_movies())
-        counts["Shows"] = len(api.latest_shows())
+    counts = {key: (len(api.home_row(key)) if api.ready else 0) for key, *_ in ROWS}
+    counts["live"] = len(api.channels()) if api.ready else 0
     for name, count in counts.items():
         value = str(count)
         if HOME.getProperty("Pneuma.Count." + name) != value:
@@ -88,17 +68,14 @@ HERO_FIELDS = {
     "Shuffle": "ListItem.Property(pneuma.shuffle)",
     "Trailer": "ListItem.Property(pneuma.trailer)",
 }
-HOME_ROWS = (("2101", "continue", "Continue"), ("2102", "nextup", "NextUp"),
-             ("2111", "movies", "Movies"), ("2112", "shows", "Shows"))
-
 
 def first_home_row():
     """The first Home row shown, where Down from the tab bar lands."""
-    for control, key, count in HOME_ROWS:
+    for key, control, *_ in ROWS:
         if xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)):
             continue
-        if xbmc.getCondVisibility("Integer.IsGreater(Window(Home).Property(Pneuma.Count.{}),0)".format(count)):
-            return control
+        if xbmc.getCondVisibility("Integer.IsGreater(Window(Home).Property(Pneuma.Count.{}),0)".format(key)):
+            return str(control)
     return ""
 
 
@@ -113,21 +90,36 @@ def hero_source():
     return "Container({}).ListItem".format(row) if row else ""
 
 
-def publish_hero():
-    if HOME.getProperty("Pneuma.Tab") != "home":
-        return
-    source = hero_source()
-    if source is None:
-        return
-    values = {}
-    if source:
-        values = {key: xbmc.getInfoLabel(label.replace("ListItem", source, 1)) for key, label in HERO_FIELDS.items()}
-        subtitle = xbmc.getInfoLabel(source + ".Property(pneuma.subtitle)")
-        values["Name"] = subtitle or xbmc.getInfoLabel(source + ".Label")
-    # Only what changed is set, so the hero follows a title being marked watched or favorite.
-    for key in list(HERO_FIELDS) + ["Name"]:
-        if HOME.getProperty("Pneuma.Hero." + key) != values.get(key, ""):
-            HOME.setProperty("Pneuma.Hero." + key, values.get(key, ""))
+class Hero:
+    """Publishes the title Home's hero shows. A new title waits until focus rests on it, as the backdrop
+    does, so the logo and facts change together with it. A change to the same title shows at once."""
+
+    def __init__(self):
+        self.seen = None
+        self.steady = 0
+
+    def tick(self):
+        if HOME.getProperty("Pneuma.Tab") != "home":
+            return
+        source = hero_source()
+        if source is None:
+            return
+        values = {}
+        if source:
+            values = {key: xbmc.getInfoLabel(label.replace("ListItem", source, 1)) for key, label in HERO_FIELDS.items()}
+            subtitle = xbmc.getInfoLabel(source + ".Property(pneuma.subtitle)")
+            values["Name"] = subtitle or xbmc.getInfoLabel(source + ".Label")
+        title = values.get("Id", "")
+        if title != HOME.getProperty("Pneuma.Hero.Id"):
+            if title != self.seen:
+                self.seen, self.steady = title, 0
+                return
+            self.steady += 1
+            if self.steady < SETTLE_TICKS:
+                return
+        for key in list(HERO_FIELDS) + ["Name"]:
+            if HOME.getProperty("Pneuma.Hero." + key) != values.get(key, ""):
+                HOME.setProperty("Pneuma.Hero." + key, values.get(key, ""))
 
 
 def focused_backdrop():
@@ -146,11 +138,12 @@ class Backdrop:
     def __init__(self):
         self.seen = None
         self.steady = 0
+        self.hero = Hero()
 
     def tick(self):
         if not xbmc.getCondVisibility("Window.IsActive(home)"):
             return
-        publish_hero()
+        self.hero.tick()
         image = focused_backdrop()
         if not image:
             self.seen = ""
@@ -180,10 +173,11 @@ monitor = Monitor()
 player = Player()
 actions.refresh()
 update_status()
-update_libraries()
+tabs.publish()
 update_counts()
 counted = HOME.getProperty(actions.REFRESH_PROPERTY)
 backdrop = Backdrop()
+live = guide.Preview()
 now_playing = NowPlaying()
 PLAYER_TICKS = 4
 if not HOME.getProperty("Pneuma.Ready"):
@@ -191,6 +185,10 @@ if not HOME.getProperty("Pneuma.Ready"):
 ticks = 0
 while not monitor.waitForAbort(TICK):
     backdrop.tick()
+    if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility("Window.IsActive(home)"):
+        live.tick()
+    else:
+        live.loaded = 0  # drawn afresh each time the tab opens
     if ticks % PLAYER_TICKS == 0:
         now_playing.tick()
     if ticks < GUARD_TICKS:
@@ -204,5 +202,5 @@ while not monitor.waitForAbort(TICK):
     was_ready = HOME.getProperty("Pneuma.Ready")
     update_status()
     if HOME.getProperty("Pneuma.Ready") != was_ready or ticks % (STATUS_TICKS * 60) == 0:
-        update_libraries()
+        tabs.publish()
         actions.refresh()
