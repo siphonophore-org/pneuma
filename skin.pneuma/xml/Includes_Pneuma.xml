@@ -375,7 +375,7 @@
 					<font>pneuma_card</font>
 					<textcolor>pneuma_dim</textcolor>
 					<label>$INFO[ListItem.Label]</label>
-					<visible>!Skin.HasSetting(pneuma.hide_titles) | String.IsEqual(ListItem.Property(pneuma.type),More)</visible>
+					<visible>!Skin.HasSetting(pneuma.hide_titles)</visible>
 				</control>
 				<control type="label">
 					<top>388</top>
@@ -383,8 +383,8 @@
 					<height>28</height>
 					<font>pneuma_small</font>
 					<textcolor>pneuma_faint</textcolor>
-					<label>$VAR[PneumaPosterSubtitle]</label>
-					<visible>!Skin.HasSetting(pneuma.hide_titles) | String.IsEqual(ListItem.Property(pneuma.type),More)</visible>
+					<label>$INFO[ListItem.Year]</label>
+					<visible>!Skin.HasSetting(pneuma.hide_titles)</visible>
 				</control>
 			</control>
 		</definition>
@@ -557,10 +557,6 @@
 		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Plot]</value>
 		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Plot]</value>
 		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Plot]</value>
-	</variable>
-	<variable name="PneumaPosterSubtitle">
-		<value condition="String.IsEqual(ListItem.Property(pneuma.type),More)">$INFO[ListItem.Property(pneuma.subtitle)]</value>
-		<value>$INFO[ListItem.Year]</value>
 	</variable>
 	<variable name="PneumaToggle_continue">
 		<value condition="Skin.HasSetting(pneuma.hide_continue)">$LOCALIZE[31946]</value>

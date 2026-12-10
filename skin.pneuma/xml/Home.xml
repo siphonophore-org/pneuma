@@ -402,8 +402,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>9000</onup>
-				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.1,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)</visible>
 				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
@@ -426,8 +425,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>9000</onup>
-				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.2,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)</visible>
 				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
@@ -450,8 +448,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>9000</onup>
-				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.3,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)</visible>
 				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
@@ -474,8 +471,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>9000</onup>
-				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.4,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)</visible>
 				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
@@ -498,8 +494,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>9000</onup>
-				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.5,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)</visible>
 				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
@@ -522,8 +517,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>9000</onup>
-				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.6,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)</visible>
 				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">

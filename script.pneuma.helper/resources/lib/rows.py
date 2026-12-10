@@ -9,7 +9,7 @@
     ?row=episodes&id=series&season=season
     ?row=cast&id=item
     ?row=similar&id=item
-    ?row=library&id=view&type=movies&sort=name&letter=M&count=120
+    ?row=library&id=view&type=movies&sort=name&letter=M
     ?row=search&q=text
     ?action=open&id=item          opens the detail page (items' own path)
 """
@@ -21,7 +21,7 @@ import xbmcgui
 import xbmcplugin
 
 from . import actions
-from .items import list_item, text
+from .items import list_item
 from .jellyfin import Jellyfin
 
 ADDON = "plugin://script.pneuma.helper/"
@@ -34,9 +34,6 @@ SORTS = {
 }
 CONTENT = {"Movie": "movies", "Series": "tvshows", "Episode": "episodes", "Season": "seasons"}
 
-
-# A large library loads a page at a time. The last card loads the next page.
-PAGE = 120
 
 # A library's grid shows only its own top-level kind, so a Movies library never lists shows.
 LIBRARY_TYPES = {"movies": "Movie", "tvshows": "Series", "boxsets": "BoxSet", "musicvideos": "MusicVideo", "homevideos": "Video"}
@@ -60,7 +57,6 @@ def run(argv):
     row = params.get("row", "")
     item_id = params.get("id", "")
     entries = []
-    more_item = None
 
     if not api.ready:
         xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)
@@ -98,17 +94,8 @@ def run(argv):
         items = api.latest(item_id) if item_id else []
     elif row == "library":
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
-        count = int(params.get("count") or PAGE)
-        items, total = api.items(item_id, sort, order, limit=count, types=LIBRARY_TYPES.get(params.get("type", "")),
-                                 letter=params.get("letter", ""))
-        if total > len(items):
-            more = dict(params, count=str(count + PAGE))
-            more_item = xbmcgui.ListItem(text(32007), offscreen=True)
-            more_item.setProperties({
-                "pneuma.more": ADDON + "?" + urllib.parse.urlencode(more),
-                "pneuma.type": "More",
-                "pneuma.subtitle": text(32008) % (len(items), total),
-            })
+        items = api.items(item_id, sort, order, types=LIBRARY_TYPES.get(params.get("type", "")),
+                           letter=params.get("letter", ""))
     elif row == "seasons":
         items = api.seasons(item_id)
     elif row == "episodes":
@@ -125,9 +112,6 @@ def run(argv):
         li.setProperty("IsPlayable", "false")
         # Pneuma's lists run their own onclick. The path serves other skins and views.
         entries.append((open_path(item["Id"]), li, False))
-
-    if more_item:
-        entries.append(("", more_item, False))
 
     kinds = {item.get("Type") for item in items}
     if len(kinds) == 1:
