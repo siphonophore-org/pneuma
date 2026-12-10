@@ -16,4 +16,4 @@ Every string Pneuma shows goes through Kodi's language files, so it can be trans
 
 ## Fallbacks
 
-The helper keeps an English copy of each of its strings in `items.FALLBACK`. Kodi loads an add-on's language file only when the add-on starts, so a string added during development reads empty until Kodi restarts. The fallback keeps a row from breaking in that gap. Add every new helper string to both places.
+Kodi loads an add-on's language file only when the add-on starts, so a string added during development reads empty until Kodi restarts. `items.text` falls back to the English in the helper's own `strings.po`, read straight from the file, so a new string shows in English straight away.

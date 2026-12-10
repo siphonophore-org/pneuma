@@ -29,7 +29,7 @@ The check to run on your own changes before you call them done.
 
 * [ ] `python3 -m py_compile` passes.
 * [ ] A row with no sign-in, or with the server down, comes back empty with no error dialog.
-* [ ] Nothing writes to JellyCon's settings or files.
+* [ ] Only `signin.py` and `settings.py` write JellyCon's settings or `auth.json`.
 
 ## Inside Kodi
 

@@ -68,10 +68,6 @@ msgctxt "#32111"
 msgid "Signed in as"
 msgstr ""
 
-msgctxt "#32112"
-msgid "Switch user"
-msgstr ""
-
 msgctxt "#32113"
 msgid "Sign out"
 msgstr ""
@@ -360,25 +356,13 @@ msgctxt "#32324"
 msgid "Audio"
 msgstr ""
 
-msgctxt "#32325"
-msgid "Resume from %s"
-msgstr ""
 
-msgctxt "#32326"
-msgid "Start over"
-msgstr ""
 
-msgctxt "#32327"
-msgid "Ends at %s"
-msgstr ""
 
 msgctxt "#32328"
 msgid "Chapters"
 msgstr ""
 
-msgctxt "#32329"
-msgid "Info"
-msgstr ""
 
 msgctxt "#32330"
 msgid "Settings"

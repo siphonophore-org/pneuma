@@ -6,23 +6,30 @@ How to write Pneuma's skin XML and the helper's Python.
 
 | Path | Holds |
 | :--- | :--- |
-| `skin.pneuma/xml/Home.xml` | The tab bar, hero, home rows, library grid, and search. |
+| `skin.pneuma/xml/Home.xml` | The tab bar, hero, home rows, library grids, Libraries, search, settings, and the signed-out welcome. |
 | `skin.pneuma/xml/Custom_1150_Details.xml` | The detail page. The helper fills it before opening it. |
-| `skin.pneuma/xml/Includes_Pneuma.xml` | Every Pneuma include, variable, and expression: backdrop, rows, cards, buttons. |
+| `skin.pneuma/xml/Includes_Pneuma.xml` | Every Pneuma include, variable, and expression: backdrop, rows, cards, buttons, the seek bar, the choice list. |
+| `skin.pneuma/xml/DialogSeekBar.xml`, `VideoOSD.xml` | The player: title, seek bar and times in the seek bar dialog, buttons in the OSD. |
+| `skin.pneuma/xml/SkipDialog.xml`, `PlayNextDialog.xml`, `ResumeDialog.xml` | JellyCon's dialogs in Pneuma's look. Kodi picks the skin's copy over JellyCon's. |
+| `skin.pneuma/xml/DialogSelect.xml`, `DialogNotification.xml` | Kodi's choice list and toasts in Pneuma's look. |
 | `skin.pneuma/xml/*` (the rest) | Estuary's windows, recolored through `colors/defaults.xml`. |
 | `skin.pneuma/colors/defaults.xml` | Estuary's color names with Pneuma's values, then the `pneuma_` colors. |
 | `skin.pneuma/media/pneuma/` | Pneuma's own textures: card masks, the pill, shadows, gradients. |
 | `script.pneuma.helper/resources/lib/source.py` | Reads JellyCon's server and saved sign-in. Builds JellyCon play paths. |
+| `script.pneuma.helper/resources/lib/signin.py` | The sign-in window: server, who's watching, password, Quick Connect. Saves into JellyCon. |
+| `script.pneuma.helper/resources/lib/settings.py` | The rows of each Settings section, and what changing one does. |
+| `script.pneuma.helper/resources/lib/player.py` | What's playing: logo, segments, the skip label, Up next. Subtitle and audio pickers. |
+| `script.pneuma.helper/resources/skins/default/1080i/PneumaSignIn.xml` | The sign-in window's layout. |
 | `script.pneuma.helper/resources/lib/jellyfin.py` | Jellyfin calls with a short file cache. |
 | `script.pneuma.helper/resources/lib/items.py` | Jellyfin items to Kodi list items, with art and `pneuma.*` properties. |
 | `script.pneuma.helper/resources/lib/rows.py` | The `?row=` plugin paths the skin's lists read. |
-| `script.pneuma.helper/resources/lib/actions.py` | `RunScript` actions: open, play, restart, played, favorite, search, refresh. |
-| `script.pneuma.helper/service.py` | Publishes libraries and refreshes rows after playback. |
+| `script.pneuma.helper/resources/lib/actions.py` | `RunScript` actions: open, play, restart, played, favorite, library, setting, signin, subtitles, audio, refresh. |
+| `script.pneuma.helper/service.py` | Publishes libraries and Home row counts, holds the backdrop still, fills the player's properties, and opens sign-in when signed out. |
 | `dev/` | The Docker Kodi. See [testing.md](testing.md). |
 
 ## Pneuma Owns Few Windows
 
-Pneuma writes Home and Details itself. Every other window is Estuary's.
+Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's dialogs itself. Every other window is Estuary's, in Pneuma's colors, with the shared dialog frame and buttons restyled.
 
 * Restyle an Estuary window through colors and fonts first. Rewrite it only when it is a screen people use every day, such as the video OSD.
 * A rewritten window uses `Includes_Pneuma.xml` and nothing from Estuary's includes, so it can never break when an Estuary include changes.
@@ -35,7 +42,7 @@ Pneuma writes Home and Details itself. Every other window is Estuary's.
 * Every dynamic list's content ends in `$VAR[PneumaRefresh]`, so the helper can reload it after playback.
 * Read item data from `ListItem.Property(pneuma.*)`, which the helper sets on every item. Never rebuild a line of facts in XML.
 * Never put `$VAR[...]` inside a condition. Write an `<expression>` instead.
-* Control ids: 9000s the tab bar, 2000s home rows, 3000s the library grid, 4000s search, 5000s the sign-in screen, 90 to 230 the detail page.
+* Control ids: 9000s the tab bar, 2000s home rows, 3000s the library grids, 4000s search, 5000s the signed-out welcome, 6000s settings, 7000s Libraries, 90 to 230 the detail page, 600s to 800s the player.
 * Run `xmllint --noout` on every file you touch.
 
 ## Python
@@ -57,12 +64,12 @@ Kodi runs every plugin path in a fresh Python process, and a skin can open ten o
 
 ### The Service
 
-* The service wakes every 10 seconds and reads one file and one window property. Anything heavier waits for a change or the minute mark.
+* The service ticks every 0.15 seconds for the backdrop and reads what's playing every 0.6 seconds. It checks the sign-in every 10 seconds. Network calls wait for a change: row counts on a refresh, segments when the playing item changes.
 * Never block in a player callback. Set a property and return.
 
 ### JellyCon
 
-* Read JellyCon's settings and `auth.json`. Never write them.
+* Pneuma and JellyCon share one sign-in and one set of playback options. Only `signin.py` writes JellyCon's server, user and `auth.json`, in JellyCon's own format. Only `settings.py` writes JellyCon's settings, through `xbmcaddon`.
 * Send JellyCon's device id, so the server sees one device.
 * Playback is always JellyCon's `mode=PLAY` path. The helper never plays a stream itself.
 

@@ -15,7 +15,7 @@ How Pneuma looks and reads. The target is the feel of a tvOS Jellyfin client: da
 * Sentence case for everything on screen: **Continue watching**, **Recently added in Movies**, **Start over**.
 * Facts in one line, joined by a spaced middle dot: `2019  ·  PG-13  ·  2h 4m  ·  ★ 7.8`.
 * No em dashes. An en dash only in a numeric range, such as `2015–2019`.
-* Empty states say what to do: "Open JellyCon to connect to your server."
+* Empty states say what to do: "Sign in to your Jellyfin server to start watching."
 
 ## Color
 

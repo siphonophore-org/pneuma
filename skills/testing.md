@@ -12,7 +12,7 @@ cd dev && docker compose up -d --build
 * JSON-RPC: http://localhost:8085/jsonrpc
 * `skin.pneuma` and `script.pneuma.helper` are mounted from this checkout, so an edit shows after a skin reload.
 
-On a fresh volume, sign in to JellyCon once in the noVNC screen with server `http://host.docker.internal:8096`. The volume keeps the sign-in. The dev Kodi has mouse input off, so the pointer in the noVNC page never steals focus from the arrow keys.
+On a fresh volume, sign in once through Pneuma's sign-in in the noVNC screen, with server `http://host.docker.internal:8096`. The volume keeps the sign-in. The dev Kodi has mouse input off, so the pointer in the noVNC page never steals focus from the arrow keys.
 
 ## Drive It
 
@@ -37,7 +37,21 @@ A shot lands in `dev/shots/`. `kodi.py log` tails `kodi.log`.
 * Every row and grid touched fills with the Test Server's items.
 * The arrow keys reach every control and leave it.
 * Select on a card opens its detail page. Play starts through JellyCon.
-* With JellyCon signed out, Home shows the sign-in screen and nothing errors.
+* With JellyCon signed out, Home shows the welcome screen, Pneuma's sign-in opens, and JellyCon's own prompts stay closed.
+* A setting changed in Pneuma shows the same value in JellyCon's own settings.
+* The player: the seek bar, every button, the subtitle and audio pickers, and the skip, Up next and resume dialogs.
+
+### The Player Without a Server Item
+
+The dev Kodi can play a local file, which is enough to check the player's look. Make a test video with ffmpeg on the host, copy it in, and play it:
+
+```bash
+ffmpeg -f lavfi -i testsrc2=size=1920x1080:rate=24:duration=1500 -f lavfi -i sine=duration=1500 -c:v libx264 -preset ultrafast -crf 40 -c:a aac test.mp4
+docker cp test.mp4 pneuma-kodi-1:/root/test.mp4
+docker exec pneuma-kodi-1 kodi.py builtin "PlayMedia(/root/test.mp4)"
+```
+
+Set `Pneuma.Player.Title`, `Pneuma.Player.Subtitle` and `Pneuma.Player.Segments` on the Home window with `SetProperty` to see the title and segment marks. Quote a value with commas, such as `SetProperty(Pneuma.Player.Segments,"1,6,92,100",home)`.
 
 ## Limits
 
