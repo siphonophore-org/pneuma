@@ -21,7 +21,7 @@
 		<control type="image">
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="99000000">pneuma/white.png</texture>
+			<texture colordiffuse="pneuma_scrim_soft">pneuma/white.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + $EXP[PneumaHomePastFirst]</visible>
 			<animation effect="fade" time="300">VisibleChange</animation>
 		</control>
@@ -100,7 +100,8 @@
 			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
-			<visible>[String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + Container(2111).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + Container(3001).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + Container(3002).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + Container(3003).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + Container(3004).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + Container(3005).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + Container(3006).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Control.IsVisible(3007) + Container(3007).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Control.IsVisible(3008) + Container(3008).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + Container(7001).IsUpdating]</visible>
+			<!-- While a grid loads. Home's rows stay hidden until they have titles, so they need none. -->
+			<visible>[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + Container(3001).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + Container(3002).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + Container(3003).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + Container(3004).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + Container(3005).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + Container(3006).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Container(3007).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + Container(7001).IsUpdating]</visible>
 		</control>
 
 		<!-- Tab bar -->
@@ -113,258 +114,56 @@
 			<itemgap>12</itemgap>
 			<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 
-				<control type="togglebutton" id="9001">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),home)</usealttexture>
-					<label>$LOCALIZE[31913]</label>
-					<altlabel>$LOCALIZE[31913]</altlabel>
-					<visible>true</visible>
+				<include content="PneumaTab">
+					<param name="id" value="9001" />
+					<param name="label" value="$LOCALIZE[31913]" />
+					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)" />
 					<onfocus>SetProperty(Pneuma.Tab,home,Home)</onfocus>
 					<onclick>SetFocus($INFO[Window(Home).Property(Pneuma.Home.First)])</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
-				</control>
-				<control type="togglebutton" id="9011">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
-					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) | [String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib1)]</usealttexture>
-					<label>$INFO[Window(Home).Property(Pneuma.Library.1.Name)]</label>
-					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.1.Name)]</altlabel>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id))</visible>
-					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">SetProperty(Pneuma.Tab,lib1,Home)</onfocus>
-					<!-- A slot can hold the Live tab, which is the guide. -->
-					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
-					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.1)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=1,letter=,init=true)</onfocus>
-					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.1)],Home)</onfocus>
-					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">SetFocus(3001)</onclick>
-					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
-					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
-					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
-				</control>
-				<control type="togglebutton" id="9012">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
-					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) | [String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib2)]</usealttexture>
-					<label>$INFO[Window(Home).Property(Pneuma.Library.2.Name)]</label>
-					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.2.Name)]</altlabel>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id))</visible>
-					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">SetProperty(Pneuma.Tab,lib2,Home)</onfocus>
-					<!-- A slot can hold the Live tab, which is the guide. -->
-					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
-					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.2)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=2,letter=,init=true)</onfocus>
-					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.2)],Home)</onfocus>
-					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">SetFocus(3002)</onclick>
-					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
-					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
-					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
-				</control>
-				<control type="togglebutton" id="9013">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
-					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) | [String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib3)]</usealttexture>
-					<label>$INFO[Window(Home).Property(Pneuma.Library.3.Name)]</label>
-					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.3.Name)]</altlabel>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id))</visible>
-					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">SetProperty(Pneuma.Tab,lib3,Home)</onfocus>
-					<!-- A slot can hold the Live tab, which is the guide. -->
-					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
-					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.3)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=3,letter=,init=true)</onfocus>
-					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.3)],Home)</onfocus>
-					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">SetFocus(3003)</onclick>
-					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
-					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
-					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
-				</control>
-				<control type="togglebutton" id="9014">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
-					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) | [String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib4)]</usealttexture>
-					<label>$INFO[Window(Home).Property(Pneuma.Library.4.Name)]</label>
-					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.4.Name)]</altlabel>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id))</visible>
-					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">SetProperty(Pneuma.Tab,lib4,Home)</onfocus>
-					<!-- A slot can hold the Live tab, which is the guide. -->
-					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
-					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.4)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=4,letter=,init=true)</onfocus>
-					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.4)],Home)</onfocus>
-					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">SetFocus(3004)</onclick>
-					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
-					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
-					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
-				</control>
-				<control type="togglebutton" id="9015">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
-					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) | [String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib5)]</usealttexture>
-					<label>$INFO[Window(Home).Property(Pneuma.Library.5.Name)]</label>
-					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.5.Name)]</altlabel>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id))</visible>
-					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">SetProperty(Pneuma.Tab,lib5,Home)</onfocus>
-					<!-- A slot can hold the Live tab, which is the guide. -->
-					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
-					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.5)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=5,letter=,init=true)</onfocus>
-					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.5)],Home)</onfocus>
-					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">SetFocus(3005)</onclick>
-					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
-					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
-					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
-				</control>
-				<control type="togglebutton" id="9016">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
-					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) | [String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib6)]</usealttexture>
-					<label>$INFO[Window(Home).Property(Pneuma.Library.6.Name)]</label>
-					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.6.Name)]</altlabel>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id))</visible>
-					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">SetProperty(Pneuma.Tab,lib6,Home)</onfocus>
-					<!-- A slot can hold the Live tab, which is the guide. -->
-					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
-					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.6)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=6,letter=,init=true)</onfocus>
-					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.6)],Home)</onfocus>
-					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">SetFocus(3006)</onclick>
-					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
-					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
-					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
-				</control>
-				<control type="togglebutton" id="9025">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEmpty(Window(Home).Property(Pneuma.Library.7.From))]</usealttexture>
-					<label>$LOCALIZE[31955]</label>
-					<altlabel>$LOCALIZE[31955]</altlabel>
-					<visible>true</visible>
+				</include>
+				<include content="PneumaLibraryTab">
+					<param name="n" value="1" />
+				</include>
+				<include content="PneumaLibraryTab">
+					<param name="n" value="2" />
+				</include>
+				<include content="PneumaLibraryTab">
+					<param name="n" value="3" />
+				</include>
+				<include content="PneumaLibraryTab">
+					<param name="n" value="4" />
+				</include>
+				<include content="PneumaLibraryTab">
+					<param name="n" value="5" />
+				</include>
+				<include content="PneumaLibraryTab">
+					<param name="n" value="6" />
+				</include>
+				<include content="PneumaTab">
+					<param name="id" value="9025" />
+					<param name="label" value="$LOCALIZE[31955]" />
+					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEmpty(Window(Home).Property(Pneuma.Library.7.From))]" />
 					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.Tab,libraries,Home)</onfocus>
 					<onclick>SetFocus($VAR[PneumaTabBody])</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
-				</control>
-				<control type="togglebutton" id="9020">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),search)</usealttexture>
-					<label>$LOCALIZE[137]</label>
-					<altlabel>$LOCALIZE[137]</altlabel>
-					<visible>true</visible>
+				</include>
+				<include content="PneumaTab">
+					<param name="id" value="9020" />
+					<param name="label" value="$LOCALIZE[137]" />
+					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)" />
 					<onfocus>SetProperty(Pneuma.Tab,search,Home)</onfocus>
 					<onclick>SetFocus(4010)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
-				</control>
-				<control type="togglebutton" id="9030">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)</usealttexture>
-					<label>$LOCALIZE[5]</label>
-					<altlabel>$LOCALIZE[5]</altlabel>
-					<visible>true</visible>
+				</include>
+				<include content="PneumaTab">
+					<param name="id" value="9030" />
+					<param name="label" value="$LOCALIZE[5]" />
+					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)" />
 					<onfocus>SetProperty(Pneuma.Tab,settings,Home)</onfocus>
 					<onclick>SetFocus(6001)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
-				</control>
+				</include>
 		</control>
 		<control type="label">
 			<right>96</right>
@@ -387,283 +186,29 @@
 		<!-- One poster grid per library, so each keeps its own items and place -->
 		<control type="group" id="3000">
 			<visible>[String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)] + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
-			<control type="panel" id="3001">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-				<onback>SetFocus($VAR[PneumaTabButton])</onback>
-				<left>60</left>
-				<top>140</top>
-				<width>1790</width>
-				<onright>3100</onright>
-				<height>940</height>
-				<orientation>vertical</orientation>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
-				<!-- Left at the first column stays put instead of wrapping to the row's end. -->
-				<onleft>noop</onleft>
-				<onup>SetFocus($VAR[PneumaTabButton])</onup>
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)</visible>
-				<!-- Music and playlists get square cards. -->
-				<itemlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="Control.HasFocus(3001)" />
-					</include>
-				</focusedlayout>
-				<itemlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="Control.HasFocus(3001)" />
-					</include>
-				</focusedlayout>
-				<content>$VAR[PneumaGrid1]</content>
-			</control>
-			<control type="panel" id="3002">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-				<onback>SetFocus($VAR[PneumaTabButton])</onback>
-				<left>60</left>
-				<top>140</top>
-				<width>1790</width>
-				<onright>3100</onright>
-				<height>940</height>
-				<orientation>vertical</orientation>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
-				<onleft>noop</onleft>
-				<onup>SetFocus($VAR[PneumaTabButton])</onup>
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)</visible>
-				<!-- Music and playlists get square cards. -->
-				<itemlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="Control.HasFocus(3002)" />
-					</include>
-				</focusedlayout>
-				<itemlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="Control.HasFocus(3002)" />
-					</include>
-				</focusedlayout>
-				<content>$VAR[PneumaGrid2]</content>
-			</control>
-			<control type="panel" id="3003">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-				<onback>SetFocus($VAR[PneumaTabButton])</onback>
-				<left>60</left>
-				<top>140</top>
-				<width>1790</width>
-				<onright>3100</onright>
-				<height>940</height>
-				<orientation>vertical</orientation>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
-				<onleft>noop</onleft>
-				<onup>SetFocus($VAR[PneumaTabButton])</onup>
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)</visible>
-				<!-- Music and playlists get square cards. -->
-				<itemlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="Control.HasFocus(3003)" />
-					</include>
-				</focusedlayout>
-				<itemlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="Control.HasFocus(3003)" />
-					</include>
-				</focusedlayout>
-				<content>$VAR[PneumaGrid3]</content>
-			</control>
-			<control type="panel" id="3004">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-				<onback>SetFocus($VAR[PneumaTabButton])</onback>
-				<left>60</left>
-				<top>140</top>
-				<width>1790</width>
-				<onright>3100</onright>
-				<height>940</height>
-				<orientation>vertical</orientation>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
-				<onleft>noop</onleft>
-				<onup>SetFocus($VAR[PneumaTabButton])</onup>
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)</visible>
-				<!-- Music and playlists get square cards. -->
-				<itemlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="Control.HasFocus(3004)" />
-					</include>
-				</focusedlayout>
-				<itemlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="Control.HasFocus(3004)" />
-					</include>
-				</focusedlayout>
-				<content>$VAR[PneumaGrid4]</content>
-			</control>
-			<control type="panel" id="3005">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-				<onback>SetFocus($VAR[PneumaTabButton])</onback>
-				<left>60</left>
-				<top>140</top>
-				<width>1790</width>
-				<onright>3100</onright>
-				<height>940</height>
-				<orientation>vertical</orientation>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
-				<onleft>noop</onleft>
-				<onup>SetFocus($VAR[PneumaTabButton])</onup>
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)</visible>
-				<!-- Music and playlists get square cards. -->
-				<itemlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="Control.HasFocus(3005)" />
-					</include>
-				</focusedlayout>
-				<itemlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="Control.HasFocus(3005)" />
-					</include>
-				</focusedlayout>
-				<content>$VAR[PneumaGrid5]</content>
-			</control>
-			<control type="panel" id="3006">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-				<onback>SetFocus($VAR[PneumaTabButton])</onback>
-				<left>60</left>
-				<top>140</top>
-				<width>1790</width>
-				<onright>3100</onright>
-				<height>940</height>
-				<orientation>vertical</orientation>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
-				<onleft>noop</onleft>
-				<onup>SetFocus($VAR[PneumaTabButton])</onup>
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)</visible>
-				<!-- Music and playlists get square cards. -->
-				<itemlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Square))">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="Control.HasFocus(3006)" />
-					</include>
-				</focusedlayout>
-				<itemlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="Control.HasFocus(3006)" />
-					</include>
-				</focusedlayout>
-				<content>$VAR[PneumaGrid6]</content>
-			</control>
-			<control type="panel" id="3007">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-				<left>60</left>
-				<top>140</top>
-				<width>1790</width>
-				<onright>3100</onright>
-				<height>940</height>
-				<orientation>vertical</orientation>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
-				<onleft>noop</onleft>
-				<onup>SetFocus($VAR[PneumaTabButton])</onup>
-				<!-- Grid 7 shows a library from the Libraries tab. Back goes up a folder, then out to the tab. -->
-				<onback>RunScript(script.pneuma.helper,action=libback)</onback>
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Square))</visible>
-				<itemlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="490">
-					<include content="PneumaPosterCard">
-						<param name="focused" value="Control.HasFocus(3007)" />
-					</include>
-				</focusedlayout>
-				<content>$VAR[PneumaGrid7]</content>
-			</control>
-			<control type="panel" id="3008">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-				<left>60</left>
-				<top>140</top>
-				<width>1790</width>
-				<onright>3100</onright>
-				<height>940</height>
-				<orientation>vertical</orientation>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
-				<onleft>noop</onleft>
-				<onup>SetFocus($VAR[PneumaTabButton])</onup>
-				<!-- Grid 7 shows a library from the Libraries tab. Back goes up a folder, then out to the tab. -->
-				<onback>RunScript(script.pneuma.helper,action=libback)</onback>
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Square))</visible>
-				<itemlayout width="250" height="376">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="false" />
-					</include>
-				</itemlayout>
-				<focusedlayout width="250" height="376">
-					<include content="PneumaSquareCard">
-						<param name="focused" value="Control.HasFocus(3008)" />
-					</include>
-				</focusedlayout>
-				<content>$VAR[PneumaGrid7]</content>
-			</control>
+			<include content="PneumaLibraryGrid">
+				<param name="n" value="1" />
+			</include>
+			<include content="PneumaLibraryGrid">
+				<param name="n" value="2" />
+			</include>
+			<include content="PneumaLibraryGrid">
+				<param name="n" value="3" />
+			</include>
+			<include content="PneumaLibraryGrid">
+				<param name="n" value="4" />
+			</include>
+			<include content="PneumaLibraryGrid">
+				<param name="n" value="5" />
+			</include>
+			<include content="PneumaLibraryGrid">
+				<param name="n" value="6" />
+			</include>
+			<!-- Grid 7 shows a folder opened from the Libraries tab or a slot. Back goes up a folder, then out. -->
+			<include content="PneumaLibraryGrid">
+				<param name="n" value="7" />
+				<param name="onback" value="RunScript(script.pneuma.helper,action=libback)" />
+			</include>
 			<!-- Letter bar: shows only titles that start with the letter. # is numbers and symbols. Picking the lit letter again shows everything. -->
 			<control type="list" id="3100">
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
@@ -997,62 +542,9 @@
 		<control type="group" id="8000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + !Window.IsVisible(PneumaGuide.xml)</visible>
 			<!-- The program Down lands on. The service fills these as it draws the guide below. -->
-			<control type="grouplist">
-				<left>96</left>
-				<top>140</top>
-				<width>1400</width>
-				<height>52</height>
-				<orientation>horizontal</orientation>
-				<itemgap>18</itemgap>
-				<usecontrolcoords>true</usecontrolcoords>
-				<control type="group">
-					<width>84</width>
-					<height>52</height>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Guide.live))</visible>
-					<control type="image">
-						<top>10</top>
-						<width>84</width>
-						<height>34</height>
-						<texture colordiffuse="pneuma_accent" border="8">pneuma/key.png</texture>
-					</control>
-					<control type="label">
-						<top>10</top>
-						<width>84</width>
-						<height>34</height>
-						<align>center</align>
-						<aligny>center</aligny>
-						<font>pneuma_badge_small</font>
-						<textcolor>pneuma_text</textcolor>
-						<label>$ADDON[script.pneuma.helper 32012]</label>
-					</control>
-				</control>
-				<control type="label">
-					<width>auto</width>
-					<height>52</height>
-					<font>pneuma_header</font>
-					<textcolor>pneuma_text</textcolor>
-					<label>$INFO[Window(Home).Property(Pneuma.Guide.title)]</label>
-				</control>
-			</control>
-			<control type="label">
-				<left>96</left>
-				<top>196</top>
-				<width>1400</width>
-				<height>36</height>
-				<font>pneuma_meta</font>
-				<textcolor>pneuma_dim</textcolor>
-				<label>$INFO[Window(Home).Property(Pneuma.Guide.time)]</label>
-			</control>
-			<control type="textbox">
-				<left>96</left>
-				<top>236</top>
-				<width>1200</width>
-				<!-- Two whole lines. -->
-				<height>76</height>
-				<font>pneuma_plot</font>
-				<textcolor>pneuma_faint</textcolor>
-				<label>$INFO[Window(Home).Property(Pneuma.Guide.overview)]</label>
-			</control>
+			<include content="PneumaGuideHeading">
+				<param name="prop" value="Window(Home).Property(Pneuma.Guide." />
+			</include>
 		</control>
 
 		<!-- Settings: sections on the left, the chosen section's rows on the right. Rows come from the

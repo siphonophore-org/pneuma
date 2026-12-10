@@ -21,7 +21,7 @@
 				<textcolor>pneuma_text</textcolor>
 				<focusedcolor>pneuma_ink</focusedcolor>
 				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-				<texturenofocus colordiffuse="99000000" border="30">pneuma/pill.png</texturenofocus>
+				<texturenofocus colordiffuse="pneuma_scrim_soft" border="30">pneuma/pill.png</texturenofocus>
 				<label>$VAR[PneumaSkipLabel]</label>
 			</control>
 			<control type="image">

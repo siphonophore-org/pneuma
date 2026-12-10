@@ -43,6 +43,8 @@ CAP = 12
 LEFT_CAP = "pneuma/guide/left.png"
 RIGHT_CAP = "pneuma/guide/right.png"
 WHITE = "pneuma/white.png"
+# Python-drawn controls can't read the skin's color names, so these copy colors/defaults.xml:
+# pneuma_text, pneuma_dim, pneuma_ink, pneuma_card, the airing cell, pneuma_glass_focus.
 TEXT = "0xFFF5F5F7"
 DIM = "0xB3F5F5F7"
 INK = "0xFF111114"

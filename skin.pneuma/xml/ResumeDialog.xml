@@ -9,7 +9,7 @@
 		<control type="image">
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="B3000000">pneuma/white.png</texture>
+			<texture colordiffuse="pneuma_scrim">pneuma/white.png</texture>
 		</control>
 		<control type="group">
 			<left>660</left>
@@ -17,7 +17,7 @@
 			<control type="image">
 				<width>600</width>
 				<height>256</height>
-				<texture colordiffuse="FF1C1C22" border="30">pneuma/rounded.png</texture>
+				<texture colordiffuse="dialog_tint" border="30">pneuma/rounded.png</texture>
 			</control>
 			<control type="grouplist">
 				<left>60</left>

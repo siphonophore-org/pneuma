@@ -106,7 +106,7 @@
 				<height>40</height>
 				<align>center</align>
 				<font>pneuma_meta</font>
-				<textcolor>FFFF8A80</textcolor>
+				<textcolor>pneuma_error</textcolor>
 				<label>$INFO[Window.Property(error)]</label>
 			</control>
 			<control type="group">
@@ -233,7 +233,7 @@
 				<height>40</height>
 				<align>center</align>
 				<font>pneuma_meta</font>
-				<textcolor>FFFF8A80</textcolor>
+				<textcolor>pneuma_error</textcolor>
 				<label>$INFO[Window.Property(error)]</label>
 			</control>
 		</control>
@@ -390,7 +390,7 @@
 					<height>40</height>
 					<align>center</align>
 					<font>pneuma_meta</font>
-					<textcolor>FFFF8A80</textcolor>
+					<textcolor>pneuma_error</textcolor>
 					<label>$INFO[Window.Property(error)]</label>
 				</control>
 			</control>
@@ -474,7 +474,7 @@
 				<height>40</height>
 				<align>center</align>
 				<font>pneuma_meta</font>
-				<textcolor>FFFF8A80</textcolor>
+				<textcolor>pneuma_error</textcolor>
 				<label>$INFO[Window.Property(error)]</label>
 			</control>
 		</control>

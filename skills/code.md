@@ -45,7 +45,11 @@ Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's 
 ## Skin XML
 
 * Name every Pneuma include, variable, expression, font, and color with a `Pneuma` or `pneuma_` prefix.
-* Build a row with `PneumaLandscapeRow`, `PneumaPosterRow`, or `PneumaCastRow`. Never copy a list into a window.
+* Build a row with `PneumaLandscapeRow`, `PneumaPosterRow`, `PneumaSquareRow` (all three wrap `PneumaCardRow`), or `PneumaCastRow`. Never copy a list into a window.
+* Cards are `PneumaLandscapeCard` and `PneumaPosterCard` (`PneumaSquareCard` is the poster card with square sizes). Every card's marks come from `PneumaCardMarks`, placed from the card's width.
+* The tab bar is `PneumaTab` buttons, the six movable slots `PneumaLibraryTab` with their slot number. Library grids are `PneumaLibraryGrid`, one per slot plus grid 7.
+* The choice list is `PneumaChoiceList` (Kodi's lists 3 and 6). The Live guide's heading is `PneumaGuideHeading`, on Home and in the guide window.
+* Use a named color from `colors/defaults.xml`, never a hex value. Python-drawn controls are the exception, and `guide.py` says which names it copies.
 * Every dynamic list's content ends in `$VAR[PneumaRefresh]`, so the helper can reload it after a change. Home rows instead pass `refresh` with their own `Pneuma.Refresh.<key>`, so each reloads alone.
 * Read item data from `ListItem.Property(pneuma.*)`, which the helper sets on every item. Never rebuild a line of facts in XML.
 * Never put `$VAR[...]` inside a condition. Write an `<expression>` instead.

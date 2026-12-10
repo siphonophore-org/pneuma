@@ -288,7 +288,9 @@ ticks = 0
 while not monitor.waitForAbort(TICK):
     ticks += 1
     backdrop.tick()
-    if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility("Window.IsActive(home)"):
+    # The preview under the Live tab, while the guide itself isn't open over it.
+    if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility(
+            "Window.IsActive(home) + !Window.IsVisible(PneumaGuide.xml)"):
         if live.due():
             schedule("live")
         else:

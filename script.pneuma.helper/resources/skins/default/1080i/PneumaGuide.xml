@@ -5,62 +5,9 @@
 <window>
 	<controls>
 		<!-- The focused program -->
-		<control type="grouplist">
-			<left>96</left>
-			<top>140</top>
-			<width>1400</width>
-			<height>52</height>
-			<orientation>horizontal</orientation>
-			<itemgap>18</itemgap>
-			<usecontrolcoords>true</usecontrolcoords>
-			<control type="group">
-				<width>84</width>
-				<height>52</height>
-				<visible>!String.IsEmpty(Window.Property(live))</visible>
-				<control type="image">
-					<top>10</top>
-					<width>84</width>
-					<height>34</height>
-					<texture colordiffuse="pneuma_accent" border="8">pneuma/key.png</texture>
-				</control>
-				<control type="label">
-					<top>10</top>
-					<width>84</width>
-					<height>34</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_badge_small</font>
-					<textcolor>pneuma_text</textcolor>
-					<label>$ADDON[script.pneuma.helper 32012]</label>
-				</control>
-			</control>
-			<control type="label">
-				<width>auto</width>
-				<height>52</height>
-				<font>pneuma_header</font>
-				<textcolor>pneuma_text</textcolor>
-				<label>$INFO[Window.Property(title)]</label>
-			</control>
-		</control>
-		<control type="label">
-			<left>96</left>
-			<top>196</top>
-			<width>1400</width>
-			<height>36</height>
-			<font>pneuma_meta</font>
-			<textcolor>pneuma_dim</textcolor>
-			<label>$INFO[Window.Property(time)]</label>
-		</control>
-		<control type="textbox">
-			<left>96</left>
-			<top>236</top>
-			<width>1200</width>
-			<!-- Two whole lines. -->
-			<height>76</height>
-			<font>pneuma_plot</font>
-			<textcolor>pneuma_faint</textcolor>
-			<label>$INFO[Window.Property(overview)]</label>
-		</control>
+		<include content="PneumaGuideHeading">
+			<param name="prop" value="Window.Property(" />
+		</include>
 
 		<!-- No channels -->
 		<control type="group">

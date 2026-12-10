@@ -57,7 +57,7 @@
 						<top>7</top>
 						<width>24</width>
 						<height>24</height>
-						<texture colordiffuse="FFF5C518">pneuma/star.png</texture>
+						<texture colordiffuse="pneuma_star">pneuma/star.png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Details.Rating))</visible>
 					</control>
 					<control type="label">
@@ -116,7 +116,7 @@
 					<width>160</width>
 					<height>6</height>
 					<info>Window(Home).Property(Pneuma.Details.Progress)</info>
-					<texturebg colordiffuse="40FFFFFF">pneuma/white.png</texturebg>
+					<texturebg colordiffuse="pneuma_track">pneuma/white.png</texturebg>
 					<lefttexture />
 					<midtexture colordiffuse="pneuma_accent">pneuma/white.png</midtexture>
 					<righttexture />

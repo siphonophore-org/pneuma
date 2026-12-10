@@ -259,9 +259,6 @@ SQUARE_FOLDERS = ("MusicAlbum", "Playlist")
 
 
 def grid_control(n):
-    """Grid 7 has a square twin for music and playlists."""
-    if int(n) == OTHER and HOME.getProperty("Pneuma.Library.7.Square"):
-        return 3008
     return 3000 + int(n)
 
 

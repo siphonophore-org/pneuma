@@ -31,7 +31,7 @@
 				<width>855</width>
 				<height>10</height>
 				<info>System.Progressbar</info>
-				<texturebg colordiffuse="33FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
+				<texturebg colordiffuse="pneuma_glass" border="8,0,8,0">pneuma/bar.png</texturebg>
 				<midtexture colordiffuse="pneuma_text" border="8,0,8,0">pneuma/bar.png</midtexture>
 			</control>
 			<control type="grouplist" id="9000">

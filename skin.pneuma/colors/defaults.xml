@@ -34,5 +34,13 @@
 	<color name="pneuma_card">FF24242A</color>
 	<color name="pneuma_glass">33FFFFFF</color>
 	<color name="pneuma_glass_focus">F2F5F5F7</color>
-	<color name="pneuma_shade">E6000000</color>
+	<!-- Dark text on a white focused row, and its second line. -->
+	<color name="pneuma_ink_dim">CC111114</color>
+	<!-- Behind dialogs, and behind bars and text over pictures. -->
+	<color name="pneuma_scrim">B3000000</color>
+	<color name="pneuma_scrim_soft">99000000</color>
+	<!-- The empty part of a progress bar on a dark page. -->
+	<color name="pneuma_track">40FFFFFF</color>
+	<color name="pneuma_error">FFFF8A80</color>
+	<color name="pneuma_star">FFF5C518</color>
 </colors>

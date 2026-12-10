@@ -22,7 +22,7 @@
 		<control type="image">
 			<width>1920</width>
 			<height>220</height>
-			<texture colordiffuse="99000000">pneuma/gradient_top.png</texture>
+			<texture colordiffuse="pneuma_scrim_soft">pneuma/gradient_top.png</texture>
 			<visible>$EXP[PneumaPlayerFull]</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 		</control>
