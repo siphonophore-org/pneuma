@@ -119,7 +119,6 @@
 					<width>420</width>
 					<height>236</height>
 					<aspectratio>scale</aspectratio>
-					<fadetime>200</fadetime>
 					<texture diffuse="pneuma/landscape.png" background="true">$INFO[ListItem.Art(landscape)]</texture>
 				</control>
 				<control type="image">
@@ -284,7 +283,6 @@
 					<width>228</width>
 					<height>342</height>
 					<aspectratio>scale</aspectratio>
-					<fadetime>200</fadetime>
 					<texture diffuse="pneuma/poster.png" background="true">$VAR[PneumaPosterArt]</texture>
 				</control>
 				<control type="image">

@@ -560,12 +560,14 @@
 						</control>
 				</itemlayout>
 				<focusedlayout width="48" height="34">
+						<!-- Kodi draws the selected letter with this layout even when the grid has focus, so the highlight follows the bar's own focus. -->
 						<control type="image">
 							<left>8</left>
 							<top>1</top>
 							<width>32</width>
 							<height>32</height>
 							<texture colordiffuse="pneuma_text">pneuma/circle.png</texture>
+							<visible>Control.HasFocus(3100)</visible>
 						</control>
 						<control type="label">
 							<width>48</width>
@@ -575,6 +577,17 @@
 							<font>pneuma_small</font>
 							<textcolor>pneuma_ink</textcolor>
 							<label>$INFO[ListItem.Label]</label>
+							<visible>Control.HasFocus(3100)</visible>
+						</control>
+						<control type="label">
+							<width>48</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>pneuma_small</font>
+							<textcolor>pneuma_faint</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!Control.HasFocus(3100)</visible>
 						</control>
 				</focusedlayout>
 				<content>
