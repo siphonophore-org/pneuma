@@ -1,0 +1,76 @@
+# Browsing
+
+Pneuma moves like a remote: arrows move, Enter selects and Back goes back. The context menu key opens the title menu.
+
+## Tab Bar
+
+The pills across the top: **Home**, a tab for each library, **Live** when the server has Live TV, **Libraries**, **Search** and **Settings**. Library tabs and Live can be turned off or moved under [Settings → Libraries](Settings.md#libraries).
+
+## Home
+
+Home is rows, in this order:
+
+1. **Continue watching**
+2. **Next up**
+3. **Recently added movies**
+4. **Recently added shows**, led by the show with the newest episode
+5. **Recently added music**
+6. **Recently added books**
+7. **Recently added collections**
+8. **Recently added music videos**
+9. **Recently added home videos**
+
+Each row has a switch under [Settings → Home](Settings.md#home). A row shows only once it has titles, so the first row with titles is the top of Home.
+
+Above the rows, the **hero** shows the focused title's backdrop, logo, facts and plot once focus rests on it. Its buttons match a title's page: **Play** or **Resume**, then start over, watched, favorite, shuffle and trailer. From the tab bar, the hero shows the title Down lands on.
+
+Past the first row, the focused row moves up under the tabs. Near a row's end, the row stops scrolling and focus moves right. Right from the last title loops back to the first.
+
+Rows update on their own. When a title is watched, favorited or added, from Pneuma or any other Jellyfin app, only the rows it touches reload.
+
+## Library Tabs
+
+A library tab is a grid of posters, or square cards for music and playlists. The letter bar on the right shows only titles starting with that letter, and picking the lit letter again shows everything. Up and Back from the grid always land on the tab. A spinner holds the screen while a tab loads.
+
+Movie, show and video libraries get a tab by default. Music, books, collections and playlists can join them.
+
+## Libraries
+
+Every library on the server. Each opens right there in a grid with the letter bar, and Back returns to Libraries. Collections, playlists and albums open in the same grid, and Back goes up one level. Tracks play. Books stay in the Jellyfin app. Live TV lists its channels with what each is showing, and a channel plays.
+
+## Live
+
+When the server has Live TV, the **Live** tab shows the guide: channels down the side and programs across a time line, with a line at the current time. Down moves into the guide, and Up from the first channel returns to the tab bar. The focused program's title, time, episode and overview sit above the grid. Enter on a program that's airing plays its channel.
+
+## Search
+
+A full-width field. Results fill as you type, in one row each for movies, shows and episodes.
+
+## Detail Pages
+
+Enter on a title opens its page: logo, facts and plot, then **Play**, or **Resume** with how far in and the time left. Round buttons follow for start over, watched, favorite, shuffle for shows, and the trailer, each named under the row as you focus it. Seasons, episodes, cast and similar titles sit below. Moving down into them fades the title block and keeps the buttons at the top.
+
+YouTube trailers need Kodi's YouTube add-on, which Kodi offers to install the first time.
+
+## Title Menu
+
+The context menu key on any Pneuma title opens:
+
+* **Play** or **Resume**
+* **Mark watched** or **Mark unwatched**
+* **Add to favorites** or **Remove from favorites**
+* **Play trailer**
+* **Shuffle**, for shows, seasons, albums and playlists
+
+Everywhere else, the key opens Kodi's own context menu.
+
+## Poster Marks
+
+| Mark | Shows |
+| :--- | :--- |
+| Check | Watched |
+| Number, or an accent corner | Unwatched episodes in a show or season, or an unwatched title |
+| Heart | Favorite |
+| Bar | How far into a partly watched title |
+
+Each mark can be turned off under [Settings → Appearance](Settings.md#appearance).

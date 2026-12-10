@@ -28,9 +28,13 @@ A clean, Swiftfin-style Kodi skin for Jellyfin. Home rows and detail pages come 
 | `skin.pneuma` | The skin. Home, the detail page, the player and its dialogs are Pneuma's own. Other dialogs build on Estuary in Pneuma's look. |
 | `script.pneuma.helper` | Fills Pneuma's rows and pages from the server. Runs sign-in and settings, and saves both into JellyCon, so the two add-ons share one sign-in. |
 
+## Docs
+
+The full guide, from a fresh Kodi to every setting, is in [docs/](docs/index.md). Build it with MkDocs; see [docs/Develop.md](docs/Develop.md).
+
 ## Install
 
-1. Install JellyCon from the [Jellyfin Kodi repository](https://kodi.jellyfin.org). Pneuma signs it in for you.
+1. Install JellyCon from the [Jellyfin Kodi repository](https://kodi.jellyfin.org). Pneuma signs it in for you. [docs/Installation.md](docs/Installation.md) walks through every step from a fresh Kodi.
 2. Build the zips with `tools/package.sh`.
 3. In Kodi, install `script.pneuma.helper` and then `skin.pneuma` with **Install from zip file**.
 4. Pick **Pneuma** in **Settings → Interface → Skin**. Sign-in opens on its own.

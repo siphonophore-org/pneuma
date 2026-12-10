@@ -1,0 +1,35 @@
+# Sign In
+
+Sign-in opens on its own the first time Pneuma starts, and whenever no one is signed in. It's Pneuma's own window, and it saves everything into JellyCon, so the two add-ons share one sign-in.
+
+## Connect to Your Server
+
+Type your server's address, such as `jellyfin.example.com` or `192.168.1.20:8096`, and pick **Connect**. Servers found on your network show under **Servers on your network**; pick one to skip typing.
+
+If the server can't be reached, Pneuma says so and keeps the address so you can fix it.
+
+## Who's Watching
+
+Pneuma shows the server's users, the same ones the Jellyfin login page shows. Pick yourself, or **Someone else** to type a username.
+
+## Password or Quick Connect
+
+Type the password and pick **Sign in**. To sign in without typing a password, pick **Quick Connect**. Pneuma shows a code: enter it in another Jellyfin app under **Quick Connect**, and Pneuma signs in once you approve it. Quick Connect needs to be on for the server, under **Dashboard → General** in Jellyfin.
+
+Home fills with your rows as soon as you're in.
+
+## The Signed-Out Screen
+
+With no one signed in, Home shows **Welcome to Pneuma** with two buttons. **Sign in** opens sign-in again, and **Kodi settings** opens Kodi's own settings.
+
+## Change Server or User
+
+Open **Settings → Account**.
+
+| Row | Does |
+| :--- | :--- |
+| **Server** | Opens sign-in at the server step, to sign in to another server. |
+| **Signed in as** | Opens sign-in at **Who's watching**, to switch user on this server. |
+| **Device name** | The name this Kodi shows under in Jellyfin's dashboard. |
+| **Refresh from server** | Reads every row and page again from the server. |
+| **Sign out** | Asks first, then signs out and returns to the signed-out screen. |

@@ -1,0 +1,56 @@
+site_name: Pneuma
+site_description: A clean, Swiftfin-style Kodi skin for Jellyfin, built on JellyCon.
+site_url: https://pneuma.siphonophore.org/
+repo_url: https://github.com/siphonophore-org/pneuma
+repo_name: siphonophore-org/pneuma
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+theme:
+  name: material
+  logo: brand/logo.svg
+  favicon: brand/logo.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: light blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: light blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Overview: index.md
+  - Getting Started:
+      - Installation: Installation.md
+      - Sign In: SignIn.md
+  - Using Pneuma:
+      - Browsing: Browsing.md
+      - Playback: Playback.md
+  - Reference:
+      - Settings: Settings.md
+      - Pneuma and Kodi: Kodi.md
+      - Troubleshooting: Troubleshooting.md
+  - Development:
+      - Develop: Develop.md

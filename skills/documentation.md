@@ -23,3 +23,5 @@ Screenshots come from the dev Kodi at 1920 by 1080, with `kodi.py shot`. Retake 
 ## Every Change
 
 Update the README and the guide that covers the area in the same commit as the change.
+
+The MkDocs site in `docs/` is the user's guide: installation, sign-in, browsing, playback, every setting, and how Pneuma sits with Kodi. A change to a feature or setting updates its page there too. `mkdocs build --strict` must pass. Screenshots in `docs/` come from a fresh Kodi with no library, never from a real one.

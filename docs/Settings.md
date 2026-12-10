@@ -1,0 +1,71 @@
+# Settings
+
+Open **Settings** on the tab bar. Kodi's **Settings → Interface → Configure skin** opens the same page.
+
+Rows marked *JellyCon* change JellyCon's own setting, so the change shows in JellyCon's settings too. The rest are Pneuma's.
+
+## Account
+
+| Row | Does |
+| :--- | :--- |
+| **Server** | Opens sign-in at the server step, to sign in to another server. |
+| **Signed in as** | Opens sign-in at **Who's watching**, to switch user. |
+| **Device name** | The name this Kodi shows under in Jellyfin's dashboard. *JellyCon* |
+| **Refresh from server** | Reads every row and page again from the server. |
+| **Sign out** | Asks first, then signs out. |
+
+## Home
+
+A switch for each Home row: **Continue watching**, **Next up**, and **Recently added** movies, shows, music, books, collections, music videos and home videos. All are on by default.
+
+**Plot on Home** shows the focused title's plot in the hero.
+
+## Libraries
+
+| Row | Does |
+| :--- | :--- |
+| **Sort libraries by** | How library tabs and grids sort: **Name**, **Date added**, **Release date** or **Rating**. |
+| **Change tab order** | Moves library tabs and Live along the tab bar. |
+| One switch per library | Shows or hides the library's tab. Live has a switch when the server has Live TV. |
+
+## Appearance
+
+| Row | Does |
+| :--- | :--- |
+| **Accent color** | The color of progress, badges, toggles and focus. Purple by default. Kodi keeps it as the skin's **Colors** setting. |
+| **Image quality** | **Low**, **Standard**, **High** or **Original** art. High suits a 4K screen. Low loads fastest. |
+| **Backdrops in rows and libraries** | Off keeps the backdrop to Home's hero and first row, with black behind everything else. |
+| **Titles under posters** | The title and year under each poster. |
+| **Watched marks** | The check on watched titles. |
+| **Unwatched marks** | The unwatched count or accent corner. |
+| **Favorite marks** | The heart on favorites. |
+| **Progress bars** | The bar on partly watched titles. |
+
+## Playback
+
+Every Playback row is *JellyCon*.
+
+| Row | Does |
+| :--- | :--- |
+| **Max streaming quality** | The highest bitrate before the server transcodes. |
+| **Play files from their path** | Plays a file straight from its path, such as a network share Kodi can reach, instead of streaming it from the server. |
+| **Jump back when resuming** | How far before the resume point playback starts. |
+| **Up next before the end** | How long before an episode ends the Up next card shows. Off shows it once the episode ends. |
+| **Ask before the next episode** | On, the Up next card asks. Off, the next episode plays on its own. |
+| **Pick external subtitles** | When to ask which subtitle file to load: **Never**, **When there are several** or **Always**. |
+| **Cinema intros** | Plays the server's cinema intros before a movie. |
+
+## Skip Segments
+
+One row each for **Intros**, **Recaps**, **Credits**, **Previews** and **Commercials**, set to **Ask**, **Skip automatically** or **Don't skip**. *JellyCon*
+
+Skipping needs the server to know each title's segments, such as from the Intro Skipper plugin.
+
+## System
+
+| Row | Does |
+| :--- | :--- |
+| **Kodi settings** | Opens Kodi's own settings. |
+| **More JellyCon settings** | Opens JellyCon's full settings. |
+| **System info** | Opens Kodi's system info. |
+| **Power** | Opens Kodi's power menu. |

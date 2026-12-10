@@ -1,0 +1,39 @@
+# Playback
+
+JellyCon plays everything Pneuma starts. It reports progress to the server, so resume points match your other Jellyfin apps, and it decides between direct play and transcoding. Playback options sit under [Settings → Playback](Settings.md#playback).
+
+## Video Player
+
+The title or its logo sits at the top, with a seek bar that marks intros, recaps and credits, the time left and when it ends.
+
+| Button | Does |
+| :--- | :--- |
+| Stop | On the left. Stops and returns to where you were. |
+| Back 10 | Jumps back 10 seconds. |
+| Play and pause | In the middle. |
+| Forward 30 | Jumps forward 30 seconds. |
+| Subtitles | Picks a subtitle track. **Subtitle settings** at the end opens Kodi's subtitle settings. |
+| Audio | Picks an audio track. **Audio settings** at the end opens Kodi's audio settings. |
+| Chapters | Jumps to a chapter. |
+| Video settings | Opens Kodi's video settings. |
+
+Up from the buttons scrubs the seek bar.
+
+## Skipping Segments
+
+When the server knows a title's segments, such as from the Intro Skipper plugin, **Skip intro** or **Skip credits** shows while one plays, named for what it skips. Whether Pneuma asks, skips on its own or does nothing is set per segment under [Settings → Skip segments](Settings.md#skip-segments).
+
+## Up Next
+
+The **Up next** card shows the next episode's still, with **Play now** and **Hide**. When it shows is up to two rows under [Settings → Playback](Settings.md#playback):
+
+* **Up next before the end** shows the card that long before an episode ends. Off, the default, shows it only once the episode ends.
+* **Ask before the next episode** decides what happens when an episode ends. On, the card asks. Off, the next episode plays on its own.
+
+## Resuming
+
+**Resume** starts where you left off, less the **Jump back when resuming** time. **Start over** starts from the beginning. When JellyCon starts a title another way, such as from its own add-on, it asks whether to resume.
+
+## Music and Audiobooks
+
+The cover sits beside the title, artist and album, with a seek bar, times and what plays next. Buttons for previous, back 10 seconds, play and pause, forward 30 seconds, next, shuffle, repeat, chapters and stop.
