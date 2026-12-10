@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- The dev Kodi's screen: full window, keyboard only. Arrows move, Enter selects, Backspace goes back. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pneuma dev Kodi</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #screen { position: absolute; inset: 0; }
+  /* Sits over the screen so the mouse never reaches Kodi. A click only gives the keyboard back. */
+  #shield { position: absolute; inset: 0; cursor: none; }
+</style>
+</head>
+<body>
+<div id="screen"></div>
+<div id="shield"></div>
+<script type="module">
+  import RFB from './core/rfb.js';
+  const url = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/websockify';
+  let rfb;
+  function connect() {
+    rfb = new RFB(document.getElementById('screen'), url);
+    rfb.scaleViewport = true;
+    rfb.resizeSession = false;
+    rfb.showDotCursor = false;
+    rfb.focusOnClick = false;
+    rfb.addEventListener('connect', () => rfb.focus());
+    rfb.addEventListener('disconnect', () => setTimeout(connect, 1000));
+  }
+  connect();
+  const shield = document.getElementById('shield');
+  for (const type of ['mousedown', 'mouseup', 'mousemove', 'wheel', 'contextmenu', 'click']) {
+    shield.addEventListener(type, (event) => { event.preventDefault(); rfb.focus(); });
+  }
+  window.addEventListener('focus', () => rfb.focus());
+</script>
+</body>
+</html>

@@ -34,7 +34,7 @@ Pneuma targets Kodi 21.
 cd dev && docker compose up -d --build
 ```
 
-Then open http://localhost:8080/vnc.html?autoconnect=1&resize=scale.
+Then open http://localhost:8080/pneuma.html. Arrows move, Enter selects and Backspace goes back, like a remote.
 
 The guides in [skills/](skills/) cover code, style, testing and release.
 

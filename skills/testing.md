@@ -8,7 +8,7 @@ Pneuma is tested by looking at it in the dev Kodi, a Kodi in Docker with JellyCo
 cd dev && docker compose up -d --build
 ```
 
-* Screen: http://localhost:8080/vnc.html?autoconnect=1&resize=scale
+* Screen: http://localhost:8080/pneuma.html. It fills the window and takes the keyboard only, like a remote: arrows move, Enter selects, Backspace goes back. Clicks never reach Kodi.
 * JSON-RPC: http://localhost:8085/jsonrpc
 * `skin.pneuma` and `script.pneuma.helper` are mounted from this checkout, so an edit shows after a skin reload.
 

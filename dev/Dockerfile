@@ -18,6 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY kodi.py /usr/local/bin/kodi.py
+COPY pneuma.html /usr/share/novnc/pneuma.html
 COPY userdata/ /opt/pneuma/userdata/
 RUN chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/kodi.py
 

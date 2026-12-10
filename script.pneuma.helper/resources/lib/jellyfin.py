@@ -19,9 +19,12 @@ FIELDS = ",".join([
     "UserData", "SeriesId", "SeasonId", "ParentBackdropItemId",
     "ParentBackdropImageTags", "ParentLogoItemId", "ParentLogoImageTag",
     "ParentThumbItemId", "ParentThumbImageTag", "SeriesPrimaryImageTag",
-    "ChildCount", "RecursiveItemCount", "Taglines", "Studios", "People",
-    "PremiereDate", "EndDate", "Status", "MediaStreams", "Width", "Height",
+    "ChildCount", "RecursiveItemCount", "Taglines", "Studios",
+    "PremiereDate", "EndDate", "Status", "Width", "Height",
 ])
+
+# Cast and streams are slow to list across many items, so only one item's page asks for them.
+DETAIL_FIELDS = FIELDS + ",People,MediaStreams"
 
 CACHE_SECONDS = 300
 REFRESH_PROPERTY = "Pneuma.Refresh"
@@ -138,18 +141,20 @@ class Jellyfin:
         return data if isinstance(data, list) else []
 
     def items(self, parent_id, sort="SortName", order="Ascending", start=0, limit=0, types=None):
+        """Returns one page of a library and how many items it holds in all."""
         query = {
             "userId": self.user, "ParentId": parent_id, "Fields": FIELDS,
             "SortBy": sort, "SortOrder": order, "Recursive": "true",
-            "StartIndex": start,
+            "StartIndex": start, "EnableTotalRecordCount": "true",
         }
         if limit:
             query["Limit"] = limit
         query["IncludeItemTypes"] = types or "Movie,Series,BoxSet,MusicVideo,Video"
-        return self.get("/Items", query).get("Items", [])
+        data = self.get("/Items", query)
+        return data.get("Items", []), data.get("TotalRecordCount", 0)
 
     def item(self, item_id):
-        return self.get("/Items/{}".format(item_id), {"userId": self.user, "Fields": FIELDS}, cache=False)
+        return self.get("/Items/{}".format(item_id), {"userId": self.user, "Fields": DETAIL_FIELDS}, cache=False)
 
     def seasons(self, series_id):
         return self.get("/Shows/{}/Seasons".format(series_id), {

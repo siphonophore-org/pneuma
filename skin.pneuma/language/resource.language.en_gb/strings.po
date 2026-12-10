@@ -969,7 +969,7 @@ msgid "More like this"
 msgstr ""
 
 msgctxt "#31911"
-msgid "Press select on Search to look for a title"
+msgid "Search movies and shows"
 msgstr ""
 
 msgctxt "#31912"
@@ -994,4 +994,84 @@ msgstr ""
 
 msgctxt "#31917"
 msgid "Open JellyCon"
+msgstr ""
+
+msgctxt "#31920"
+msgid "Kodi settings"
+msgstr ""
+
+msgctxt "#31922"
+msgid "JellyCon settings"
+msgstr ""
+
+msgctxt "#31924"
+msgid "Switch user"
+msgstr ""
+
+msgctxt "#31928"
+msgid "Refresh"
+msgstr ""
+
+msgctxt "#31930"
+msgid "System info"
+msgstr ""
+
+msgctxt "#31932"
+msgid "Power"
+msgstr ""
+
+msgctxt "#31934"
+msgid "Signed in as"
+msgstr ""
+
+msgctxt "#31935"
+msgid "Version"
+msgstr ""
+
+msgctxt "#31940"
+msgid "Sort libraries by"
+msgstr ""
+
+msgctxt "#31941"
+msgid "Name"
+msgstr ""
+
+msgctxt "#31942"
+msgid "Date added"
+msgstr ""
+
+msgctxt "#31943"
+msgid "Release date"
+msgstr ""
+
+msgctxt "#31944"
+msgid "Rating"
+msgstr ""
+
+msgctxt "#31945"
+msgid "On"
+msgstr ""
+
+msgctxt "#31946"
+msgid "Off"
+msgstr ""
+
+msgctxt "#31947"
+msgid "Recently added"
+msgstr ""
+
+msgctxt "#31948"
+msgid "Plot on Home"
+msgstr ""
+
+msgctxt "#31949"
+msgid "Titles under posters"
+msgstr ""
+
+msgctxt "#31950"
+msgid "Watched and unwatched badges"
+msgstr ""
+
+msgctxt "#31951"
+msgid "Libraries"
 msgstr ""

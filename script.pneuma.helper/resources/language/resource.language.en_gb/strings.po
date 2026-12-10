@@ -31,3 +31,11 @@ msgstr ""
 msgctxt "#32006"
 msgid "%s to present"
 msgstr ""
+
+msgctxt "#32007"
+msgid "Show more"
+msgstr ""
+
+msgctxt "#32008"
+msgid "%d of %d"
+msgstr ""

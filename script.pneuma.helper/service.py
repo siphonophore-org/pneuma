@@ -26,8 +26,11 @@ class Player(xbmc.Player):
 
 
 def update_status():
-    # Lets the skin show "Sign in with JellyCon" when there's nothing to read.
-    HOME.setProperty("Pneuma.Ready", "true" if Source().ready else "")
+    # Lets the skin show the sign-in screen when there's nothing to read, and who is signed in.
+    source = Source()
+    HOME.setProperty("Pneuma.Ready", "true" if source.ready else "")
+    HOME.setProperty("Pneuma.User", source.user_name if source.ready else "")
+    HOME.setProperty("Pneuma.Server", source.server if source.ready else "")
 
 
 def update_libraries():

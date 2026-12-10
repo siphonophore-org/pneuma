@@ -46,6 +46,7 @@
 		<param name="header" />
 		<param name="content" />
 		<param name="visible" default="true" />
+		<param name="passed" default="false" />
 		<param name="onup" />
 		<param name="ondown" />
 		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
@@ -53,6 +54,8 @@
 			<control type="group">
 				<height>410</height>
 				<visible>$PARAM[visible]</visible>
+				<!-- Fades out once a row below has focus, so rows above the focused one never show under the hero. -->
+				<animation effect="fade" start="100" end="0" time="200" condition="$PARAM[passed]">Conditional</animation>
 				<control type="label">
 					<left>96</left>
 					<width>1400</width>
@@ -185,6 +188,7 @@
 		<param name="header" />
 		<param name="content" />
 		<param name="visible" default="true" />
+		<param name="passed" default="false" />
 		<param name="onup" />
 		<param name="ondown" />
 		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
@@ -192,6 +196,8 @@
 			<control type="group">
 				<height>470</height>
 				<visible>$PARAM[visible]</visible>
+				<!-- Fades out once a row below has focus, so rows above the focused one never show under the hero. -->
+				<animation effect="fade" start="100" end="0" time="200" condition="$PARAM[passed]">Conditional</animation>
 				<control type="label">
 					<left>96</left>
 					<width>1400</width>
@@ -269,7 +275,7 @@
 				<control type="group">
 					<left>176</left>
 					<top>10</top>
-					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed))</visible>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_badges)</visible>
 					<control type="image">
 						<width>44</width>
 						<height>32</height>
@@ -288,7 +294,7 @@
 				<control type="group">
 					<left>184</left>
 					<top>10</top>
-					<visible>String.IsEmpty(ListItem.Property(pneuma.unplayed)) + String.IsEqual(ListItem.Property(pneuma.played),true)</visible>
+					<visible>String.IsEmpty(ListItem.Property(pneuma.unplayed)) + String.IsEqual(ListItem.Property(pneuma.played),true) + !Skin.HasSetting(pneuma.hide_badges)</visible>
 					<control type="image">
 						<width>34</width>
 						<height>34</height>
@@ -309,6 +315,7 @@
 					<font>pneuma_card</font>
 					<textcolor>pneuma_dim</textcolor>
 					<label>$INFO[ListItem.Label]</label>
+					<visible>!Skin.HasSetting(pneuma.hide_titles) | String.IsEqual(ListItem.Property(pneuma.type),More)</visible>
 				</control>
 				<control type="label">
 					<top>388</top>
@@ -316,7 +323,8 @@
 					<height>28</height>
 					<font>pneuma_small</font>
 					<textcolor>pneuma_faint</textcolor>
-					<label>$INFO[ListItem.Year]</label>
+					<label>$VAR[PneumaPosterSubtitle]</label>
+					<visible>!Skin.HasSetting(pneuma.hide_titles) | String.IsEqual(ListItem.Property(pneuma.type),More)</visible>
 				</control>
 			</control>
 		</definition>
@@ -479,17 +487,86 @@
 		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Plot]</value>
 		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Plot]</value>
 	</variable>
+	<variable name="PneumaPosterSubtitle">
+		<value condition="String.IsEqual(ListItem.Property(pneuma.type),More)">$INFO[ListItem.Property(pneuma.subtitle)]</value>
+		<value>$INFO[ListItem.Year]</value>
+	</variable>
+	<variable name="PneumaToggle_continue">
+		<value condition="Skin.HasSetting(pneuma.hide_continue)">$LOCALIZE[31946]</value>
+		<value>$LOCALIZE[31945]</value>
+	</variable>
+	<variable name="PneumaToggle_nextup">
+		<value condition="Skin.HasSetting(pneuma.hide_nextup)">$LOCALIZE[31946]</value>
+		<value>$LOCALIZE[31945]</value>
+	</variable>
+	<variable name="PneumaToggle_latest">
+		<value condition="Skin.HasSetting(pneuma.hide_latest)">$LOCALIZE[31946]</value>
+		<value>$LOCALIZE[31945]</value>
+	</variable>
+	<variable name="PneumaToggle_heroplot">
+		<value condition="Skin.HasSetting(pneuma.hide_heroplot)">$LOCALIZE[31946]</value>
+		<value>$LOCALIZE[31945]</value>
+	</variable>
+	<variable name="PneumaToggle_titles">
+		<value condition="Skin.HasSetting(pneuma.hide_titles)">$LOCALIZE[31946]</value>
+		<value>$LOCALIZE[31945]</value>
+	</variable>
+	<variable name="PneumaToggle_badges">
+		<value condition="Skin.HasSetting(pneuma.hide_badges)">$LOCALIZE[31946]</value>
+		<value>$LOCALIZE[31945]</value>
+	</variable>
+	<variable name="PneumaSortLabel">
+		<value condition="String.IsEqual(Skin.String(pneuma.sort),added)">$LOCALIZE[31942]</value>
+		<value condition="String.IsEqual(Skin.String(pneuma.sort),released)">$LOCALIZE[31943]</value>
+		<value condition="String.IsEqual(Skin.String(pneuma.sort),rating)">$LOCALIZE[31944]</value>
+		<value>$LOCALIZE[31941]</value>
+	</variable>
+	<!-- One row on the Settings page: a name on the left and its value on the right. -->
+	<include name="PneumaSettingButton">
+		<param name="label2" default="" />
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>1100</width>
+				<height>84</height>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+				<texturenofocus colordiffuse="00FFFFFF" border="30">pneuma/pill.png</texturenofocus>
+				<label>$PARAM[label]</label>
+				<label2>$PARAM[label2]</label2>
+				<onclick>$PARAM[onclick]</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="PneumaSettingHeader">
+		<definition>
+			<control type="label">
+				<width>1100</width>
+				<height>64</height>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<font>pneuma_meta</font>
+				<textcolor>pneuma_faint</textcolor>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
 	<variable name="PneumaTabBody">
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">2001</value>
-		<value condition="String.StartsWith(Window(Home).Property(Pneuma.Tab),lib)">3001</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">4001</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">3001</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">3002</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">3003</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">3004</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">3005</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">3006</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">4010</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">6001</value>
 		<value>9000</value>
 	</variable>
-	<variable name="PneumaSearchTitle">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Search))">$INFO[Window(Home).Property(Pneuma.Search),“,”]</value>
-		<value>$LOCALIZE[31911]</value>
-	</variable>
-	<expression name="PneumaHeroFocused">ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()</expression>
+	<expression name="PneumaHeroFocused">ControlGroup(2000).HasFocus()</expression>
 	<expression name="PneumaHeroHasLogo">[$EXP[PneumaHeroFocused] + !String.IsEmpty(ListItem.Art(clearlogo))] | [!$EXP[PneumaHeroFocused] + Integer.IsGreater(Container(2101).NumItems,0) + !String.IsEmpty(Container(2101).ListItem.Art(clearlogo))] | [!$EXP[PneumaHeroFocused] + !Integer.IsGreater(Container(2101).NumItems,0) + !String.IsEmpty(Container(2102).ListItem.Art(clearlogo))]</expression>
 	<variable name="PneumaHeroName">
 		<value condition="$EXP[PneumaHeroFocused] + !String.IsEmpty(ListItem.Property(pneuma.subtitle))">$INFO[ListItem.Property(pneuma.subtitle)]</value>

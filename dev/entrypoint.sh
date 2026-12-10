@@ -17,6 +17,8 @@ if [ ! -d "$KODI_HOME/addons/repository.jellyfin.kodi" ]; then
         || echo "Could not fetch the Jellyfin Kodi repository"
 fi
 
+# A restarted container keeps the last display's lock, which stops Xvfb from starting.
+rm -f /tmp/.X0-lock /tmp/.X11-unix/X0
 Xvfb :0 -screen 0 1920x1080x24 -nolisten tcp &
 sleep 1
 x11vnc -display :0 -forever -shared -nopw -quiet -rfbport 5900 &

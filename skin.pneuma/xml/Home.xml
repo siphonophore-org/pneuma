@@ -8,6 +8,13 @@
 		<include content="PneumaBackdrop">
 			<param name="image" value="$VAR[PneumaHeroFanart]" />
 		</include>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="CC000000">pneuma/white.png</texture>
+			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings) | String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),search) + !Integer.IsGreater(Container(4001).NumItems,0)]</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
 
 		<!-- Hero: the focused item's logo or title, one line of facts, and a short plot. -->
 		<control type="group">
@@ -47,12 +54,12 @@
 				<font>pneuma_plot</font>
 				<textcolor>pneuma_dim</textcolor>
 				<label>$VAR[PneumaHeroPlot]</label>
+				<visible>!Skin.HasSetting(pneuma.hide_heroplot)</visible>
 			</control>
 		</control>
 
 		<!-- Tab bar -->
 		<control type="grouplist" id="9000">
-			<left>0</left>
 			<top>40</top>
 			<width>1920</width>
 			<height>64</height>
@@ -79,7 +86,7 @@
 					<altlabel>$LOCALIZE[31913]</altlabel>
 					<visible>true</visible>
 					<onfocus>SetProperty(Pneuma.Tab,home,Home)</onfocus>
-					<onclick>noop</onclick>
+					<onclick>SetFocus(2001)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9011">
@@ -100,9 +107,9 @@
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.1.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib1,Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Id,$INFO[Window(Home).Property(Pneuma.Library.1.Id)],Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Name,$INFO[Window(Home).Property(Pneuma.Library.1.Name)],Home)</onfocus>
-					<onclick>noop</onclick>
+					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
+					<onfocus>SetProperty(Pneuma.Grid.1,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.1.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.1.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onclick>SetFocus(3001)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9012">
@@ -123,9 +130,9 @@
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.2.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib2,Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Id,$INFO[Window(Home).Property(Pneuma.Library.2.Id)],Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Name,$INFO[Window(Home).Property(Pneuma.Library.2.Name)],Home)</onfocus>
-					<onclick>noop</onclick>
+					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
+					<onfocus>SetProperty(Pneuma.Grid.2,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.2.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.2.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onclick>SetFocus(3002)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9013">
@@ -146,9 +153,9 @@
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.3.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib3,Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Id,$INFO[Window(Home).Property(Pneuma.Library.3.Id)],Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Name,$INFO[Window(Home).Property(Pneuma.Library.3.Name)],Home)</onfocus>
-					<onclick>noop</onclick>
+					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
+					<onfocus>SetProperty(Pneuma.Grid.3,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.3.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.3.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onclick>SetFocus(3003)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9014">
@@ -169,9 +176,9 @@
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.4.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib4,Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Id,$INFO[Window(Home).Property(Pneuma.Library.4.Id)],Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Name,$INFO[Window(Home).Property(Pneuma.Library.4.Name)],Home)</onfocus>
-					<onclick>noop</onclick>
+					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
+					<onfocus>SetProperty(Pneuma.Grid.4,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.4.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.4.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onclick>SetFocus(3004)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9015">
@@ -192,9 +199,9 @@
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.5.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib5,Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Id,$INFO[Window(Home).Property(Pneuma.Library.5.Id)],Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Name,$INFO[Window(Home).Property(Pneuma.Library.5.Name)],Home)</onfocus>
-					<onclick>noop</onclick>
+					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
+					<onfocus>SetProperty(Pneuma.Grid.5,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.5.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.5.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onclick>SetFocus(3005)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9016">
@@ -215,9 +222,9 @@
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.6.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib6,Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Id,$INFO[Window(Home).Property(Pneuma.Library.6.Id)],Home)</onfocus>
-					<onfocus>SetProperty(Pneuma.Tab.Name,$INFO[Window(Home).Property(Pneuma.Library.6.Name)],Home)</onfocus>
-					<onclick>noop</onclick>
+					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
+					<onfocus>SetProperty(Pneuma.Grid.6,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.6.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.6.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onclick>SetFocus(3006)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9020">
@@ -238,7 +245,7 @@
 					<altlabel>$LOCALIZE[137]</altlabel>
 					<visible>true</visible>
 					<onfocus>SetProperty(Pneuma.Tab,search,Home)</onfocus>
-					<onclick>RunScript(script.pneuma.helper,action=search)</onclick>
+					<onclick>SetFocus(4010)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9030">
@@ -259,7 +266,7 @@
 					<altlabel>$LOCALIZE[5]</altlabel>
 					<visible>true</visible>
 					<onfocus>SetProperty(Pneuma.Tab,settings,Home)</onfocus>
-					<onclick>ActivateWindow(Settings)</onclick>
+					<onclick>SetFocus(6001)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 		</control>
@@ -284,104 +291,95 @@
 				<itemgap>0</itemgap>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>9000</onup>
-				<include content="PneumaLandscapeRow">
-					<param name="id" value="2101" />
-						<param name="onup" value="9000" />
-						<param name="ondown" value="2102" />
-					<param name="header" value="$LOCALIZE[31900]" />
-					<param name="content" value="plugin://script.pneuma.helper/?row=continue" />
-					<param name="visible" value="Integer.IsGreater(Container(2101).NumItems,0) | Container(2101).IsUpdating" />
-				</include>
-				<include content="PneumaLandscapeRow">
-					<param name="id" value="2102" />
-						<param name="onup" value="2101" />
-						<param name="ondown" value="2111" />
-					<param name="header" value="$LOCALIZE[31901]" />
-					<param name="content" value="plugin://script.pneuma.helper/?row=nextup" />
-					<param name="visible" value="Integer.IsGreater(Container(2102).NumItems,0) | Container(2102).IsUpdating" />
-				</include>
-					<include content="PneumaPosterRow">
-						<param name="id" value="2111" />
-						<param name="onup" value="2102" />
-						<param name="ondown" value="2112" />
-						<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.1.Name)]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.1.Id)]" />
-						<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + [Integer.IsGreater(Container(2111).NumItems,0) | Container(2111).IsUpdating]" />
-					</include>
-					<include content="PneumaPosterRow">
-						<param name="id" value="2112" />
-						<param name="onup" value="2111" />
-						<param name="ondown" value="2113" />
-						<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.2.Name)]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.2.Id)]" />
-						<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + [Integer.IsGreater(Container(2112).NumItems,0) | Container(2112).IsUpdating]" />
-					</include>
-					<include content="PneumaPosterRow">
-						<param name="id" value="2113" />
-						<param name="onup" value="2112" />
-						<param name="ondown" value="2114" />
-						<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.3.Name)]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.3.Id)]" />
-						<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + [Integer.IsGreater(Container(2113).NumItems,0) | Container(2113).IsUpdating]" />
-					</include>
-					<include content="PneumaPosterRow">
-						<param name="id" value="2114" />
-						<param name="onup" value="2113" />
-						<param name="ondown" value="2115" />
-						<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.4.Name)]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.4.Id)]" />
-						<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + [Integer.IsGreater(Container(2114).NumItems,0) | Container(2114).IsUpdating]" />
-					</include>
-					<include content="PneumaPosterRow">
-						<param name="id" value="2115" />
-						<param name="onup" value="2114" />
-						<param name="ondown" value="2116" />
-						<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.5.Name)]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.5.Id)]" />
-						<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + [Integer.IsGreater(Container(2115).NumItems,0) | Container(2115).IsUpdating]" />
-					</include>
-					<include content="PneumaPosterRow">
-						<param name="id" value="2116" />
-						<param name="onup" value="2115" />
-						<param name="ondown" value="2116" />
-						<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.6.Name)]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.6.Id)]" />
-						<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + [Integer.IsGreater(Container(2116).NumItems,0) | Container(2116).IsUpdating]" />
-					</include>
+						<include content="PneumaLandscapeRow">
+							<param name="id" value="2101" />
+							<param name="onup" value="9000" />
+							<param name="ondown" value="2102" />
+							<param name="header" value="$LOCALIZE[31900]" />
+							<param name="content" value="plugin://script.pneuma.helper/?row=continue" />
+							<param name="visible" value="!Skin.HasSetting(pneuma.hide_continue) + [Integer.IsGreater(Container(2101).NumItems,0) | Container(2101).IsUpdating]" />
+							<param name="passed" value="Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)" />
+						</include>
+						<include content="PneumaLandscapeRow">
+							<param name="id" value="2102" />
+							<param name="onup" value="2101" />
+							<param name="ondown" value="2111" />
+							<param name="header" value="$LOCALIZE[31901]" />
+							<param name="content" value="plugin://script.pneuma.helper/?row=nextup" />
+							<param name="visible" value="!Skin.HasSetting(pneuma.hide_nextup) + [Integer.IsGreater(Container(2102).NumItems,0) | Container(2102).IsUpdating]" />
+							<param name="passed" value="Control.HasFocus(2111) | Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)" />
+						</include>
+						<include content="PneumaPosterRow">
+							<param name="id" value="2111" />
+							<param name="onup" value="2102" />
+							<param name="ondown" value="2112" />
+							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.1.Name)]" />
+							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.1.Id)]" />
+							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + [Integer.IsGreater(Container(2111).NumItems,0) | Container(2111).IsUpdating]" />
+							<param name="passed" value="Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)" />
+						</include>
+						<include content="PneumaPosterRow">
+							<param name="id" value="2112" />
+							<param name="onup" value="2111" />
+							<param name="ondown" value="2113" />
+							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.2.Name)]" />
+							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.2.Id)]" />
+							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + [Integer.IsGreater(Container(2112).NumItems,0) | Container(2112).IsUpdating]" />
+							<param name="passed" value="Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)" />
+						</include>
+						<include content="PneumaPosterRow">
+							<param name="id" value="2113" />
+							<param name="onup" value="2112" />
+							<param name="ondown" value="2114" />
+							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.3.Name)]" />
+							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.3.Id)]" />
+							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + [Integer.IsGreater(Container(2113).NumItems,0) | Container(2113).IsUpdating]" />
+							<param name="passed" value="Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)" />
+						</include>
+						<include content="PneumaPosterRow">
+							<param name="id" value="2114" />
+							<param name="onup" value="2113" />
+							<param name="ondown" value="2115" />
+							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.4.Name)]" />
+							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.4.Id)]" />
+							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + [Integer.IsGreater(Container(2114).NumItems,0) | Container(2114).IsUpdating]" />
+							<param name="passed" value="Control.HasFocus(2115) | Control.HasFocus(2116)" />
+						</include>
+						<include content="PneumaPosterRow">
+							<param name="id" value="2115" />
+							<param name="onup" value="2114" />
+							<param name="ondown" value="2116" />
+							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.5.Name)]" />
+							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.5.Id)]" />
+							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + [Integer.IsGreater(Container(2115).NumItems,0) | Container(2115).IsUpdating]" />
+							<param name="passed" value="Control.HasFocus(2116)" />
+						</include>
+						<include content="PneumaPosterRow">
+							<param name="id" value="2116" />
+							<param name="onup" value="2115" />
+							<param name="ondown" value="2116" />
+							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.6.Name)]" />
+							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.6.Id)]" />
+							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + [Integer.IsGreater(Container(2116).NumItems,0) | Container(2116).IsUpdating]" />
+							<param name="passed" value="false" />
+						</include>
 			</control>
 		</control>
 
-		<!-- One library: every item as a poster grid -->
+		<!-- One poster grid per library, so each keeps its own items and place -->
 		<control type="group" id="3000">
 			<visible>String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
-			<control type="label">
-				<left>96</left>
-				<top>140</top>
-				<width>1200</width>
-				<height>60</height>
-				<font>pneuma_hero</font>
-				<textcolor>pneuma_text</textcolor>
-				<label>$INFO[Window(Home).Property(Pneuma.Tab.Name)]</label>
-			</control>
-			<control type="label">
-				<right>96</right>
-				<top>156</top>
-				<width>600</width>
-				<height>40</height>
-				<align>right</align>
-				<font>pneuma_meta</font>
-				<textcolor>pneuma_faint</textcolor>
-				<label>$INFO[Container(3001).NumItems,, $LOCALIZE[31914]]</label>
-			</control>
 			<control type="panel" id="3001">
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<left>60</left>
-				<top>220</top>
+				<top>140</top>
 				<width>1860</width>
-				<height>860</height>
+				<height>940</height>
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>9000</onup>
+				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.1,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)</visible>
 				<itemlayout width="262" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
@@ -392,30 +390,179 @@
 						<param name="focused" value="Control.HasFocus(3001)" />
 					</include>
 				</focusedlayout>
-				<content>plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Tab.Id)]$VAR[PneumaRefresh]</content>
+				<content>$INFO[Window(Home).Property(Pneuma.Grid.1)]$VAR[PneumaRefresh]</content>
+			</control>
+			<control type="panel" id="3002">
+				<left>60</left>
+				<top>140</top>
+				<width>1860</width>
+				<height>940</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<onup>9000</onup>
+				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.2,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)</visible>
+				<itemlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="Control.HasFocus(3002)" />
+					</include>
+				</focusedlayout>
+				<content>$INFO[Window(Home).Property(Pneuma.Grid.2)]$VAR[PneumaRefresh]</content>
+			</control>
+			<control type="panel" id="3003">
+				<left>60</left>
+				<top>140</top>
+				<width>1860</width>
+				<height>940</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<onup>9000</onup>
+				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.3,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)</visible>
+				<itemlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="Control.HasFocus(3003)" />
+					</include>
+				</focusedlayout>
+				<content>$INFO[Window(Home).Property(Pneuma.Grid.3)]$VAR[PneumaRefresh]</content>
+			</control>
+			<control type="panel" id="3004">
+				<left>60</left>
+				<top>140</top>
+				<width>1860</width>
+				<height>940</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<onup>9000</onup>
+				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.4,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)</visible>
+				<itemlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="Control.HasFocus(3004)" />
+					</include>
+				</focusedlayout>
+				<content>$INFO[Window(Home).Property(Pneuma.Grid.4)]$VAR[PneumaRefresh]</content>
+			</control>
+			<control type="panel" id="3005">
+				<left>60</left>
+				<top>140</top>
+				<width>1860</width>
+				<height>940</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<onup>9000</onup>
+				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.5,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)</visible>
+				<itemlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="Control.HasFocus(3005)" />
+					</include>
+				</focusedlayout>
+				<content>$INFO[Window(Home).Property(Pneuma.Grid.5)]$VAR[PneumaRefresh]</content>
+			</control>
+			<control type="panel" id="3006">
+				<left>60</left>
+				<top>140</top>
+				<width>1860</width>
+				<height>940</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<onup>9000</onup>
+				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.6,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)</visible>
+				<itemlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="262" height="430">
+					<include content="PneumaPosterCard">
+						<param name="focused" value="Control.HasFocus(3006)" />
+					</include>
+				</focusedlayout>
+				<content>$INFO[Window(Home).Property(Pneuma.Grid.6)]$VAR[PneumaRefresh]</content>
 			</control>
 		</control>
 
-		<!-- Search -->
+		<!-- Search: type straight into the field, or press select for the keyboard. Results fill as you type. -->
 		<control type="group" id="4000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),search) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
-			<control type="label">
+			<control type="image">
 				<left>96</left>
 				<top>140</top>
-				<width>1700</width>
-				<height>60</height>
-				<font>pneuma_hero</font>
+				<width>1000</width>
+				<height>84</height>
+				<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
+				<visible>!Control.HasFocus(4010)</visible>
+			</control>
+			<control type="image">
+				<left>96</left>
+				<top>140</top>
+				<width>1000</width>
+				<height>84</height>
+				<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+				<visible>Control.HasFocus(4010)</visible>
+			</control>
+			<control type="edit" id="4010">
+				<left>136</left>
+				<top>140</top>
+				<width>920</width>
+				<height>84</height>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
 				<textcolor>pneuma_text</textcolor>
-				<label>$VAR[PneumaSearchTitle]</label>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<hinttext>$LOCALIZE[31911]</hinttext>
+				<texturefocus />
+				<texturenofocus />
+				<onup>9000</onup>
+				<ondown>4001</ondown>
+			</control>
+			<control type="label">
+				<left>1130</left>
+				<top>140</top>
+				<width>700</width>
+				<height>84</height>
+				<aligny>center</aligny>
+				<font>pneuma_meta</font>
+				<textcolor>pneuma_faint</textcolor>
+				<label>$INFO[Container(4001).NumItems,, $LOCALIZE[31914]]</label>
+				<visible>Integer.IsGreater(Container(4001).NumItems,0)</visible>
 			</control>
 			<control type="panel" id="4001">
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<left>60</left>
-				<top>220</top>
+				<top>250</top>
 				<width>1860</width>
-				<height>860</height>
+				<height>830</height>
 				<orientation>vertical</orientation>
-				<onup>9000</onup>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<onup>4010</onup>
+				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<itemlayout width="262" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
@@ -426,7 +573,168 @@
 						<param name="focused" value="Control.HasFocus(4001)" />
 					</include>
 				</focusedlayout>
-				<content>plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Window(Home).Property(Pneuma.Search)]</content>
+				<content>plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Control.GetLabel(4010).index(1)]</content>
+			</control>
+		</control>
+
+		<!-- Settings: Pneuma's own options first, then Jellyfin, then Kodi at the bottom -->
+		<control type="group" id="6000">
+			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
+			<control type="grouplist" id="6001">
+				<left>96</left>
+				<top>130</top>
+				<width>1100</width>
+				<height>950</height>
+				<itemgap>4</itemgap>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<onup>9000</onup>
+				<include content="PneumaSettingHeader">
+					<param name="label" value="$LOCALIZE[31913]" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6101" />
+					<param name="label" value="$LOCALIZE[31900]" />
+					<param name="label2" value="$VAR[PneumaToggle_continue]" />
+					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_continue)" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6102" />
+					<param name="label" value="$LOCALIZE[31901]" />
+					<param name="label2" value="$VAR[PneumaToggle_nextup]" />
+					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_nextup)" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6103" />
+					<param name="label" value="$LOCALIZE[31947]" />
+					<param name="label2" value="$VAR[PneumaToggle_latest]" />
+					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_latest)" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6104" />
+					<param name="label" value="$LOCALIZE[31948]" />
+					<param name="label2" value="$VAR[PneumaToggle_heroplot]" />
+					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_heroplot)" />
+				</include>
+				<include content="PneumaSettingHeader">
+					<param name="label" value="$LOCALIZE[31951]" />
+				</include>
+				<control type="button" id="6113">
+					<width>1100</width>
+					<height>84</height>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<font>pneuma_button</font>
+					<textcolor>pneuma_text</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<texturenofocus colordiffuse="00FFFFFF" border="30">pneuma/pill.png</texturenofocus>
+					<label>$LOCALIZE[31940]</label>
+					<label2>$VAR[PneumaSortLabel]</label2>
+					<onclick condition="String.IsEmpty(Skin.String(pneuma.sort)) | String.IsEqual(Skin.String(pneuma.sort),name)">Skin.SetString(pneuma.sort,added)</onclick>
+					<onclick condition="String.IsEqual(Skin.String(pneuma.sort),added)">Skin.SetString(pneuma.sort,released)</onclick>
+					<onclick condition="String.IsEqual(Skin.String(pneuma.sort),released)">Skin.SetString(pneuma.sort,rating)</onclick>
+					<onclick condition="String.IsEqual(Skin.String(pneuma.sort),rating)">Skin.SetString(pneuma.sort,name)</onclick>
+				</control>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6111" />
+					<param name="label" value="$LOCALIZE[31949]" />
+					<param name="label2" value="$VAR[PneumaToggle_titles]" />
+					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_titles)" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6112" />
+					<param name="label" value="$LOCALIZE[31950]" />
+					<param name="label2" value="$VAR[PneumaToggle_badges]" />
+					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_badges)" />
+				</include>
+				<include content="PneumaSettingHeader">
+					<param name="label" value="Jellyfin" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6121" />
+					<param name="label" value="$LOCALIZE[31922]" />
+					<param name="label2" value="" />
+					<param name="onclick" value="Addon.OpenSettings(plugin.video.jellycon)" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6122" />
+					<param name="label" value="$LOCALIZE[31924]" />
+					<param name="label2" value="$INFO[Window(Home).Property(Pneuma.User)]" />
+					<param name="onclick" value="RunPlugin(plugin://plugin.video.jellycon/?mode=CHANGE_USER)" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6123" />
+					<param name="label" value="$LOCALIZE[31928]" />
+					<param name="label2" value="" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=refresh)" />
+				</include>
+				<include content="PneumaSettingHeader">
+					<param name="label" value="Kodi" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6131" />
+					<param name="label" value="$LOCALIZE[31920]" />
+					<param name="label2" value="" />
+					<param name="onclick" value="ActivateWindow(Settings)" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6132" />
+					<param name="label" value="$LOCALIZE[31930]" />
+					<param name="label2" value="" />
+					<param name="onclick" value="ActivateWindow(SystemInfo)" />
+				</include>
+				<include content="PneumaSettingButton">
+					<param name="id" value="6133" />
+					<param name="label" value="$LOCALIZE[31932]" />
+					<param name="label2" value="" />
+					<param name="onclick" value="ActivateWindow(ShutdownMenu)" />
+				</include>
+			</control>
+			<control type="group">
+				<left>1300</left>
+				<top>190</top>
+				<control type="image">
+					<left>110</left>
+					<width>300</width>
+					<height>300</height>
+					<texture>special://skin/resources/icon.png</texture>
+				</control>
+				<control type="label">
+					<top>330</top>
+					<width>520</width>
+					<height>60</height>
+					<align>center</align>
+					<font>pneuma_hero</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>Pneuma</label>
+				</control>
+				<control type="label">
+					<top>400</top>
+					<width>520</width>
+					<height>40</height>
+					<align>center</align>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[Window(Home).Property(Pneuma.User),$LOCALIZE[31934] ,]</label>
+				</control>
+				<control type="label">
+					<top>444</top>
+					<width>520</width>
+					<height>40</height>
+					<align>center</align>
+					<font>pneuma_card</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$INFO[Window(Home).Property(Pneuma.Server)]</label>
+				</control>
+				<control type="label">
+					<top>488</top>
+					<width>520</width>
+					<height>40</height>
+					<align>center</align>
+					<font>pneuma_small</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$INFO[System.AddonVersion(skin.pneuma),$LOCALIZE[31935] ,]</label>
+				</control>
 			</control>
 		</control>
 

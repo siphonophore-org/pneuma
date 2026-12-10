@@ -5,7 +5,6 @@
     restart   play from the beginning
     played    toggle watched
     favorite  toggle favorite
-    search    ask for text and show results
     refresh   reload every row
 """
 import time
@@ -145,12 +144,6 @@ def toggle(item_id, field):
         open_details(item_id)
 
 
-def search():
-    text = xbmcgui.Dialog().input(xbmc.getLocalizedString(137))
-    if text:
-        HOME.setProperty("Pneuma.Search", text)
-
-
 def run(params):
     action = params.get("action")
     item_id = params.get("id", "")
@@ -162,8 +155,6 @@ def run(params):
         play(item_id, False)
     elif action in ("played", "favorite"):
         toggle(item_id, action)
-    elif action == "search":
-        search()
     elif action == "refresh":
         Jellyfin().clear_cache()
         refresh()
