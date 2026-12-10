@@ -16,6 +16,7 @@ from .jellyfin import Jellyfin
 from .source import play_path
 
 ADDON = xbmcaddon.Addon("script.pneuma.helper")
+HOME_WINDOW = xbmcgui.Window(10000)
 
 # Layout, in the window's 1920x1080 coordinates.
 GRID_LEFT = 340
@@ -226,6 +227,8 @@ class Grid:
         self.drawn = controls
         if self.focusable:
             self._light(True)
+        else:
+            self._describe()
 
     @staticmethod
     def _text(left, y, width, program, title_color, time_color):
@@ -254,9 +257,12 @@ class Grid:
                 width = sum(piece.getWidth() for piece in box)
                 self.focus_text = list(self._text(x, y, width, program, INK, INK))
                 self._add(self.focus_text)
+        if on:
+            self._describe()
+
+    def _describe(self):
+        """Fills the title, time, overview and live properties for the focused program."""
         program = self._focused()
-        if not on:
-            return
         if not program:
             for key in ("title", "time", "overview", "live"):
                 self._prop(key)
@@ -349,7 +355,8 @@ class Guide(Grid, xbmcgui.WindowXMLDialog):
 
 
 class Preview(Grid):
-    """The guide drawn on Home under the Live tab, shown while the tab is and the guide isn't open."""
+    """The guide drawn on Home under the Live tab, shown while the tab is and the guide isn't open.
+    Its heading describes the program Down lands on."""
 
     focusable = False
     SHOWN = "String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + !Window.IsVisible(PneumaGuide.xml)"
@@ -363,6 +370,10 @@ class Preview(Grid):
         self.window.addControls(controls)
         for control in controls:
             control.setVisibleCondition(self.SHOWN)
+
+    def _prop(self, key, value=""):
+        # Home's copy of the guide heading reads these.
+        HOME_WINDOW.setProperty("Pneuma.Guide." + key, value)
 
     def _remove(self, controls):
         try:

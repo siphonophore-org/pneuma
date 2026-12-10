@@ -6,7 +6,7 @@
 	<controls>
 		<control type="group">
 			<visible>!Window.IsActive(startup) + !Player.Caching</visible>
-			<right>420</right>
+			<right>250</right>
 			<top>56</top>
 			<width>32</width>
 			<height>32</height>
