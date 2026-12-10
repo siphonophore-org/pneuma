@@ -295,75 +295,75 @@
 				</control>
 				<!-- Unwatched episode count, or a check once watched, in a tab flush with the card's top-right corner. The tab is as wide as the count needs. -->
 				<control type="group">
-					<left>188</left>
+					<left>184</left>
 					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_badges) + !Integer.IsGreater(ListItem.Property(pneuma.unplayed),9)</visible>
 					<control type="image">
-						<width>40</width>
-						<height>36</height>
-						<texture colordiffuse="pneuma_accent">pneuma/tab_40.png</texture>
+						<width>44</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
 					</control>
 					<control type="label">
 						<left>2</left>
-						<width>38</width>
-						<height>36</height>
+						<width>42</width>
+						<height>40</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>pneuma_small</font>
+						<font>pneuma_badge</font>
 						<textcolor>pneuma_text</textcolor>
 						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
 					</control>
 				</control>
 				<control type="group">
-					<left>178</left>
+					<left>170</left>
 					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_badges) + Integer.IsGreater(ListItem.Property(pneuma.unplayed),9) + !Integer.IsGreater(ListItem.Property(pneuma.unplayed),99)</visible>
 					<control type="image">
-						<width>50</width>
-						<height>36</height>
-						<texture colordiffuse="pneuma_accent">pneuma/tab_50.png</texture>
+						<width>58</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_58.png</texture>
 					</control>
 					<control type="label">
 						<left>2</left>
-						<width>48</width>
-						<height>36</height>
+						<width>56</width>
+						<height>40</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>pneuma_small</font>
+						<font>pneuma_badge</font>
 						<textcolor>pneuma_text</textcolor>
 						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
 					</control>
 				</control>
 				<control type="group">
-					<left>166</left>
+					<left>154</left>
 					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_badges) + Integer.IsGreater(ListItem.Property(pneuma.unplayed),99)</visible>
 					<control type="image">
-						<width>62</width>
-						<height>36</height>
-						<texture colordiffuse="pneuma_accent">pneuma/tab_62.png</texture>
+						<width>74</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_74.png</texture>
 					</control>
 					<control type="label">
 						<left>2</left>
-						<width>60</width>
-						<height>36</height>
+						<width>72</width>
+						<height>40</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>pneuma_small</font>
+						<font>pneuma_badge</font>
 						<textcolor>pneuma_text</textcolor>
 						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
 					</control>
 				</control>
 				<control type="group">
-					<left>188</left>
+					<left>184</left>
 					<visible>String.IsEmpty(ListItem.Property(pneuma.unplayed)) + String.IsEqual(ListItem.Property(pneuma.played),true) + !Skin.HasSetting(pneuma.hide_badges)</visible>
 					<control type="image">
-						<width>40</width>
-						<height>36</height>
-						<texture colordiffuse="pneuma_accent">pneuma/tab_40.png</texture>
+						<width>44</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
 					</control>
 					<control type="image">
 						<left>11</left>
 						<top>8</top>
-						<width>20</width>
-						<height>20</height>
+						<width>24</width>
+						<height>24</height>
 						<aspectratio>keep</aspectratio>
 						<texture colordiffuse="pneuma_text">pneuma/check.png</texture>
 					</control>
