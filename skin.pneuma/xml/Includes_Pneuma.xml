@@ -738,12 +738,53 @@
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">6001</value>
 		<value>9000</value>
 	</variable>
+	<!-- A Home row is passed once focus is on a row below it. Passed rows slide up and fade. On the
+	     last row, the row above it stays, so Home never scrolls past its end. -->
+	<expression name="PneumaHomeOnLast">Control.HasFocus(2112) | [Control.HasFocus(2111) + ![!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Shows),0)]] | [Control.HasFocus(2102) + ![!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Shows),0)] + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]</expression>
+	<expression name="PneumaHomePassedContinue">[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] + [Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112)] + ![$EXP[PneumaHomeOnLast] + [Control.HasFocus(2102) | [Control.HasFocus(2111) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]] | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]]</expression>
+	<expression name="PneumaHomePassedNextUp">[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + [Control.HasFocus(2111) | Control.HasFocus(2112)] + ![$EXP[PneumaHomeOnLast] + [Control.HasFocus(2111) | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]]</expression>
+	<!-- True once focus is on a Home row below the first one shown. The hero then gives its space to the rows. -->
+	<expression name="PneumaHomePastFirst">[Control.HasFocus(2102) + [!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]] | [Control.HasFocus(2111) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]]] | [Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]</expression>
+	<expression name="PneumaHeroHasLogo">[ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Art(clearlogo))] | [!ControlGroup(2001).HasFocus() + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))]</expression>
+	<expression name="PneumaHeroHasPlot">[ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Plot)] | [!ControlGroup(2001).HasFocus() + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Plot))]</expression>
+	<!-- Home's first row shown. Down from the tab bar lands here, so Home always opens at its top. -->
+	<variable name="PneumaHomeFirstRow">
+		<value condition="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]">2101</value>
+		<value condition="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]">2102</value>
+		<value condition="[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]">2111</value>
+		<value>2112</value>
+	</variable>
+	<!-- The tab bar button for the tab on screen. Up and Back from a tab's body land on it, never on another tab. -->
+	<variable name="PneumaTabButton">
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">9011</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">9012</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">9013</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">9014</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">9015</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">9016</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) | String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">9025</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">9020</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">9030</value>
+		<value>9001</value>
+	</variable>
+	<variable name="PneumaTabBody">
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">$VAR[PneumaHomeFirstRow]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">3001</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">3002</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">3003</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">3004</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">3005</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">3006</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Square))">3008</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">3007</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">4010</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">7001</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">6001</value>
+		<value>9000</value>
+	</variable>
 	<!-- A Home row is passed once focus is on a row below it. Passed rows slide up and fade. -->
 	<expression name="PneumaHomePassedContinue">[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] + [Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112)]</expression>
 	<expression name="PneumaHomePassedNextUp">[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + [Control.HasFocus(2111) | Control.HasFocus(2112)]</expression>
-	<expression name="PneumaHomePassedMovies">[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)] + Control.HasFocus(2112)</expression>
-	<!-- True once focus is on a Home row below the first one shown. The hero then gives its space to the rows. -->
-	<expression name="PneumaHomePastFirst">$EXP[PneumaHomePassedContinue] | $EXP[PneumaHomePassedNextUp] | $EXP[PneumaHomePassedMovies]</expression>
 	<variable name="PneumaPlayedLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$LOCALIZE[31904]</value>
 		<value>$LOCALIZE[31905]</value>

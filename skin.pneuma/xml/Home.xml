@@ -30,13 +30,11 @@
 			<left>96</left>
 			<top>140</top>
 			<width>1100</width>
-			<height>400</height>
+			<height>306</height>
 			<orientation>vertical</orientation>
 			<align>bottom</align>
 			<itemgap>0</itemgap>
 			<usecontrolcoords>true</usecontrolcoords>
-			<onup>9001</onup>
-			<ondown>SetFocus($VAR[PneumaHomeFirstRow])</ondown>
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready)) + [ControlGroup(2001).HasFocus() | !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Id))]</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<animation effect="fade" start="100" end="0" time="300" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
@@ -73,29 +71,30 @@
 				<label>$VAR[PneumaHeroPlot]</label>
 				<visible>!Skin.HasSetting(pneuma.hide_heroplot) + $EXP[PneumaHeroHasPlot]</visible>
 			</control>
-			<control type="image">
-				<height>18</height>
-				<texture />
-			</control>
-			<control type="button" id="2050">
-				<width>auto</width>
-				<height>76</height>
-				<textoffsetx>48</textoffsetx>
-				<align>center</align>
-				<aligny>center</aligny>
-				<font>pneuma_button</font>
-				<textcolor>pneuma_text</textcolor>
-				<focusedcolor>pneuma_ink</focusedcolor>
-				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
-				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-				<label>$VAR[PneumaHeroPlayLabel]</label>
-				<onup>9001</onup>
-				<ondown>SetFocus($VAR[PneumaHomeFirstRow])</ondown>
-				<onleft>noop</onleft>
-				<onright>noop</onright>
-				<onback>SetFocus(9001)</onback>
-				<onclick>RunScript(script.pneuma.helper,action=play,id=$INFO[Window(Home).Property(Pneuma.Hero.Id)],resume=true)</onclick>
-			</control>
+		</control>
+		<control type="button" id="2050">
+			<left>96</left>
+			<top>464</top>
+			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready)) + [ControlGroup(2001).HasFocus() | !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Id))]</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
+			<width>auto</width>
+			<height>76</height>
+			<textoffsetx>48</textoffsetx>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>pneuma_button</font>
+			<textcolor>pneuma_text</textcolor>
+			<focusedcolor>pneuma_ink</focusedcolor>
+			<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+			<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+			<label>$VAR[PneumaHeroPlayLabel]</label>
+			<onup>SetFocus(9001)</onup>
+			<ondown>SetFocus($VAR[PneumaHomeFirstRow])</ondown>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<onback>SetFocus(9001)</onback>
+			<onclick>RunScript(script.pneuma.helper,action=play,id=$INFO[Window(Home).Property(Pneuma.Hero.Id)],resume=true)</onclick>
 		</control>
 
 		<!-- While a tab's titles load, a spinner holds the middle of the screen. -->
@@ -107,7 +106,7 @@
 			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
-			<visible>[Control.IsVisible(2111) + Container(2111).IsUpdating] | [Control.IsVisible(3001) + Container(3001).IsUpdating] | [Control.IsVisible(3002) + Container(3002).IsUpdating] | [Control.IsVisible(3003) + Container(3003).IsUpdating] | [Control.IsVisible(3004) + Container(3004).IsUpdating] | [Control.IsVisible(3005) + Container(3005).IsUpdating] | [Control.IsVisible(3006) + Container(3006).IsUpdating] | [Control.IsVisible(3007) + Container(3007).IsUpdating] | [Control.IsVisible(3008) + Container(3008).IsUpdating] | [Control.IsVisible(7001) + Container(7001).IsUpdating]</visible>
+			<visible>[String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + Container(2111).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + Container(3001).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + Container(3002).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + Container(3003).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + Container(3004).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + Container(3005).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + Container(3006).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Container(3007).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Container(3008).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + Container(7001).IsUpdating]</visible>
 		</control>
 
 		<!-- Tab bar -->
@@ -374,7 +373,7 @@
 				<animation effect="slide" end="0,-420" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
 				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedContinue]">Conditional</animation>
 				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedNextUp]">Conditional</animation>
-				<animation effect="slide" end="0,-490" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedMovies]">Conditional</animation>
+				<animation effect="slide" end="0,-30" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePastFirst] + $EXP[PneumaHomeOnLast]">Conditional</animation>
 				<include content="PneumaLandscapeRow">
 					<param name="id" value="2101" />
 					<param name="onup" value="2050" />
@@ -403,8 +402,7 @@
 					<param name="header" value="$LOCALIZE[31902]" />
 					<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;type=movies" />
 					<param name="visible" value="[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]" />
-					<param name="passed" value="$EXP[PneumaHomePassedMovies]" />
-				</include>
+									</include>
 				<include content="PneumaPosterRow">
 					<param name="id" value="2112" />
 					<param name="onup" value="2111" />
