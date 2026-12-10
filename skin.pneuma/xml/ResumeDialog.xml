@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JellyCon's resume prompt, in Pneuma's look. JellyCon labels 3010 with the resume time. -->
+<window>
+	<defaultcontrol always="true">3010</defaultcontrol>
+	<zorder>2</zorder>
+	<animation effect="fade" time="200">WindowOpen</animation>
+	<animation effect="fade" time="150">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="B3000000">pneuma/white.png</texture>
+		</control>
+		<control type="group">
+			<left>660</left>
+			<top>412</top>
+			<control type="image">
+				<width>600</width>
+				<height>256</height>
+				<texture colordiffuse="FF1C1C22" border="30">pneuma/rounded.png</texture>
+			</control>
+			<control type="grouplist">
+				<left>60</left>
+				<top>40</top>
+				<width>480</width>
+				<height>190</height>
+				<itemgap>16</itemgap>
+				<control type="button" id="3010">
+					<width>480</width>
+					<height>80</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>pneuma_button</font>
+					<textcolor>pneuma_text</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+				</control>
+				<control type="button" id="3011">
+					<width>480</width>
+					<height>80</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>pneuma_button</font>
+					<textcolor>pneuma_text</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

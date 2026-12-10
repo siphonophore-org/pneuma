@@ -4,6 +4,7 @@ import xbmcgui
 
 from resources.lib import actions
 from resources.lib.jellyfin import Jellyfin
+from resources.lib.player import NowPlaying
 from resources.lib.source import Source
 
 HOME = xbmcgui.Window(10000)
@@ -89,7 +90,7 @@ class Backdrop:
 
 # JellyCon asks for a server and user with its own dialogs when it starts signed out. While
 # Pneuma's sign-in is open, those are closed so there is one sign-in, not two.
-JELLYCON_PROMPTS = "Window.IsVisible(DialogSelect) | Window.IsVisible(DialogConfirm) | Window.IsVisible(DialogProgress) | Window.IsVisible(DialogOK)"
+JELLYCON_PROMPTS = "Window.IsVisible(selectdialog) | Window.IsVisible(yesnodialog) | Window.IsVisible(progressdialog) | Window.IsVisible(okdialog)"
 GUARD_TICKS = int(120 / TICK)
 
 
@@ -104,11 +105,15 @@ actions.refresh()
 update_status()
 update_libraries()
 backdrop = Backdrop()
+now_playing = NowPlaying()
+PLAYER_TICKS = 4
 if not HOME.getProperty("Pneuma.Ready"):
     xbmc.executebuiltin("RunScript(script.pneuma.helper,action=signin)")
 ticks = 0
 while not monitor.waitForAbort(TICK):
     backdrop.tick()
+    if ticks % PLAYER_TICKS == 0:
+        now_playing.tick()
     if ticks < GUARD_TICKS:
         guard_prompts()
     ticks += 1

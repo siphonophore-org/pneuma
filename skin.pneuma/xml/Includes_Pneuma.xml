@@ -888,4 +888,387 @@
 		<value condition="String.IsEqual(ListItem.Property(kind),quick)">pneuma/link.png</value>
 		<value>pneuma/person.png</value>
 	</variable>
+	<!-- Player -->
+	<!-- When DialogSeekBar shows: seeking, paused, info, or the controls open. -->
+	<expression name="PneumaPlayerOverlay">[Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(videoosd) | !String.IsEmpty(Player.SeekNumeric)] + ![Window.IsActive(sliderdialog) | Window.IsActive(1110) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(1101) | Window.IsActive(selectdialog)]</expression>
+	<expression name="PneumaPlayerFull">Window.IsActive(videoosd) | Player.ShowInfo | Window.IsActive(fullscreeninfo) | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3)]</expression>
+	<variable name="PneumaPlayerLogo">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Player.Logo))">$INFO[Window(Home).Property(Pneuma.Player.Logo)]</value>
+		<value condition="String.IsEmpty(Window(Home).Property(Pneuma.Player.Id)) + !String.IsEmpty(Player.Art(tvshow.clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
+		<value condition="String.IsEmpty(Window(Home).Property(Pneuma.Player.Id))">$INFO[Player.Art(clearlogo)]</value>
+	</variable>
+	<variable name="PneumaPlayerTitle">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Player.Title))">$INFO[Window(Home).Property(Pneuma.Player.Title)]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
+		<value>$INFO[VideoPlayer.Title]</value>
+	</variable>
+	<variable name="PneumaPlayerSubtitle">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Player.Subtitle))">$INFO[Window(Home).Property(Pneuma.Player.Subtitle)]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S]$INFO[VideoPlayer.Episode,:E,  ·  ]$INFO[VideoPlayer.Title]</value>
+		<value>$INFO[VideoPlayer.Year]</value>
+	</variable>
+	<variable name="PneumaPlayerEnds">
+		<value condition="!VideoPlayer.Content(livetv) + !String.IsEmpty(Player.FinishTime)">$INFO[Player.FinishTime,$LOCALIZE[31960] ]</value>
+	</variable>
+	<variable name="PneumaPlayerElapsed">
+		<value condition="!String.IsEmpty(Player.SeekNumeric)">$INFO[Player.SeekNumeric]</value>
+		<value condition="Player.Seeking | Player.HasPerformedSeek(1)">$INFO[Player.SeekTime(hh:mm:ss)]</value>
+		<value>$INFO[Player.Time(hh:mm:ss)]</value>
+	</variable>
+	<!-- A round player button: a white disc behind the icon when focused. One control, so grouplists
+	     move focus between buttons. Selected shows icon_on (play/pause uses it). -->
+	<include name="PneumaOSDButton">
+		<param name="id" />
+		<param name="icon" />
+		<param name="icon_on" default="$PARAM[icon]" />
+		<param name="selected" default="false" />
+		<param name="onclick" />
+		<param name="visible" default="true" />
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>84</width>
+				<height>84</height>
+				<label />
+				<texturefocus colordiffuse="pneuma_text">pneuma/circle.png</texturefocus>
+				<texturenofocus />
+				<textureradioofffocus colordiffuse="pneuma_ink">$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="pneuma_text">$PARAM[icon]</textureradiooffnofocus>
+				<textureradioonfocus colordiffuse="pneuma_ink">$PARAM[icon_on]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="pneuma_text">$PARAM[icon_on]</textureradioonnofocus>
+				<radiowidth>44</radiowidth>
+				<radioheight>44</radioheight>
+				<radioposx>20</radioposx>
+				<radioposy>20</radioposy>
+				<selected>$PARAM[selected]</selected>
+				<onclick>$PARAM[onclick]</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<variable name="PneumaSkipLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Player.Skip))">$INFO[Window(Home).Property(Pneuma.Player.Skip)]</value>
+		<value>$ADDON[script.pneuma.helper 32305]</value>
+	</variable>
+	<variable name="PneumaOSDHint">
+		<value condition="Control.HasFocus(601)">$ADDON[script.pneuma.helper 32332]</value>
+		<value condition="Control.HasFocus(603)">$ADDON[script.pneuma.helper 32333]</value>
+		<value condition="Control.HasFocus(604)">$ADDON[script.pneuma.helper 32334]</value>
+		<value condition="Control.HasFocus(605)">$ADDON[script.pneuma.helper 32335]</value>
+		<value condition="Control.HasFocus(610)">$ADDON[script.pneuma.helper 32320]</value>
+		<value condition="Control.HasFocus(611)">$ADDON[script.pneuma.helper 32324]</value>
+		<value condition="Control.HasFocus(612)">$ADDON[script.pneuma.helper 32328]</value>
+		<value condition="Control.HasFocus(613)">$ADDON[script.pneuma.helper 32330]</value>
+		<value condition="Control.HasFocus(614)">$ADDON[script.pneuma.helper 32331]</value>
+	</variable>
+	<!-- The seek bar: played, buffered, skippable segments and chapter marks. -->
+	<include name="PneumaPlayerBar">
+		<param name="height" />
+		<param name="top" />
+		<definition>
+			<control type="progress">
+				<top>$PARAM[top]</top>
+				<width>1728</width>
+				<height>$PARAM[height]</height>
+				<info>Player.ProgressCache</info>
+				<texturebg colordiffuse="33FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
+				<midtexture colordiffuse="40FFFFFF" border="8,0,8,0">pneuma/bar.png</midtexture>
+				<lefttexture />
+				<righttexture />
+				<overlaytexture />
+			</control>
+			<control type="ranges">
+				<top>$PARAM[top]</top>
+				<width>1728</width>
+				<height>$PARAM[height]</height>
+				<info>Window(Home).Property(Pneuma.Player.Segments)</info>
+				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
+				<lefttexture />
+				<righttexture />
+				<midtexture colordiffuse="CCC08ADB" border="8,0,8,0">pneuma/bar.png</midtexture>
+			</control>
+			<control type="progress">
+				<top>$PARAM[top]</top>
+				<width>1728</width>
+				<height>$PARAM[height]</height>
+				<info>Player.Progress</info>
+				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
+				<midtexture colordiffuse="pneuma_text" border="8,0,8,0">pneuma/bar.png</midtexture>
+				<lefttexture />
+				<righttexture />
+				<overlaytexture />
+			</control>
+			<control type="ranges">
+				<top>$PARAM[top]</top>
+				<width>1728</width>
+				<height>$PARAM[height]</height>
+				<info>Player.Chapters</info>
+				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
+				<lefttexture colordiffuse="B3000000">pneuma/white.png</lefttexture>
+				<midtexture />
+				<righttexture />
+			</control>
+		</definition>
+	</include>
+	<!-- Pneuma's choice list: one dark card, rows that light up white, Cancel at the bottom. -->
+	<include name="PneumaDialogSelectLayout">
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="B3000000">pneuma/white.png</texture>
+		</control>
+		<control type="group">
+			<left>580</left>
+			<top>170</top>
+			<control type="image">
+				<width>760</width>
+				<height>740</height>
+				<texture colordiffuse="FF1C1C22" border="30">pneuma/rounded.png</texture>
+			</control>
+			<control type="label" id="1">
+				<left>48</left>
+				<top>36</top>
+				<width>664</width>
+				<height>56</height>
+				<font>pneuma_header</font>
+				<textcolor>pneuma_text</textcolor>
+			</control>
+				<control type="list" id="3">
+					<left>40</left>
+					<top>120</top>
+					<width>680</width>
+					<height>480</height>
+					<onup>3</onup>
+					<ondown>9001</ondown>
+					<onright>61</onright>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<itemlayout width="680" height="80">
+						<control type="image">
+							<width>680</width>
+							<height>72</height>
+							<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+							<visible>false</visible>
+						</control>
+						<control type="label">
+							<left>36</left>
+							<width>520</width>
+							<height>72</height>
+							<aligny>center</aligny>
+							<font>pneuma_button</font>
+							<textcolor>pneuma_text</textcolor>
+							<selectedcolor>pneuma_text</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<right>76</right>
+							<width>300</width>
+							<height>72</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>pneuma_meta</font>
+							<textcolor>pneuma_dim</textcolor>
+							<selectedcolor>pneuma_dim</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+						<control type="image">
+							<right>28</right>
+							<top>22</top>
+							<width>28</width>
+							<height>28</height>
+							<texture colordiffuse="pneuma_accent">pneuma/check.png</texture>
+							<visible>ListItem.IsSelected</visible>
+						</control>
+					</itemlayout>
+					<focusedlayout width="680" height="80">
+						<control type="image">
+							<width>680</width>
+							<height>72</height>
+							<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+							<visible>Control.HasFocus(3)</visible>
+						</control>
+						<control type="label">
+							<left>36</left>
+							<width>520</width>
+							<height>72</height>
+							<aligny>center</aligny>
+							<font>pneuma_button</font>
+							<textcolor>pneuma_ink</textcolor>
+							<selectedcolor>pneuma_ink</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<right>76</right>
+							<width>300</width>
+							<height>72</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>pneuma_meta</font>
+							<textcolor>CC111114</textcolor>
+							<selectedcolor>CC111114</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+						<control type="image">
+							<right>28</right>
+							<top>22</top>
+							<width>28</width>
+							<height>28</height>
+							<texture colordiffuse="pneuma_ink">pneuma/check.png</texture>
+							<visible>ListItem.IsSelected</visible>
+						</control>
+					</focusedlayout>
+				</control>
+				<control type="list" id="6">
+					<left>40</left>
+					<top>120</top>
+					<width>680</width>
+					<height>480</height>
+					<onup>6</onup>
+					<ondown>9001</ondown>
+					<onright>61</onright>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<itemlayout width="680" height="80">
+						<control type="image">
+							<width>680</width>
+							<height>72</height>
+							<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+							<visible>false</visible>
+						</control>
+						<control type="image">
+							<left>28</left>
+							<top>16</top>
+							<width>40</width>
+							<height>40</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="label">
+							<left>88</left>
+							<width>520</width>
+							<height>72</height>
+							<aligny>center</aligny>
+							<font>pneuma_button</font>
+							<textcolor>pneuma_text</textcolor>
+							<selectedcolor>pneuma_text</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<right>76</right>
+							<width>300</width>
+							<height>72</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>pneuma_meta</font>
+							<textcolor>pneuma_dim</textcolor>
+							<selectedcolor>pneuma_dim</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+						<control type="image">
+							<right>28</right>
+							<top>22</top>
+							<width>28</width>
+							<height>28</height>
+							<texture colordiffuse="pneuma_accent">pneuma/check.png</texture>
+							<visible>ListItem.IsSelected</visible>
+						</control>
+					</itemlayout>
+					<focusedlayout width="680" height="80">
+						<control type="image">
+							<width>680</width>
+							<height>72</height>
+							<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+							<visible>Control.HasFocus(6)</visible>
+						</control>
+						<control type="image">
+							<left>28</left>
+							<top>16</top>
+							<width>40</width>
+							<height>40</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="label">
+							<left>88</left>
+							<width>520</width>
+							<height>72</height>
+							<aligny>center</aligny>
+							<font>pneuma_button</font>
+							<textcolor>pneuma_ink</textcolor>
+							<selectedcolor>pneuma_ink</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<right>76</right>
+							<width>300</width>
+							<height>72</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>pneuma_meta</font>
+							<textcolor>CC111114</textcolor>
+							<selectedcolor>CC111114</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+						<control type="image">
+							<right>28</right>
+							<top>22</top>
+							<width>28</width>
+							<height>28</height>
+							<texture colordiffuse="pneuma_ink">pneuma/check.png</texture>
+							<visible>ListItem.IsSelected</visible>
+						</control>
+					</focusedlayout>
+				</control>
+			<control type="scrollbar" id="61">
+				<left>732</left>
+				<top>130</top>
+				<width>6</width>
+				<height>460</height>
+				<texturesliderbackground />
+				<texturesliderbar colordiffuse="40FFFFFF" border="3">pneuma/bar.png</texturesliderbar>
+				<texturesliderbarfocus colordiffuse="pneuma_text" border="3">pneuma/bar.png</texturesliderbarfocus>
+				<textureslidernib />
+				<textureslidernibfocus />
+				<onleft>3</onleft>
+				<orientation>vertical</orientation>
+				<showonepage>false</showonepage>
+				<visible>[Control.IsVisible(3) + Integer.IsGreater(Container(3).NumPages,1)] | [Control.IsVisible(6) + Integer.IsGreater(Container(6).NumPages,1)]</visible>
+			</control>
+			<control type="grouplist" id="9001">
+				<left>40</left>
+				<top>628</top>
+				<width>680</width>
+				<height>76</height>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<itemgap>16</itemgap>
+				<onup>3</onup>
+				<include content="PneumaDialogButton">
+					<param name="id" value="5" />
+				</include>
+				<include content="PneumaDialogButton">
+					<param name="id" value="8" />
+				</include>
+				<include content="PneumaDialogButton">
+					<param name="id" value="7" />
+					<param name="label" value="$LOCALIZE[222]" />
+				</include>
+			</control>
+		</control>
+	</include>
+	<include name="PneumaDialogButton">
+		<param name="id" />
+		<param name="label" default="" />
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>220</width>
+				<height>76</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
 </includes>

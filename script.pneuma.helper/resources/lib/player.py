@@ -1,0 +1,157 @@
+"""What the player screens need that Kodi doesn't know: the title's logo, its media segments
+for the seek bar and the skip button, and the next episode for Up next.
+
+JellyCon plays the item and publishes it as now_playing. This reads that and fills
+Window(Home) properties named Pneuma.Player.*.
+"""
+import json
+
+import xbmc
+import xbmcgui
+
+from resources.lib import items
+from resources.lib.jellyfin import Jellyfin
+
+HOME = xbmcgui.Window(10000)
+NOW_PLAYING = "plugin.video.jellycon-now_playing"
+TICKS_PER_SECOND = 10000000
+PREFIX = "Pneuma.Player."
+PROPERTIES = ("Id", "Logo", "Title", "Subtitle", "Segments", "Skip",
+              "Next.Image", "Next.Title", "Next.Subtitle")
+# The skip button names the segment it skips.
+SKIP_TEXT = {"Intro": 32300, "Recap": 32301, "Outro": 32302, "Preview": 32303, "Commercial": 32304}
+
+
+def _set(name, value):
+    if HOME.getProperty(PREFIX + name) != value:
+        HOME.setProperty(PREFIX + name, value)
+
+
+def _subtitle(item):
+    if item.get("Type") == "Episode":
+        return "  ·  ".join(p for p in (items.episode_code(item), item.get("Name", "")) if p)
+    return items.meta_line(item)
+
+
+class NowPlaying:
+    def __init__(self):
+        self.item_id = None
+        self.segments = []
+        self.duration = 0
+        self.player = xbmc.Player()
+
+    def clear(self):
+        if self.item_id is None:
+            return
+        self.item_id, self.segments, self.duration = None, [], 0
+        for name in PROPERTIES:
+            HOME.clearProperty(PREFIX + name)
+
+    def tick(self):
+        if not self.player.isPlayingVideo():
+            self.clear()
+            return
+        try:
+            play_data = json.loads(HOME.getProperty(NOW_PLAYING) or "{}")
+        except ValueError:
+            play_data = {}
+        item_id = play_data.get("item_id")
+        if not item_id:
+            return
+        if item_id != self.item_id:
+            self.load(item_id, play_data)
+        self.update_segments()
+
+    def load(self, item_id, play_data):
+        self.clear()
+        self.item_id = item_id
+        _set("Id", item_id)
+        api = Jellyfin()
+        if not api.ready:
+            return
+        item = api.item(item_id)
+        if item:
+            art = items.art(api, item)
+            _set("Logo", art.get("clearlogo", ""))
+            _set("Title", item.get("SeriesName") if item.get("Type") == "Episode" else item.get("Name", ""))
+            _set("Subtitle", _subtitle(item))
+        found = api.get("/MediaSegments/{}".format(item_id), cache=False).get("Items") or []
+        self.segments = [(s.get("Type"), s.get("StartTicks", 0) / TICKS_PER_SECOND, s.get("EndTicks", 0) / TICKS_PER_SECOND)
+                         for s in found if s.get("Type") in SKIP_TEXT]
+        nxt = play_data.get("next_episode") or {}
+        if nxt.get("Id"):
+            nxt = api.item(nxt["Id"]) or nxt
+            art = items.art(api, nxt)
+            _set("Next.Image", art.get("landscape") or art.get("fanart", ""))
+            _set("Next.Title", nxt.get("SeriesName", ""))
+            _set("Next.Subtitle", _subtitle(nxt))
+
+    def update_segments(self):
+        if not self.segments:
+            _set("Skip", "")
+            return
+        try:
+            position = self.player.getTime()
+            if not self.duration:
+                self.duration = self.player.getTotalTime()
+        except RuntimeError:
+            return
+        if self.duration and not HOME.getProperty(PREFIX + "Segments"):
+            # Percent pairs for the seek bar's ranges control.
+            spans = []
+            for _, start, end in self.segments:
+                spans += ["{:.2f}".format(100 * start / self.duration), "{:.2f}".format(100 * min(end, self.duration) / self.duration)]
+            _set("Segments", ",".join(spans))
+        current = next((kind for kind, start, end in self.segments if start <= position < end), "")
+        _set("Skip", items.text(SKIP_TEXT[current]) if current else "")
+
+
+def _streams(kind):
+    reply = json.loads(xbmc.executeJSONRPC(json.dumps({
+        "jsonrpc": "2.0", "id": 1, "method": "Player.GetProperties",
+        "params": {"playerid": 1, "properties": ["subtitles", "currentsubtitle", "subtitleenabled"] if kind == "subtitle"
+                   else ["audiostreams", "currentaudiostream"]},
+    })))
+    return reply.get("result", {})
+
+
+def _stream_label(stream):
+    language = (stream.get("language") or "").lower()
+    parts = [stream.get("name") or "", language.upper() if language not in ("", "und") else ""]
+    if stream.get("channels"):
+        parts.append("{}ch".format(stream["channels"]))
+    if stream.get("isforced"):
+        parts.append(items.text(32322))
+    label = "  ·  ".join(p for p in parts if p)
+    return label or items.text(32323) % (stream.get("index", 0) + 1)
+
+
+def choose_subtitles():
+    found = _streams("subtitle")
+    streams = found.get("subtitles") or []
+    current = (found.get("currentsubtitle") or {}).get("index")
+    enabled = found.get("subtitleenabled")
+    labels = [items.text(32321)] + [_stream_label(s) for s in streams]
+    preselect = (streams.index(next(s for s in streams if s.get("index") == current)) + 1
+                 if enabled and current is not None and any(s.get("index") == current for s in streams) else 0)
+    choice = xbmcgui.Dialog().select(items.text(32320), labels, preselect=preselect)
+    if choice < 0:
+        return
+    player = xbmc.Player()
+    if choice == 0:
+        player.showSubtitles(False)
+        return
+    player.setSubtitleStream(streams[choice - 1]["index"])
+    player.showSubtitles(True)
+
+
+def choose_audio():
+    found = _streams("audiostream")
+    streams = found.get("audiostreams") or []
+    if not streams:
+        return
+    current = (found.get("currentaudiostream") or {}).get("index")
+    preselect = next((i for i, s in enumerate(streams) if s.get("index") == current), 0)
+    choice = xbmcgui.Dialog().select(items.text(32324), [_stream_label(s) for s in streams], preselect=preselect)
+    if choice >= 0:
+        xbmc.Player().setAudioStream(streams[choice]["index"])

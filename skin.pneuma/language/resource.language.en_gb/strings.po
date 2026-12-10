@@ -1087,3 +1087,7 @@ msgstr ""
 msgctxt "#31955"
 msgid "Libraries"
 msgstr ""
+
+msgctxt "#31960"
+msgid "Ends at"
+msgstr ""

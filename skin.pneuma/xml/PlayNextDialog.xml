@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JellyCon's Up next card, in Pneuma's look. JellyCon fills 3011 and 3012; the helper's
+     Pneuma.Player.Next.* properties add the still and a cleaner episode line. -->
+<window>
+	<defaultcontrol always="true">3013</defaultcontrol>
+	<zorder>2</zorder>
+	<animation effect="fade" time="250">WindowOpen</animation>
+	<animation effect="slide" start="80,0" time="300" tween="cubic" easing="out">WindowOpen</animation>
+	<animation effect="fade" time="200">WindowClose</animation>
+	<controls>
+		<control type="group">
+			<right>96</right>
+			<top>400</top>
+			<width>560</width>
+			<height>600</height>
+			<control type="image">
+				<left>-24</left>
+				<top>-24</top>
+				<width>608</width>
+				<height>624</height>
+				<texture colordiffuse="E6141418" border="30">pneuma/rounded.png</texture>
+			</control>
+			<control type="label">
+				<width>560</width>
+				<height>40</height>
+				<font>pneuma_card_bold</font>
+				<textcolor>pneuma_dim</textcolor>
+				<label>$ADDON[script.pneuma.helper 32310]</label>
+			</control>
+			<control type="image">
+				<top>48</top>
+				<width>560</width>
+				<height>315</height>
+				<texture colordiffuse="pneuma_card" border="20">pneuma/rounded.png</texture>
+			</control>
+			<control type="image" id="3010">
+				<top>48</top>
+				<width>560</width>
+				<height>315</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>200</fadetime>
+				<texture diffuse="pneuma/landscape.png" background="true">$INFO[Window(Home).Property(Pneuma.Player.Next.Image)]</texture>
+			</control>
+			<control type="label">
+				<top>380</top>
+				<width>560</width>
+				<height>44</height>
+				<font>pneuma_header</font>
+				<textcolor>pneuma_text</textcolor>
+				<label>$INFO[Window(Home).Property(Pneuma.Player.Next.Title)]</label>
+				<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Next.Title))</visible>
+			</control>
+			<control type="label" id="3011">
+				<top>380</top>
+				<width>560</width>
+				<height>44</height>
+				<font>pneuma_header</font>
+				<textcolor>pneuma_text</textcolor>
+				<visible>String.IsEmpty(Window(Home).Property(Pneuma.Player.Next.Title))</visible>
+			</control>
+			<control type="label">
+				<top>424</top>
+				<width>560</width>
+				<height>36</height>
+				<font>pneuma_meta</font>
+				<textcolor>pneuma_dim</textcolor>
+				<label>$INFO[Window(Home).Property(Pneuma.Player.Next.Subtitle)]</label>
+				<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Next.Subtitle))</visible>
+			</control>
+			<control type="label" id="3012">
+				<top>424</top>
+				<width>560</width>
+				<height>36</height>
+				<font>pneuma_meta</font>
+				<textcolor>pneuma_dim</textcolor>
+				<visible>String.IsEmpty(Window(Home).Property(Pneuma.Player.Next.Subtitle))</visible>
+			</control>
+			<control type="grouplist">
+				<top>488</top>
+				<width>560</width>
+				<height>76</height>
+				<orientation>horizontal</orientation>
+				<itemgap>16</itemgap>
+				<control type="button" id="3013">
+					<width>272</width>
+					<height>76</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>pneuma_button</font>
+					<textcolor>pneuma_text</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+					<label>$ADDON[script.pneuma.helper 32311]</label>
+					<onright>3014</onright>
+				</control>
+				<control type="button" id="3014">
+					<width>272</width>
+					<height>76</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>pneuma_button</font>
+					<textcolor>pneuma_text</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+					<label>$ADDON[script.pneuma.helper 32312]</label>
+					<onleft>3013</onleft>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

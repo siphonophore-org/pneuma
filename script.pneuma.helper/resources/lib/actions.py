@@ -262,6 +262,12 @@ def run(params):
     elif action == "signin":
         from . import signin
         signin.start(change_server=params.get("server") == "true")
+    elif action == "subtitles":
+        from . import player
+        player.choose_subtitles()
+    elif action == "audio":
+        from . import player
+        player.choose_audio()
     elif action == "libback":
         library_back()
     elif action == "letter":

@@ -307,3 +307,103 @@ msgstr ""
 msgctxt "#32217"
 msgid "Waiting for approval"
 msgstr ""
+
+msgctxt "#32300"
+msgid "Skip intro"
+msgstr ""
+
+msgctxt "#32301"
+msgid "Skip recap"
+msgstr ""
+
+msgctxt "#32302"
+msgid "Skip credits"
+msgstr ""
+
+msgctxt "#32303"
+msgid "Skip preview"
+msgstr ""
+
+msgctxt "#32304"
+msgid "Skip ad"
+msgstr ""
+
+msgctxt "#32310"
+msgid "Up next"
+msgstr ""
+
+msgctxt "#32311"
+msgid "Play now"
+msgstr ""
+
+msgctxt "#32312"
+msgid "Hide"
+msgstr ""
+
+msgctxt "#32320"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#32321"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32322"
+msgid "Forced"
+msgstr ""
+
+msgctxt "#32323"
+msgid "Track %d"
+msgstr ""
+
+msgctxt "#32324"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#32325"
+msgid "Resume from %s"
+msgstr ""
+
+msgctxt "#32326"
+msgid "Start over"
+msgstr ""
+
+msgctxt "#32327"
+msgid "Ends at %s"
+msgstr ""
+
+msgctxt "#32328"
+msgid "Chapters"
+msgstr ""
+
+msgctxt "#32329"
+msgid "Info"
+msgstr ""
+
+msgctxt "#32330"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#32331"
+msgid "Stop"
+msgstr ""
+
+msgctxt "#32332"
+msgid "Back 10 seconds"
+msgstr ""
+
+msgctxt "#32333"
+msgid "Forward 30 seconds"
+msgstr ""
+
+msgctxt "#32334"
+msgid "Previous"
+msgstr ""
+
+msgctxt "#32335"
+msgid "Next"
+msgstr ""
+
+msgctxt "#32305"
+msgid "Skip"
+msgstr ""
