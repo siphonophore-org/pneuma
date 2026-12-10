@@ -676,6 +676,39 @@
 		</definition>
 	</include>
 
+	<!-- Pneuma's text field: a glass pill that turns white with dark text when focused. Position,
+	     navigation and hint text go inside the call. -->
+	<include name="PneumaEditField">
+		<param name="id" />
+		<param name="width" />
+		<definition>
+			<control type="edit" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<height>84</height>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+				<nested />
+			</control>
+		</definition>
+	</include>
+	<!-- A spinner while something loads. Position and when it shows go inside the call. -->
+	<include name="PneumaSpinner">
+		<param name="size" default="48" />
+		<definition>
+			<control type="image">
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
+				<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
+				<nested />
+			</control>
+		</definition>
+	</include>
 	<!-- Pneuma's pill button: glass when idle, bright with dark text when focused. Every text button
 	     in Pneuma is this. Anything else the button needs (position, navigation) goes inside the call. -->
 	<include name="PneumaButton">

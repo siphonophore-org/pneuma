@@ -9,8 +9,9 @@ import os
 
 import xbmc
 import xbmcaddon
-import xbmcgui
 import xbmcvfs
+
+from .ui import HOME
 
 JELLYCON = "plugin.video.jellycon"
 
@@ -40,7 +41,7 @@ class Source:
         self.verify = addon.getSetting("verify_cert") != "false"
 
         # JellyCon keeps the active user on the home window and in its settings.
-        user = xbmcgui.Window(10000).getProperty(JELLYCON + "-user_name")
+        user = HOME.getProperty(JELLYCON + "-user_name")
         self.user_name = user or addon.getSetting("username")
 
         profile = xbmcvfs.translatePath(addon.getAddonInfo("profile"))
@@ -64,11 +65,14 @@ class Source:
         return "{}-{}".format(client_id, hashlib.md5(self.user_name.encode()).hexdigest())
 
 
-def play_path(item_id, resume_ticks=None):
-    """The JellyCon path that plays an item. Ticks of 0 starts from the beginning."""
+def play_path(item_id, resume_ticks=None, shuffle=False):
+    """The JellyCon path that plays an item. Ticks of 0 starts from the beginning. Shuffle plays a
+    show's, season's, album's or playlist's items in random order."""
     path = "plugin://{}/?mode=PLAY&item_id={}".format(JELLYCON, item_id)
     if resume_ticks is not None:
         path += "&auto_resume={}".format(int(resume_ticks))
+    if shuffle:
+        path += "&action=shuffle"
     return path
 
 

@@ -92,7 +92,7 @@ def sync_rows(fresh=False):
         shown[key] = mark
     counts["live"] = len(api.channels(cache=True)) if api.ready else 0
     set_props("Pneuma.Count.", counts)
-    publish_first_row()
+    publish_row_order()
     return changed
 
 
@@ -105,16 +105,17 @@ def check_rows():
         counted = HOME.getProperty(REFRESH_PROPERTY)
 
 
-def publish_first_row():
-    """The first Home row shown: where Down from the tab bar lands, and what the hero shows from there."""
-    first = ""
-    for key, control, *_ in ROWS:
-        if xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)):
-            continue
-        if int(HOME.getProperty("Pneuma.Count." + key) or 0) > 0:
-            first = str(control)
-            break
-    set_props("Pneuma.Home.", {"First": first})
+def publish_row_order():
+    """Which Home rows show, in order: the first is where Down from the tab bar lands, and the last
+    two let Home stop scrolling at its end (Includes_HomeRows.xml compares focus with these)."""
+    shown_rows = [str(control) for key, control, *_ in ROWS
+                  if not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key))
+                  and int(HOME.getProperty("Pneuma.Count." + key) or 0) > 0]
+    set_props("Pneuma.Home.", {
+        "First": shown_rows[0] if shown_rows else "",
+        "Last": shown_rows[-1] if shown_rows else "",
+        "BeforeLast": shown_rows[-2] if len(shown_rows) > 1 else "",
+    })
 
 
 def update_status():
@@ -318,7 +319,7 @@ while not monitor.waitForAbort(TICK):
         schedule("check")
     if HOME.getProperty(HOME_SETTINGS) != home_settings:
         home_settings = HOME.getProperty(HOME_SETTINGS)
-        publish_first_row()
+        publish_row_order()
     if ticks % STATUS_TICKS:
         continue
     was_ready = HOME.getProperty("Pneuma.Ready")

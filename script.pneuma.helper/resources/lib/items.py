@@ -1,8 +1,8 @@
 """Turns Jellyfin items into Kodi list items with the art and properties the skin reads.
 
 Properties every item carries:
-    pneuma.id, pneuma.type, pneuma.progress (0-100), pneuma.subtitle,
-    pneuma.meta (one line: year, rating, runtime), pneuma.playpath, pneuma.resumepath
+    pneuma.id, pneuma.type, pneuma.progress (0-100), pneuma.subtitle, pneuma.code,
+    pneuma.meta (one line: year, rating, runtime), and the marks: played, unplayed, new, favorite
 Art: poster, fanart, landscape, clearlogo, thumb.
 """
 import os
@@ -11,7 +11,6 @@ import re
 import xbmcaddon
 import xbmcgui
 
-from .source import play_path
 
 
 # English for each string id, used when Kodi hasn't loaded the language file.
@@ -196,7 +195,6 @@ def list_item(api, item):
         "pneuma.fit.square": fit(item, 1),
         "pneuma.id": item["Id"],
         "pneuma.type": kind,
-        "pneuma.seriesid": item.get("SeriesId", ""),
         "pneuma.progress": str(progress) if progress else "",
         "pneuma.played": "true" if user.get("Played") else "",
         "pneuma.markable": "" if kind in UNMARKABLE else "true",
@@ -208,8 +206,5 @@ def list_item(api, item):
         "pneuma.subtitle": subtitle,
         "pneuma.code": episode_code(item),
         "pneuma.meta": meta_line(item),
-        "pneuma.rating": rating(item),
-        "pneuma.playpath": play_path(item["Id"], 0) if kind in PLAYABLE else "",
-        "pneuma.resumepath": play_path(item["Id"], position) if kind in PLAYABLE and position else "",
     })
     return li

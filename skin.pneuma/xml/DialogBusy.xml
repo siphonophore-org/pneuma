@@ -11,12 +11,9 @@
 			<width>32</width>
 			<height>32</height>
 			<depth>DepthMax</depth>
-			<control type="image">
-				<width>32</width>
-				<height>32</height>
-				<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
-				<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
-			</control>
+			<include content="PneumaSpinner">
+				<param name="size" value="32" />
+			</include>
 		</control>
 	</controls>
 </window>

@@ -10,13 +10,13 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 
+from .ui import HOME
 from . import settings
 from .items import text
 from .jellyfin import Jellyfin
 from .source import play_path, start
 
 ADDON = xbmcaddon.Addon("script.pneuma.helper")
-HOME_WINDOW = xbmcgui.Window(10000)
 
 # Layout, in the window's 1920x1080 coordinates.
 GRID_LEFT = 340
@@ -383,14 +383,14 @@ class Preview(Grid):
         self.now_line = None
 
     def _add(self, controls):
-        self.window = xbmcgui.Window(10000)
+        self.window = HOME
         self.window.addControls(controls)
         for control in controls:
             control.setVisibleCondition(self.SHOWN)
 
     def _prop(self, key, value=""):
         # Home's copy of the guide heading reads these.
-        HOME_WINDOW.setProperty("Pneuma.Guide." + key, value)
+        HOME.setProperty("Pneuma.Guide." + key, value)
 
     def _remove(self, controls):
         try:
@@ -401,7 +401,7 @@ class Preview(Grid):
     def due(self):
         """Whether the grid needs drawing again, rather than just its now line moved."""
         now = time.time()
-        return (not HOME_WINDOW.getProperty(self.DRAWN) or int(now // 3600) != self.hour
+        return (not HOME.getProperty(self.DRAWN) or int(now // 3600) != self.hour
                 or now - self.loaded > self.STALE)
 
     def draw(self):
@@ -410,7 +410,7 @@ class Preview(Grid):
         self.loaded, self.hour, self.moved = now, int(now // 3600), now
         self.show_listing(*load())
         self._begin()
-        HOME_WINDOW.setProperty(self.DRAWN, "true")
+        HOME.setProperty(self.DRAWN, "true")
 
     def move_now_line(self):
         now = time.time()

@@ -37,18 +37,18 @@ def all_of(parts):
     return "[" + " + ".join(parts) + "]" if parts else "true"
 
 
-def last_shown(j):
-    """Row j is the last row shown."""
-    return all_of(["!" + shown(ROWS[i][0]) for i in range(j + 1, len(ROWS))])
+# The service publishes the first, last and second-to-last rows shown (Pneuma.Home.First, .Last,
+# .BeforeLast), so these compare the focused row with one property instead of testing every row.
+FOCUSED = "System.CurrentControlId"
+
+
+def is_row(name):
+    return "String.IsEqual({},Window(Home).Property(Pneuma.Home.{}))".format(FOCUSED, name)
 
 
 def kept_above(k):
     """Row k stays because it is the row shown just above the focused last row."""
-    cases = []
-    for j in range(k + 1, len(ROWS)):
-        between = ["!" + shown(ROWS[i][0]) for i in range(k + 1, j)]
-        cases.append(all_of([focus(ROWS[j][1]), last_shown(j)] + between))
-    return any_of(cases)
+    return "[{} + String.IsEqual(Window(Home).Property(Pneuma.Home.BeforeLast),{})]".format(is_row("Last"), ROWS[k][1])
 
 
 def passed(k):
@@ -63,14 +63,9 @@ def main():
     for k, (key, control, _, _, _) in enumerate(ROWS):
         out.append('\t<expression name="PneumaHomeKept{}">{}</expression>'.format(k, kept_above(k)))
         out.append('\t<expression name="PneumaHomePassed{}">{}</expression>'.format(k, passed(k)))
-    past = []
-    for j in range(1, len(ROWS)):
-        past.append(all_of([focus(ROWS[j][1]), any_of([shown(ROWS[i][0]) for i in range(j)])]))
     out.append("\t<!-- Focus is on a Home row below the first one shown. -->")
-    out.append('\t<expression name="PneumaHomePastFirst">{}</expression>'.format(any_of(past)))
-    out.append('\t<expression name="PneumaHomeOnLast">{}</expression>'.format(
-        any_of([all_of([focus(c), last_shown(j)]) for j, (_, c, _, _, _) in enumerate(ROWS)])))
-
+    out.append('\t<expression name="PneumaHomePastFirst">[ControlGroup(2001).HasFocus() + !{}]</expression>'.format(is_row("First")))
+    out.append('\t<expression name="PneumaHomeOnLast">{}</expression>'.format(is_row("Last")))
     out.append('\t<include name="PneumaHomeRows">')
     out.append('\t\t<control type="grouplist" id="2001">')
     out.append('\t\t\t<animation effect="fade" start="0" end="100" time="250">Visible</animation>')

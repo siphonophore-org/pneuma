@@ -18,9 +18,9 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
+from .ui import HOME, wait_for
 from .items import text
 
-HOME = xbmcgui.Window(10000)
 JELLYCON = "plugin.video.jellycon"
 ADDON_PATH = xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("path")
 TIMEOUT = 8
@@ -207,7 +207,8 @@ class SignIn(xbmcgui.WindowXMLDialog):
     def step(self, name, focus):
         self.setProperty("step", name)
         self.setProperty("error", "")
-        xbmc.sleep(50)
+        # The step's controls show once the skin sees the new step.
+        wait_for("Control.IsVisible({})".format(focus), 0.5)
         self.setFocusId(focus)
 
     def onInit(self):

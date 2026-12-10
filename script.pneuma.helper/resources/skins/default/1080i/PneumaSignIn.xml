@@ -15,15 +15,12 @@
 		</control>
 
 		<!-- Working: a spinner in the corner -->
-		<control type="image">
+		<include content="PneumaSpinner">
+			<param name="size" value="48" />
 			<right>80</right>
 			<top>60</top>
-			<width>48</width>
-			<height>48</height>
-			<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
-			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
 			<visible>!String.IsEmpty(Window.Property(busy))</visible>
-		</control>
+		</include>
 
 		<!-- Server -->
 		<control type="group">
@@ -54,36 +51,14 @@
 				<textcolor>pneuma_dim</textcolor>
 				<label>$ADDON[script.pneuma.helper 32201]</label>
 			</control>
-			<control type="image">
+			<include content="PneumaEditField">
+				<param name="id" value="101" />
+				<param name="width" value="1000" />
 				<left>460</left>
 				<top>450</top>
-				<width>1000</width>
-				<height>90</height>
-				<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
-				<visible>!Control.HasFocus(101)</visible>
-			</control>
-			<control type="image">
-				<left>460</left>
-				<top>450</top>
-				<width>1000</width>
-				<height>90</height>
-				<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
-				<visible>Control.HasFocus(101)</visible>
-			</control>
-			<control type="edit" id="101">
-				<left>500</left>
-				<top>450</top>
-				<width>920</width>
-				<height>90</height>
-				<aligny>center</aligny>
-				<font>pneuma_button</font>
-				<textcolor>pneuma_text</textcolor>
-				<focusedcolor>pneuma_ink</focusedcolor>
 				<hinttext>$ADDON[script.pneuma.helper 32216]</hinttext>
-				<texturefocus />
-				<texturenofocus />
 				<ondown>102</ondown>
-			</control>
+			</include>
 			<include content="PneumaButton">
 				<param name="id" value="102" />
 				<param name="width" value="340" />
@@ -278,74 +253,27 @@
 				<visible>String.IsEmpty(Window.Property(username))</visible>
 			</control>
 			<!-- Someone else: a username field above the password -->
-			<control type="group">
-				<visible>String.IsEmpty(Window.Property(username))</visible>
-				<control type="image">
-					<left>560</left>
-					<top>450</top>
-					<width>800</width>
-					<height>90</height>
-					<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
-					<visible>!Control.HasFocus(305)</visible>
-				</control>
-				<control type="image">
-					<left>560</left>
-					<top>450</top>
-					<width>800</width>
-					<height>90</height>
-					<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
-					<visible>Control.HasFocus(305)</visible>
-				</control>
-			</control>
-			<control type="edit" id="305">
-				<left>600</left>
+			<include content="PneumaEditField">
+				<param name="id" value="305" />
+				<param name="width" value="800" />
+				<left>560</left>
 				<top>450</top>
-				<width>720</width>
-				<height>90</height>
-				<aligny>center</aligny>
-				<font>pneuma_button</font>
-				<textcolor>pneuma_text</textcolor>
-				<focusedcolor>pneuma_ink</focusedcolor>
 				<hinttext>$ADDON[script.pneuma.helper 32211]</hinttext>
-				<texturefocus />
-				<texturenofocus />
 				<ondown>302</ondown>
 				<visible>String.IsEmpty(Window.Property(username))</visible>
-			</control>
+			</include>
 			<!-- The password and buttons sit lower when a username field is above them. -->
 			<control type="group">
 				<animation effect="slide" end="0,110" time="0" condition="String.IsEmpty(Window.Property(username))">Conditional</animation>
-				<control type="image">
+				<include content="PneumaEditField">
+					<param name="id" value="302" />
+					<param name="width" value="800" />
 					<left>560</left>
 					<top>450</top>
-					<width>800</width>
-					<height>90</height>
-					<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
-					<visible>!Control.HasFocus(302)</visible>
-				</control>
-				<control type="image">
-					<left>560</left>
-					<top>450</top>
-					<width>800</width>
-					<height>90</height>
-					<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
-					<visible>Control.HasFocus(302)</visible>
-				</control>
-				<control type="edit" id="302">
-					<left>600</left>
-					<top>450</top>
-					<width>720</width>
-					<height>90</height>
-					<aligny>center</aligny>
-					<font>pneuma_button</font>
-					<textcolor>pneuma_text</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
 					<hinttext>$ADDON[script.pneuma.helper 32205]</hinttext>
-					<texturefocus />
-					<texturenofocus />
 					<onup condition="String.IsEmpty(Window.Property(username))">305</onup>
 					<ondown>303</ondown>
-				</control>
+				</include>
 				<include content="PneumaButton">
 					<param name="id" value="303" />
 					<param name="width" value="340" />
@@ -421,12 +349,10 @@
 			<control type="group">
 				<left>760</left>
 				<top>650</top>
-				<control type="image">
-					<width>36</width>
-					<height>36</height>
-					<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
-					<animation effect="rotate" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
-				</control>
+				<include content="PneumaSpinner">
+					<param name="size" value="36" />
+
+				</include>
 				<control type="label">
 					<left>52</left>
 					<width>400</width>

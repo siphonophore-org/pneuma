@@ -8,10 +8,10 @@ tabs move. The Libraries tab lists every library either way.
 import xbmc
 import xbmcgui
 
+from .ui import HOME
 from .items import text
 from .jellyfin import Jellyfin
 
-HOME = xbmcgui.Window(10000)
 SLOTS = 6
 LIVE = "live"
 SHOWN_BY_DEFAULT = ("movies", "tvshows", "homevideos", "musicvideos", "mixed", "", "livetv")

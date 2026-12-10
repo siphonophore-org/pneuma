@@ -92,17 +92,14 @@
 		</control>
 
 		<!-- While a tab's titles load, a spinner holds the middle of the screen. -->
-		<control type="image">
+		<include content="PneumaSpinner">
+			<param name="size" value="64" />
 			<left>928</left>
 			<top>508</top>
-			<width>64</width>
-			<height>64</height>
-			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
 			<animation effect="fade" time="200">VisibleChange</animation>
-			<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
 			<!-- While a grid loads. Home's rows stay hidden until they have titles, so they need none. -->
 			<visible>[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + Container(3001).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + Container(3002).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + Container(3003).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + Container(3004).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + Container(3005).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + Container(3006).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Container(3007).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + Container(7001).IsUpdating]</visible>
-		</control>
+		</include>
 
 		<!-- Tab bar -->
 		<control type="grouplist" id="9000">
@@ -421,38 +418,16 @@
 		<!-- Search: type straight into the field, or press select for the keyboard. Results fill as you type. -->
 		<control type="group" id="4000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),search) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
-			<control type="image">
-				<left>96</left>
-				<top>140</top>
-				<width>1728</width>
-				<height>84</height>
-				<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
-				<visible>!Control.HasFocus(4010)</visible>
-			</control>
-			<control type="image">
-				<left>96</left>
-				<top>140</top>
-				<width>1728</width>
-				<height>84</height>
-				<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
-				<visible>Control.HasFocus(4010)</visible>
-			</control>
-			<control type="edit" id="4010">
+			<include content="PneumaEditField">
+				<param name="id" value="4010" />
+				<param name="width" value="1728" />
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
-				<left>136</left>
+				<left>96</left>
 				<top>140</top>
-				<width>1648</width>
-				<height>84</height>
-				<aligny>center</aligny>
-				<font>pneuma_button</font>
-				<textcolor>pneuma_text</textcolor>
-				<focusedcolor>pneuma_ink</focusedcolor>
 				<hinttext>$LOCALIZE[31911]</hinttext>
-				<texturefocus />
-				<texturenofocus />
 				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<ondown>4101</ondown>
-			</control>
+			</include>
 			<!-- One row per kind. Lists only load while shown, so every row stays shown during a search.
 			     An empty row fades and the rows after it close the gap. -->
 			<control type="grouplist" id="4100">

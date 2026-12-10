@@ -16,10 +16,10 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 
+from .ui import HOME, focus, wait_for
 from .home_rows import ROWS
 from .items import text
 
-HOME = xbmcgui.Window(10000)
 JELLYCON = "plugin.video.jellycon"
 REV = "Pneuma.Settings.Rev"
 
@@ -156,10 +156,9 @@ def change(key):
     if not _apply(key):
         return
     HOME.setProperty(REV, str(int(HOME.getProperty(REV) or 0) + 1))
-    for _ in range(40):
-        xbmc.sleep(50)
-        if not xbmc.getCondVisibility("Container(6002).IsUpdating"):
-            break
+    # The list reloads with the new values. Focus goes back once it has.
+    wait_for("Container(6002).IsUpdating", 0.3)
+    wait_for("!Container(6002).IsUpdating", 2)
     xbmc.executebuiltin("SetFocus(6002,{},absolute)".format(position))
 
 
@@ -210,15 +209,13 @@ def _apply(key):
         # Kodi reloads the skin for a new colors file, which brings Home back on its first tab. Once it
         # has, focus goes back to this row.
         _kodi_setting("lookandfeel.skincolors", ACCENTS[chosen][0])
-        for _ in range(100):
-            if HOME.getProperty("Pneuma.Tab") != "settings" and xbmc.getCondVisibility("Control.IsVisible(9030)"):
-                break
-            xbmc.sleep(100)
-        xbmc.sleep(300)
-        xbmc.executebuiltin("SetFocus(9030)")
-        xbmc.sleep(400)
+        wait_for("!String.IsEqual(Window(Home).Property(Pneuma.Tab),settings) + Control.IsVisible(9030)", 10)
+        focus(9030)
+        wait_for("String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)", 1)
+        focus(6001)
         xbmc.executebuiltin("SetFocus(6001,{},absolute)".format(SECTION_APPEARANCE))
-        xbmc.sleep(400)
+        wait_for("Container(6002).IsUpdating", 0.3)
+        wait_for("!Container(6002).IsUpdating + Control.IsVisible(6002)", 2)
         xbmc.executebuiltin("SetFocus(6002,{},absolute)".format(position))
         return False
     elif key == "bitrate":

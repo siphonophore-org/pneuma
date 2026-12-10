@@ -10,11 +10,11 @@ import xbmc
 import xbmcgui
 
 from resources.lib import items
+from resources.lib.items import TICKS_PER_SECOND
+from resources.lib.ui import HOME, set_props
 from resources.lib.jellyfin import Jellyfin
 
-HOME = xbmcgui.Window(10000)
 NOW_PLAYING = "plugin.video.jellycon-now_playing"
-TICKS_PER_SECOND = 10000000
 PREFIX = "Pneuma.Player."
 PROPERTIES = ("Id", "Logo", "Title", "Subtitle", "Segments", "Skip",
               "Next.Image", "Next.Title", "Next.Subtitle")
@@ -23,8 +23,7 @@ SKIP_TEXT = {"Intro": 32300, "Recap": 32301, "Outro": 32302, "Preview": 32303, "
 
 
 def _set(name, value):
-    if HOME.getProperty(PREFIX + name) != value:
-        HOME.setProperty(PREFIX + name, value)
+    set_props(PREFIX, {name: value})
 
 
 def _subtitle(item):

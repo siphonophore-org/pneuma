@@ -18,17 +18,17 @@ import urllib.parse
 import xbmc
 import xbmcgui
 
-from .items import art, meta_line, rating, text, PLAYABLE, SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE
+from .items import art, episode_code, meta_line, rating, text, PLAYABLE, SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
 from .source import play_path, start
-from .ui import HOME, focus
+from .ui import HOME, focus, set_props
 
 DETAILS_WINDOW = 1150
 PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
-          "Studio", "Fanart", "Logo", "Poster", "Landscape", "SeriesId", "SeasonId",
-          "Progress", "Remaining", "PlayPath", "ResumePath", "PlayLabel", "Rating",
-          "Played", "Markable", "Favorite", "Code", "Director", "Shuffle", "Trailer")
+          "Fanart", "Logo", "SeriesId", "SeasonId", "Progress", "Remaining", "PlayPath",
+          "ResumePath", "PlayLabel", "Rating", "Played", "Markable", "Favorite", "Director",
+          "Shuffle", "Trailer")
 YOUTUBE = "plugin.video.youtube"
 
 
@@ -40,8 +40,7 @@ def refresh():
 
 
 def _set(values):
-    for field in FIELDS:
-        HOME.setProperty(PREFIX + field, str(values.get(field, "")))
+    set_props(PREFIX, {field: values.get(field, "") for field in FIELDS})
 
 
 def _play_target(api, item):
@@ -84,8 +83,7 @@ def open_details(item_id):
             remaining = text(32002) % left if left < 60 else text(32003) % divmod(left, 60)
             label = text(32001)
         if target is not item and target.get("Type") == "Episode":
-            label = "{} {}".format(label, "S{}:E{}".format(
-                target.get("ParentIndexNumber", "?"), target.get("IndexNumber", "?")))
+            label = " ".join(p for p in (label, episode_code(target)) if p)
 
     people = item.get("People") or []
     directors = [p["Name"] for p in people if p.get("Type") == "Director"]
@@ -100,12 +98,9 @@ def open_details(item_id):
         "Meta": meta_line(item),
         "Rating": rating(item),
         "Genres": "  ·  ".join((item.get("Genres") or [])[:3]),
-        "Studio": ((item.get("Studios") or [{}])[0]).get("Name", ""),
         "Director": ", ".join(directors[:2]),
         "Fanart": pictures.get("fanart", ""),
         "Logo": pictures.get("clearlogo", ""),
-        "Poster": pictures.get("poster", ""),
-        "Landscape": pictures.get("landscape", ""),
         "SeriesId": item.get("SeriesId") or (item["Id"] if kind == "Series" else ""),
         "SeasonId": item.get("SeasonId", ""),
         "Progress": progress,
@@ -116,8 +111,6 @@ def open_details(item_id):
         "Played": "true" if user.get("Played") else "",
         "Markable": "" if kind in UNMARKABLE else "true",
         "Favorite": "true" if user.get("IsFavorite") else "",
-        "Code": "S{}:E{}".format(item.get("ParentIndexNumber"), item.get("IndexNumber"))
-                if kind == "Episode" else "",
         "Shuffle": "true" if kind in SHUFFLE_TYPES else "",
         "Trailer": "true" if item.get("LocalTrailerCount") or _youtube_trailers(item) else "",
     })
@@ -136,7 +129,7 @@ def play(item_id, resume):
 
 
 def shuffle(item_id):
-    start(play_path(item_id) + "&action=shuffle")
+    start(play_path(item_id, shuffle=True))
 
 
 def _youtube_trailers(item):

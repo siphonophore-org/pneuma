@@ -24,6 +24,9 @@ FIELDS = ",".join([
     "RemoteTrailers", "LocalTrailerCount",
 ])
 
+# Every list asks for the card fields and one image of each kind a card draws.
+LIST = {"Fields": FIELDS, "ImageTypeLimit": 1, "EnableImageTypes": "Primary,Backdrop,Thumb,Logo"}
+
 # Cast, streams, taglines and studios are slow to list across many items, so only one item's page asks for them.
 DETAIL_FIELDS = FIELDS + ",People,MediaStreams,Taglines,Studios"
 
@@ -118,13 +121,13 @@ class Jellyfin:
 
     def resume(self, limit=24):
         return self.get("/UserItems/Resume", {
-            "userId": self.user, "Limit": limit, "Fields": FIELDS,
-            "MediaTypes": "Video", "EnableImageTypes": "Primary,Backdrop,Thumb,Logo",
+            "userId": self.user, "Limit": limit, **LIST,
+            "MediaTypes": "Video",
         }).get("Items", [])
 
     def next_up(self, limit=24, series_id=None):
         query = {
-            "userId": self.user, "Limit": limit, "Fields": FIELDS,
+            "userId": self.user, "Limit": limit, **LIST,
             "EnableResumable": "false", "EnableRewatching": "false",
         }
         if series_id:
@@ -137,7 +140,7 @@ class Jellyfin:
     def latest_movies(self, limit=24):
         """The newest movies across every library."""
         data = self.get("/Items/Latest", {
-            "userId": self.user, "IncludeItemTypes": "Movie", "Limit": limit, "Fields": FIELDS,
+            "userId": self.user, "IncludeItemTypes": "Movie", "Limit": limit, **LIST,
         })
         return data if isinstance(data, list) else []
 
@@ -146,7 +149,7 @@ class Jellyfin:
         return self.get("/Items", {
             "userId": self.user, "IncludeItemTypes": "Series", "Recursive": "true",
             "SortBy": "DateLastContentAdded", "SortOrder": "Descending", "Limit": limit,
-            "Fields": FIELDS, "EnableTotalRecordCount": "false",
+            **LIST, "EnableTotalRecordCount": "false",
         }).get("Items", [])
 
     def recent(self, types, limit=24):
@@ -154,7 +157,7 @@ class Jellyfin:
         return self.get("/Items", {
             "userId": self.user, "IncludeItemTypes": types, "Recursive": "true",
             "SortBy": "DateCreated", "SortOrder": "Descending", "Limit": limit,
-            "Fields": FIELDS, "EnableTotalRecordCount": "false",
+            **LIST, "EnableTotalRecordCount": "false",
         }).get("Items", [])
 
     def home_row(self, key):
@@ -174,7 +177,7 @@ class Jellyfin:
     def items(self, parent_id, sort="SortName", order="Ascending", types=None, letter=""):
         """A whole library in one request. Without cast and streams, thousands of items take a second or two."""
         query = {
-            "userId": self.user, "ParentId": parent_id, "Fields": FIELDS,
+            "userId": self.user, "ParentId": parent_id, **LIST,
             "SortBy": sort, "SortOrder": order, "Recursive": "true",
             "EnableTotalRecordCount": "false",
         }
@@ -202,7 +205,7 @@ class Jellyfin:
         """Live TV channels with what each is showing now."""
         return self.get("/LiveTv/Channels", {
             "userId": self.user, "EnableTotalRecordCount": "false", "EnableImageTypes": "Primary",
-            "AddCurrentProgram": "true", "Fields": FIELDS,
+            "AddCurrentProgram": "true", **LIST,
         }, cache=False).get("Items", [])
 
     def programs(self, channel_ids, start, end, cache=False):
@@ -224,24 +227,24 @@ class Jellyfin:
 
     def seasons(self, series_id):
         return self.get("/Shows/{}/Seasons".format(series_id), {
-            "userId": self.user, "Fields": FIELDS,
+            "userId": self.user, **LIST,
         }).get("Items", [])
 
     def episodes(self, series_id, season_id):
         return self.get("/Shows/{}/Episodes".format(series_id), {
-            "userId": self.user, "SeasonId": season_id, "Fields": FIELDS,
+            "userId": self.user, "SeasonId": season_id, **LIST,
         }).get("Items", [])
 
     def similar(self, item_id, limit=16):
         return self.get("/Items/{}/Similar".format(item_id), {
-            "userId": self.user, "Limit": limit, "Fields": FIELDS,
+            "userId": self.user, "Limit": limit, **LIST,
         }).get("Items", [])
 
     def search(self, term, kind, limit=40):
         """Search one kind of item, so each kind gets its own row."""
         return self.get("/Items", {
             "userId": self.user, "SearchTerm": term, "Recursive": "true",
-            "Limit": limit, "Fields": FIELDS, "IncludeItemTypes": kind,
+            "Limit": limit, **LIST, "IncludeItemTypes": kind,
         }, cache=False).get("Items", [])
 
     # Images
