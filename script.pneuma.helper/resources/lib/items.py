@@ -89,6 +89,10 @@ def rating(item):
     return "{:.1f}".format(item["CommunityRating"]) if item.get("CommunityRating") else ""
 
 
+# Kinds that are watched one at a time, so an unwatched one gets a corner rather than a count.
+WATCHABLE = ("Movie", "Episode", "Video", "MusicVideo")
+
+
 def fit(item, shape):
     """How a card shows its own picture. Kodi crops a picture's rounded-corner mask along with the
     picture, so one close to the card's shape is stretched to fit it exactly, and anything else
@@ -184,6 +188,8 @@ def list_item(api, item):
         "pneuma.seriesid": item.get("SeriesId", ""),
         "pneuma.progress": str(progress) if progress else "",
         "pneuma.played": "true" if user.get("Played") else "",
+        "pneuma.new": "true" if kind in WATCHABLE and not user.get("Played") and not progress else "",
+        "pneuma.trailer": "true" if item.get("RemoteTrailers") or item.get("LocalTrailerCount") else "",
         "pneuma.favorite": "true" if user.get("IsFavorite") else "",
         "pneuma.unplayed": str(user.get("UnplayedItemCount") or ""),
         "pneuma.subtitle": subtitle,

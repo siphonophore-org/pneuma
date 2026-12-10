@@ -6,7 +6,7 @@ How Pneuma looks and reads. The target is the feel of a tvOS Jellyfin client: da
 
 1. **Art first.** A full-bleed backdrop behind every screen, a logo instead of a title when there is one.
 2. **One focus, kept light.** The focused card gets a white ring that follows its corners. Buttons, tabs and rows turn white. Nothing grows, moves or fades on focus: Kodi redraws every frame of motion, and a slow box feels it. In card rows, focus stays on the first visible card and the row scrolls under it.
-3. **Badges sit in the corner.** A poster's unwatched count, or a check once watched, is an accent tab flush with the card's top-right corner, with both rounded corners matching the card's 12 px radius. The tab is as wide as the count needs: one, two or three digits.
+3. **Badges sit in the corner.** A poster's unwatched count, or a check once watched, is an accent tab flush with the card's top-right corner, with both rounded corners matching the card's 12 px radius. The tab is as wide as the count needs: one, two or three digits. An unwatched movie or episode gets an accent corner there instead. A favorite gets a white heart on a dark circle in the top-left corner, and a partly watched title an accent bar along the bottom. Each mark has its own switch under **Settings → Libraries**.
 4. **Few words.** A row header is two or three words. A button is one or two.
 5. **The same thing looks the same everywhere.** A movie poster is the same card on Home, in a library, and in search.
 
@@ -25,7 +25,7 @@ How Pneuma looks and reads. The target is the feel of a tvOS Jellyfin client: da
 | `pneuma_dim` | Body text, unfocused card titles |
 | `pneuma_faint` | Subtitles and counts |
 | `pneuma_ink` | Text on a focused pill |
-| `pneuma_accent` | Progress, badges, and Estuary's focus color. Jellyfin purple |
+| `pneuma_accent` | Progress, badges, and Estuary's focus color. Jellyfin purple by default, set under **Settings → Appearance** |
 | `pneuma_glass` / `pneuma_glass_focus` | Pills: idle and focused |
 | `pneuma_card` | The placeholder behind a card before its art loads |
 

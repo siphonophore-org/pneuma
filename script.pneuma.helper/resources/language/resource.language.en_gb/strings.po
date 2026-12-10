@@ -56,6 +56,30 @@ msgctxt "#32012"
 msgid "Live"
 msgstr ""
 
+msgctxt "#32013"
+msgid "Mark watched"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Mark unwatched"
+msgstr ""
+
+msgctxt "#32015"
+msgid "Add to favorites"
+msgstr ""
+
+msgctxt "#32016"
+msgid "Remove from favorites"
+msgstr ""
+
+msgctxt "#32017"
+msgid "Play trailer"
+msgstr ""
+
+msgctxt "#32018"
+msgid "Shuffle"
+msgstr ""
+
 msgctxt "#32100"
 msgid "Account"
 msgstr ""
@@ -149,7 +173,19 @@ msgid "Titles under posters"
 msgstr ""
 
 msgctxt "#32136"
-msgid "Watched and unwatched badges"
+msgid "Watched marks"
+msgstr ""
+
+msgctxt "#32137"
+msgid "Unwatched marks"
+msgstr ""
+
+msgctxt "#32138"
+msgid "Favorite marks"
+msgstr ""
+
+msgctxt "#32139"
+msgid "Progress bars"
 msgstr ""
 
 msgctxt "#32140"

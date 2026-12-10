@@ -21,10 +21,11 @@ FIELDS = ",".join([
     "ParentThumbItemId", "ParentThumbImageTag", "SeriesPrimaryImageTag",
     "ChildCount", "RecursiveItemCount", "Taglines", "Studios",
     "PremiereDate", "EndDate", "Status", "Width", "Height",
+    "RemoteTrailers", "LocalTrailerCount",
 ])
 
 # Cast and streams are slow to list across many items, so only one item's page asks for them.
-DETAIL_FIELDS = FIELDS + ",People,MediaStreams,RemoteTrailers,LocalTrailerCount"
+DETAIL_FIELDS = FIELDS + ",People,MediaStreams"
 
 CACHE_SECONDS = 300
 REFRESH_PROPERTY = "Pneuma.Refresh"

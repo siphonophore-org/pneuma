@@ -194,6 +194,31 @@ def toggle(item_id, field):
         open_details(item_id)
 
 
+def menu():
+    """Pneuma's menu for the focused title, opened by the context menu key: play, watched, favorite,
+    trailer and shuffle, as the title allows."""
+    item_id = xbmc.getInfoLabel("ListItem.Property(pneuma.id)")
+    if not item_id:
+        return
+    kind = xbmc.getInfoLabel("ListItem.Property(pneuma.type)")
+    played = xbmc.getInfoLabel("ListItem.Property(pneuma.played)") == "true"
+    favorite = xbmc.getInfoLabel("ListItem.Property(pneuma.favorite)") == "true"
+    resumes = bool(xbmc.getInfoLabel("ListItem.Property(pneuma.progress)"))
+    choices = []
+    if kind not in ("BoxSet", "CollectionFolder", "UserView"):
+        choices.append((text(32001) if resumes else text(32000), lambda: play(item_id, resumes)))
+    if kind not in ("MusicAlbum", "Playlist", "TvChannel", "BoxSet", "CollectionFolder", "UserView", "Audio"):
+        choices.append((text(32014) if played else text(32013), lambda: toggle(item_id, "played")))
+    choices.append((text(32016) if favorite else text(32015), lambda: toggle(item_id, "favorite")))
+    if xbmc.getInfoLabel("ListItem.Property(pneuma.trailer)") == "true":
+        choices.append((text(32017), lambda: trailer(item_id)))
+    if kind in SHUFFLE_TYPES:
+        choices.append((text(32018), lambda: shuffle(item_id)))
+    pick = xbmcgui.Dialog().select(xbmc.getInfoLabel("ListItem.Label"), [label for label, _ in choices])
+    if pick >= 0:
+        choices[pick][1]()
+
+
 def library_path(n, letter=""):
     """The listing path for library tab n, sorted by the Sort setting and filtered to a letter."""
     path = "plugin://script.pneuma.helper/?row=library&id={}&type={}&sort={}".format(
@@ -315,6 +340,8 @@ def run(params):
         shuffle(item_id)
     elif action == "trailer":
         trailer(item_id)
+    elif action == "menu":
+        menu()
     elif action in ("played", "favorite"):
         toggle(item_id, action)
     elif action == "library":

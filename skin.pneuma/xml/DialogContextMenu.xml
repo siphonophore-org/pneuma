@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+	<!-- On Pneuma's own screens, Pneuma's menu for the focused title takes the place of Kodi's. -->
+	<onload condition="Window.IsActive(home) | Window.IsActive(1150)">Dialog.Close(contextmenu,true)</onload>
+	<onload condition="Window.IsActive(home) | Window.IsActive(1150)">RunScript(script.pneuma.helper,action=menu)</onload>
 	<defaultcontrol>996</defaultcontrol>
 	<include>Animation_DialogPopupOpenClose</include>
 	<coordinates>
