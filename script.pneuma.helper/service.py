@@ -154,11 +154,23 @@ class Monitor(xbmc.Monitor):
             check_soon()
 
 
+# Set once Kodi shows the first frame, so the skip button never shows over a loading screen.
+STARTED = "Pneuma.Player.Started"
+
+
 class Player(xbmc.Player):
+    def onPlayBackStarted(self):
+        HOME.clearProperty(STARTED)
+
+    def onAVStarted(self):
+        HOME.setProperty(STARTED, "true")
+
     def onPlayBackEnded(self):
+        HOME.clearProperty(STARTED)
         check_soon()
 
     def onPlayBackStopped(self):
+        HOME.clearProperty(STARTED)
         check_soon()
 
 

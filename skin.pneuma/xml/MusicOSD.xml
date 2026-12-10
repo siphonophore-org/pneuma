@@ -78,6 +78,7 @@
 					<param name="icon_pos" value="22" />
 					<param name="id" value="620" />
 					<param name="icon" value="pneuma/player/shuffle.png" />
+					<param name="icon_on" value="pneuma/player/shuffle.png" />
 					<param name="selected" value="Playlist.IsRandom" />
 					<param name="onclick" value="PlayerControl(Random)" />
 				</include>
@@ -86,6 +87,7 @@
 					<param name="icon_pos" value="22" />
 					<param name="id" value="621" />
 					<param name="icon" value="pneuma/player/repeat.png" />
+					<param name="icon_on" value="pneuma/player/repeat.png" />
 					<param name="selected" value="Playlist.IsRepeat | Playlist.IsRepeatOne" />
 					<param name="onclick" value="PlayerControl(Repeat)" />
 				</include>

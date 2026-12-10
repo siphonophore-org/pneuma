@@ -1198,7 +1198,8 @@
 	<include name="PneumaRoundButton">
 		<param name="id" />
 		<param name="icon" />
-		<param name="icon_on" default="$PARAM[icon]" />
+		<!-- A selectable button passes icon_on, even when it matches icon: a param's default can't name another param. -->
+		<param name="icon_on" default="" />
 		<param name="selected" default="false" />
 		<param name="onclick" />
 		<param name="visible" default="true" />
@@ -1272,6 +1273,7 @@
 				<include content="PneumaRoundButton">
 					<param name="id" value="102" />
 					<param name="icon" value="pneuma/details/played.png" />
+					<param name="icon_on" value="pneuma/details/played.png" />
 					<param name="selected" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Played))" />
 					<param name="on_icon" value="pneuma_text" />
 					<param name="circle" value="$VAR[PneumaPlayedCircle]" />
@@ -1283,6 +1285,7 @@
 				<include content="PneumaRoundButton">
 					<param name="id" value="103" />
 					<param name="icon" value="pneuma/heart.png" />
+					<param name="icon_on" value="pneuma/heart.png" />
 					<param name="selected" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Favorite))" />
 					<param name="on_color" value="pneuma_favorite" />
 					<param name="on_icon" value="pneuma_text" />
