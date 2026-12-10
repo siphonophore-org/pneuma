@@ -285,7 +285,7 @@
 		</definition>
 	</include>
 
-	<!-- A card's other marks: the unwatched corner, the favorite heart and how far in it is. -->
+	<!-- A card's other marks: the unwatched corner, the favorite tab and how far in it is. -->
 	<include name="PneumaCardMarks">
 		<param name="corner_left" />
 		<param name="bar_top" />
@@ -298,20 +298,20 @@
 				<texture colordiffuse="pneuma_accent">pneuma/corner.png</texture>
 				<visible>String.IsEqual(ListItem.Property(pneuma.new),true) + !Skin.HasSetting(pneuma.hide_unplayed)</visible>
 			</control>
+			<!-- Favorite: a red tab flush with the top-left corner, mirroring the watched tab. -->
 			<control type="group">
-				<left>8</left>
-				<top>8</top>
 				<visible>String.IsEqual(ListItem.Property(pneuma.favorite),true) + !Skin.HasSetting(pneuma.hide_favorite)</visible>
 				<control type="image">
-					<width>36</width>
-					<height>36</height>
-					<texture colordiffuse="B3000000">pneuma/circle.png</texture>
+					<width>44</width>
+					<height>40</height>
+					<texture colordiffuse="pneuma_favorite">pneuma/tab_44_left.png</texture>
 				</control>
 				<control type="image">
-					<left>8</left>
-					<top>9</top>
-					<width>20</width>
-					<height>20</height>
+					<left>9</left>
+					<top>8</top>
+					<width>24</width>
+					<height>24</height>
+					<aspectratio>keep</aspectratio>
 					<texture colordiffuse="pneuma_text">pneuma/heart.png</texture>
 				</control>
 			</control>
@@ -890,6 +890,16 @@
 		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Played))">$LOCALIZE[31904]</value>
 		<value>$LOCALIZE[31905]</value>
 	</variable>
+	<variable name="PneumaPlayedCircle">
+		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">pneuma_accent</value>
+		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Played))">pneuma_accent</value>
+		<value>pneuma_glass</value>
+	</variable>
+	<variable name="PneumaFavoriteCircle">
+		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Favorite))">pneuma_favorite</value>
+		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Favorite))">pneuma_favorite</value>
+		<value>pneuma_glass</value>
+	</variable>
 	<variable name="PneumaFavoriteLabel">
 		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Favorite))">$LOCALIZE[31906]</value>
 		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Favorite))">$LOCALIZE[31906]</value>
@@ -1157,6 +1167,8 @@
 					<param name="id" value="102" />
 					<param name="icon" value="pneuma/details/played.png" />
 					<param name="selected" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Played))" />
+					<param name="on_icon" value="pneuma_text" />
+					<param name="circle" value="$VAR[PneumaPlayedCircle]" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=played,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Markable))" />
 				</include>
@@ -1164,6 +1176,9 @@
 					<param name="id" value="103" />
 					<param name="icon" value="pneuma/heart.png" />
 					<param name="selected" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Favorite))" />
+					<param name="on_color" value="pneuma_favorite" />
+					<param name="on_icon" value="pneuma_text" />
+					<param name="circle" value="$VAR[PneumaFavoriteCircle]" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=favorite,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 				</include>
 				<include content="PneumaIconButton">
@@ -1187,17 +1202,21 @@
 		<param name="selected" default="false" />
 		<param name="onclick" />
 		<param name="visible" default="true" />
+		<!-- Colors when on. Watched fills its circle with the accent and favorite fills it red, each with a white icon, and in focus the icon takes that color. -->
+		<param name="on_color" default="pneuma_accent" />
+		<param name="on_icon" default="pneuma_accent" />
+		<param name="circle" default="pneuma_glass" />
 		<definition>
 			<control type="radiobutton" id="$PARAM[id]">
 				<width>76</width>
 				<height>76</height>
 				<label />
 				<texturefocus colordiffuse="pneuma_glass_focus">pneuma/circle.png</texturefocus>
-				<texturenofocus colordiffuse="pneuma_glass">pneuma/circle.png</texturenofocus>
+				<texturenofocus colordiffuse="$PARAM[circle]">pneuma/circle.png</texturenofocus>
 				<textureradioofffocus colordiffuse="pneuma_ink">$PARAM[icon]</textureradioofffocus>
 				<textureradiooffnofocus colordiffuse="pneuma_text">$PARAM[icon]</textureradiooffnofocus>
-				<textureradioonfocus colordiffuse="pneuma_accent">$PARAM[icon]</textureradioonfocus>
-				<textureradioonnofocus colordiffuse="pneuma_accent">$PARAM[icon]</textureradioonnofocus>
+				<textureradioonfocus colordiffuse="$PARAM[on_color]">$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$PARAM[on_icon]">$PARAM[icon]</textureradioonnofocus>
 				<radiowidth>36</radiowidth>
 				<radioheight>36</radioheight>
 				<radioposx>20</radioposx>

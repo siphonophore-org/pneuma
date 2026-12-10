@@ -188,6 +188,9 @@ def toggle(item_id, field):
     else:
         api.post(path)
     api.clear_cache()
+    # The hero holds still while its buttons have focus, so its button changes here.
+    if HOME.getProperty("Pneuma.Hero.Id") == item_id:
+        HOME.setProperty("Pneuma.Hero." + ("Played" if field == "played" else "Favorite"), "" if on else "true")
     refresh()
     if HOME.getProperty(PREFIX + "Id") == item_id:
         open_details(item_id)

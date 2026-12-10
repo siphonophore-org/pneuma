@@ -29,6 +29,8 @@
 	<color name="pneuma_accent_soft">CCC48DD5</color>
 	<color name="pneuma_accent_tint">30AA5CC3</color>
 	<color name="pneuma_accent_glow">40AA5CC3</color>
+	<!-- Favorites are red whatever the accent. -->
+	<color name="pneuma_favorite">FFE5484D</color>
 	<color name="pneuma_card">FF24242A</color>
 	<color name="pneuma_glass">33FFFFFF</color>
 	<color name="pneuma_glass_focus">F2F5F5F7</color>

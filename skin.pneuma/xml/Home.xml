@@ -360,14 +360,14 @@
 				<width>1920</width>
 				<height>4000</height>
 				<itemgap>0</itemgap>
-				<onup>2050</onup>
+				<onup>100</onup>
 				<animation effect="slide" end="0,-420" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
 				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedContinue]">Conditional</animation>
 				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedNextUp]">Conditional</animation>
 				<animation effect="slide" end="0,-70" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePastFirst] + $EXP[PneumaHomeOnLast]">Conditional</animation>
 				<include content="PneumaLandscapeRow">
 					<param name="id" value="2101" />
-					<param name="onup" value="2050" />
+					<param name="onup" value="100" />
 					<param name="onback" value="SetFocus(9001)" />
 					<param name="ondown" value="2102" />
 					<param name="header" value="$LOCALIZE[31900]" />
