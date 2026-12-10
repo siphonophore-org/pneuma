@@ -106,7 +106,7 @@
 			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
-			<visible>[String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + Container(2111).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + Container(3001).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + Container(3002).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + Container(3003).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + Container(3004).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + Container(3005).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + Container(3006).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Container(3007).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Container(3008).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + Container(7001).IsUpdating]</visible>
+			<visible>[String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + Container(2111).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + Container(3001).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + Container(3002).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + Container(3003).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + Container(3004).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + Container(3005).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + Container(3006).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Control.IsVisible(3007) + Container(3007).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Control.IsVisible(3008) + Container(3008).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + Container(7001).IsUpdating]</visible>
 		</control>
 
 		<!-- Tab bar -->
@@ -284,27 +284,6 @@
 					<onclick>SetFocus(3006)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
-				<control type="togglebutton" id="9020">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),search)</usealttexture>
-					<label>$LOCALIZE[137]</label>
-					<altlabel>$LOCALIZE[137]</altlabel>
-					<visible>true</visible>
-					<onfocus>SetProperty(Pneuma.Tab,search,Home)</onfocus>
-					<onclick>SetFocus(4010)</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
-				</control>
 				<control type="togglebutton" id="9025">
 					<width>auto</width>
 					<height>64</height>
@@ -324,6 +303,27 @@
 					<visible>true</visible>
 					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.Tab,libraries,Home)</onfocus>
 					<onclick>SetFocus($VAR[PneumaTabBody])</onclick>
+					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+				</control>
+				<control type="togglebutton" id="9020">
+					<width>auto</width>
+					<height>64</height>
+					<textoffsetx>34</textoffsetx>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>pneuma_tab</font>
+					<textcolor>pneuma_dim</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<texturenofocus />
+					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
+					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
+					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),search)</usealttexture>
+					<label>$LOCALIZE[137]</label>
+					<altlabel>$LOCALIZE[137]</altlabel>
+					<visible>true</visible>
+					<onfocus>SetProperty(Pneuma.Tab,search,Home)</onfocus>
+					<onclick>SetFocus(4010)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9030">

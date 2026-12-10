@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pneuma's player overlay: title, progress and times. It shows with the controls (VideoOSD),
+<!-- Pneuma's video overlay: title, progress and times. Music and audiobooks have their own screen. It shows with the controls (VideoOSD),
      while paused, and on its own while seeking. Segment and title data come from script.pneuma.helper. -->
 <window>
-	<visible>Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)</visible>
+	<visible>Window.IsActive(fullscreenvideo)</visible>
 	<visible>$EXP[PneumaPlayerOverlay]</visible>
 	<depth>DepthOSD</depth>
 	<!-- Under VideoOSD (zorder 2), so this shade never dims the buttons. -->

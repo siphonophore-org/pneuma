@@ -982,6 +982,15 @@
 	<!-- When DialogSeekBar shows: seeking, paused, info, or the controls open. -->
 	<expression name="PneumaPlayerOverlay">[Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(videoosd) | !String.IsEmpty(Player.SeekNumeric)] + ![Window.IsActive(sliderdialog) | Window.IsActive(1110) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(1101) | Window.IsActive(selectdialog)]</expression>
 	<expression name="PneumaPlayerFull">Window.IsActive(videoosd) | Player.ShowInfo | Window.IsActive(fullscreeninfo) | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3)]</expression>
+	<!-- Music and audiobook now playing -->
+	<variable name="PneumaMusicBackdrop">
+		<value condition="!String.IsEmpty(Player.Art(fanart))">$INFO[Player.Art(fanart)]</value>
+		<value condition="!String.IsEqual(MusicPlayer.Cover,DefaultAlbumCover.png)">$INFO[MusicPlayer.Cover]</value>
+	</variable>
+	<variable name="PneumaMusicKind">
+		<value condition="Integer.IsGreater(Playlist.Length(music),1)">$LOCALIZE[31000]  ·  $INFO[Playlist.Position(music)] / $INFO[Playlist.Length(music)]</value>
+		<value>$LOCALIZE[31000]</value>
+	</variable>
 	<variable name="PneumaPlayerLogo">
 		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Player.Logo))">$INFO[Window(Home).Property(Pneuma.Player.Logo)]</value>
 		<value condition="String.IsEmpty(Window(Home).Property(Pneuma.Player.Id)) + !String.IsEmpty(Player.Art(tvshow.clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
@@ -1085,15 +1094,18 @@
 		<value condition="Control.HasFocus(612)">$ADDON[script.pneuma.helper 32328]</value>
 		<value condition="Control.HasFocus(613)">$ADDON[script.pneuma.helper 32330]</value>
 		<value condition="Control.HasFocus(614)">$ADDON[script.pneuma.helper 32331]</value>
+		<value condition="Control.HasFocus(620)">$ADDON[script.pneuma.helper 32336]</value>
+		<value condition="Control.HasFocus(621)">$ADDON[script.pneuma.helper 32337]</value>
 	</variable>
 	<!-- The seek bar: played, buffered, skippable segments and chapter marks. -->
 	<include name="PneumaPlayerBar">
 		<param name="height" />
 		<param name="top" />
+		<param name="width" default="1728" />
 		<definition>
 			<control type="progress">
 				<top>$PARAM[top]</top>
-				<width>1728</width>
+				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<info>Player.ProgressCache</info>
 				<texturebg colordiffuse="33FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
@@ -1104,7 +1116,7 @@
 			</control>
 			<control type="ranges">
 				<top>$PARAM[top]</top>
-				<width>1728</width>
+				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<info>Window(Home).Property(Pneuma.Player.Segments)</info>
 				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
@@ -1114,7 +1126,7 @@
 			</control>
 			<control type="progress">
 				<top>$PARAM[top]</top>
-				<width>1728</width>
+				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<info>Player.Progress</info>
 				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
@@ -1125,7 +1137,7 @@
 			</control>
 			<control type="ranges">
 				<top>$PARAM[top]</top>
-				<width>1728</width>
+				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<info>Player.Chapters</info>
 				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>

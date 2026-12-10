@@ -412,6 +412,14 @@ msgctxt "#32335"
 msgid "Next"
 msgstr ""
 
+msgctxt "#32336"
+msgid "Shuffle"
+msgstr ""
+
+msgctxt "#32337"
+msgid "Repeat"
+msgstr ""
+
 msgctxt "#32305"
 msgid "Skip"
 msgstr ""
