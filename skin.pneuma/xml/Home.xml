@@ -373,7 +373,7 @@
 				<animation effect="slide" end="0,-420" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
 				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedContinue]">Conditional</animation>
 				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedNextUp]">Conditional</animation>
-				<animation effect="slide" end="0,-30" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePastFirst] + $EXP[PneumaHomeOnLast]">Conditional</animation>
+				<animation effect="slide" end="0,-70" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePastFirst] + $EXP[PneumaHomeOnLast]">Conditional</animation>
 				<include content="PneumaLandscapeRow">
 					<param name="id" value="2101" />
 					<param name="onup" value="2050" />
@@ -383,6 +383,7 @@
 					<param name="content" value="plugin://script.pneuma.helper/?row=continue" />
 					<param name="visible" value="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]" />
 					<param name="passed" value="$EXP[PneumaHomePassedContinue]" />
+					<param name="header_hidden" value="$EXP[PneumaHomeAboveLastContinue]" />
 				</include>
 				<include content="PneumaLandscapeRow">
 					<param name="id" value="2102" />
@@ -393,6 +394,7 @@
 					<param name="content" value="plugin://script.pneuma.helper/?row=nextup" />
 					<param name="visible" value="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]" />
 					<param name="passed" value="$EXP[PneumaHomePassedNextUp]" />
+					<param name="header_hidden" value="$EXP[PneumaHomeAboveLastNextUp]" />
 				</include>
 				<include content="PneumaPosterRow">
 					<param name="id" value="2111" />
@@ -402,7 +404,8 @@
 					<param name="header" value="$LOCALIZE[31902]" />
 					<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;type=movies" />
 					<param name="visible" value="[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]" />
-									</include>
+										<param name="header_hidden" value="Control.HasFocus(2112)" />
+				</include>
 				<include content="PneumaPosterRow">
 					<param name="id" value="2112" />
 					<param name="onup" value="2111" />

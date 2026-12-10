@@ -70,6 +70,7 @@
 		<param name="content" />
 		<param name="visible" default="true" />
 		<param name="passed" default="false" />
+		<param name="header_hidden" default="false" />
 		<param name="onup" />
 		<param name="ondown" />
 		<param name="onback" />
@@ -87,6 +88,7 @@
 					<font>pneuma_header</font>
 					<textcolor>pneuma_text</textcolor>
 					<label>$PARAM[header]</label>
+					<animation effect="fade" start="100" end="0" time="200" condition="$PARAM[header_hidden]">Conditional</animation>
 				</control>
 				<!-- Focus stays on the first visible card and the row scrolls under it, both ways. -->
 				<control type="fixedlist" id="$PARAM[id]">
@@ -225,6 +227,7 @@
 		<param name="content" />
 		<param name="visible" default="true" />
 		<param name="passed" default="false" />
+		<param name="header_hidden" default="false" />
 		<param name="onup" />
 		<param name="ondown" />
 		<param name="onback" />
@@ -242,6 +245,7 @@
 					<font>pneuma_header</font>
 					<textcolor>pneuma_text</textcolor>
 					<label>$PARAM[header]</label>
+					<animation effect="fade" start="100" end="0" time="200" condition="$PARAM[header_hidden]">Conditional</animation>
 				</control>
 				<!-- Focus stays on the first visible card and the row scrolls under it, both ways. -->
 				<control type="fixedlist" id="$PARAM[id]">
@@ -743,6 +747,9 @@
 	<expression name="PneumaHomeOnLast">Control.HasFocus(2112) | [Control.HasFocus(2111) + ![!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Shows),0)]] | [Control.HasFocus(2102) + ![!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Shows),0)] + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]</expression>
 	<expression name="PneumaHomePassedContinue">[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] + [Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112)] + ![$EXP[PneumaHomeOnLast] + [Control.HasFocus(2102) | [Control.HasFocus(2111) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]] | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]]</expression>
 	<expression name="PneumaHomePassedNextUp">[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + [Control.HasFocus(2111) | Control.HasFocus(2112)] + ![$EXP[PneumaHomeOnLast] + [Control.HasFocus(2111) | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]]</expression>
+	<!-- The row just above the focused last row. It rises far enough to tuck its header under the tab bar, so that header fades. -->
+	<expression name="PneumaHomeAboveLastContinue">$EXP[PneumaHomeOnLast] + [Control.HasFocus(2102) | [Control.HasFocus(2111) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]] | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]</expression>
+	<expression name="PneumaHomeAboveLastNextUp">$EXP[PneumaHomeOnLast] + [Control.HasFocus(2111) | [Control.HasFocus(2112) + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]</expression>
 	<!-- True once focus is on a Home row below the first one shown. The hero then gives its space to the rows. -->
 	<expression name="PneumaHomePastFirst">[Control.HasFocus(2102) + [!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]] | [Control.HasFocus(2111) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]]] | [Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]]]</expression>
 	<expression name="PneumaHeroHasLogo">[ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Art(clearlogo))] | [!ControlGroup(2001).HasFocus() + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))]</expression>
