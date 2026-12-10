@@ -4,7 +4,7 @@ Pneuma moves like a remote: arrows move, Enter selects and Back goes back. The c
 
 ## Tab Bar
 
-The pills across the top: **Home**, a tab for each library, **Live** when the server has Live TV, **Libraries**, **Search** and **Settings**. Library tabs and Live can be turned off or moved under [Settings → Libraries](Settings.md#libraries).
+The pills across the top: **Home**, a tab for each movie and show library, **Libraries**, **Search** and **Settings**. Library tabs and Live can be turned off or moved under [Settings → Libraries](Settings.md#libraries).
 
 ## Home
 
@@ -32,7 +32,7 @@ Rows update on their own. When a title is watched, favorited or added, from Pneu
 
 A library tab is a grid of posters, or square cards for music and playlists. The letter bar on the right shows only titles starting with that letter, and picking the lit letter again shows everything. Up and Back from the grid always land on the tab. A spinner holds the screen while a tab loads.
 
-Movie, show and video libraries get a tab by default. Music, books, collections and playlists can join them.
+Movie and show libraries get a tab by default, so the tab bar starts as **Home**, your movie and show libraries, **Libraries**, **Search** and **Settings**. Any other library, and Live, can join them under [Settings → Libraries](Settings.md#libraries).
 
 ## Libraries
 
@@ -40,7 +40,7 @@ Every library on the server. Each opens right there in a grid with the letter ba
 
 ## Live
 
-When the server has Live TV, the **Live** tab shows the guide: channels down the side and programs across a time line, with a line at the current time. Down moves into the guide, and Up from the first channel returns to the tab bar. The focused program's title, time, episode and overview sit above the grid. Enter on a program that's airing plays its channel.
+When the server has Live TV, a **Live** tab can join the tab bar under [Settings → Libraries](Settings.md#libraries). It shows the guide: channels down the side and programs across a time line, with a line at the current time. Down moves into the guide, and Up from the first channel returns to the tab bar. The focused program's title, time, episode and overview sit above the grid. Enter on a program that's airing plays its channel.
 
 ## Search
 

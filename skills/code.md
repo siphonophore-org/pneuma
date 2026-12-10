@@ -20,7 +20,7 @@ How to write Pneuma's skin XML and the helper's Python.
 | `script.pneuma.helper/resources/lib/signin.py` | The sign-in window: server, who's watching, password, Quick Connect. Saves into JellyCon. |
 | `script.pneuma.helper/resources/lib/settings.py` | The rows of each Settings section, and what changing one does. |
 | `script.pneuma.helper/resources/lib/guide.py` | The Live TV guide. Draws its own cells, as Kodi's lists can't size an item by its length. The service draws it on Home under the Live tab, and Down opens the same grid as a dialog that moves focus. |
-| `script.pneuma.helper/resources/lib/tabs.py` | Which tabs fill the six slots 9011 to 9016, and in what order. Video libraries and Live are on unless switched off, others off unless switched on. A slot of type `livetv` is the Live tab. |
+| `script.pneuma.helper/resources/lib/tabs.py` | Which tabs fill the six slots 9011 to 9016, and in what order. Movie and show libraries are on unless switched off, others and Live off unless switched on. A slot of type `livetv` is the Live tab. |
 | `script.pneuma.helper/resources/lib/home_rows.py` | Home's rows: key, list id, card shape, label and item types. `dev/gen_home_rows.py` writes `Includes_HomeRows.xml` from it, so run it after any change here. |
 | `script.pneuma.helper/resources/skins/default/1080i/PneumaGuide.xml` | The guide dialog's focused program. It has no background, so Home's tab bar shows above it. |
 | `script.pneuma.helper/resources/lib/player.py` | What's playing: logo, segments, the skip label, Up next. Subtitle and audio pickers. |

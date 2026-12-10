@@ -1,9 +1,9 @@
 """Which libraries get a tab in the tab bar, and in what order.
 
-Video libraries have a tab unless switched off in Settings, and other libraries (music, books,
-collections, playlists) only once switched on. When the server has Live TV, Live is one of these
-tabs too, on by default. Home comes first and Libraries, Search and Settings last, so only these
-tabs move. The Libraries tab lists every library either way.
+Movie and show libraries have a tab unless switched off in Settings, and every other library
+(home videos, music videos, music, books, collections, playlists) only once switched on. When the
+server has Live TV, Live is one of these tabs too, off until switched on. Home comes first and Libraries, Search and Settings
+last, so only these tabs move. The Libraries tab lists every library either way.
 """
 import xbmc
 import xbmcgui
@@ -14,7 +14,7 @@ from .jellyfin import Jellyfin
 
 SLOTS = 6
 LIVE = "live"
-SHOWN_BY_DEFAULT = ("movies", "tvshows", "homevideos", "musicvideos", "mixed", "", "livetv")
+SHOWN_BY_DEFAULT = ("movies", "tvshows")
 SQUARE = ("music", "playlists")
 ORDER = "pneuma.tab_order"
 
