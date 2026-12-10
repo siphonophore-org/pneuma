@@ -40,7 +40,11 @@ CONTENT = {"Movie": "movies", "Series": "tvshows", "Episode": "episodes", "Seaso
 SEARCH_KINDS = {"movies": "Movie", "shows": "Series", "episodes": "Episode"}
 
 # A library's grid shows only its own top-level kind, so a Movies library never lists shows.
-LIBRARY_TYPES = {"movies": "Movie", "tvshows": "Series", "musicvideos": "MusicVideo", "homevideos": "Video"}
+LIBRARY_TYPES = {
+    "movies": "Movie", "tvshows": "Series", "musicvideos": "MusicVideo", "homevideos": "Video",
+    "boxsets": "BoxSet", "playlists": "Playlist", "music": "MusicAlbum", "books": "Book,AudioBook",
+    "folder": "children",
+}
 
 
 def open_path(item_id):
@@ -109,6 +113,8 @@ def run(argv):
         items = api.next_up(series_id=item_id or None)
     elif row == "latest":
         items = api.latest(item_id) if item_id else []
+    elif row == "library" and params.get("type") == "livetv":
+        items = api.channels(params.get("letter", ""))
     elif row == "library":
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
         items = api.items(item_id, sort, order, types=LIBRARY_TYPES.get(params.get("type", "")),

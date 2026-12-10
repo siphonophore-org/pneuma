@@ -166,38 +166,88 @@ def letter(n, chosen, init=False):
     HOME.setProperty("Pneuma.Letter.Current", chosen)
     HOME.setProperty("Pneuma.Grid.{}".format(n), library_path(n, chosen))
     if not init:
-        xbmc.executebuiltin("SetFocus({})".format(3000 + int(n)))
+        xbmc.executebuiltin("SetFocus({})".format(grid_control(n)))
 
 
-JELLYCON = "plugin://plugin.video.jellycon/"
+# Libraries without a tab open in grid 7, inside the Libraries tab. Collections, playlists and
+# albums open in the same grid, and Back walks out one level at a time.
+OTHER = 7
+FOLDERS = ("BoxSet", "Playlist", "MusicAlbum", "Folder", "CollectionFolder")
+DIRECT = ("Audio", "AudioBook", "TvChannel")
+STACK = "Pneuma.Library.7.Stack"
 
 
-def jellycon_path(view_id, kind):
-    """The JellyCon listing for a library Pneuma has no tab for, built the way JellyCon builds its own."""
-    if kind in ("boxsets", "playlists"):
-        # The library's own children are its collections or playlists.
-        query = {"ParentId": view_id, "ImageTypeLimit": 1, "format": "json"}
-        url = "/Users/{userid}/Items?" + urllib.parse.urlencode(query)
-        return JELLYCON + "?url=" + urllib.parse.quote(url) + "&mode=GET_CONTENT&media_type=" + kind
-    return JELLYCON + "?mode=SHOW_ADDON_MENU&type=library_item&view_id=" + view_id
+SQUARE_LIBRARIES = ("music", "playlists", "livetv")
+SQUARE_FOLDERS = ("MusicAlbum", "Playlist")
+
+
+def grid_control(n):
+    """Grid 7 has a square twin for music, playlists and channels."""
+    if int(n) == OTHER and HOME.getProperty("Pneuma.Library.7.Square"):
+        return 3008
+    return 3000 + int(n)
+
+
+def _show_other(item_id, kind, square):
+    HOME.setProperty("Pneuma.Library.{}.Id".format(OTHER), item_id)
+    HOME.setProperty("Pneuma.Library.{}.Type".format(OTHER), kind)
+    HOME.setProperty("Pneuma.Library.{}.Square".format(OTHER), "true" if square else "")
+    HOME.setProperty("Pneuma.Letter.{}".format(OTHER), "")
+    HOME.setProperty("Pneuma.Letter.Current", "")
+    HOME.setProperty("Pneuma.Grid.{}".format(OTHER), library_path(OTHER))
+    HOME.setProperty("Pneuma.Tab", "lib{}".format(OTHER))
+    xbmc.executebuiltin("SetFocus({})".format(grid_control(OTHER)))
 
 
 def open_library(view_id, kind):
-    # A library with its own tab opens there. Any other opens in JellyCon.
+    # A library with its own tab opens there.
     for n in range(1, 7):
         if HOME.getProperty("Pneuma.Library.{}.Id".format(n)) == view_id:
             xbmc.executebuiltin("SetFocus({})".format(9010 + n))
             xbmc.sleep(300)
             xbmc.executebuiltin("SetFocus({})".format(3000 + n))
             return
-    xbmc.executebuiltin("ActivateWindow(Videos,{},return)".format(jellycon_path(view_id, kind)))
+    HOME.setProperty(STACK, "")
+    _show_other(view_id, kind, kind in SQUARE_LIBRARIES)
+
+
+def open_item(item_id):
+    """Opens a grid card: folders open in grid 7, music and channels play, anything else gets its page."""
+    if HOME.getProperty("Pneuma.Tab") != "lib{}".format(OTHER):
+        return open_details(item_id)
+    item = Jellyfin().item(item_id)
+    if not item:
+        return
+    kind = item.get("Type")
+    if kind in FOLDERS:
+        here = ":".join(HOME.getProperty("Pneuma.Library.7." + key) for key in ("Id", "Type", "Square"))
+        HOME.setProperty(STACK, "|".join(x for x in (HOME.getProperty(STACK), here) if x))
+        _show_other(item_id, "folder", kind in SQUARE_FOLDERS)
+    elif kind in DIRECT:
+        xbmc.executebuiltin("PlayMedia({})".format(play_path(item_id)))
+    elif kind == "Book":
+        xbmcgui.Dialog().notification(item.get("Name", ""), text(32007), time=3000)
+    else:
+        open_details(item_id)
+
+
+def library_back():
+    """Back in grid 7: up one folder, or out to the Libraries tab."""
+    stack = [x for x in HOME.getProperty(STACK).split("|") if x]
+    if stack:
+        item_id, kind, square = stack.pop().split(":", 2)
+        HOME.setProperty(STACK, "|".join(stack))
+        _show_other(item_id, kind, square)
+        return
+    HOME.setProperty("Pneuma.Tab", "libraries")
+    xbmc.executebuiltin("SetFocus(7001)")
 
 
 def run(params):
     action = params.get("action")
     item_id = params.get("id", "")
     if action == "open":
-        open_details(item_id)
+        open_item(item_id)
     elif action == "play":
         play(item_id, params.get("resume") == "true")
     elif action == "restart":
@@ -206,6 +256,8 @@ def run(params):
         toggle(item_id, action)
     elif action == "library":
         open_library(item_id, params.get("type", ""))
+    elif action == "libback":
+        library_back()
     elif action == "letter":
         letter(params.get("grid", "1"), params.get("letter", ""), params.get("init") == "true")
     elif action == "refresh":

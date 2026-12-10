@@ -31,3 +31,7 @@ msgstr ""
 msgctxt "#32006"
 msgid "%s to present"
 msgstr ""
+
+msgctxt "#32007"
+msgid "Books open in the Jellyfin app"
+msgstr ""

@@ -15,6 +15,7 @@ from .source import play_path
 FALLBACK = {
     32000: "Play", 32001: "Resume", 32002: "%sm left", 32003: "%sh %sm left",
     32004: "%s season", 32005: "%s seasons", 32006: "%s to present",
+    32007: "Books open in the Jellyfin app",
 }
 
 

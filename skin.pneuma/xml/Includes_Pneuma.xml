@@ -369,6 +369,140 @@
 			</control>
 		</definition>
 	</include>
+	<!-- Music, playlists and channels: the poster card with square art. -->
+	<include name="PneumaSquareCard">
+		<param name="focused" />
+		<definition>
+			<control type="group">
+				<left>34</left>
+				<top>22</top>
+				<control type="image">
+					<width>228</width>
+					<height>228</height>
+					<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
+				</control>
+				<control type="label">
+					<left>12</left>
+					<width>204</width>
+					<height>228</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<wrapmultiline>true</wrapmultiline>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="image">
+					<width>228</width>
+					<height>228</height>
+					<aspectratio>scale</aspectratio>
+					<texture diffuse="pneuma/square.png" background="true">$VAR[PneumaPosterArt]</texture>
+				</control>
+				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
+				<control type="image">
+					<left>-6</left>
+					<top>-6</top>
+					<width>240</width>
+					<height>240</height>
+					<texture border="20">pneuma/ring.png</texture>
+					<visible>$PARAM[focused]</visible>
+				</control>
+				<!-- Unwatched episode count, or a check once watched, in a tab flush with the card's top-right corner. The tab is as wide as the count needs. -->
+				<control type="group">
+					<left>184</left>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_badges) + !Integer.IsGreater(ListItem.Property(pneuma.unplayed),9)</visible>
+					<control type="image">
+						<width>44</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
+					</control>
+					<control type="label">
+						<left>2</left>
+						<width>42</width>
+						<height>40</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>pneuma_badge</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
+					</control>
+				</control>
+				<control type="group">
+					<left>170</left>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_badges) + Integer.IsGreater(ListItem.Property(pneuma.unplayed),9) + !Integer.IsGreater(ListItem.Property(pneuma.unplayed),99)</visible>
+					<control type="image">
+						<width>58</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_58.png</texture>
+					</control>
+					<control type="label">
+						<left>2</left>
+						<width>56</width>
+						<height>40</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>pneuma_badge</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
+					</control>
+				</control>
+				<control type="group">
+					<left>154</left>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_badges) + Integer.IsGreater(ListItem.Property(pneuma.unplayed),99)</visible>
+					<control type="image">
+						<width>74</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_74.png</texture>
+					</control>
+					<control type="label">
+						<left>2</left>
+						<width>72</width>
+						<height>40</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>pneuma_badge</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
+					</control>
+				</control>
+				<control type="group">
+					<left>170</left>
+					<visible>String.IsEmpty(ListItem.Property(pneuma.unplayed)) + String.IsEqual(ListItem.Property(pneuma.played),true) + !Skin.HasSetting(pneuma.hide_badges)</visible>
+					<control type="image">
+						<width>58</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_58.png</texture>
+					</control>
+					<control type="image">
+						<left>9</left>
+						<top>-1</top>
+						<width>42</width>
+						<height>42</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="pneuma_text">pneuma/check.png</texture>
+					</control>
+				</control>
+				<control type="label">
+					<top>242</top>
+					<width>228</width>
+					<height>32</height>
+					<font>pneuma_card</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!Skin.HasSetting(pneuma.hide_titles)</visible>
+				</control>
+				<control type="label">
+					<top>274</top>
+					<width>228</width>
+					<height>28</height>
+					<font>pneuma_small</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$INFO[ListItem.Year]</label>
+					<visible>!Skin.HasSetting(pneuma.hide_titles)</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
 
 	<variable name="PneumaPosterArt">
 		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
@@ -604,6 +738,8 @@
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">3004</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">3005</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">3006</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Square))">3008</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">3007</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">4010</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">7001</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">6001</value>

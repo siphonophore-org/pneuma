@@ -147,6 +147,12 @@ class Jellyfin:
             "SortBy": sort, "SortOrder": order, "Recursive": "true",
             "EnableTotalRecordCount": "false",
         }
+        if types == "children":
+            # A collection, playlist or album lists its own children, in its own order.
+            query["Recursive"] = "false"
+            query.pop("SortBy")
+            query.pop("SortOrder")
+            types = "Movie,Series,Season,Episode,MusicVideo,Video,Audio,AudioBook,Book,BoxSet,Playlist,MusicAlbum,Folder"
         if letter == "num":
             # The letter bar's #: names that start with a number or a symbol.
             query["NameLessThan"] = "A"
@@ -154,6 +160,16 @@ class Jellyfin:
             query["NameStartsWith"] = letter
         query["IncludeItemTypes"] = types or "Movie,Series,BoxSet,MusicVideo,Video"
         return self.get("/Items", query).get("Items", [])
+
+    def channels(self, letter=""):
+        """Live TV channels. They live outside the library's folder, so they have their own endpoint."""
+        query = {"userId": self.user, "Fields": FIELDS, "SortBy": "SortName", "EnableTotalRecordCount": "false"}
+        items = self.get("/LiveTv/Channels", query, cache=False).get("Items", [])
+        if letter == "num":
+            return [i for i in items if not i.get("Name", "")[:1].isalpha()]
+        if letter:
+            return [i for i in items if i.get("Name", "").upper().startswith(letter)]
+        return items
 
     def item(self, item_id):
         return self.get("/Items/{}".format(item_id), {"userId": self.user, "Fields": DETAIL_FIELDS}, cache=False)
