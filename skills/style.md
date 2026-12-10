@@ -6,7 +6,7 @@ How Pneuma looks and reads. The target is the feel of a tvOS Jellyfin client: da
 
 1. **Art first.** A full-bleed backdrop behind every screen, a logo instead of a title when there is one.
 2. **One focus.** The focused card grows to 108% with a slight overshoot, lifts 8 px, fades in its shadow and catches a soft light in its top corner. Buttons and tabs grow a little with the same overshoot. Nothing else moves.
-3. **Badges sit in the corner.** A poster's unwatched count, or a check once watched, is an accent tab flush with the card's top-right corner, its outer corner following the card's curve.
+3. **Badges sit in the corner.** A poster's unwatched count, or a check once watched, is an accent tab flush with the card's top-right corner, its outer corner following the card's curve. The tab is as wide as the count needs: one, two or three digits.
 4. **Few words.** A row header is two or three words. A button is one or two.
 5. **The same thing looks the same everywhere.** A movie poster is the same card on Home, in a library, and in search.
 
