@@ -9,7 +9,7 @@
     ?row=episodes&id=series&season=season
     ?row=cast&id=item
     ?row=similar&id=item
-    ?row=library&id=view&type=movies&sort=name&from=M&count=120
+    ?row=library&id=view&type=movies&sort=name&letter=M&count=120
     ?row=search&q=text
     ?action=open&id=item          opens the detail page (items' own path)
 """
@@ -100,7 +100,7 @@ def run(argv):
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
         count = int(params.get("count") or PAGE)
         items, total = api.items(item_id, sort, order, limit=count, types=LIBRARY_TYPES.get(params.get("type", "")),
-                                 from_name=params.get("from", ""))
+                                 letter=params.get("letter", ""))
         if total > len(items):
             more = dict(params, count=str(count + PAGE))
             more_item = xbmcgui.ListItem(text(32007), offscreen=True)

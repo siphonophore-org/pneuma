@@ -6,6 +6,7 @@
     played    toggle watched
     favorite  toggle favorite
     refresh   reload every row
+    letter    filter a library grid to one letter, or clear it when that letter is picked again
 """
 import time
 
@@ -144,6 +145,28 @@ def toggle(item_id, field):
         open_details(item_id)
 
 
+def library_path(n, letter=""):
+    """The listing path for library tab n, sorted by the Sort setting and filtered to a letter."""
+    path = "plugin://script.pneuma.helper/?row=library&id={}&type={}&sort={}".format(
+        HOME.getProperty("Pneuma.Library.{}.Id".format(n)),
+        HOME.getProperty("Pneuma.Library.{}.Type".format(n)),
+        xbmc.getInfoLabel("Skin.String(pneuma.sort)"))
+    return path + ("&letter=" + letter if letter else "")
+
+
+def letter(n, chosen, init=False):
+    # Picking the active letter again shows the whole library. init loads a tab's grid the first time.
+    if init:
+        chosen = HOME.getProperty("Pneuma.Letter.{}".format(n))
+    elif HOME.getProperty("Pneuma.Letter.{}".format(n)) == chosen:
+        chosen = ""
+    HOME.setProperty("Pneuma.Letter.{}".format(n), chosen)
+    HOME.setProperty("Pneuma.Letter.Current", chosen)
+    HOME.setProperty("Pneuma.Grid.{}".format(n), library_path(n, chosen))
+    if not init:
+        xbmc.executebuiltin("SetFocus({})".format(3000 + int(n)))
+
+
 def run(params):
     action = params.get("action")
     item_id = params.get("id", "")
@@ -155,6 +178,8 @@ def run(params):
         play(item_id, False)
     elif action in ("played", "favorite"):
         toggle(item_id, action)
+    elif action == "letter":
+        letter(params.get("grid", "1"), params.get("letter", ""), params.get("init") == "true")
     elif action == "refresh":
         Jellyfin().clear_cache()
         refresh()

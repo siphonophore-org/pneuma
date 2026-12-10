@@ -177,6 +177,11 @@
 			<size>24</size>
 		</font>
 		<font>
+			<name>pneuma_badge_small</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>21</size>
+		</font>
+		<font>
 			<name>pneuma_badge</name>
 			<filename>NotoSans-Bold.ttf</filename>
 			<size>27</size>
@@ -377,6 +382,11 @@
 			<name>pneuma_card_bold</name>
 			<filename>NotoSans-Bold.ttf</filename>
 			<size>24</size>
+		</font>
+		<font>
+			<name>pneuma_badge_small</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>21</size>
 		</font>
 		<font>
 			<name>pneuma_badge</name>

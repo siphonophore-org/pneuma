@@ -112,7 +112,8 @@
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib1,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus>SetProperty(Pneuma.Grid.1,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.1.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.1.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.1))">RunScript(script.pneuma.helper,action=letter,grid=1,letter=,init=true)</onfocus>
+					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.1)],Home)</onfocus>
 					<onclick>SetFocus(3001)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
@@ -137,7 +138,8 @@
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib2,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus>SetProperty(Pneuma.Grid.2,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.2.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.2.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.2))">RunScript(script.pneuma.helper,action=letter,grid=2,letter=,init=true)</onfocus>
+					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.2)],Home)</onfocus>
 					<onclick>SetFocus(3002)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
@@ -162,7 +164,8 @@
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib3,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus>SetProperty(Pneuma.Grid.3,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.3.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.3.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.3))">RunScript(script.pneuma.helper,action=letter,grid=3,letter=,init=true)</onfocus>
+					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.3)],Home)</onfocus>
 					<onclick>SetFocus(3003)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
@@ -187,7 +190,8 @@
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib4,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus>SetProperty(Pneuma.Grid.4,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.4.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.4.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.4))">RunScript(script.pneuma.helper,action=letter,grid=4,letter=,init=true)</onfocus>
+					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.4)],Home)</onfocus>
 					<onclick>SetFocus(3004)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
@@ -212,7 +216,8 @@
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib5,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus>SetProperty(Pneuma.Grid.5,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.5.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.5.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.5))">RunScript(script.pneuma.helper,action=letter,grid=5,letter=,init=true)</onfocus>
+					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.5)],Home)</onfocus>
 					<onclick>SetFocus(3005)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
@@ -237,7 +242,8 @@
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id))</visible>
 					<onfocus>SetProperty(Pneuma.Tab,lib6,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus>SetProperty(Pneuma.Grid.6,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.6.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.6.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)],Home)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.6))">RunScript(script.pneuma.helper,action=letter,grid=6,letter=,init=true)</onfocus>
+					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.6)],Home)</onfocus>
 					<onclick>SetFocus(3006)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
@@ -531,7 +537,7 @@
 				</focusedlayout>
 				<content>$INFO[Window(Home).Property(Pneuma.Grid.6)]$VAR[PneumaRefresh]</content>
 			</control>
-			<!-- Letter bar: jumps the grid to the first title from that letter on. Shown when sorting by name. -->
+			<!-- Letter bar: shows only titles that start with the letter. # is numbers and symbols. Picking the lit letter again shows everything. -->
 			<control type="list" id="3100">
 				<left>1848</left>
 				<top>150</top>
@@ -540,15 +546,31 @@
 				<orientation>vertical</orientation>
 				<onleft>SetFocus($VAR[PneumaTabBody])</onleft>
 				<onup>noop</onup>
-				<visible>String.IsEmpty(Skin.String(pneuma.sort)) | String.IsEqual(Skin.String(pneuma.sort),name)</visible>
-				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">SetProperty(Pneuma.Grid.1,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.1.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.1.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
-				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">SetProperty(Pneuma.Grid.2,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.2.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.2.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
-				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">SetProperty(Pneuma.Grid.3,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.3.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.3.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
-				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">SetProperty(Pneuma.Grid.4,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.4.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.4.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
-				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">SetProperty(Pneuma.Grid.5,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.5.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.5.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
-				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">SetProperty(Pneuma.Grid.6,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.6.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.6.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
-				<onclick>SetFocus($VAR[PneumaTabBody])</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">RunScript(script.pneuma.helper,action=letter,grid=1,letter=$INFO[ListItem.Property(letter)])</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">RunScript(script.pneuma.helper,action=letter,grid=2,letter=$INFO[ListItem.Property(letter)])</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">RunScript(script.pneuma.helper,action=letter,grid=3,letter=$INFO[ListItem.Property(letter)])</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">RunScript(script.pneuma.helper,action=letter,grid=4,letter=$INFO[ListItem.Property(letter)])</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">RunScript(script.pneuma.helper,action=letter,grid=5,letter=$INFO[ListItem.Property(letter)])</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">RunScript(script.pneuma.helper,action=letter,grid=6,letter=$INFO[ListItem.Property(letter)])</onclick>
 				<itemlayout width="48" height="34">
+						<control type="image">
+							<left>8</left>
+							<top>1</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="pneuma_accent">pneuma/circle.png</texture>
+							<visible>String.IsEqual(ListItem.Property(letter),Window(Home).Property(Pneuma.Letter.Current))</visible>
+						</control>
+						<control type="label">
+							<width>48</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>pneuma_badge_small</font>
+							<textcolor>pneuma_text</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>String.IsEqual(ListItem.Property(letter),Window(Home).Property(Pneuma.Letter.Current))</visible>
+						</control>
 						<control type="label">
 							<width>48</width>
 							<height>34</height>
@@ -557,10 +579,11 @@
 							<font>pneuma_small</font>
 							<textcolor>pneuma_faint</textcolor>
 							<label>$INFO[ListItem.Label]</label>
+							<visible>!String.IsEqual(ListItem.Property(letter),Window(Home).Property(Pneuma.Letter.Current))</visible>
 						</control>
 				</itemlayout>
+				<!-- Kodi draws the selected letter with this layout even when the grid has focus, so the white circle follows the bar's own focus. -->
 				<focusedlayout width="48" height="34">
-						<!-- Kodi draws the selected letter with this layout even when the grid has focus, so the highlight follows the bar's own focus. -->
 						<control type="image">
 							<left>8</left>
 							<top>1</top>
@@ -574,10 +597,28 @@
 							<height>34</height>
 							<align>center</align>
 							<aligny>center</aligny>
-							<font>pneuma_small</font>
+							<font>pneuma_badge_small</font>
 							<textcolor>pneuma_ink</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 							<visible>Control.HasFocus(3100)</visible>
+						</control>
+						<control type="image">
+							<left>8</left>
+							<top>1</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="pneuma_accent">pneuma/circle.png</texture>
+							<visible>!Control.HasFocus(3100) + String.IsEqual(ListItem.Property(letter),Window(Home).Property(Pneuma.Letter.Current))</visible>
+						</control>
+						<control type="label">
+							<width>48</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>pneuma_badge_small</font>
+							<textcolor>pneuma_text</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!Control.HasFocus(3100) + String.IsEqual(ListItem.Property(letter),Window(Home).Property(Pneuma.Letter.Current))</visible>
 						</control>
 						<control type="label">
 							<width>48</width>
@@ -587,117 +628,117 @@
 							<font>pneuma_small</font>
 							<textcolor>pneuma_faint</textcolor>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!Control.HasFocus(3100)</visible>
+							<visible>!Control.HasFocus(3100) + !String.IsEqual(ListItem.Property(letter),Window(Home).Property(Pneuma.Letter.Current))</visible>
 						</control>
 				</focusedlayout>
 				<content>
 					<item>
 						<label>#</label>
-						<property name="from"></property>
+						<property name="letter">num</property>
 					</item>
 					<item>
 						<label>A</label>
-						<property name="from">A</property>
+						<property name="letter">A</property>
 					</item>
 					<item>
 						<label>B</label>
-						<property name="from">B</property>
+						<property name="letter">B</property>
 					</item>
 					<item>
 						<label>C</label>
-						<property name="from">C</property>
+						<property name="letter">C</property>
 					</item>
 					<item>
 						<label>D</label>
-						<property name="from">D</property>
+						<property name="letter">D</property>
 					</item>
 					<item>
 						<label>E</label>
-						<property name="from">E</property>
+						<property name="letter">E</property>
 					</item>
 					<item>
 						<label>F</label>
-						<property name="from">F</property>
+						<property name="letter">F</property>
 					</item>
 					<item>
 						<label>G</label>
-						<property name="from">G</property>
+						<property name="letter">G</property>
 					</item>
 					<item>
 						<label>H</label>
-						<property name="from">H</property>
+						<property name="letter">H</property>
 					</item>
 					<item>
 						<label>I</label>
-						<property name="from">I</property>
+						<property name="letter">I</property>
 					</item>
 					<item>
 						<label>J</label>
-						<property name="from">J</property>
+						<property name="letter">J</property>
 					</item>
 					<item>
 						<label>K</label>
-						<property name="from">K</property>
+						<property name="letter">K</property>
 					</item>
 					<item>
 						<label>L</label>
-						<property name="from">L</property>
+						<property name="letter">L</property>
 					</item>
 					<item>
 						<label>M</label>
-						<property name="from">M</property>
+						<property name="letter">M</property>
 					</item>
 					<item>
 						<label>N</label>
-						<property name="from">N</property>
+						<property name="letter">N</property>
 					</item>
 					<item>
 						<label>O</label>
-						<property name="from">O</property>
+						<property name="letter">O</property>
 					</item>
 					<item>
 						<label>P</label>
-						<property name="from">P</property>
+						<property name="letter">P</property>
 					</item>
 					<item>
 						<label>Q</label>
-						<property name="from">Q</property>
+						<property name="letter">Q</property>
 					</item>
 					<item>
 						<label>R</label>
-						<property name="from">R</property>
+						<property name="letter">R</property>
 					</item>
 					<item>
 						<label>S</label>
-						<property name="from">S</property>
+						<property name="letter">S</property>
 					</item>
 					<item>
 						<label>T</label>
-						<property name="from">T</property>
+						<property name="letter">T</property>
 					</item>
 					<item>
 						<label>U</label>
-						<property name="from">U</property>
+						<property name="letter">U</property>
 					</item>
 					<item>
 						<label>V</label>
-						<property name="from">V</property>
+						<property name="letter">V</property>
 					</item>
 					<item>
 						<label>W</label>
-						<property name="from">W</property>
+						<property name="letter">W</property>
 					</item>
 					<item>
 						<label>X</label>
-						<property name="from">X</property>
+						<property name="letter">X</property>
 					</item>
 					<item>
 						<label>Y</label>
-						<property name="from">Y</property>
+						<property name="letter">Y</property>
 					</item>
 					<item>
 						<label>Z</label>
-						<property name="from">Z</property>
+						<property name="letter">Z</property>
 					</item>
 				</content>
 			</control>
@@ -872,6 +913,12 @@
 					<onclick condition="String.IsEqual(Skin.String(pneuma.sort),added)">Skin.SetString(pneuma.sort,released)</onclick>
 					<onclick condition="String.IsEqual(Skin.String(pneuma.sort),released)">Skin.SetString(pneuma.sort,rating)</onclick>
 					<onclick condition="String.IsEqual(Skin.String(pneuma.sort),rating)">Skin.SetString(pneuma.sort,name)</onclick>
+					<onclick>ClearProperty(Pneuma.Grid.1,Home)</onclick>
+					<onclick>ClearProperty(Pneuma.Grid.2,Home)</onclick>
+					<onclick>ClearProperty(Pneuma.Grid.3,Home)</onclick>
+					<onclick>ClearProperty(Pneuma.Grid.4,Home)</onclick>
+					<onclick>ClearProperty(Pneuma.Grid.5,Home)</onclick>
+					<onclick>ClearProperty(Pneuma.Grid.6,Home)</onclick>
 				</control>
 				<control type="group">
 					<top>576</top>
