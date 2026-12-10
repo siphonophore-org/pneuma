@@ -922,15 +922,17 @@
 				<param name="label" value="$INFO[Window(Home).Property(Pneuma.Library.$PARAM[n].Name)]" />
 				<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n]) | [String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib$PARAM[n])]" />
 				<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Id))" />
-				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetProperty(Pneuma.Tab,lib$PARAM[n],Home)</onfocus>
-				<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
-				<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-				<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.$PARAM[n])) + !String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=$PARAM[n],letter=,init=true)</onfocus>
-				<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.$PARAM[n])],Home)</onfocus>
-				<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetFocus(300$PARAM[n])</onclick>
+				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetProperty(Pneuma.TabNext,lib$PARAM[n],Home)</onfocus>
+				<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetProperty(Pneuma.TabNext,live,Home)</onfocus>
+				<!-- Down and Select show the grid at once. When it isn't on screen yet, the service focuses it once it can. -->
 				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
-				<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
+				<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n])">SetFocus($VAR[PneumaTabBody])</onclick>
+				<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n])">SetProperty(Pneuma.TabEnter,lib$PARAM[n],Home)</onclick>
+				<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n])">SetProperty(Pneuma.Tab,lib$PARAM[n],Home)</onclick>
 				<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
+				<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n])">SetFocus($VAR[PneumaTabBody])</ondown>
+				<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n])">SetProperty(Pneuma.TabEnter,lib$PARAM[n],Home)</ondown>
+				<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n])">SetProperty(Pneuma.Tab,lib$PARAM[n],Home)</ondown>
 			</include>
 		</definition>
 	</include>

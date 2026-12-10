@@ -6,6 +6,8 @@ Pneuma moves like a remote: arrows move, Enter selects and Back goes back. The c
 
 The pills across the top: **Home**, a tab for each movie and show library, **Libraries**, **Search** and **Settings**. Library tabs and Live can be turned off or moved under [Settings → Libraries](Settings.md#libraries).
 
+A tab shows once focus rests on it, so moving across the bar skips the tabs in between. Down or Select on a tab goes straight into it.
+
 ## Home
 
 Home is rows, in this order:

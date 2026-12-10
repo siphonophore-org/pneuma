@@ -101,7 +101,8 @@
 			<visible>[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + Container(3001).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + Container(3002).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + Container(3003).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + Container(3004).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + Container(3005).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + Container(3006).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Container(3007).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + Container(7001).IsUpdating]</visible>
 		</include>
 
-		<!-- Tab bar -->
+		<!-- Tab bar. Focus on a tab names it in Pneuma.TabNext, and the service shows it once focus rests
+		     there, so moving across the bar draws and loads nothing on the way. Down and Select show it at once. -->
 		<control type="grouplist" id="9000">
 			<top>40</top>
 			<width>1920</width>
@@ -115,9 +116,13 @@
 					<param name="id" value="9001" />
 					<param name="label" value="$LOCALIZE[31913]" />
 					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)" />
-					<onfocus>SetProperty(Pneuma.Tab,home,Home)</onfocus>
-					<onclick>SetFocus($INFO[Window(Home).Property(Pneuma.Home.First)])</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+					<onfocus>SetProperty(Pneuma.TabNext,home,Home)</onfocus>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">SetFocus($VAR[PneumaTabBody])</onclick>
+					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),home)]">SetProperty(Pneuma.TabEnter,home,Home)</onclick>
+					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),home)]">SetProperty(Pneuma.Tab,home,Home)</onclick>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),home)]">SetProperty(Pneuma.TabEnter,home,Home)</ondown>
+					<ondown condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),home)]">SetProperty(Pneuma.Tab,home,Home)</ondown>
 				</include>
 				<include content="PneumaLibraryTab">
 					<param name="n" value="1" />
@@ -141,25 +146,37 @@
 					<param name="id" value="9025" />
 					<param name="label" value="$LOCALIZE[31955]" />
 					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEmpty(Window(Home).Property(Pneuma.Library.7.From))]" />
-					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.Tab,libraries,Home)</onfocus>
-					<onclick>SetFocus($VAR[PneumaTabBody])</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.TabNext,libraries,Home)</onfocus>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetFocus($VAR[PneumaTabBody])</onclick>
+					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)]">SetProperty(Pneuma.TabEnter,libraries,Home)</onclick>
+					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)]">SetProperty(Pneuma.Tab,libraries,Home)</onclick>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)]">SetProperty(Pneuma.TabEnter,libraries,Home)</ondown>
+					<ondown condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)]">SetProperty(Pneuma.Tab,libraries,Home)</ondown>
 				</include>
 				<include content="PneumaTab">
 					<param name="id" value="9020" />
 					<param name="label" value="$LOCALIZE[137]" />
 					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)" />
-					<onfocus>SetProperty(Pneuma.Tab,search,Home)</onfocus>
-					<onclick>SetFocus(4010)</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+					<onfocus>SetProperty(Pneuma.TabNext,search,Home)</onfocus>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">SetFocus($VAR[PneumaTabBody])</onclick>
+					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),search)]">SetProperty(Pneuma.TabEnter,search,Home)</onclick>
+					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),search)]">SetProperty(Pneuma.Tab,search,Home)</onclick>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),search)]">SetProperty(Pneuma.TabEnter,search,Home)</ondown>
+					<ondown condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),search)]">SetProperty(Pneuma.Tab,search,Home)</ondown>
 				</include>
 				<include content="PneumaTab">
 					<param name="id" value="9030" />
 					<param name="label" value="$LOCALIZE[5]" />
 					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)" />
-					<onfocus>SetProperty(Pneuma.Tab,settings,Home)</onfocus>
-					<onclick>SetFocus(6001)</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+					<onfocus>SetProperty(Pneuma.TabNext,settings,Home)</onfocus>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">SetFocus($VAR[PneumaTabBody])</onclick>
+					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)]">SetProperty(Pneuma.TabEnter,settings,Home)</onclick>
+					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)]">SetProperty(Pneuma.Tab,settings,Home)</onclick>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)]">SetProperty(Pneuma.TabEnter,settings,Home)</ondown>
+					<ondown condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)]">SetProperty(Pneuma.Tab,settings,Home)</ondown>
 				</include>
 		</control>
 		<control type="label">

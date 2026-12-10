@@ -17,7 +17,7 @@ from resources.lib.items import PLOT_HERO, clip
 from resources.lib.jellyfin import REFRESH_PROPERTY, Jellyfin
 from resources.lib.player import NowPlaying
 from resources.lib.source import Source, log
-from resources.lib.ui import HOME, Settle, set_props
+from resources.lib.ui import HOME, Settle, set_props, wait_for
 
 TICK = 0.15
 SETTLE_TICKS = 2
@@ -300,6 +300,69 @@ def guard_prompts():
             xbmc.executebuiltin("Dialog.Close({},true)".format(name))
 
 
+# Where Down from each tab lands.
+TAB_BODIES = {"search": 4010, "libraries": 7001, "settings": 6001}
+
+
+def tab_body(tab):
+    if tab == "home":
+        return HOME.getProperty("Pneuma.Home.First")
+    if tab.startswith("lib") and tab[3:].isdigit():
+        return "300" + tab[3:]
+    return TAB_BODIES.get(tab)
+
+
+def prepare_tab(tab):
+    """What a tab needs before it shows: a library grid loads the first time, then keeps its items."""
+    if tab.startswith("lib") and tab[3:].isdigit():
+        n = tab[3:]
+        if not HOME.getProperty("Pneuma.Grid." + n):
+            xbmc.executebuiltin("RunScript(script.pneuma.helper,action=letter,grid={},letter=,init=true)".format(n))
+        HOME.setProperty("Pneuma.Letter.Current", HOME.getProperty("Pneuma.Letter." + n))
+
+
+class TabSwitch:
+    """Shows the tab focus rests on. The tab bar names the focused tab in Pneuma.TabNext, and the tab
+    changes once that name has held for a tick, so moving across the bar shows nothing on the way.
+
+    Down and Select show the tab at once from the skin. When it wasn't on screen, the skin names it
+    in Pneuma.TabEnter, and focus goes into it here once it can take focus."""
+
+    def __init__(self):
+        self.seen = None
+        self.pending = False
+
+    def enter(self):
+        tab = HOME.getProperty("Pneuma.TabEnter")
+        if not tab:
+            return
+        HOME.clearProperty("Pneuma.TabEnter")
+        prepare_tab(tab)
+        body = tab_body(tab)
+        if not body:
+            return
+        # A grid takes focus once it has items, which on its first visit means once it loads.
+        if wait_for("Control.IsVisible({0}) + Integer.IsGreater(Container({0}).NumItems,0)".format(body), 3) and \
+                xbmc.getCondVisibility("ControlGroup(9000).HasFocus()"):
+            xbmc.executebuiltin("SetFocus({})".format(body))
+
+    def tick(self):
+        self.enter()
+        wanted = HOME.getProperty("Pneuma.TabNext")
+        if wanted != self.seen:
+            self.seen, self.pending = wanted, True
+            return
+        if not self.pending:
+            return
+        self.pending = False
+        if not wanted or wanted == HOME.getProperty("Pneuma.Tab"):
+            return
+        if not xbmc.getCondVisibility("Window.IsActive(home) + ControlGroup(9000).HasFocus()"):
+            return
+        prepare_tab(wanted)
+        HOME.setProperty("Pneuma.Tab", wanted)
+
+
 SKIN = "skin.pneuma"
 
 
@@ -333,6 +396,7 @@ counted = HOME.getProperty(REFRESH_PROPERTY)
 home_settings = HOME.getProperty(HOME_SETTINGS)
 jellycon_changed = HOME.getProperty(JELLYCON_CHANGED)
 backdrop = Backdrop()
+tab_switch = TabSwitch()
 now_playing = NowPlaying()
 if not HOME.getProperty("Pneuma.Ready"):
     xbmc.executebuiltin("RunScript(script.pneuma.helper,action=signin)")
@@ -343,6 +407,7 @@ while not monitor.waitForAbort(TICK):
         actions.refresh()
     ticks += 1
     track_menu_item()
+    tab_switch.tick()
     backdrop.tick()
     # The preview under the Live tab, while the guide itself isn't open over it.
     if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility(
