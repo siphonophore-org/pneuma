@@ -1,0 +1,56 @@
+# Style
+
+How Pneuma looks and reads. The target is the feel of a tvOS Jellyfin client: dark, calm, large art, and one obvious focus.
+
+## Principles
+
+1. **Art first.** A full-bleed backdrop behind every screen, a logo instead of a title when there is one.
+2. **One focus.** The focused card grows a little and lifts on a shadow. Nothing else moves.
+3. **Few words.** A row header is two or three words. A button is one or two.
+4. **The same thing looks the same everywhere.** A movie poster is the same card on Home, in a library, and in search.
+
+## Writing
+
+* Sentence case for everything on screen: **Continue watching**, **Recently added in Movies**, **Start over**.
+* Facts in one line, joined by a spaced middle dot: `2019  ·  PG-13  ·  2h 4m  ·  ★ 7.8`.
+* No em dashes. An en dash only in a numeric range, such as `2015–2019`.
+* Empty states say what to do: "Open JellyCon to connect to your server."
+
+## Color
+
+| Token | Use |
+| :--- | :--- |
+| `pneuma_text` | Titles and focused text |
+| `pneuma_dim` | Body text, unfocused card titles |
+| `pneuma_faint` | Subtitles and counts |
+| `pneuma_ink` | Text on a focused pill |
+| `pneuma_accent` | Progress, badges, and Estuary's focus color. Jellyfin purple |
+| `pneuma_glass` / `pneuma_glass_focus` | Pills: idle and focused |
+| `pneuma_card` | The placeholder behind a card before its art loads |
+
+## Type
+
+Noto Sans, from Estuary. Pneuma's fonts are the `pneuma_` set in `Font.xml`. Use them in Pneuma windows and nothing else.
+
+## Shapes
+
+| Piece | Size | Texture |
+| :--- | :--- | :--- |
+| Poster card | 228 by 342 | `pneuma/poster.png` mask |
+| Landscape card | 420 by 236 | `pneuma/landscape.png` mask |
+| Cast photo | 160 round | `pneuma/circle.png` mask |
+| Button and tab | 76 and 64 high | `pneuma/pill.png`, border 30 |
+
+The left edge of every Pneuma screen is 96 pixels in.
+
+## Motion
+
+* Focus zoom is 100 to 108 percent, 220 ms, cubic out.
+* Buttons zoom to 106 percent.
+* The detail page slides its rows up when they take focus.
+* Backdrops fade over 400 ms.
+
+## Checklist
+
+* [ ] Sizes, colors, and fonts come from the tables above.
+* [ ] Every Pneuma screen starts at x 96.

@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pneuma building blocks: backdrop, rows, cards and buttons shared by Home and Details. -->
+<includes>
+	<variable name="PneumaRefresh">
+		<value>&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh)]</value>
+	</variable>
+
+	<!-- Full-bleed backdrop with the shade that keeps text readable on the left and bottom. -->
+	<include name="PneumaBackdrop">
+		<param name="image" />
+		<definition>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="FF000000">pneuma/white.png</texture>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>400</fadetime>
+				<texture background="true">$PARAM[image]</texture>
+			</control>
+			<control type="image">
+				<width>1300</width>
+				<height>1080</height>
+				<texture>pneuma/gradient_left.png</texture>
+			</control>
+			<control type="image">
+				<top>380</top>
+				<width>1920</width>
+				<height>700</height>
+				<texture>pneuma/gradient_bottom.png</texture>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>220</height>
+				<texture>pneuma/gradient_top.png</texture>
+			</control>
+		</definition>
+	</include>
+
+	<!-- A row header, then a horizontal list of 16:9 cards with a title and subtitle under each. -->
+	<include name="PneumaLandscapeRow">
+		<param name="id" />
+		<param name="header" />
+		<param name="content" />
+		<param name="visible" default="true" />
+		<param name="onup" />
+		<param name="ondown" />
+		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
+		<definition>
+			<control type="group">
+				<height>410</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<left>96</left>
+					<width>1400</width>
+					<height>44</height>
+					<font>pneuma_header</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$PARAM[header]</label>
+				</control>
+				<control type="list" id="$PARAM[id]">
+					<top>40</top>
+					<left>60</left>
+					<width>1860</width>
+					<height>370</height>
+					<orientation>horizontal</orientation>
+					<onup>$PARAM[onup]</onup>
+					<ondown>$PARAM[ondown]</ondown>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<preloaditems>2</preloaditems>
+					<onclick>$PARAM[onclick]</onclick>
+					<itemlayout width="456" height="370">
+						<include content="PneumaLandscapeCard">
+							<param name="focused" value="false" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="456" height="370">
+						<include content="PneumaLandscapeCard">
+							<param name="focused" value="Control.HasFocus($PARAM[id])" />
+						</include>
+					</focusedlayout>
+					<content>$PARAM[content]$VAR[PneumaRefresh]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="PneumaLandscapeCard">
+		<param name="focused" />
+		<definition>
+			<control type="group">
+				<left>36</left>
+				<top>24</top>
+				<animation effect="zoom" start="100" end="108" center="228,150" time="220" tween="cubic" easing="out" condition="$PARAM[focused]">Conditional</animation>
+				<control type="image">
+					<left>-34</left>
+					<top>-24</top>
+					<width>488</width>
+					<height>318</height>
+					<texture border="40">pneuma/shadow.png</texture>
+					<visible>$PARAM[focused]</visible>
+				</control>
+				<control type="image">
+					<width>420</width>
+					<height>236</height>
+					<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
+				</control>
+				<control type="image">
+					<width>420</width>
+					<height>236</height>
+					<aspectratio>scale</aspectratio>
+					<fadetime>200</fadetime>
+					<texture diffuse="pneuma/landscape.png" background="true">$INFO[ListItem.Art(landscape)]</texture>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<width>380</width>
+					<height>236</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Art(landscape))</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>212</top>
+					<width>388</width>
+					<height>8</height>
+					<texture colordiffuse="80000000">pneuma/white.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.progress))</visible>
+				</control>
+				<control type="progress">
+					<left>16</left>
+					<top>212</top>
+					<width>388</width>
+					<height>8</height>
+					<info>ListItem.Property(pneuma.progress)</info>
+					<texturebg />
+					<lefttexture />
+					<midtexture colordiffuse="pneuma_text">pneuma/white.png</midtexture>
+					<righttexture />
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.progress))</visible>
+				</control>
+				<control type="label">
+					<top>250</top>
+					<width>420</width>
+					<height>32</height>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_dim</textcolor>
+					<focusedcolor>pneuma_text</focusedcolor>
+					<label>$VAR[PneumaCardTitle]</label>
+				</control>
+				<control type="label">
+					<top>284</top>
+					<width>420</width>
+					<height>30</height>
+					<font>pneuma_small</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$VAR[PneumaCardSubtitle]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Episodes show their series first, then the code and name. -->
+	<variable name="PneumaCardTitle">
+		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode) + Window.IsActive(1150)">$INFO[ListItem.Label]</value>
+		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode)">$INFO[ListItem.Property(pneuma.subtitle)]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="PneumaCardSubtitle">
+		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode) + Window.IsActive(1150)">$INFO[ListItem.Property(pneuma.code)]$INFO[ListItem.Duration,  ·  ,]</value>
+		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode)">$INFO[ListItem.Property(pneuma.code),, · ]$INFO[ListItem.Label]</value>
+		<value>$INFO[ListItem.Property(pneuma.meta)]</value>
+	</variable>
+
+	<!-- A row of 2:3 posters. -->
+	<include name="PneumaPosterRow">
+		<param name="id" />
+		<param name="header" />
+		<param name="content" />
+		<param name="visible" default="true" />
+		<param name="onup" />
+		<param name="ondown" />
+		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
+		<definition>
+			<control type="group">
+				<height>470</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<left>96</left>
+					<width>1400</width>
+					<height>44</height>
+					<font>pneuma_header</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$PARAM[header]</label>
+				</control>
+				<control type="list" id="$PARAM[id]">
+					<top>40</top>
+					<left>60</left>
+					<width>1860</width>
+					<height>430</height>
+					<orientation>horizontal</orientation>
+					<onup>$PARAM[onup]</onup>
+					<ondown>$PARAM[ondown]</ondown>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<preloaditems>2</preloaditems>
+					<onclick>$PARAM[onclick]</onclick>
+					<itemlayout width="262" height="430">
+						<include content="PneumaPosterCard">
+							<param name="focused" value="false" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="262" height="430">
+						<include content="PneumaPosterCard">
+							<param name="focused" value="Control.HasFocus($PARAM[id])" />
+						</include>
+					</focusedlayout>
+					<content>$PARAM[content]$VAR[PneumaRefresh]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="PneumaPosterCard">
+		<param name="focused" />
+		<definition>
+			<control type="group">
+				<left>36</left>
+				<top>22</top>
+				<animation effect="zoom" start="100" end="108" center="114,170" time="220" tween="cubic" easing="out" condition="$PARAM[focused]">Conditional</animation>
+				<control type="image">
+					<left>-34</left>
+					<top>-24</top>
+					<width>296</width>
+					<height>390</height>
+					<texture border="40">pneuma/shadow.png</texture>
+					<visible>$PARAM[focused]</visible>
+				</control>
+				<control type="image">
+					<width>228</width>
+					<height>342</height>
+					<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
+				</control>
+				<control type="label">
+					<left>12</left>
+					<width>204</width>
+					<height>342</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<wrapmultiline>true</wrapmultiline>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="image">
+					<width>228</width>
+					<height>342</height>
+					<aspectratio>scale</aspectratio>
+					<fadetime>200</fadetime>
+					<texture diffuse="pneuma/poster.png" background="true">$VAR[PneumaPosterArt]</texture>
+				</control>
+				<!-- Unwatched episode count, or a check once watched -->
+				<control type="group">
+					<left>176</left>
+					<top>10</top>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed))</visible>
+					<control type="image">
+						<width>44</width>
+						<height>32</height>
+						<texture colordiffuse="pneuma_accent">pneuma/badge_wide.png</texture>
+					</control>
+					<control type="label">
+						<width>44</width>
+						<height>32</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>pneuma_small</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
+					</control>
+				</control>
+				<control type="group">
+					<left>184</left>
+					<top>10</top>
+					<visible>String.IsEmpty(ListItem.Property(pneuma.unplayed)) + String.IsEqual(ListItem.Property(pneuma.played),true)</visible>
+					<control type="image">
+						<width>34</width>
+						<height>34</height>
+						<texture colordiffuse="pneuma_accent">pneuma/circle.png</texture>
+					</control>
+					<control type="image">
+						<left>7</left>
+						<top>7</top>
+						<width>20</width>
+						<height>20</height>
+						<texture colordiffuse="pneuma_text">pneuma/check.png</texture>
+					</control>
+				</control>
+				<control type="label">
+					<top>356</top>
+					<width>228</width>
+					<height>32</height>
+					<font>pneuma_card</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="label">
+					<top>388</top>
+					<width>228</width>
+					<height>28</height>
+					<font>pneuma_small</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$INFO[ListItem.Year]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<variable name="PneumaPosterArt">
+		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+
+	<!-- Round cast photos with the name and role underneath. -->
+	<include name="PneumaCastRow">
+		<param name="id" />
+		<param name="header" />
+		<param name="content" />
+		<param name="visible" default="true" />
+		<param name="onup" />
+		<param name="ondown" />
+		<definition>
+			<control type="group">
+				<height>380</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<left>96</left>
+					<width>1400</width>
+					<height>44</height>
+					<font>pneuma_header</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$PARAM[header]</label>
+				</control>
+				<control type="list" id="$PARAM[id]">
+					<top>40</top>
+					<left>60</left>
+					<width>1860</width>
+					<height>340</height>
+					<orientation>horizontal</orientation>
+					<onup>$PARAM[onup]</onup>
+					<ondown>$PARAM[ondown]</ondown>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<itemlayout width="200" height="340">
+						<include content="PneumaCastCard">
+							<param name="focused" value="false" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="200" height="340">
+						<include content="PneumaCastCard">
+							<param name="focused" value="Control.HasFocus($PARAM[id])" />
+						</include>
+					</focusedlayout>
+					<content>$PARAM[content]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="PneumaCastCard">
+		<param name="focused" />
+		<definition>
+			<control type="group">
+				<left>36</left>
+				<top>20</top>
+				<animation effect="zoom" start="100" end="108" center="76,114" time="220" tween="cubic" easing="out" condition="$PARAM[focused]">Conditional</animation>
+				<control type="image">
+					<width>152</width>
+					<height>228</height>
+					<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
+				</control>
+				<control type="label">
+					<left>8</left>
+					<width>136</width>
+					<height>228</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<wrapmultiline>true</wrapmultiline>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+				</control>
+				<control type="image">
+					<width>152</width>
+					<height>228</height>
+					<aspectratio>scale</aspectratio>
+					<texture diffuse="pneuma/poster.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+				</control>
+				<control type="label">
+					<top>240</top>
+					<width>172</width>
+					<height>32</height>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="label">
+					<top>272</top>
+					<width>172</width>
+					<height>28</height>
+					<font>pneuma_small</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$INFO[ListItem.Property(pneuma.subtitle)]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- tvOS-style button: glass when idle, bright with dark text when focused. -->
+	<include name="PneumaButton">
+		<param name="id" />
+		<param name="label" />
+		<param name="onclick" />
+		<param name="width" default="auto" />
+		<param name="visible" default="true" />
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<height>76</height>
+				<textoffsetx>40</textoffsetx>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+				<animation effect="zoom" start="100" end="106" center="auto" time="180" tween="cubic" easing="out">Focus</animation>
+				<animation effect="zoom" start="106" end="100" center="auto" time="180" tween="cubic" easing="out">Unfocus</animation>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick]</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<variable name="PneumaHeroFanart">
+		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Art(fanart)]</value>
+		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Art(fanart)]</value>
+	</variable>
+	<variable name="PneumaHeroLogo">
+		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Art(clearlogo)]</value>
+		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Art(clearlogo)]</value>
+		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Art(clearlogo)]</value>
+	</variable>
+	<variable name="PneumaHeroTitle">
+		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Label]</value>
+		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Label]</value>
+		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Label]</value>
+	</variable>
+	<variable name="PneumaHeroSubtitle">
+		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Property(pneuma.subtitle)]</value>
+		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Property(pneuma.subtitle)]</value>
+		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Property(pneuma.subtitle)]</value>
+	</variable>
+	<variable name="PneumaHeroMeta">
+		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Property(pneuma.meta)]</value>
+		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Property(pneuma.meta)]</value>
+		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Property(pneuma.meta)]</value>
+	</variable>
+	<variable name="PneumaHeroPlot">
+		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Plot]</value>
+		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Plot]</value>
+		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Plot]</value>
+	</variable>
+	<variable name="PneumaTabBody">
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">2001</value>
+		<value condition="String.StartsWith(Window(Home).Property(Pneuma.Tab),lib)">3001</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">4001</value>
+		<value>9000</value>
+	</variable>
+	<variable name="PneumaSearchTitle">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Search))">$INFO[Window(Home).Property(Pneuma.Search),“,”]</value>
+		<value>$LOCALIZE[31911]</value>
+	</variable>
+	<expression name="PneumaHeroFocused">ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()</expression>
+	<expression name="PneumaHeroHasLogo">[$EXP[PneumaHeroFocused] + !String.IsEmpty(ListItem.Art(clearlogo))] | [!$EXP[PneumaHeroFocused] + Integer.IsGreater(Container(2101).NumItems,0) + !String.IsEmpty(Container(2101).ListItem.Art(clearlogo))] | [!$EXP[PneumaHeroFocused] + !Integer.IsGreater(Container(2101).NumItems,0) + !String.IsEmpty(Container(2102).ListItem.Art(clearlogo))]</expression>
+	<variable name="PneumaHeroName">
+		<value condition="$EXP[PneumaHeroFocused] + !String.IsEmpty(ListItem.Property(pneuma.subtitle))">$INFO[ListItem.Property(pneuma.subtitle)]</value>
+		<value condition="$EXP[PneumaHeroFocused]">$INFO[ListItem.Label]</value>
+		<value condition="Integer.IsGreater(Container(2101).NumItems,0) + !String.IsEmpty(Container(2101).ListItem.Property(pneuma.subtitle))">$INFO[Container(2101).ListItem.Property(pneuma.subtitle)]</value>
+		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Label]</value>
+		<value condition="Integer.IsGreater(Container(2102).NumItems,0) + !String.IsEmpty(Container(2102).ListItem.Property(pneuma.subtitle))">$INFO[Container(2102).ListItem.Property(pneuma.subtitle)]</value>
+		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Label]</value>
+	</variable>
+	<variable name="PneumaPlayedLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$LOCALIZE[31904]</value>
+		<value>$LOCALIZE[31905]</value>
+	</variable>
+	<variable name="PneumaFavoriteLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Favorite))">$LOCALIZE[31906]</value>
+		<value>$LOCALIZE[31907]</value>
+	</variable>
+	<variable name="PneumaDetailsSeason">
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode)">$INFO[Window(Home).Property(Pneuma.Details.SeasonId)]</value>
+		<value>$INFO[Container(210).ListItem.Property(pneuma.id)]</value>
+	</variable>
+</includes>

@@ -1,0 +1,190 @@
+"""Jellyfin calls Pneuma needs, with a short file cache shared across plugin runs."""
+import hashlib
+import json
+import os
+import ssl
+import time
+import urllib.parse
+import urllib.request
+
+import xbmcaddon
+import xbmcgui
+import xbmcvfs
+
+from .source import Source, log
+
+FIELDS = ",".join([
+    "Overview", "Genres", "PrimaryImageAspectRatio", "ProductionYear",
+    "OfficialRating", "CommunityRating", "CriticRating", "RunTimeTicks",
+    "UserData", "SeriesId", "SeasonId", "ParentBackdropItemId",
+    "ParentBackdropImageTags", "ParentLogoItemId", "ParentLogoImageTag",
+    "ParentThumbItemId", "ParentThumbImageTag", "SeriesPrimaryImageTag",
+    "ChildCount", "RecursiveItemCount", "Taglines", "Studios", "People",
+    "PremiereDate", "EndDate", "Status", "MediaStreams", "Width", "Height",
+])
+
+CACHE_SECONDS = 300
+REFRESH_PROPERTY = "Pneuma.Refresh"
+
+
+class Jellyfin:
+    def __init__(self, source=None):
+        self.source = source or Source()
+        profile = xbmcvfs.translatePath(xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("profile"))
+        self.cache_dir = os.path.join(profile, "cache")
+        os.makedirs(self.cache_dir, exist_ok=True)
+        self.context = None if self.source.verify else ssl._create_unverified_context()
+
+    @property
+    def ready(self):
+        return self.source.ready
+
+    @property
+    def user(self):
+        return self.source.user_id
+
+    # Requests
+
+    def _headers(self):
+        auth = (
+            'MediaBrowser Client="Pneuma", Device="Kodi", DeviceId="{}", '
+            'Version="{}", Token="{}"'
+        ).format(
+            self.source.device_id,
+            xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("version"),
+            self.source.token,
+        )
+        return {"Authorization": auth, "Accept": "application/json"}
+
+    def _request(self, method, path, query=None):
+        url = self.source.server + path
+        if query:
+            url += "?" + urllib.parse.urlencode(query)
+        req = urllib.request.Request(url, headers=self._headers(), method=method)
+        if method == "POST":
+            req.data = b""
+        with urllib.request.urlopen(req, timeout=15, context=self.context) as resp:
+            body = resp.read()
+        return json.loads(body) if body else {}
+
+    def get(self, path, query=None, cache=True):
+        if not self.ready:
+            return {}
+        key = None
+        if cache:
+            refresh = xbmcgui.Window(10000).getProperty(REFRESH_PROPERTY)
+            raw = "|".join([self.source.user_id, refresh, path, json.dumps(query, sort_keys=True)])
+            key = os.path.join(self.cache_dir, hashlib.md5(raw.encode()).hexdigest() + ".json")
+            try:
+                if time.time() - os.path.getmtime(key) < CACHE_SECONDS:
+                    with open(key, "rb") as handle:
+                        return json.load(handle)
+            except (OSError, ValueError):
+                pass
+        try:
+            data = self._request("GET", path, query)
+        except Exception as error:  # network, auth or server errors all mean "no rows"
+            log("GET {} failed: {}".format(path, error))
+            return {}
+        if key:
+            with open(key, "w") as handle:
+                json.dump(data, handle)
+        return data
+
+    def post(self, path):
+        try:
+            self._request("POST", path)
+        except Exception as error:
+            log("POST {} failed: {}".format(path, error))
+
+    def delete(self, path):
+        try:
+            self._request("DELETE", path)
+        except Exception as error:
+            log("DELETE {} failed: {}".format(path, error))
+
+    def clear_cache(self):
+        for name in os.listdir(self.cache_dir):
+            try:
+                os.remove(os.path.join(self.cache_dir, name))
+            except OSError:
+                pass
+
+    # Lists
+
+    def resume(self, limit=24):
+        return self.get("/UserItems/Resume", {
+            "userId": self.user, "Limit": limit, "Fields": FIELDS,
+            "MediaTypes": "Video", "EnableImageTypes": "Primary,Backdrop,Thumb,Logo",
+        }).get("Items", [])
+
+    def next_up(self, limit=24, series_id=None):
+        query = {
+            "userId": self.user, "Limit": limit, "Fields": FIELDS,
+            "EnableResumable": "false", "EnableRewatching": "false",
+        }
+        if series_id:
+            query["SeriesId"] = series_id
+        return self.get("/Shows/NextUp", query).get("Items", [])
+
+    def views(self):
+        return self.get("/UserViews", {"userId": self.user}).get("Items", [])
+
+    def latest(self, parent_id, limit=24):
+        data = self.get("/Items/Latest", {
+            "userId": self.user, "ParentId": parent_id, "Limit": limit,
+            "Fields": FIELDS, "GroupItems": "true",
+        })
+        return data if isinstance(data, list) else []
+
+    def items(self, parent_id, sort="SortName", order="Ascending", start=0, limit=0, types=None):
+        query = {
+            "userId": self.user, "ParentId": parent_id, "Fields": FIELDS,
+            "SortBy": sort, "SortOrder": order, "Recursive": "true",
+            "StartIndex": start,
+        }
+        if limit:
+            query["Limit"] = limit
+        query["IncludeItemTypes"] = types or "Movie,Series,BoxSet,MusicVideo,Video"
+        return self.get("/Items", query).get("Items", [])
+
+    def item(self, item_id):
+        return self.get("/Items/{}".format(item_id), {"userId": self.user, "Fields": FIELDS}, cache=False)
+
+    def seasons(self, series_id):
+        return self.get("/Shows/{}/Seasons".format(series_id), {
+            "userId": self.user, "Fields": FIELDS,
+        }).get("Items", [])
+
+    def episodes(self, series_id, season_id):
+        return self.get("/Shows/{}/Episodes".format(series_id), {
+            "userId": self.user, "SeasonId": season_id, "Fields": FIELDS,
+        }).get("Items", [])
+
+    def similar(self, item_id, limit=16):
+        return self.get("/Items/{}/Similar".format(item_id), {
+            "userId": self.user, "Limit": limit, "Fields": FIELDS,
+        }).get("Items", [])
+
+    def search(self, term, limit=40):
+        return self.get("/Items", {
+            "userId": self.user, "SearchTerm": term, "Recursive": "true",
+            "Limit": limit, "Fields": FIELDS,
+            "IncludeItemTypes": "Movie,Series,Episode,BoxSet",
+        }, cache=False).get("Items", [])
+
+    # Images
+
+    def image(self, item_id, kind, tag=None, width=None, index=None):
+        if not item_id:
+            return ""
+        url = "{}/Items/{}/Images/{}".format(self.source.server, item_id, kind)
+        if index is not None:
+            url += "/{}".format(index)
+        query = {}
+        if tag:
+            query["tag"] = tag
+        if width:
+            query["maxWidth"] = width
+        query["quality"] = 90
+        return url + "?" + urllib.parse.urlencode(query)

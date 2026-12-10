@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.pneuma" version="0.1.0" name="Pneuma" provider-name="Siphonophore">
+	<requires>
+		<import addon="xbmc.gui" version="5.17.0"/>
+		<import addon="script.pneuma.helper" version="0.1.0"/>
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">A clean, Swiftfin-style skin for Jellyfin through JellyCon</summary>
+		<description lang="en_GB">Full-bleed backdrops, rows of large cards and simple detail pages. Home rows and details come from your Jellyfin server through JellyCon. Dialogs and the player build on Estuary.</description>
+		<platform>all</platform>
+		<license>GPL-3.0-or-later. Estuary parts: GPL-2.0-or-later and CC BY-SA 4.0</license>
+		<source>https://github.com/siphonophore-org/pneuma</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+	</extension>
+</addon>

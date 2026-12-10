@@ -1,0 +1,25 @@
+# Documentation
+
+How to write the README, screenshots, and release notes.
+
+## The One Rule
+
+Documentation describes the release it ships with. It reads as if this version were the only one that ever existed.
+
+* Write what Pneuma does. Never write what it used to do, what it no longer does, or what it now does.
+* History belongs in each add-on's `<news>` and the GitHub release notes.
+
+## Writing Style
+
+* Short sentences. One idea each.
+* Sentence case headings in the README, title case in the skills guides.
+* Name the on-screen label exactly, in bold: **Continue watching**, **Start over**.
+* No em dashes. An en dash only in a numeric range.
+
+## Screenshots
+
+Screenshots come from the dev Kodi at 1920 by 1080, with `kodi.py shot`. Retake every screenshot that shows a changed screen before a release. Use the Test Server's library, never a real one.
+
+## Every Change
+
+Update the README and the guide that covers the area in the same commit as the change.

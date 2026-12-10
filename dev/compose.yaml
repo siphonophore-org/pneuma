@@ -1,0 +1,19 @@
+# Kodi for Pneuma work. Open http://localhost:8080/vnc.html to see and drive it.
+name: pneuma
+services:
+  kodi:
+    build: .
+    image: pneuma-kodi
+    ports:
+      - "127.0.0.1:8080:8080"   # noVNC
+      - "127.0.0.1:8085:8085"   # Kodi JSON-RPC
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - kodi-data:/root/.kodi
+      - ../skin.pneuma:/root/.kodi/addons/skin.pneuma
+      - ../script.pneuma.helper:/root/.kodi/addons/script.pneuma.helper
+      - ./shots:/shots
+    shm_size: 512m
+volumes:
+  kodi-data:

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 56 56" role="img" aria-label="Pneuma">
+  <rect width="56" height="56" rx="14" fill="#AA5CC3"/>
+  <path d="M19 22 C21 13 27 11 30 14 C33 12 37 15 37 22" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <ellipse cx="28" cy="28" rx="16" ry="7.5" fill="#ffffff"/>
+  <path d="M20 36 V43 M28 36 V45 M36 36 V43" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

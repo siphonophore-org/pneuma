@@ -1,0 +1,33 @@
+# Pneuma Helper strings
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#32000"
+msgid "Play"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Resume"
+msgstr ""
+
+msgctxt "#32002"
+msgid "%sm left"
+msgstr ""
+
+msgctxt "#32003"
+msgid "%sh %sm left"
+msgstr ""
+
+msgctxt "#32004"
+msgid "%s season"
+msgstr ""
+
+msgctxt "#32005"
+msgid "%s seasons"
+msgstr ""
+
+msgctxt "#32006"
+msgid "%s to present"
+msgstr ""

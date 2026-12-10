@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pneuma detail page. The helper fills Window(Home).Property(Pneuma.Details.*) before opening it. -->
+<window id="1150">
+	<defaultcontrol always="true">100</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include content="PneumaBackdrop">
+			<param name="image" value="$INFO[Window(Home).Property(Pneuma.Details.Fanart)]" />
+		</include>
+		<control type="group">
+			<animation effect="slide" end="0,-560" time="400" tween="cubic" easing="out" condition="ControlGroup(200).HasFocus()">Conditional</animation>
+
+			<!-- Title block -->
+			<control type="group">
+				<left>96</left>
+				<top>110</top>
+				<control type="label">
+					<width>1200</width>
+					<height>40</height>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[Window(Home).Property(Pneuma.Details.Subtitle)]</label>
+				</control>
+				<control type="image">
+					<top>40</top>
+					<width>760</width>
+					<height>220</height>
+					<aspectratio aligny="bottom" align="left">keep</aspectratio>
+					<texture background="true">$INFO[Window(Home).Property(Pneuma.Details.Logo)]</texture>
+				</control>
+				<control type="textbox">
+					<top>40</top>
+					<width>1200</width>
+					<height>220</height>
+					<aligny>bottom</aligny>
+					<font>pneuma_title</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$INFO[Window(Home).Property(Pneuma.Details.Title)]</label>
+					<visible>String.IsEmpty(Window(Home).Property(Pneuma.Details.Logo)) | String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode)</visible>
+				</control>
+				<control type="grouplist">
+					<top>282</top>
+					<width>1400</width>
+					<height>38</height>
+					<orientation>horizontal</orientation>
+					<itemgap>0</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="label">
+						<width>auto</width>
+						<height>38</height>
+						<font>pneuma_meta</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[Window(Home).Property(Pneuma.Details.Meta),,    ]</label>
+					</control>
+					<control type="image">
+						<top>7</top>
+						<width>24</width>
+						<height>24</height>
+						<texture colordiffuse="FFF5C518">pneuma/star.png</texture>
+						<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Details.Rating))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>38</height>
+						<font>pneuma_meta</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[Window(Home).Property(Pneuma.Details.Rating),  ,]</label>
+					</control>
+				</control>
+				<control type="label">
+					<top>322</top>
+					<width>1400</width>
+					<height>36</height>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$INFO[Window(Home).Property(Pneuma.Details.Genres)]$INFO[Window(Home).Property(Pneuma.Details.Director),  ·  $LOCALIZE[31912] ,]</label>
+				</control>
+				<control type="textbox">
+					<top>378</top>
+					<width>960</width>
+					<height>152</height>
+					<font>pneuma_plot</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[Window(Home).Property(Pneuma.Details.Tagline),[B],[/B][CR]]$INFO[Window(Home).Property(Pneuma.Details.Plot)]</label>
+					<autoscroll delay="8000" time="3000" repeat="10000">true</autoscroll>
+				</control>
+			</control>
+
+			<!-- Buttons -->
+			<control type="grouplist" id="90">
+				<left>96</left>
+				<top>670</top>
+				<width>1700</width>
+				<height>90</height>
+				<orientation>horizontal</orientation>
+				<itemgap>20</itemgap>
+				<ondown>200</ondown>
+				<include content="PneumaButton">
+					<param name="id" value="100" />
+					<param name="label" value="$INFO[Window(Home).Property(Pneuma.Details.PlayLabel)]$INFO[Window(Home).Property(Pneuma.Details.Remaining),  ·  ,]" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=play,id=$INFO[Window(Home).Property(Pneuma.Details.Id)],resume=true)" />
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.PlayPath))" />
+				</include>
+				<include content="PneumaButton">
+					<param name="id" value="101" />
+					<param name="label" value="$LOCALIZE[31903]" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=restart,id=$INFO[Window(Home).Property(Pneuma.Details.Id)])" />
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.ResumePath))" />
+				</include>
+				<include content="PneumaButton">
+					<param name="id" value="102" />
+					<param name="label" value="$VAR[PneumaPlayedLabel]" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=played,id=$INFO[Window(Home).Property(Pneuma.Details.Id)])" />
+				</include>
+				<include content="PneumaButton">
+					<param name="id" value="103" />
+					<param name="label" value="$VAR[PneumaFavoriteLabel]" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=favorite,id=$INFO[Window(Home).Property(Pneuma.Details.Id)])" />
+				</include>
+			</control>
+			<control type="progress">
+				<left>136</left>
+				<top>752</top>
+				<width>220</width>
+				<height>6</height>
+				<info>Window(Home).Property(Pneuma.Details.Progress)</info>
+				<texturebg colordiffuse="40FFFFFF">pneuma/white.png</texturebg>
+				<lefttexture />
+				<midtexture colordiffuse="pneuma_accent">pneuma/white.png</midtexture>
+				<righttexture />
+				<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Details.Progress))</visible>
+			</control>
+
+			<!-- Rows under the buttons -->
+			<control type="grouplist" id="200">
+				<usecontrolcoords>true</usecontrolcoords>
+				<onup>90</onup>
+				<top>800</top>
+				<width>1920</width>
+				<height>840</height>
+				<itemgap>10</itemgap>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+
+				<control type="list" id="210">
+					<onup>90</onup>
+					<ondown>211</ondown>
+					<left>96</left>
+					<width>1760</width>
+					<height>80</height>
+					<orientation>horizontal</orientation>
+					<visible>String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)</visible>
+					<itemlayout width="236" height="80">
+						<control type="label">
+							<width>220</width>
+							<height>64</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>pneuma_tab</font>
+							<textcolor>pneuma_faint</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</itemlayout>
+					<focusedlayout width="236" height="80">
+						<control type="image">
+							<width>220</width>
+							<height>64</height>
+							<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+							<visible>Control.HasFocus(210)</visible>
+						</control>
+						<control type="image">
+							<width>220</width>
+							<height>64</height>
+							<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
+							<visible>!Control.HasFocus(210)</visible>
+						</control>
+						<control type="label">
+							<width>220</width>
+							<height>64</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>pneuma_tab</font>
+							<textcolor>pneuma_text</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!Control.HasFocus(210)</visible>
+						</control>
+						<control type="label">
+							<width>220</width>
+							<height>64</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>pneuma_tab</font>
+							<textcolor>pneuma_ink</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>Control.HasFocus(210)</visible>
+						</control>
+					</focusedlayout>
+					<content>plugin://script.pneuma.helper/?row=seasons&amp;id=$INFO[Window(Home).Property(Pneuma.Details.SeriesId)]$VAR[PneumaRefresh]</content>
+				</control>
+
+				<include content="PneumaLandscapeRow">
+					<param name="id" value="211" />
+					<param name="onup" value="210" />
+					<param name="ondown" value="220" />
+					<param name="header" value="$LOCALIZE[31908]" />
+					<param name="content" value="plugin://script.pneuma.helper/?row=episodes&amp;id=$INFO[Window(Home).Property(Pneuma.Details.SeriesId)]&amp;season=$VAR[PneumaDetailsSeason]" />
+					<param name="visible" value="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode)" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=play,id=$INFO[ListItem.Property(pneuma.id)],resume=true)" />
+				</include>
+				<include content="PneumaCastRow">
+					<param name="id" value="220" />
+					<param name="onup" value="211" />
+					<param name="ondown" value="230" />
+					<param name="header" value="$LOCALIZE[31909]" />
+					<param name="content" value="plugin://script.pneuma.helper/?row=cast&amp;id=$INFO[Window(Home).Property(Pneuma.Details.Id)]" />
+					<param name="visible" value="Integer.IsGreater(Container(220).NumItems,0) | Container(220).IsUpdating" />
+				</include>
+				<include content="PneumaPosterRow">
+					<param name="id" value="230" />
+					<param name="onup" value="220" />
+					<param name="ondown" value="230" />
+					<param name="header" value="$LOCALIZE[31910]" />
+					<param name="content" value="plugin://script.pneuma.helper/?row=similar&amp;id=$INFO[Window(Home).Property(Pneuma.Details.Id)]" />
+					<param name="visible" value="!String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode) + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]" />
+				</include>
+			</control>
+		</control>
+	</controls>
+</window>

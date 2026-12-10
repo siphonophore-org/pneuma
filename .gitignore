@@ -1,0 +1,6 @@
+dist/
+dev/shots/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/

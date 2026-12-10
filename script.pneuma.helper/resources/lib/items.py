@@ -1,0 +1,168 @@
+"""Turns Jellyfin items into Kodi list items with the art and properties the skin reads.
+
+Properties every item carries:
+    pneuma.id, pneuma.type, pneuma.progress (0-100), pneuma.subtitle,
+    pneuma.meta (one line: year, rating, runtime), pneuma.playpath, pneuma.resumepath
+Art: poster, fanart, landscape, clearlogo, thumb.
+"""
+import xbmcaddon
+import xbmcgui
+
+from .source import play_path
+
+
+# English for each string id, used when Kodi hasn't loaded the language file.
+FALLBACK = {
+    32000: "Play", 32001: "Resume", 32002: "%sm left", 32003: "%sh %sm left",
+    32004: "%s season", 32005: "%s seasons", 32006: "%s to present",
+}
+
+
+def text(string_id):
+    return xbmcaddon.Addon("script.pneuma.helper").getLocalizedString(string_id) or FALLBACK[string_id]
+
+TICKS_PER_SECOND = 10000000
+KODI_TYPES = {
+    "Movie": "movie", "Series": "tvshow", "Season": "season", "Episode": "episode",
+    "BoxSet": "set", "MusicVideo": "musicvideo", "Video": "video",
+    "CollectionFolder": "", "UserView": "",
+}
+PLAYABLE = ("Movie", "Episode", "MusicVideo", "Video")
+
+
+def runtime(ticks):
+    minutes = int((ticks or 0) / TICKS_PER_SECOND / 60)
+    if minutes <= 0:
+        return ""
+    hours, minutes = divmod(minutes, 60)
+    return "{}h {}m".format(hours, minutes) if hours else "{}m".format(minutes)
+
+
+def episode_code(item):
+    season, episode = item.get("ParentIndexNumber"), item.get("IndexNumber")
+    if season is None or episode is None:
+        return ""
+    return "S{}:E{}".format(season, episode)
+
+
+def meta_line(item):
+    parts = []
+    kind = item.get("Type")
+    if kind == "Episode":
+        code = episode_code(item)
+        if code:
+            parts.append(code)
+    elif item.get("ProductionYear"):
+        year = str(item["ProductionYear"])
+        if kind == "Series" and item.get("Status") == "Continuing":
+            year = text(32006) % year
+        elif kind == "Series" and item.get("EndDate", "")[:4] and item["EndDate"][:4] != year:
+            year += "–" + item["EndDate"][:4]
+        parts.append(year)
+    if item.get("OfficialRating"):
+        parts.append(item["OfficialRating"])
+    if kind in PLAYABLE and item.get("RunTimeTicks"):
+        parts.append(runtime(item["RunTimeTicks"]))
+    if kind == "Series" and item.get("ChildCount"):
+        count = item["ChildCount"]
+        parts.append(text(32004 if count == 1 else 32005) % count)
+    return "  ·  ".join(parts)
+
+
+def rating(item):
+    return "{:.1f}".format(item["CommunityRating"]) if item.get("CommunityRating") else ""
+
+
+def art(api, item):
+    item_id = item["Id"]
+    tags = item.get("ImageTags") or {}
+    kind = item.get("Type")
+    result = {}
+
+    if tags.get("Primary"):
+        primary = api.image(item_id, "Primary", tags["Primary"], 600)
+        result["thumb" if kind == "Episode" else "poster"] = primary
+    if kind in ("Episode", "Season") and item.get("SeriesPrimaryImageTag"):
+        result["tvshow.poster"] = api.image(item["SeriesId"], "Primary", item["SeriesPrimaryImageTag"], 600)
+        result.setdefault("poster", result["tvshow.poster"])
+
+    backdrops = item.get("BackdropImageTags") or []
+    if backdrops:
+        result["fanart"] = api.image(item_id, "Backdrop", backdrops[0], 1920, 0)
+    elif item.get("ParentBackdropItemId") and item.get("ParentBackdropImageTags"):
+        result["fanart"] = api.image(item["ParentBackdropItemId"], "Backdrop",
+                                     item["ParentBackdropImageTags"][0], 1920, 0)
+
+    if tags.get("Logo"):
+        result["clearlogo"] = api.image(item_id, "Logo", tags["Logo"], 800)
+    elif item.get("ParentLogoItemId") and item.get("ParentLogoImageTag"):
+        result["clearlogo"] = api.image(item["ParentLogoItemId"], "Logo", item["ParentLogoImageTag"], 800)
+
+    # Landscape cards: the item's thumb, an episode's still, else the backdrop.
+    if tags.get("Thumb"):
+        result["landscape"] = api.image(item_id, "Thumb", tags["Thumb"], 800)
+    elif kind == "Episode" and tags.get("Primary"):
+        result["landscape"] = api.image(item_id, "Primary", tags["Primary"], 800)
+    elif item.get("ParentThumbItemId") and item.get("ParentThumbImageTag"):
+        result["landscape"] = api.image(item["ParentThumbItemId"], "Thumb", item["ParentThumbImageTag"], 800)
+    elif "fanart" in result:
+        result["landscape"] = result["fanart"].replace("maxWidth=1920", "maxWidth=800")
+
+    result.setdefault("thumb", result.get("poster") or result.get("landscape", ""))
+    return result
+
+
+def list_item(api, item):
+    kind = item.get("Type", "")
+    user = item.get("UserData") or {}
+    title = item.get("Name", "")
+    subtitle = ""
+    if kind == "Episode":
+        subtitle = item.get("SeriesName", "")
+    li = xbmcgui.ListItem(title, offscreen=True)
+    li.setLabel2(subtitle)
+    li.setArt(art(api, item))
+
+    tag = li.getVideoInfoTag()
+    tag.setMediaType(KODI_TYPES.get(kind, "video"))
+    tag.setTitle(title)
+    tag.setPlot(item.get("Overview", ""))
+    tag.setGenres(item.get("Genres") or [])
+    if item.get("ProductionYear"):
+        tag.setYear(item["ProductionYear"])
+    if item.get("OfficialRating"):
+        tag.setMpaa(item["OfficialRating"])
+    if item.get("CommunityRating"):
+        tag.setRating(float(item["CommunityRating"]))
+    if item.get("RunTimeTicks"):
+        tag.setDuration(int(item["RunTimeTicks"] / TICKS_PER_SECOND))
+    if kind == "Episode":
+        tag.setTvShowTitle(item.get("SeriesName", ""))
+        if item.get("ParentIndexNumber") is not None:
+            tag.setSeason(item["ParentIndexNumber"])
+        if item.get("IndexNumber") is not None:
+            tag.setEpisode(item["IndexNumber"])
+    tag.setPlaycount(user.get("PlayCount", 0) if user.get("Played") else 0)
+    position = user.get("PlaybackPositionTicks", 0)
+    if position and item.get("RunTimeTicks"):
+        tag.setResumePoint(position / TICKS_PER_SECOND, item["RunTimeTicks"] / TICKS_PER_SECOND)
+
+    progress = 0
+    if position and item.get("RunTimeTicks"):
+        progress = int(position * 100 / item["RunTimeTicks"])
+    li.setProperties({
+        "pneuma.id": item["Id"],
+        "pneuma.type": kind,
+        "pneuma.seriesid": item.get("SeriesId", ""),
+        "pneuma.progress": str(progress) if progress else "",
+        "pneuma.played": "true" if user.get("Played") else "",
+        "pneuma.favorite": "true" if user.get("IsFavorite") else "",
+        "pneuma.unplayed": str(user.get("UnplayedItemCount") or ""),
+        "pneuma.subtitle": subtitle,
+        "pneuma.code": episode_code(item),
+        "pneuma.meta": meta_line(item),
+        "pneuma.rating": rating(item),
+        "pneuma.playpath": play_path(item["Id"], 0) if kind in PLAYABLE else "",
+        "pneuma.resumepath": play_path(item["Id"], position) if kind in PLAYABLE and position else "",
+    })
+    return li

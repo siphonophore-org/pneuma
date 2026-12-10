@@ -1,0 +1,16 @@
+<settings version="2">
+    <setting id="services.webserver">true</setting>
+    <setting id="services.webserverport">8085</setting>
+    <setting id="services.webserverauthentication">false</setting>
+    <setting id="services.esenabled">true</setting>
+    <setting id="services.esallinterfaces">false</setting>
+    <setting id="addons.unknownsources">true</setting>
+    <setting id="addons.updatemode">0</setting>
+    <setting id="general.addonupdates">1</setting>
+    <setting id="videoscreen.screenmode">DESKTOP</setting>
+    <setting id="videoscreen.screen">0</setting>
+    <setting id="videoscreen.blankdisplays">false</setting>
+    <setting id="debug.showloginfo">false</setting>
+    <setting id="input.enablemouse">false</setting>
+    <setting id="audiooutput.audiodevice">NULL</setting>
+</settings>

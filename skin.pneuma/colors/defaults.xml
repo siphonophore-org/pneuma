@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+	<!-- Estuary names, Pneuma values -->
+	<color name="primary_background">FF101014</color>
+	<color name="secondary_background">33AA5CC3</color>
+	<color name="dialog_tint">FF1C1C22</color>
+	<color name="background">FF000000</color>
+	<color name="bg_image">FF808080</color>
+	<color name="bg_overlay">20FFFFFF</color>
+	<color name="black">FF000000</color>
+	<color name="white">FFF5F5F7</color>
+	<color name="grey">FF9A9AA2</color>
+	<color name="blue">FFC08ADB</color>
+	<color name="red">FFE5484D</color>
+	<color name="button_focus">FFAA5CC3</color>
+	<color name="button_alt_focus">80AA5CC3</color>
+	<color name="text_shadow">22000000</color>
+	<color name="border_alpha">40FFFFFF</color>
+	<color name="disabled">40FFFFFF</color>
+	<color name="selected">FFAA5CC3</color>
+	<color name="invalid">FFFF0000</color>
+	<!-- Pneuma -->
+	<color name="pneuma_text">FFF5F5F7</color>
+	<color name="pneuma_dim">B3F5F5F7</color>
+	<color name="pneuma_faint">66F5F5F7</color>
+	<color name="pneuma_ink">FF111114</color>
+	<color name="pneuma_accent">FFAA5CC3</color>
+	<color name="pneuma_card">FF24242A</color>
+	<color name="pneuma_glass">33FFFFFF</color>
+	<color name="pneuma_glass_focus">F2F5F5F7</color>
+	<color name="pneuma_shade">E6000000</color>
+</colors>
