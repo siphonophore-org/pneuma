@@ -139,6 +139,8 @@
 					<width>420</width>
 					<height>236</height>
 					<aspectratio>scale</aspectratio>
+					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
+					<fadetime>160</fadetime>
 					<texture diffuse="pneuma/landscape.png" background="true">$INFO[ListItem.Art(landscape)]</texture>
 				</control>
 				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
@@ -425,6 +427,8 @@
 					<width>228</width>
 					<height>342</height>
 					<aspectratio>stretch</aspectratio>
+					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
+					<fadetime>160</fadetime>
 					<texture diffuse="pneuma/poster.png" background="true">$VAR[PneumaPosterArt]</texture>
 					<visible>String.IsEmpty(ListItem.Property(pneuma.fit.poster))</visible>
 				</control>
@@ -432,6 +436,8 @@
 					<width>228</width>
 					<height>342</height>
 					<aspectratio>keep</aspectratio>
+					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
+					<fadetime>160</fadetime>
 					<texture diffuse="pneuma/poster.png" background="true">$VAR[PneumaPosterArt]</texture>
 					<visible>!String.IsEmpty(ListItem.Property(pneuma.fit.poster))</visible>
 				</control>
@@ -510,11 +516,12 @@
 						<height>40</height>
 						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
 					</control>
+					<!-- Centered in the tab. -->
 					<control type="image">
-						<left>4</left>
-						<top>-1</top>
-						<width>42</width>
-						<height>42</height>
+						<left>5</left>
+						<top>3</top>
+						<width>34</width>
+						<height>34</height>
 						<aspectratio>keep</aspectratio>
 						<texture colordiffuse="pneuma_text">pneuma/check.png</texture>
 					</control>
@@ -574,6 +581,8 @@
 					<width>228</width>
 					<height>228</height>
 					<aspectratio>stretch</aspectratio>
+					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
+					<fadetime>160</fadetime>
 					<texture diffuse="pneuma/square.png" background="true">$VAR[PneumaPosterArt]</texture>
 					<visible>String.IsEmpty(ListItem.Property(pneuma.fit.square))</visible>
 				</control>
@@ -581,6 +590,8 @@
 					<width>228</width>
 					<height>228</height>
 					<aspectratio>keep</aspectratio>
+					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
+					<fadetime>160</fadetime>
 					<texture diffuse="pneuma/square.png" background="true">$VAR[PneumaPosterArt]</texture>
 					<visible>!String.IsEmpty(ListItem.Property(pneuma.fit.square))</visible>
 				</control>
@@ -659,11 +670,12 @@
 						<height>40</height>
 						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
 					</control>
+					<!-- Centered in the tab. -->
 					<control type="image">
-						<left>4</left>
-						<top>-1</top>
-						<width>42</width>
-						<height>42</height>
+						<left>5</left>
+						<top>3</top>
+						<width>34</width>
+						<height>34</height>
 						<aspectratio>keep</aspectratio>
 						<texture colordiffuse="pneuma_text">pneuma/check.png</texture>
 					</control>
@@ -780,6 +792,8 @@
 					<width>152</width>
 					<height>228</height>
 					<aspectratio>scale</aspectratio>
+					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
+					<fadetime>160</fadetime>
 					<texture diffuse="pneuma/poster.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
 				</control>
 				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
@@ -1116,13 +1130,18 @@
 		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S]$INFO[VideoPlayer.Episode,:E,  ·  ]$INFO[VideoPlayer.Title]</value>
 		<value>$INFO[VideoPlayer.Year]</value>
 	</variable>
-	<variable name="PneumaPlayerEnds">
-		<value condition="!VideoPlayer.Content(livetv) + !String.IsEmpty(Player.FinishTime)">$INFO[Player.FinishTime,$LOCALIZE[31960] ]</value>
-	</variable>
+	<!-- Times drop the hour for anything under an hour long. -->
 	<variable name="PneumaPlayerElapsed">
 		<value condition="!String.IsEmpty(Player.SeekNumeric)">$INFO[Player.SeekNumeric]</value>
-		<value condition="Player.Seeking | Player.HasPerformedSeek(1)">$INFO[Player.SeekTime(hh:mm:ss)]</value>
-		<value>$INFO[Player.Time(hh:mm:ss)]</value>
+		<value condition="[Player.Seeking | Player.HasPerformedSeek(1)] + Integer.IsGreater(Player.Duration(secs),3599)">$INFO[Player.SeekTime(h:mm:ss)]</value>
+		<value condition="Player.Seeking | Player.HasPerformedSeek(1)">$INFO[Player.SeekTime(m:ss)]</value>
+		<value condition="Integer.IsGreater(Player.Duration(secs),3599)">$INFO[Player.Time(h:mm:ss)]</value>
+		<value>$INFO[Player.Time(m:ss)]</value>
+	</variable>
+	<variable name="PneumaPlayerRemaining">
+		<value condition="VideoPlayer.Content(livetv)"></value>
+		<value condition="Integer.IsGreater(Player.Duration(secs),3599)">$INFO[Player.TimeRemaining(h:mm:ss),-]$INFO[Player.FinishTime,  ·  $LOCALIZE[31960] ]</value>
+		<value>$INFO[Player.TimeRemaining(m:ss),-]$INFO[Player.FinishTime,  ·  $LOCALIZE[31960] ]</value>
 	</variable>
 	<!-- A round player button: a white disc behind the icon when focused. One control, so grouplists
 	     move focus between buttons. Selected shows icon_on (play/pause uses it). -->
@@ -1133,21 +1152,27 @@
 		<param name="selected" default="false" />
 		<param name="onclick" />
 		<param name="visible" default="true" />
+		<param name="size" default="80" />
+		<param name="icon_size" default="36" />
+		<param name="icon_pos" default="22" />
+		<param name="top" default="0" />
 		<definition>
 			<control type="radiobutton" id="$PARAM[id]">
-				<width>84</width>
-				<height>84</height>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
 				<label />
 				<texturefocus colordiffuse="pneuma_text">pneuma/circle.png</texturefocus>
-				<texturenofocus />
+				<texturenofocus colordiffuse="pneuma_glass">pneuma/circle.png</texturenofocus>
 				<textureradioofffocus colordiffuse="pneuma_ink">$PARAM[icon]</textureradioofffocus>
 				<textureradiooffnofocus colordiffuse="pneuma_text">$PARAM[icon]</textureradiooffnofocus>
 				<textureradioonfocus colordiffuse="pneuma_ink">$PARAM[icon_on]</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="pneuma_text">$PARAM[icon_on]</textureradioonnofocus>
-				<radiowidth>44</radiowidth>
-				<radioheight>44</radioheight>
-				<radioposx>20</radioposx>
-				<radioposy>20</radioposy>
+				<!-- The icon is a little under half the button, centered. -->
+				<radiowidth>$PARAM[icon_size]</radiowidth>
+				<radioheight>$PARAM[icon_size]</radioheight>
+				<radioposx>$PARAM[icon_pos]</radioposx>
+				<radioposy>$PARAM[icon_pos]</radioposy>
 				<selected>$PARAM[selected]</selected>
 				<onclick>$PARAM[onclick]</onclick>
 				<visible>$PARAM[visible]</visible>
@@ -1265,6 +1290,7 @@
 		<value>$ADDON[script.pneuma.helper 32305]</value>
 	</variable>
 	<variable name="PneumaOSDHint">
+		<value condition="Control.HasFocus(700)">$ADDON[script.pneuma.helper 32338]</value>
 		<value condition="Control.HasFocus(601)">$ADDON[script.pneuma.helper 32332]</value>
 		<value condition="Control.HasFocus(603)">$ADDON[script.pneuma.helper 32333]</value>
 		<value condition="Control.HasFocus(604)">$ADDON[script.pneuma.helper 32334]</value>
@@ -1327,6 +1353,32 @@
 			</control>
 		</definition>
 	</include>
+	<!-- The list's current row is white only while the list has focus. With focus on Cancel it reads
+	     like the other rows, so its text stays light. -->
+	<variable name="PneumaChoiceText3">
+		<value condition="Control.HasFocus(3)">pneuma_ink</value>
+		<value>pneuma_text</value>
+	</variable>
+	<variable name="PneumaChoiceDim3">
+		<value condition="Control.HasFocus(3)">CC111114</value>
+		<value>pneuma_dim</value>
+	</variable>
+	<variable name="PneumaChoiceCheck3">
+		<value condition="Control.HasFocus(3)">pneuma_ink</value>
+		<value>pneuma_accent</value>
+	</variable>
+	<variable name="PneumaChoiceText6">
+		<value condition="Control.HasFocus(6)">pneuma_ink</value>
+		<value>pneuma_text</value>
+	</variable>
+	<variable name="PneumaChoiceDim6">
+		<value condition="Control.HasFocus(6)">CC111114</value>
+		<value>pneuma_dim</value>
+	</variable>
+	<variable name="PneumaChoiceCheck6">
+		<value condition="Control.HasFocus(6)">pneuma_ink</value>
+		<value>pneuma_accent</value>
+	</variable>
 	<!-- Pneuma's choice list: one dark card, rows that light up white, Cancel at the bottom. -->
 	<include name="PneumaDialogSelectLayout">
 		<control type="image">
@@ -1409,8 +1461,8 @@
 							<height>72</height>
 							<aligny>center</aligny>
 							<font>pneuma_button</font>
-							<textcolor>pneuma_ink</textcolor>
-							<selectedcolor>pneuma_ink</selectedcolor>
+							<textcolor>$VAR[PneumaChoiceText3]</textcolor>
+							<selectedcolor>$VAR[PneumaChoiceText3]</selectedcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
@@ -1420,8 +1472,8 @@
 							<align>right</align>
 							<aligny>center</aligny>
 							<font>pneuma_meta</font>
-							<textcolor>CC111114</textcolor>
-							<selectedcolor>CC111114</selectedcolor>
+							<textcolor>$VAR[PneumaChoiceDim3]</textcolor>
+							<selectedcolor>$VAR[PneumaChoiceDim3]</selectedcolor>
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 						<control type="image">
@@ -1429,7 +1481,7 @@
 							<top>22</top>
 							<width>28</width>
 							<height>28</height>
-							<texture colordiffuse="pneuma_ink">pneuma/check.png</texture>
+							<texture colordiffuse="$VAR[PneumaChoiceCheck3]">pneuma/check.png</texture>
 							<visible>ListItem.IsSelected</visible>
 						</control>
 					</focusedlayout>
@@ -1509,8 +1561,8 @@
 							<height>72</height>
 							<aligny>center</aligny>
 							<font>pneuma_button</font>
-							<textcolor>pneuma_ink</textcolor>
-							<selectedcolor>pneuma_ink</selectedcolor>
+							<textcolor>$VAR[PneumaChoiceText6]</textcolor>
+							<selectedcolor>$VAR[PneumaChoiceText6]</selectedcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
@@ -1520,8 +1572,8 @@
 							<align>right</align>
 							<aligny>center</aligny>
 							<font>pneuma_meta</font>
-							<textcolor>CC111114</textcolor>
-							<selectedcolor>CC111114</selectedcolor>
+							<textcolor>$VAR[PneumaChoiceDim6]</textcolor>
+							<selectedcolor>$VAR[PneumaChoiceDim6]</selectedcolor>
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 						<control type="image">
@@ -1529,7 +1581,7 @@
 							<top>22</top>
 							<width>28</width>
 							<height>28</height>
-							<texture colordiffuse="pneuma_ink">pneuma/check.png</texture>
+							<texture colordiffuse="$VAR[PneumaChoiceCheck6]">pneuma/check.png</texture>
 							<visible>ListItem.IsSelected</visible>
 						</control>
 					</focusedlayout>

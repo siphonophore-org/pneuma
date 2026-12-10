@@ -20,7 +20,7 @@ import xbmcgui
 
 from .items import art, meta_line, rating, text, PLAYABLE, SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
-from .source import play_path
+from .source import play_path, start
 
 HOME = xbmcgui.Window(10000)
 DETAILS_WINDOW = 1150
@@ -129,11 +129,11 @@ def play(item_id, resume):
     if not target:
         return
     position = (target.get("UserData") or {}).get("PlaybackPositionTicks", 0) if resume else 0
-    xbmc.executebuiltin("PlayMedia({})".format(play_path(target["Id"], position)))
+    start(play_path(target["Id"], position))
 
 
 def shuffle(item_id):
-    xbmc.executebuiltin("PlayMedia({}&action=shuffle)".format(play_path(item_id)))
+    start(play_path(item_id) + "&action=shuffle")
 
 
 def _youtube_trailers(item):
@@ -168,7 +168,7 @@ def trailer(item_id):
     if YOUTUBE in path and not xbmc.getCondVisibility("System.HasAddon({})".format(YOUTUBE)):
         xbmc.executebuiltin("InstallAddon({})".format(YOUTUBE))
         return
-    xbmc.executebuiltin("PlayMedia({})".format(path))
+    start(path)
 
 
 def toggle(item_id, field):
@@ -319,7 +319,7 @@ def open_item(item_id):
             HOME.setProperty(CAME_FROM, tab)
         _show_other(item_id, "folder", kind in SQUARE_FOLDERS)
     elif kind in DIRECT:
-        xbmc.executebuiltin("PlayMedia({})".format(play_path(item_id)))
+        start(play_path(item_id))
     elif kind == "Book":
         xbmcgui.Dialog().notification(item.get("Name", ""), text(32007), time=3000)
     else:

@@ -38,6 +38,8 @@ class Jellyfin:
         self.cache_dir = os.path.join(profile, "cache")
         os.makedirs(self.cache_dir, exist_ok=True)
         self.context = None if self.source.verify else ssl._create_unverified_context()
+        # Fresh reads skip the cache, to see whether the server changed. They still fill it.
+        self.fresh = False
 
     @property
     def ready(self):
@@ -80,7 +82,7 @@ class Jellyfin:
             raw = "|".join([self.source.user_id, refresh, path, json.dumps(query, sort_keys=True)])
             key = os.path.join(self.cache_dir, hashlib.md5(raw.encode()).hexdigest() + ".json")
             try:
-                if time.time() - os.path.getmtime(key) < CACHE_SECONDS:
+                if not self.fresh and time.time() - os.path.getmtime(key) < CACHE_SECONDS:
                     with open(key, "rb") as handle:
                         return json.load(handle)
             except (OSError, ValueError):

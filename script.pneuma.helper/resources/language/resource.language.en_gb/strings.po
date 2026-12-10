@@ -532,6 +532,10 @@ msgctxt "#32337"
 msgid "Repeat"
 msgstr ""
 
+msgctxt "#32338"
+msgid "Left and right to seek"
+msgstr ""
+
 msgctxt "#32305"
 msgid "Skip"
 msgstr ""

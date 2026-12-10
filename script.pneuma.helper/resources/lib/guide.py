@@ -13,7 +13,7 @@ import xbmcgui
 from . import settings
 from .items import text
 from .jellyfin import Jellyfin
-from .source import play_path
+from .source import play_path, start
 
 ADDON = xbmcaddon.Addon("script.pneuma.helper")
 HOME_WINDOW = xbmcgui.Window(10000)
@@ -138,8 +138,9 @@ class Grid:
         self.setProperty(key, value)
 
     def _begin(self):
+        # The grid opens at the top of the current hour.
         now = time.time()
-        self.start = now - now % 1800
+        self.start = now - now % 3600
         self.row, self.top = 0, 0
         self.index = self._at(0, now)
         self._draw()
@@ -351,7 +352,7 @@ class Guide(Grid, xbmcgui.WindowXMLDialog):
             xbmcgui.Dialog().notification(program["name"], text(32009) % clock(program["start"]), time=3000)
             return
         self.close()
-        xbmc.executebuiltin("PlayMedia({})".format(play_path(channel["id"])))
+        start(play_path(channel["id"]))
 
 
 class Preview(Grid):

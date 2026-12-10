@@ -6,6 +6,7 @@ Signed out, rows stay empty and the skin shows its welcome screen.
 import hashlib
 import json
 import os
+import time
 
 import xbmc
 import xbmcaddon
@@ -74,3 +75,9 @@ def play_path(item_id, resume_ticks=None):
 
 def log(message, level=xbmc.LOGDEBUG):
     xbmc.log("[Pneuma] " + message, level)
+
+
+def start(path):
+    """Plays a path. Pneuma's own buttons choose Resume or start over, and JellyCon seeks to match,
+    so Kodi's own resume question is skipped."""
+    xbmc.executebuiltin("PlayMedia({},noresume)".format(path))

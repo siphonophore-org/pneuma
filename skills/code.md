@@ -50,6 +50,8 @@ Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's 
 * Read item data from `ListItem.Property(pneuma.*)`, which the helper sets on every item. Never rebuild a line of facts in XML.
 * Never put `$VAR[...]` inside a condition. Write an `<expression>` instead.
 * Control ids: 9000s the tab bar (9011 to 9016 the movable tabs), 2000s home rows (2101 to 2117, from `home_rows.py`) and the hero (2040, its buttons 2050), 3000s the library grids, 4000s search, 5000s the signed-out welcome, 6000s settings, 7000s Libraries, 90 to 230 the detail page, 600s to 800s the player.
+* Playback starts through `source.start`, which passes `noresume`: Pneuma's own Resume and start-over buttons choose the position, so Kodi never asks too.
+* Home rows reload only when the server's answer changes. `check_rows` in the service compares a fingerprint of the rows, since a reload empties every row and flickers.
 * Run `xmllint --noout` on every file you touch.
 
 ## Python

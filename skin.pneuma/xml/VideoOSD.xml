@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pneuma's player controls. DialogSeekBar draws the title and progress above them;
-     700 sits over that bar so Left and Right scrub when it has focus. -->
+<!-- Pneuma's player controls: playback in the middle, track and picture options on the right.
+     DialogSeekBar draws the title and progress just above them; 700 sits over that bar so Left
+     and Right scrub when it has focus. -->
 <window>
 	<defaultcontrol always="true">602</defaultcontrol>
 	<depth>DepthOSD</depth>
@@ -11,13 +12,14 @@
 		<control type="group">
 			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(1101) | Window.IsVisible(selectdialog)]</visible>
 			<animation effect="fade" time="150">VisibleChange</animation>
+			<animation effect="slide" start="0,40" end="0,0" time="240" tween="cubic" easing="out">WindowOpen</animation>
 
 			<!-- Scrub: focus the bar, then Left and Right seek -->
 			<control type="button" id="700">
 				<left>96</left>
-				<top>752</top>
+				<top>796</top>
 				<width>1728</width>
-				<height>56</height>
+				<height>44</height>
 				<texturefocus />
 				<texturenofocus />
 				<onleft>Action(StepBack)</onleft>
@@ -28,23 +30,38 @@
 				<visible>Player.SeekEnabled</visible>
 			</control>
 
+			<!-- Playback, centered -->
 			<control type="grouplist" id="800">
-				<left>96</left>
-				<top>890</top>
-				<width>900</width>
-				<height>84</height>
+				<left>460</left>
+				<top>900</top>
+				<width>1000</width>
+				<height>104</height>
 				<orientation>horizontal</orientation>
-				<itemgap>20</itemgap>
+				<align>center</align>
+				<itemgap>28</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
 				<onup>700</onup>
 				<onright>801</onright>
+				<onleft>noop</onleft>
+				<include content="PneumaOSDButton">
+					<param name="id" value="604" />
+					<param name="top" value="12" />
+					<param name="icon" value="pneuma/player/previous.png" />
+					<param name="onclick" value="PlayerControl(Previous)" />
+					<param name="visible" value="Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1)" />
+				</include>
 				<include content="PneumaOSDButton">
 					<param name="id" value="601" />
+					<param name="top" value="12" />
 					<param name="icon" value="pneuma/player/back10.png" />
 					<param name="onclick" value="Seek(-10)" />
 					<param name="visible" value="Player.SeekEnabled + !VideoPlayer.Content(livetv)" />
 				</include>
 				<include content="PneumaOSDButton">
 					<param name="id" value="602" />
+					<param name="size" value="104" />
+					<param name="icon_size" value="48" />
+					<param name="icon_pos" value="28" />
 					<param name="icon" value="pneuma/player/pause.png" />
 					<param name="icon_on" value="pneuma/player/play.png" />
 					<param name="selected" value="Player.Paused | Player.Forwarding | Player.Rewinding" />
@@ -53,34 +70,32 @@
 				</include>
 				<include content="PneumaOSDButton">
 					<param name="id" value="603" />
+					<param name="top" value="12" />
 					<param name="icon" value="pneuma/player/fwd30.png" />
 					<param name="onclick" value="Seek(30)" />
 					<param name="visible" value="Player.SeekEnabled + !VideoPlayer.Content(livetv)" />
 				</include>
 				<include content="PneumaOSDButton">
-					<param name="id" value="604" />
-					<param name="icon" value="pneuma/player/previous.png" />
-					<param name="onclick" value="PlayerControl(Previous)" />
-					<param name="visible" value="Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1)" />
-				</include>
-				<include content="PneumaOSDButton">
 					<param name="id" value="605" />
+					<param name="top" value="12" />
 					<param name="icon" value="pneuma/player/next.png" />
 					<param name="onclick" value="PlayerControl(Next)" />
 					<param name="visible" value="Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1)" />
 				</include>
 			</control>
 
+			<!-- Tracks and picture, on the right -->
 			<control type="grouplist" id="801">
 				<right>96</right>
-				<top>890</top>
-				<width>900</width>
-				<height>84</height>
+				<top>912</top>
+				<width>420</width>
+				<height>80</height>
 				<orientation>horizontal</orientation>
 				<align>right</align>
-				<itemgap>20</itemgap>
+				<itemgap>16</itemgap>
 				<onup>700</onup>
 				<onleft>800</onleft>
+				<onright>noop</onright>
 				<include content="PneumaOSDButton">
 					<param name="id" value="610" />
 					<param name="icon" value="pneuma/player/subtitles.png" />
@@ -102,6 +117,18 @@
 					<param name="icon" value="pneuma/player/settings.png" />
 					<param name="onclick" value="ActivateWindow(osdvideosettings)" />
 				</include>
+			</control>
+
+			<!-- Stop, on the left, away from Play -->
+			<control type="grouplist" id="802">
+				<left>96</left>
+				<top>912</top>
+				<width>200</width>
+				<height>80</height>
+				<orientation>horizontal</orientation>
+				<onup>700</onup>
+				<onright>800</onright>
+				<onleft>noop</onleft>
 				<include content="PneumaOSDButton">
 					<param name="id" value="614" />
 					<param name="icon" value="pneuma/player/stop.png" />
@@ -109,14 +136,14 @@
 				</include>
 			</control>
 
-			<!-- What the focused button does -->
+			<!-- What the focused control does -->
 			<control type="label">
 				<left>96</left>
-				<top>990</top>
+				<top>1014</top>
 				<width>1728</width>
-				<height>40</height>
+				<height>36</height>
 				<align>center</align>
-				<font>pneuma_meta</font>
+				<font>pneuma_small</font>
 				<textcolor>pneuma_dim</textcolor>
 				<label>$VAR[PneumaOSDHint]</label>
 			</control>

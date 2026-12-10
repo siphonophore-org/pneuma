@@ -1,4 +1,7 @@
 """Keeps Pneuma's rows current, and holds Home's backdrop still until focus settles."""
+import hashlib
+import time
+
 import xbmc
 import xbmcgui
 
@@ -11,18 +14,30 @@ from resources.lib.source import Source
 HOME = xbmcgui.Window(10000)
 
 
+# Reloading a row empties it and fills it again, which flickers, so rows reload only when what
+# they'd show has changed on the server. After playback, the server is checked a few seconds on,
+# once it has the new progress, and again a little later.
+CHECKS_AFTER_PLAYBACK = (3, 12)
+checks = []
+
+
+def check_soon():
+    now = time.time()
+    checks.extend(now + delay for delay in CHECKS_AFTER_PLAYBACK)
+
+
 class Monitor(xbmc.Monitor):
     def onNotification(self, sender, method, data):
         if method in ("Player.OnStop", "VideoLibrary.OnUpdate"):
-            actions.refresh()
+            check_soon()
 
 
 class Player(xbmc.Player):
     def onPlayBackEnded(self):
-        actions.refresh()
+        check_soon()
 
     def onPlayBackStopped(self):
-        actions.refresh()
+        check_soon()
 
 
 def update_status():
@@ -33,16 +48,47 @@ def update_status():
     HOME.setProperty("Pneuma.Server", source.server if source.ready else "")
 
 
+def row_state(rows):
+    """A fingerprint of what Home's rows show: their titles and each one's watched state."""
+    parts = []
+    for items in rows.values():
+        for item in items:
+            user = item.get("UserData") or {}
+            parts.append("|".join(str(x) for x in (
+                item.get("Id"), user.get("Played"), user.get("PlaybackPositionTicks"),
+                user.get("IsFavorite"), user.get("UnplayedItemCount"))))
+        parts.append("/")
+    return hashlib.md5("\n".join(parts).encode()).hexdigest()
+
+
+def read_rows(api):
+    return {key: api.home_row(key) for key, *_ in ROWS} if api.ready else {}
+
+
+shown_rows = None
+
+
 def update_counts():
     """How many titles each Home row holds, so the skin shows a row only once it has some.
     The rows then load these same requests from the cache."""
+    global shown_rows
     api = Jellyfin()
-    counts = {key: (len(api.home_row(key)) if api.ready else 0) for key, *_ in ROWS}
+    rows = read_rows(api)
+    shown_rows = row_state(rows)
+    counts = {key: len(rows.get(key, [])) for key, *_ in ROWS}
     counts["live"] = len(api.channels()) if api.ready else 0
     for name, count in counts.items():
         value = str(count)
         if HOME.getProperty("Pneuma.Count." + name) != value:
             HOME.setProperty("Pneuma.Count." + name, value)
+
+
+def check_rows():
+    """Reloads the rows only when the server's answer differs from what they show."""
+    api = Jellyfin()
+    api.fresh = True
+    if api.ready and row_state(read_rows(api)) != shown_rows:
+        actions.refresh()
 
 
 # Home's backdrop changes only after focus rests on a title, so holding an arrow key
@@ -173,6 +219,12 @@ monitor = Monitor()
 player = Player()
 actions.refresh()
 update_status()
+# JellyCon names the signed-in user a moment after Kodi starts. Until then the sign-in can't be
+# read, so Pneuma waits for it before deciding to ask for one.
+for _ in range(20):
+    if HOME.getProperty("Pneuma.Ready") or monitor.waitForAbort(1):
+        break
+    update_status()
 update_counts()
 tabs.publish()
 counted = HOME.getProperty(actions.REFRESH_PROPERTY)
@@ -194,6 +246,9 @@ while not monitor.waitForAbort(TICK):
     if ticks < GUARD_TICKS:
         guard_prompts()
     ticks += 1
+    if checks and time.time() >= min(checks):
+        checks[:] = [c for c in checks if c > time.time()]
+        check_rows()
     if HOME.getProperty(actions.REFRESH_PROPERTY) != counted:
         counted = HOME.getProperty(actions.REFRESH_PROPERTY)
         update_counts()
@@ -201,6 +256,9 @@ while not monitor.waitForAbort(TICK):
         continue
     was_ready = HOME.getProperty("Pneuma.Ready")
     update_status()
-    if HOME.getProperty("Pneuma.Ready") != was_ready or ticks % (STATUS_TICKS * 60) == 0:
+    if HOME.getProperty("Pneuma.Ready") != was_ready:
         tabs.publish()
         actions.refresh()
+    elif ticks % (STATUS_TICKS * 60) == 0:
+        tabs.publish()
+        check_rows()

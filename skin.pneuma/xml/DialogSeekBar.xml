@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pneuma's video overlay: title, progress and times. Music and audiobooks have their own screen. It shows with the controls (VideoOSD),
-     while paused, and on its own while seeking. Segment and title data come from script.pneuma.helper. -->
+<!-- Pneuma's video overlay: title, progress and times. Music and audiobooks have their own screen.
+     It shows with the controls (VideoOSD), while paused, and on its own while seeking. With the
+     controls open, everything here rises to sit just above them. Segment and title data come from
+     script.pneuma.helper. -->
 <window>
 	<visible>Window.IsActive(fullscreenvideo)</visible>
 	<visible>$EXP[PneumaPlayerOverlay]</visible>
@@ -10,21 +12,20 @@
 	<animation effect="fade" time="200">WindowOpen</animation>
 	<animation effect="fade" time="200">WindowClose</animation>
 	<controls>
-		<!-- Shade -->
+		<!-- Shade: deep at the bottom, light at the top for the clock -->
 		<control type="image">
-			<top>400</top>
+			<top>380</top>
 			<width>1920</width>
-			<height>680</height>
-			<texture colordiffuse="F0000000">pneuma/gradient_bottom.png</texture>
+			<height>700</height>
+			<texture colordiffuse="F5000000">pneuma/gradient_bottom.png</texture>
 		</control>
 		<control type="image">
 			<width>1920</width>
-			<height>260</height>
-			<texture colordiffuse="B0000000">pneuma/gradient_top.png</texture>
+			<height>220</height>
+			<texture colordiffuse="99000000">pneuma/gradient_top.png</texture>
 			<visible>$EXP[PneumaPlayerFull]</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 		</control>
-		<!-- Clock -->
 		<control type="label">
 			<right>96</right>
 			<top>56</top>
@@ -38,85 +39,76 @@
 			<animation effect="fade" time="200">VisibleChange</animation>
 		</control>
 
-		<!-- Title: the logo when there is one, else the name -->
 		<control type="group">
 			<left>96</left>
-			<visible>$EXP[PneumaPlayerFull]</visible>
-			<animation effect="fade" time="200">VisibleChange</animation>
-			<animation effect="slide" end="0,-96" time="200" tween="cubic" easing="out" condition="Window.IsActive(videoosd)">Conditional</animation>
-			<control type="image">
-				<top>640</top>
-				<width>560</width>
-				<height>150</height>
-				<aspectratio align="left" aligny="bottom">keep</aspectratio>
-				<fadetime>200</fadetime>
-				<texture background="true">$VAR[PneumaPlayerLogo]</texture>
-			</control>
-			<control type="label">
-				<top>714</top>
-				<width>1500</width>
-				<height>76</height>
-				<aligny>bottom</aligny>
-				<font>pneuma_hero</font>
-				<textcolor>pneuma_text</textcolor>
-				<label>$VAR[PneumaPlayerTitle]</label>
-				<visible>String.IsEmpty(Window(Home).Property(Pneuma.Player.Logo))</visible>
-			</control>
-			<control type="label">
-				<top>806</top>
-				<width>1200</width>
-				<height>40</height>
-				<font>pneuma_plot</font>
-				<textcolor>pneuma_dim</textcolor>
-				<label>$VAR[PneumaPlayerSubtitle]</label>
-			</control>
-			<control type="label">
-				<top>806</top>
-				<width>1728</width>
-				<height>40</height>
-				<align>right</align>
-				<font>pneuma_plot</font>
-				<textcolor>pneuma_dim</textcolor>
-				<label>$VAR[PneumaPlayerEnds]</label>
-			</control>
-		</control>
+			<animation effect="slide" end="0,-132" time="240" tween="cubic" easing="out" condition="Window.IsActive(videoosd)">Conditional</animation>
 
-		<!-- Progress -->
-		<control type="group">
-			<left>96</left>
-			<top>872</top>
-			<animation effect="slide" end="0,-96" time="200" tween="cubic" easing="out" condition="Window.IsActive(videoosd)">Conditional</animation>
+			<!-- Title: the logo when there is one, else the name, then the episode or year line -->
 			<control type="group">
-				<visible>!Control.HasFocus(700)</visible>
-				<include content="PneumaPlayerBar">
-					<param name="height" value="10" />
-					<param name="top" value="0" />
-				</include>
+				<visible>$EXP[PneumaPlayerFull]</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<control type="image">
+					<top>706</top>
+					<width>620</width>
+					<height>170</height>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true">$VAR[PneumaPlayerLogo]</texture>
+				</control>
+				<control type="label">
+					<top>790</top>
+					<width>1500</width>
+					<height>86</height>
+					<aligny>bottom</aligny>
+					<font>pneuma_hero</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$VAR[PneumaPlayerTitle]</label>
+					<visible>String.IsEmpty(Window(Home).Property(Pneuma.Player.Logo))</visible>
+				</control>
+				<control type="label">
+					<top>888</top>
+					<width>1400</width>
+					<height>40</height>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$VAR[PneumaPlayerSubtitle]</label>
+				</control>
 			</control>
+
+			<!-- Progress: thicker while the bar has focus for scrubbing -->
 			<control type="group">
-				<visible>Control.HasFocus(700)</visible>
-				<include content="PneumaPlayerBar">
-					<param name="height" value="18" />
-					<param name="top" value="-4" />
-				</include>
-			</control>
-			<control type="label">
-				<top>26</top>
-				<width>600</width>
-				<height>40</height>
-				<font>pneuma_meta</font>
-				<textcolor>pneuma_text</textcolor>
-				<label>$VAR[PneumaPlayerElapsed]</label>
-			</control>
-			<control type="label">
-				<top>26</top>
-				<width>1728</width>
-				<height>40</height>
-				<align>right</align>
-				<font>pneuma_meta</font>
-				<textcolor>pneuma_dim</textcolor>
-				<label>$INFO[Player.TimeRemaining(hh:mm:ss),-]</label>
-				<visible>!VideoPlayer.Content(livetv)</visible>
+				<top>950</top>
+				<control type="group">
+					<visible>!Control.HasFocus(700)</visible>
+					<include content="PneumaPlayerBar">
+						<param name="height" value="8" />
+						<param name="top" value="0" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Control.HasFocus(700)</visible>
+					<include content="PneumaPlayerBar">
+						<param name="height" value="16" />
+						<param name="top" value="-4" />
+					</include>
+				</control>
+				<control type="label">
+					<top>22</top>
+					<width>600</width>
+					<height>40</height>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$VAR[PneumaPlayerElapsed]</label>
+				</control>
+				<control type="label">
+					<top>22</top>
+					<width>1728</width>
+					<height>40</height>
+					<align>right</align>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$VAR[PneumaPlayerRemaining]</label>
+				</control>
 			</control>
 		</control>
 
