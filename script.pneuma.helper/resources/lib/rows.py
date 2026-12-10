@@ -10,7 +10,7 @@
     ?row=cast&id=item
     ?row=similar&id=item
     ?row=library&id=view&type=movies&sort=name&letter=M
-    ?row=search&q=text
+    ?row=search&q=text&type=movies|shows|episodes
     ?action=open&id=item          opens the detail page (items' own path)
 """
 import sys
@@ -34,6 +34,9 @@ SORTS = {
 }
 CONTENT = {"Movie": "movies", "Series": "tvshows", "Episode": "episodes", "Season": "seasons"}
 
+
+# Search has one row per kind.
+SEARCH_KINDS = {"movies": "Movie", "shows": "Series", "episodes": "Episode"}
 
 # A library's grid shows only its own top-level kind, so a Movies library never lists shows.
 LIBRARY_TYPES = {"movies": "Movie", "tvshows": "Series", "musicvideos": "MusicVideo", "homevideos": "Video"}
@@ -103,7 +106,8 @@ def run(argv):
     elif row == "similar":
         items = api.similar(item_id)
     elif row == "search":
-        items = api.search(params.get("q", "")) if params.get("q") else []
+        kind = SEARCH_KINDS.get(params.get("type", ""))
+        items = api.search(params["q"], kind) if params.get("q") and kind else []
     else:
         items = []
 

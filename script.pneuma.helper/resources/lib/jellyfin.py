@@ -173,11 +173,11 @@ class Jellyfin:
             "userId": self.user, "Limit": limit, "Fields": FIELDS,
         }).get("Items", [])
 
-    def search(self, term, limit=40):
+    def search(self, term, kind, limit=40):
+        """Search one kind of item, so each kind gets its own row."""
         return self.get("/Items", {
             "userId": self.user, "SearchTerm": term, "Recursive": "true",
-            "Limit": limit, "Fields": FIELDS,
-            "IncludeItemTypes": "Movie,Series,Episode,BoxSet",
+            "Limit": limit, "Fields": FIELDS, "IncludeItemTypes": kind,
         }, cache=False).get("Items", [])
 
     # Images

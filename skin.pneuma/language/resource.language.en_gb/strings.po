@@ -980,10 +980,6 @@ msgctxt "#31913"
 msgid "Home"
 msgstr ""
 
-msgctxt "#31914"
-msgid "items"
-msgstr ""
-
 msgctxt "#31915"
 msgid "Sign in to Jellyfin"
 msgstr ""
@@ -1074,4 +1070,16 @@ msgstr ""
 
 msgctxt "#31951"
 msgid "Libraries"
+msgstr ""
+
+msgctxt "#31952"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#31953"
+msgid "Shows"
+msgstr ""
+
+msgctxt "#31954"
+msgid "Episodes"
 msgstr ""

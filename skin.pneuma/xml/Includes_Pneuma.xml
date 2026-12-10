@@ -97,10 +97,7 @@
 			<control type="group">
 				<left>36</left>
 				<top>24</top>
-				<animation type="Conditional" condition="$PARAM[focused]">
-					<effect type="zoom" start="100" end="108" center="228,150" time="340" tween="back" easing="out" />
-					<effect type="slide" end="0,-8" time="340" tween="cubic" easing="out" />
-				</animation>
+				<animation effect="zoom" start="100" end="106" center="228,150" time="160" tween="quadratic" easing="out" condition="$PARAM[focused]">Conditional</animation>
 				<control type="image">
 					<left>-34</left>
 					<top>-24</top>
@@ -108,7 +105,6 @@
 					<height>318</height>
 					<texture border="40">pneuma/shadow.png</texture>
 					<visible>$PARAM[focused]</visible>
-					<animation effect="fade" start="0" end="100" time="300" delay="60" condition="$PARAM[focused]">Conditional</animation>
 				</control>
 				<control type="image">
 					<width>420</width>
@@ -120,14 +116,6 @@
 					<height>236</height>
 					<aspectratio>scale</aspectratio>
 					<texture diffuse="pneuma/landscape.png" background="true">$INFO[ListItem.Art(landscape)]</texture>
-				</control>
-				<control type="image">
-					<width>420</width>
-					<height>236</height>
-					<texture diffuse="pneuma/landscape.png">pneuma/sheen.png</texture>
-					<visible>$PARAM[focused]</visible>
-					<animation effect="fade" start="0" end="100" time="220" delay="80" condition="$PARAM[focused]">Conditional</animation>
-					<animation effect="fade" start="100" end="0" time="700" delay="320" condition="$PARAM[focused]">Conditional</animation>
 				</control>
 				<control type="label">
 					<left>20</left>
@@ -250,10 +238,7 @@
 			<control type="group">
 				<left>36</left>
 				<top>22</top>
-				<animation type="Conditional" condition="$PARAM[focused]">
-					<effect type="zoom" start="100" end="108" center="114,170" time="340" tween="back" easing="out" />
-					<effect type="slide" end="0,-8" time="340" tween="cubic" easing="out" />
-				</animation>
+				<animation effect="zoom" start="100" end="106" center="114,170" time="160" tween="quadratic" easing="out" condition="$PARAM[focused]">Conditional</animation>
 				<control type="image">
 					<left>-34</left>
 					<top>-24</top>
@@ -261,7 +246,6 @@
 					<height>390</height>
 					<texture border="40">pneuma/shadow.png</texture>
 					<visible>$PARAM[focused]</visible>
-					<animation effect="fade" start="0" end="100" time="300" delay="60" condition="$PARAM[focused]">Conditional</animation>
 				</control>
 				<control type="image">
 					<width>228</width>
@@ -284,14 +268,6 @@
 					<height>342</height>
 					<aspectratio>scale</aspectratio>
 					<texture diffuse="pneuma/poster.png" background="true">$VAR[PneumaPosterArt]</texture>
-				</control>
-				<control type="image">
-					<width>228</width>
-					<height>342</height>
-					<texture diffuse="pneuma/poster.png">pneuma/sheen.png</texture>
-					<visible>$PARAM[focused]</visible>
-					<animation effect="fade" start="0" end="100" time="220" delay="80" condition="$PARAM[focused]">Conditional</animation>
-					<animation effect="fade" start="100" end="0" time="700" delay="320" condition="$PARAM[focused]">Conditional</animation>
 				</control>
 				<!-- Unwatched episode count, or a check once watched, in a tab flush with the card's top-right corner. The tab is as wide as the count needs. -->
 				<control type="group">
@@ -446,10 +422,7 @@
 			<control type="group">
 				<left>36</left>
 				<top>20</top>
-				<animation type="Conditional" condition="$PARAM[focused]">
-					<effect type="zoom" start="100" end="108" center="76,114" time="340" tween="back" easing="out" />
-					<effect type="slide" end="0,-8" time="340" tween="cubic" easing="out" />
-				</animation>
+				<animation effect="zoom" start="100" end="106" center="76,114" time="160" tween="quadratic" easing="out" condition="$PARAM[focused]">Conditional</animation>
 				<control type="image">
 					<width>152</width>
 					<height>228</height>
@@ -472,14 +445,6 @@
 					<height>228</height>
 					<aspectratio>scale</aspectratio>
 					<texture diffuse="pneuma/poster.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
-				</control>
-				<control type="image">
-					<width>152</width>
-					<height>228</height>
-					<texture diffuse="pneuma/poster.png">pneuma/sheen.png</texture>
-					<visible>$PARAM[focused]</visible>
-					<animation effect="fade" start="0" end="100" time="220" delay="80" condition="$PARAM[focused]">Conditional</animation>
-					<animation effect="fade" start="100" end="0" time="700" delay="320" condition="$PARAM[focused]">Conditional</animation>
 				</control>
 				<control type="label">
 					<top>240</top>
@@ -520,8 +485,8 @@
 				<focusedcolor>pneuma_ink</focusedcolor>
 				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
 				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-				<animation effect="zoom" start="100" end="108" center="auto" time="300" tween="back" easing="out">Focus</animation>
-				<animation effect="zoom" start="108" end="100" center="auto" time="220" tween="cubic" easing="out">Unfocus</animation>
+				<animation effect="zoom" start="100" end="105" center="auto" time="160" tween="quadratic" easing="out">Focus</animation>
+				<animation effect="zoom" start="105" end="100" center="auto" time="140" tween="quadratic" easing="out">Unfocus</animation>
 				<label>$PARAM[label]</label>
 				<onclick>$PARAM[onclick]</onclick>
 				<visible>$PARAM[visible]</visible>
@@ -597,7 +562,7 @@
 				<focusedcolor>pneuma_ink</focusedcolor>
 				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
 				<texturenofocus colordiffuse="00FFFFFF" border="30">pneuma/pill.png</texturenofocus>
-				<animation effect="zoom" start="100" end="102" center="auto" time="300" tween="back" easing="out">Focus</animation>
+				<animation effect="zoom" start="100" end="102" center="auto" time="160" tween="quadratic" easing="out">Focus</animation>
 				<animation effect="zoom" start="102" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 				<label>$PARAM[label]</label>
 				<label2>$PARAM[label2]</label2>
