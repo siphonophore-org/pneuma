@@ -154,6 +154,19 @@ class Monitor(xbmc.Monitor):
             check_soon()
 
 
+# The focused Pneuma title, kept while no dialog is open. Inside the context menu ListItem means the
+# menu's own list, so the skin reads this to decide whether Pneuma's menu replaces Kodi's.
+MENU_ID = "Pneuma.Menu.Id"
+MENU_SOURCE = "[Window.IsActive(home) | Window.IsActive(1150)] + !System.HasActiveModalDialog"
+
+
+def track_menu_item():
+    if xbmc.getCondVisibility(MENU_SOURCE):
+        item_id = xbmc.getInfoLabel("ListItem.Property(pneuma.id)")
+        if HOME.getProperty(MENU_ID) != item_id:
+            HOME.setProperty(MENU_ID, item_id)
+
+
 # Set once Kodi shows the first frame, so the skip button never shows over a loading screen.
 STARTED = "Pneuma.Player.Started"
 
@@ -327,6 +340,7 @@ while not monitor.waitForAbort(TICK):
         wait_for_skin(monitor)
         actions.refresh()
     ticks += 1
+    track_menu_item()
     backdrop.tick()
     # The preview under the Live tab, while the guide itself isn't open over it.
     if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility(

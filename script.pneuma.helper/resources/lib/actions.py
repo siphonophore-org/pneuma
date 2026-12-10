@@ -21,7 +21,7 @@ import xbmcgui
 from .items import art, episode_code, meta_line, rating, text, PLAYABLE, SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
 from .source import play_path, start
-from .ui import HOME, focus, set_props
+from .ui import HOME, focus, set_props, wait_for
 
 DETAILS_WINDOW = 1150
 PREFIX = "Pneuma.Details."
@@ -194,6 +194,9 @@ def toggle(item_id, field):
 def menu():
     """Pneuma's menu for the focused title, opened by the context menu key: play, watched, favorite,
     trailer and shuffle, as the title allows."""
+    # Kodi's menu opened first and draws nothing. Once it's gone, ListItem is the focused card again.
+    xbmc.executebuiltin("Dialog.Close(contextmenu,true)")
+    wait_for("!Window.IsVisible(contextmenu)", 1.0)
     item_id = xbmc.getInfoLabel("ListItem.Property(pneuma.id)")
     if not item_id:
         return

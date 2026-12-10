@@ -2,7 +2,8 @@
 <!-- Pneuma building blocks: backdrop, rows, cards and buttons shared by Home and Details. -->
 <includes>
 	<!-- The context menu key on a Pneuma card opens Pneuma's menu for it (DialogContextMenu.xml). -->
-	<expression name="PneumaOwnMenu">[Window.IsActive(home) | Window.IsActive(1150)] + !String.IsEmpty(ListItem.Property(pneuma.id))</expression>
+	<!-- The service keeps Pneuma.Menu.Id, since ListItem inside the menu means the menu's own list. -->
+	<expression name="PneumaOwnMenu">[Window.IsActive(home) | Window.IsActive(1150)] + !String.IsEmpty(Window(Home).Property(Pneuma.Menu.Id))</expression>
 	<variable name="PneumaRefresh">
 		<value>&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh)]</value>
 	</variable>
