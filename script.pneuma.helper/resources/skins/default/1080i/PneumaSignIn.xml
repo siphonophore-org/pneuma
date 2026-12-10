@@ -84,22 +84,15 @@
 				<texturenofocus />
 				<ondown>102</ondown>
 			</control>
-			<control type="button" id="102">
+			<include content="PneumaButton">
+				<param name="id" value="102" />
+				<param name="width" value="340" />
+				<param name="label" value="$ADDON[script.pneuma.helper 32202]" />
 				<left>790</left>
 				<top>570</top>
-				<width>340</width>
-				<height>84</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<font>pneuma_button</font>
-				<textcolor>pneuma_text</textcolor>
-				<focusedcolor>pneuma_ink</focusedcolor>
-				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
-				<label>$ADDON[script.pneuma.helper 32202]</label>
 				<onup>101</onup>
 				<ondown>103</ondown>
-			</control>
+			</include>
 			<control type="label">
 				<top>680</top>
 				<width>1920</width>
@@ -353,37 +346,27 @@
 					<onup condition="String.IsEmpty(Window.Property(username))">305</onup>
 					<ondown>303</ondown>
 				</control>
-				<control type="button" id="303">
+				<include content="PneumaButton">
+					<param name="id" value="303" />
+					<param name="width" value="340" />
+					<param name="label" value="$ADDON[script.pneuma.helper 32210]" />
 					<left>790</left>
 					<top>580</top>
-					<width>340</width>
-					<height>84</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_button</font>
-					<textcolor>pneuma_text</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
-					<label>$ADDON[script.pneuma.helper 32210]</label>
 					<onup>302</onup>
 					<ondown>304</ondown>
-				</control>
-				<control type="button" id="304">
+				</include>
+				<include content="PneumaButton">
+					<param name="id" value="304" />
+					<param name="width" value="500" />
+					<param name="height" value="70" />
+					<param name="font" value="pneuma_card_bold" />
+					<param name="textcolor" value="pneuma_dim" />
+					<param name="idle" value="pneuma_clear" />
+					<param name="label" value="$ADDON[script.pneuma.helper 32215]" />
 					<left>710</left>
 					<top>680</top>
-					<width>500</width>
-					<height>70</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_card_bold</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<label>$ADDON[script.pneuma.helper 32215]</label>
 					<onup>303</onup>
-				</control>
+				</include>
 				<control type="label">
 					<top>780</top>
 					<width>1920</width>
@@ -454,20 +437,13 @@
 					<label>$ADDON[script.pneuma.helper 32217]</label>
 				</control>
 			</control>
-			<control type="button" id="402">
+			<include content="PneumaButton">
+				<param name="id" value="402" />
+				<param name="width" value="340" />
+				<param name="label" value="$ADDON[script.pneuma.helper 32214]" />
 				<left>790</left>
 				<top>740</top>
-				<width>340</width>
-				<height>84</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<font>pneuma_button</font>
-				<textcolor>pneuma_text</textcolor>
-				<focusedcolor>pneuma_ink</focusedcolor>
-				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
-				<label>$ADDON[script.pneuma.helper 32214]</label>
-			</control>
+			</include>
 			<control type="label">
 				<top>860</top>
 				<width>1920</width>

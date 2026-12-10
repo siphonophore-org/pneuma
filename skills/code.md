@@ -48,6 +48,7 @@ Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's 
 * Build a row with `PneumaLandscapeRow`, `PneumaPosterRow`, `PneumaSquareRow` (all three wrap `PneumaCardRow`), or `PneumaCastRow`. Never copy a list into a window.
 * Cards are `PneumaLandscapeCard` and `PneumaPosterCard` (`PneumaSquareCard` is the poster card with square sizes). Every card's marks come from `PneumaCardMarks`, placed from the card's width.
 * The tab bar is `PneumaTab` buttons, the six movable slots `PneumaLibraryTab` with their slot number. Library grids are `PneumaLibraryGrid`, one per slot plus grid 7.
+* Every text button is `PneumaButton` and every icon button is `PneumaRoundButton`. Position and navigation go inside the call.
 * The choice list is `PneumaChoiceList` (Kodi's lists 3 and 6). The Live guide's heading is `PneumaGuideHeading`, on Home and in the guide window.
 * Use a named color from `colors/defaults.xml`, never a hex value. Python-drawn controls are the exception, and `guide.py` says which names it copies.
 * Every dynamic list's content ends in `$VAR[PneumaRefresh]`, so the helper can reload it after a change. Home rows instead pass `refresh` with their own `Pneuma.Refresh.<key>`, so each reloads alone.

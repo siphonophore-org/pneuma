@@ -676,28 +676,36 @@
 		</definition>
 	</include>
 
-	<!-- tvOS-style button: glass when idle, bright with dark text when focused. -->
+	<!-- Pneuma's pill button: glass when idle, bright with dark text when focused. Every text button
+	     in Pneuma is this. Anything else the button needs (position, navigation) goes inside the call. -->
 	<include name="PneumaButton">
 		<param name="id" />
 		<param name="label" />
-		<param name="onclick" />
+		<param name="onclick" default="" />
 		<param name="width" default="auto" />
+		<param name="height" default="76" />
 		<param name="visible" default="true" />
+		<!-- Idle color: glass on a page, darker over video, none for a quiet link-style button. -->
+		<param name="idle" default="pneuma_glass" />
+		<param name="textcolor" default="pneuma_text" />
+		<param name="font" default="pneuma_button" />
+		<param name="align" default="center" />
 		<definition>
 			<control type="button" id="$PARAM[id]">
 				<width>$PARAM[width]</width>
-				<height>76</height>
+				<height>$PARAM[height]</height>
 				<textoffsetx>40</textoffsetx>
-				<align>center</align>
+				<align>$PARAM[align]</align>
 				<aligny>center</aligny>
-				<font>pneuma_button</font>
-				<textcolor>pneuma_text</textcolor>
+				<font>$PARAM[font]</font>
+				<textcolor>$PARAM[textcolor]</textcolor>
 				<focusedcolor>pneuma_ink</focusedcolor>
-				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+				<texturenofocus colordiffuse="$PARAM[idle]" border="30">pneuma/pill.png</texturenofocus>
 				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
 				<label>$PARAM[label]</label>
 				<onclick>$PARAM[onclick]</onclick>
 				<visible>$PARAM[visible]</visible>
+				<nested />
 			</control>
 		</definition>
 	</include>
@@ -1151,32 +1159,36 @@
 		<value condition="Integer.IsGreater(Player.Duration(secs),3599)">$INFO[Player.TimeRemaining(h:mm:ss),-]$INFO[Player.FinishTime,  ·  $LOCALIZE[31960] ]</value>
 		<value>$INFO[Player.TimeRemaining(m:ss),-]$INFO[Player.FinishTime,  ·  $LOCALIZE[31960] ]</value>
 	</variable>
-	<!-- A round player button: a white disc behind the icon when focused. One control, so grouplists
-	     move focus between buttons. Selected shows icon_on (play/pause uses it). -->
-	<include name="PneumaOSDButton">
+	<!-- Pneuma's round icon button: a glass disc, white with a dark icon when focused. One control, so
+	     grouplists move focus between buttons. Selected shows icon_on in on_color (focused) and on_icon
+	     (idle): the hero's watched and favorite pass the accent and red, play and pause swap icons. -->
+	<include name="PneumaRoundButton">
 		<param name="id" />
 		<param name="icon" />
 		<param name="icon_on" default="$PARAM[icon]" />
 		<param name="selected" default="false" />
 		<param name="onclick" />
 		<param name="visible" default="true" />
-		<param name="size" default="80" />
+		<param name="size" default="76" />
+		<!-- The icon is a little under half the button, centered. -->
 		<param name="icon_size" default="36" />
-		<param name="icon_pos" default="22" />
+		<param name="icon_pos" default="20" />
 		<param name="top" default="0" />
+		<param name="circle" default="pneuma_glass" />
+		<param name="on_color" default="pneuma_ink" />
+		<param name="on_icon" default="pneuma_text" />
 		<definition>
 			<control type="radiobutton" id="$PARAM[id]">
 				<top>$PARAM[top]</top>
 				<width>$PARAM[size]</width>
 				<height>$PARAM[size]</height>
 				<label />
-				<texturefocus colordiffuse="pneuma_text">pneuma/circle.png</texturefocus>
-				<texturenofocus colordiffuse="pneuma_glass">pneuma/circle.png</texturenofocus>
+				<texturefocus colordiffuse="pneuma_glass_focus">pneuma/circle.png</texturefocus>
+				<texturenofocus colordiffuse="$PARAM[circle]">pneuma/circle.png</texturenofocus>
 				<textureradioofffocus colordiffuse="pneuma_ink">$PARAM[icon]</textureradioofffocus>
 				<textureradiooffnofocus colordiffuse="pneuma_text">$PARAM[icon]</textureradiooffnofocus>
-				<textureradioonfocus colordiffuse="pneuma_ink">$PARAM[icon_on]</textureradioonfocus>
-				<textureradioonnofocus colordiffuse="pneuma_text">$PARAM[icon_on]</textureradioonnofocus>
-				<!-- The icon is a little under half the button, centered. -->
+				<textureradioonfocus colordiffuse="$PARAM[on_color]">$PARAM[icon_on]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$PARAM[on_icon]">$PARAM[icon_on]</textureradioonnofocus>
 				<radiowidth>$PARAM[icon_size]</radiowidth>
 				<radioheight>$PARAM[icon_size]</radioheight>
 				<radioposx>$PARAM[icon_pos]</radioposx>
@@ -1216,13 +1228,15 @@
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=play,id=$INFO[Window(Home).Property($PARAM[props].Id)],resume=true)" />
 					<param name="visible" value="$PARAM[play_visible]" />
 				</include>
-				<include content="PneumaIconButton">
+				<include content="PneumaRoundButton">
 					<param name="id" value="101" />
 					<param name="icon" value="pneuma/details/restart.png" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=restart,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="$PARAM[restart_visible]" />
+					<param name="on_color" value="pneuma_accent" />
+					<param name="on_icon" value="pneuma_accent" />
 				</include>
-				<include content="PneumaIconButton">
+				<include content="PneumaRoundButton">
 					<param name="id" value="102" />
 					<param name="icon" value="pneuma/details/played.png" />
 					<param name="selected" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Played))" />
@@ -1230,8 +1244,10 @@
 					<param name="circle" value="$VAR[PneumaPlayedCircle]" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=played,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Markable))" />
+					<param name="on_color" value="pneuma_accent" />
+					<param name="on_icon" value="pneuma_accent" />
 				</include>
-				<include content="PneumaIconButton">
+				<include content="PneumaRoundButton">
 					<param name="id" value="103" />
 					<param name="icon" value="pneuma/heart.png" />
 					<param name="selected" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Favorite))" />
@@ -1240,49 +1256,22 @@
 					<param name="circle" value="$VAR[PneumaFavoriteCircle]" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=favorite,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 				</include>
-				<include content="PneumaIconButton">
+				<include content="PneumaRoundButton">
 					<param name="id" value="104" />
 					<param name="icon" value="pneuma/details/shuffle.png" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=shuffle,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Shuffle))" />
+					<param name="on_color" value="pneuma_accent" />
+					<param name="on_icon" value="pneuma_accent" />
 				</include>
-				<include content="PneumaIconButton">
+				<include content="PneumaRoundButton">
 					<param name="id" value="105" />
 					<param name="icon" value="pneuma/details/trailer.png" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=trailer,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Trailer))" />
+					<param name="on_color" value="pneuma_accent" />
+					<param name="on_icon" value="pneuma_accent" />
 				</include>
-			</control>
-		</definition>
-	</include>
-	<include name="PneumaIconButton">
-		<param name="id" />
-		<param name="icon" />
-		<param name="selected" default="false" />
-		<param name="onclick" />
-		<param name="visible" default="true" />
-		<!-- Colors when on. Watched fills its circle with the accent and favorite fills it red, each with a white icon, and in focus the icon takes that color. -->
-		<param name="on_color" default="pneuma_accent" />
-		<param name="on_icon" default="pneuma_accent" />
-		<param name="circle" default="pneuma_glass" />
-		<definition>
-			<control type="radiobutton" id="$PARAM[id]">
-				<width>76</width>
-				<height>76</height>
-				<label />
-				<texturefocus colordiffuse="pneuma_glass_focus">pneuma/circle.png</texturefocus>
-				<texturenofocus colordiffuse="$PARAM[circle]">pneuma/circle.png</texturenofocus>
-				<textureradioofffocus colordiffuse="pneuma_ink">$PARAM[icon]</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="pneuma_text">$PARAM[icon]</textureradiooffnofocus>
-				<textureradioonfocus colordiffuse="$PARAM[on_color]">$PARAM[icon]</textureradioonfocus>
-				<textureradioonnofocus colordiffuse="$PARAM[on_icon]">$PARAM[icon]</textureradioonnofocus>
-				<radiowidth>36</radiowidth>
-				<radioheight>36</radioheight>
-				<radioposx>20</radioposx>
-				<radioposy>20</radioposy>
-				<selected>$PARAM[selected]</selected>
-				<onclick>$PARAM[onclick]</onclick>
-				<visible>$PARAM[visible]</visible>
 			</control>
 		</definition>
 	</include>
@@ -1527,35 +1516,20 @@
 				<itemgap>16</itemgap>
 				<onup condition="Control.IsVisible(6)">6</onup>
 				<onup condition="!Control.IsVisible(6)">3</onup>
-				<include content="PneumaDialogButton">
+				<include content="PneumaButton">
+					<param name="width" value="220" />
 					<param name="id" value="5" />
 				</include>
-				<include content="PneumaDialogButton">
+				<include content="PneumaButton">
+					<param name="width" value="220" />
 					<param name="id" value="8" />
 				</include>
-				<include content="PneumaDialogButton">
+				<include content="PneumaButton">
+					<param name="width" value="220" />
 					<param name="id" value="7" />
 					<param name="label" value="$LOCALIZE[222]" />
 				</include>
 			</control>
 		</control>
-	</include>
-	<include name="PneumaDialogButton">
-		<param name="id" />
-		<param name="label" default="" />
-		<definition>
-			<control type="button" id="$PARAM[id]">
-				<width>220</width>
-				<height>76</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<font>pneuma_button</font>
-				<textcolor>pneuma_text</textcolor>
-				<focusedcolor>pneuma_ink</focusedcolor>
-				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
-				<label>$PARAM[label]</label>
-			</control>
-		</definition>
 	</include>
 </includes>

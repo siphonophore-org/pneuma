@@ -41,6 +41,8 @@
 	<color name="pneuma_scrim_soft">99000000</color>
 	<!-- The empty part of a progress bar on a dark page. -->
 	<color name="pneuma_track">40FFFFFF</color>
+	<!-- Nothing: a button with no idle pill. -->
+	<color name="pneuma_clear">00FFFFFF</color>
 	<color name="pneuma_error">FFFF8A80</color>
 	<color name="pneuma_star">FFF5C518</color>
 </colors>

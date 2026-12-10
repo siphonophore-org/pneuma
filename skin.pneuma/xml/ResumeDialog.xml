@@ -25,28 +25,14 @@
 				<width>480</width>
 				<height>190</height>
 				<itemgap>16</itemgap>
-				<control type="button" id="3010">
-					<width>480</width>
-					<height>80</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_button</font>
-					<textcolor>pneuma_text</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
-				</control>
-				<control type="button" id="3011">
-					<width>480</width>
-					<height>80</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_button</font>
-					<textcolor>pneuma_text</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
-				</control>
+				<include content="PneumaButton">
+					<param name="id" value="3010" />
+					<param name="width" value="480" />
+				</include>
+				<include content="PneumaButton">
+					<param name="id" value="3011" />
+					<param name="width" value="480" />
+				</include>
 			</control>
 		</control>
 	</controls>

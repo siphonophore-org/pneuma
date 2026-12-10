@@ -34,54 +34,72 @@
 				<orientation>horizontal</orientation>
 				<itemgap>18</itemgap>
 				<onup>700</onup>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="604" />
 					<param name="icon" value="pneuma/player/previous.png" />
 					<param name="onclick" value="PlayerControl(Previous)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="601" />
 					<param name="icon" value="pneuma/player/back10.png" />
 					<param name="onclick" value="Seek(-10)" />
 					<param name="visible" value="Player.SeekEnabled" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="602" />
 					<param name="icon" value="pneuma/player/pause.png" />
 					<param name="icon_on" value="pneuma/player/play.png" />
 					<param name="selected" value="Player.Paused | Player.Forwarding | Player.Rewinding" />
 					<param name="onclick" value="PlayerControl(Play)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="603" />
 					<param name="icon" value="pneuma/player/fwd30.png" />
 					<param name="onclick" value="Seek(30)" />
 					<param name="visible" value="Player.SeekEnabled" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="605" />
 					<param name="icon" value="pneuma/player/next.png" />
 					<param name="onclick" value="PlayerControl(Next)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="620" />
 					<param name="icon" value="pneuma/player/shuffle.png" />
 					<param name="selected" value="Playlist.IsRandom" />
 					<param name="onclick" value="PlayerControl(Random)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="621" />
 					<param name="icon" value="pneuma/player/repeat.png" />
 					<param name="selected" value="Playlist.IsRepeat | Playlist.IsRepeatOne" />
 					<param name="onclick" value="PlayerControl(Repeat)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="612" />
 					<param name="icon" value="pneuma/player/chapters.png" />
 					<param name="onclick" value="ActivateWindow(videobookmarks)" />
 					<param name="visible" value="Player.ChapterCount" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="614" />
 					<param name="icon" value="pneuma/player/stop.png" />
 					<param name="onclick" value="PlayerControl(Stop)" />

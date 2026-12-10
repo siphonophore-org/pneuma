@@ -43,21 +43,25 @@
 				<onup>700</onup>
 				<onright>801</onright>
 				<onleft>noop</onleft>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="604" />
 					<param name="top" value="12" />
 					<param name="icon" value="pneuma/player/previous.png" />
 					<param name="onclick" value="PlayerControl(Previous)" />
 					<param name="visible" value="Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="601" />
 					<param name="top" value="12" />
 					<param name="icon" value="pneuma/player/back10.png" />
 					<param name="onclick" value="Seek(-10)" />
 					<param name="visible" value="Player.SeekEnabled + !VideoPlayer.Content(livetv)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
 					<param name="id" value="602" />
 					<param name="size" value="104" />
 					<param name="icon_size" value="48" />
@@ -68,14 +72,18 @@
 					<param name="onclick" value="PlayerControl(Play)" />
 					<param name="visible" value="Player.PauseEnabled" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="603" />
 					<param name="top" value="12" />
 					<param name="icon" value="pneuma/player/fwd30.png" />
 					<param name="onclick" value="Seek(30)" />
 					<param name="visible" value="Player.SeekEnabled + !VideoPlayer.Content(livetv)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="605" />
 					<param name="top" value="12" />
 					<param name="icon" value="pneuma/player/next.png" />
@@ -96,23 +104,31 @@
 				<onup>700</onup>
 				<onleft>800</onleft>
 				<onright>noop</onright>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="610" />
 					<param name="icon" value="pneuma/player/subtitles.png" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=subtitles)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="611" />
 					<param name="icon" value="pneuma/player/audio.png" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=audio)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="612" />
 					<param name="icon" value="pneuma/player/chapters.png" />
 					<param name="onclick" value="ActivateWindow(videobookmarks)" />
 					<param name="visible" value="Player.ChapterCount + !VideoPlayer.Content(livetv)" />
 				</include>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="613" />
 					<param name="icon" value="pneuma/player/settings.png" />
 					<param name="onclick" value="ActivateWindow(osdvideosettings)" />
@@ -129,7 +145,9 @@
 				<onup>700</onup>
 				<onright>800</onright>
 				<onleft>noop</onleft>
-				<include content="PneumaOSDButton">
+				<include content="PneumaRoundButton">
+					<param name="size" value="80" />
+					<param name="icon_pos" value="22" />
 					<param name="id" value="614" />
 					<param name="icon" value="pneuma/player/stop.png" />
 					<param name="onclick" value="PlayerControl(Stop)" />
