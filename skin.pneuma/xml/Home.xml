@@ -139,10 +139,10 @@
 					<aligny>center</aligny>
 					<font>pneuma_tab</font>
 					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
+					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
 					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
+					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) | [String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib1)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.1.Name)]</label>
@@ -167,10 +167,10 @@
 					<aligny>center</aligny>
 					<font>pneuma_tab</font>
 					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
+					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
 					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
+					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) | [String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib2)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.2.Name)]</label>
@@ -195,10 +195,10 @@
 					<aligny>center</aligny>
 					<font>pneuma_tab</font>
 					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
+					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
 					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
+					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) | [String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib3)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.3.Name)]</label>
@@ -223,10 +223,10 @@
 					<aligny>center</aligny>
 					<font>pneuma_tab</font>
 					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
+					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
 					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
+					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) | [String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib4)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.4.Name)]</label>
@@ -251,10 +251,10 @@
 					<aligny>center</aligny>
 					<font>pneuma_tab</font>
 					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
+					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
 					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
+					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) | [String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib5)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.5.Name)]</label>
@@ -279,10 +279,10 @@
 					<aligny>center</aligny>
 					<font>pneuma_tab</font>
 					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<focusedcolor>$VAR[PneumaTabFocusText]</focusedcolor>
+					<texturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</texturefocus>
 					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
+					<alttexturefocus colordiffuse="$VAR[PneumaTabFocusPill]" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
 					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) | [String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib6)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.6.Name)]</label>

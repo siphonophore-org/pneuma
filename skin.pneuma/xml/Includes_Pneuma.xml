@@ -858,6 +858,16 @@
 	</variable>
 	<expression name="PneumaHeroHasLogo">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))</expression>
 	<expression name="PneumaHeroHasPlot">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Plot))</expression>
+	<!-- While the guide is open, focus is in it, though Home still has the Live tab focused. The tab
+	     then looks chosen, not focused. -->
+	<variable name="PneumaTabFocusPill">
+		<value condition="Window.IsVisible(PneumaGuide.xml)">pneuma_glass</value>
+		<value>pneuma_glass_focus</value>
+	</variable>
+	<variable name="PneumaTabFocusText">
+		<value condition="Window.IsVisible(PneumaGuide.xml)">pneuma_text</value>
+		<value>pneuma_ink</value>
+	</variable>
 	<!-- The tab bar button for the tab on screen. Up and Back from a tab's body land on it, never on another tab. -->
 	<variable name="PneumaTabButton">
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">9011</value>
