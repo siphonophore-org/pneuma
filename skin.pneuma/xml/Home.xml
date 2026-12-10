@@ -16,12 +16,21 @@
 			<animation effect="fade" time="200">VisibleChange</animation>
 		</control>
 
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="99000000">pneuma/white.png</texture>
+			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + $EXP[PneumaHomePastFirst]</visible>
+			<animation effect="fade" time="300">VisibleChange</animation>
+		</control>
+
 		<!-- Hero: the focused item's logo or title, one line of facts, and a short plot. -->
 		<control type="group">
 			<left>96</left>
 			<top>150</top>
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
 			<control type="image">
 				<width>720</width>
 				<height>190</height>
@@ -308,13 +317,21 @@
 		<!-- Home rows -->
 		<control type="group" id="2000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
+			<!-- The list never scrolls itself. Each row slides up out of the way once focus passes it, so the focused row always sits in the same place, with the next one peeking below. -->
 			<control type="grouplist" id="2001">
 				<top>560</top>
 				<width>1920</width>
-				<height>520</height>
+				<height>4000</height>
 				<itemgap>0</itemgap>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>9000</onup>
+				<animation effect="slide" end="0,-420" time="360" tween="cubic" easing="out" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
+				<animation effect="slide" end="0,-410" time="360" tween="cubic" easing="out" condition="[Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_continue) + [Integer.IsGreater(Container(2101).NumItems,0) | Container(2101).IsUpdating]]">Conditional</animation>
+				<animation effect="slide" end="0,-410" time="360" tween="cubic" easing="out" condition="[Control.HasFocus(2111) | Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_nextup) + [Integer.IsGreater(Container(2102).NumItems,0) | Container(2102).IsUpdating]]">Conditional</animation>
+				<animation effect="slide" end="0,-470" time="360" tween="cubic" easing="out" condition="[Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + [Integer.IsGreater(Container(2111).NumItems,0) | Container(2111).IsUpdating]]">Conditional</animation>
+				<animation effect="slide" end="0,-470" time="360" tween="cubic" easing="out" condition="[Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + [Integer.IsGreater(Container(2112).NumItems,0) | Container(2112).IsUpdating]]">Conditional</animation>
+				<animation effect="slide" end="0,-470" time="360" tween="cubic" easing="out" condition="[Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + [Integer.IsGreater(Container(2113).NumItems,0) | Container(2113).IsUpdating]]">Conditional</animation>
+				<animation effect="slide" end="0,-470" time="360" tween="cubic" easing="out" condition="[Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + [Integer.IsGreater(Container(2114).NumItems,0) | Container(2114).IsUpdating]]">Conditional</animation>
+				<animation effect="slide" end="0,-470" time="360" tween="cubic" easing="out" condition="[Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + [Integer.IsGreater(Container(2115).NumItems,0) | Container(2115).IsUpdating]]">Conditional</animation>
 						<include content="PneumaLandscapeRow">
 							<param name="id" value="2101" />
 							<param name="onup" value="9000" />
