@@ -10,10 +10,11 @@
 		<control type="group">
 			<animation effect="slide" end="0,-560" time="400" tween="cubic" easing="out" condition="ControlGroup(200).HasFocus()">Conditional</animation>
 
-			<!-- Title block -->
+			<!-- Title block. It fades once focus goes down into the rows, so no half-cut text sits above them. -->
 			<control type="group">
 				<left>96</left>
 				<top>110</top>
+				<animation effect="fade" start="100" end="0" time="250" condition="ControlGroup(200).HasFocus()">Conditional</animation>
 				<control type="label">
 					<width>1200</width>
 					<height>40</height>
@@ -82,7 +83,7 @@
 					<font>pneuma_plot</font>
 					<textcolor>pneuma_dim</textcolor>
 					<label>$INFO[Window(Home).Property(Pneuma.Details.Tagline),[B],[/B][CR]]$INFO[Window(Home).Property(Pneuma.Details.Plot)]</label>
-					<autoscroll delay="8000" time="3000" repeat="10000">true</autoscroll>
+					<autoscroll>false</autoscroll>
 				</control>
 			</control>
 
@@ -137,64 +138,73 @@
 				<onup>90</onup>
 				<top>800</top>
 				<width>1920</width>
-				<height>840</height>
+				<height>4000</height>
 				<itemgap>10</itemgap>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<!-- The list never scrolls itself. Rows above the focused one slide away, except that the last
+				     row keeps the row above it, so the page never scrolls past its end. -->
+				<animation effect="slide" end="0,-90" time="300" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [Control.HasFocus(220) | Control.HasFocus(230)]">Conditional</animation>
+				<animation effect="slide" end="0,-420" time="300" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [[Control.HasFocus(220) + !String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode) + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]] | Control.HasFocus(230)]">Conditional</animation>
 
-				<control type="list" id="210">
-					<onup>90</onup>
-					<ondown>211</ondown>
-					<left>96</left>
-					<width>1760</width>
+				<!-- Seasons. Wrapped in a group, as the rows are, so Down reaches the episodes. -->
+				<control type="group">
 					<height>80</height>
-					<orientation>horizontal</orientation>
 					<visible>String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)</visible>
-					<itemlayout width="236" height="80">
-						<control type="label">
-							<width>220</width>
-							<height>64</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>pneuma_tab</font>
-							<textcolor>pneuma_faint</textcolor>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-					</itemlayout>
-					<focusedlayout width="236" height="80">
-						<control type="image">
-							<width>220</width>
-							<height>64</height>
-							<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
-							<visible>Control.HasFocus(210)</visible>
-						</control>
-						<control type="image">
-							<width>220</width>
-							<height>64</height>
-							<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
-							<visible>!Control.HasFocus(210)</visible>
-						</control>
-						<control type="label">
-							<width>220</width>
-							<height>64</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>pneuma_tab</font>
-							<textcolor>pneuma_text</textcolor>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>!Control.HasFocus(210)</visible>
-						</control>
-						<control type="label">
-							<width>220</width>
-							<height>64</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>pneuma_tab</font>
-							<textcolor>pneuma_ink</textcolor>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>Control.HasFocus(210)</visible>
-						</control>
-					</focusedlayout>
-					<content>plugin://script.pneuma.helper/?row=seasons&amp;id=$INFO[Window(Home).Property(Pneuma.Details.SeriesId)]$VAR[PneumaRefresh]</content>
+					<control type="list" id="210">
+						<onup>90</onup>
+						<ondown>211</ondown>
+						<left>96</left>
+						<width>1760</width>
+						<height>80</height>
+						<orientation>horizontal</orientation>
+						<visible>String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)</visible>
+						<animation effect="fade" start="100" end="0" time="200" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [Control.HasFocus(220) | Control.HasFocus(230)]">Conditional</animation>
+						<itemlayout width="236" height="80">
+							<control type="label">
+								<width>220</width>
+								<height>64</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<font>pneuma_tab</font>
+								<textcolor>pneuma_faint</textcolor>
+								<label>$INFO[ListItem.Label]</label>
+							</control>
+						</itemlayout>
+						<focusedlayout width="236" height="80">
+							<control type="image">
+								<width>220</width>
+								<height>64</height>
+								<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+								<visible>Control.HasFocus(210)</visible>
+							</control>
+							<control type="image">
+								<width>220</width>
+								<height>64</height>
+								<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
+								<visible>!Control.HasFocus(210)</visible>
+							</control>
+							<control type="label">
+								<width>220</width>
+								<height>64</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<font>pneuma_tab</font>
+								<textcolor>pneuma_text</textcolor>
+								<label>$INFO[ListItem.Label]</label>
+								<visible>!Control.HasFocus(210)</visible>
+							</control>
+							<control type="label">
+								<width>220</width>
+								<height>64</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<font>pneuma_tab</font>
+								<textcolor>pneuma_ink</textcolor>
+								<label>$INFO[ListItem.Label]</label>
+								<visible>Control.HasFocus(210)</visible>
+							</control>
+						</focusedlayout>
+						<content>plugin://script.pneuma.helper/?row=seasons&amp;id=$INFO[Window(Home).Property(Pneuma.Details.SeriesId)]$VAR[PneumaRefresh]</content>
+					</control>
 				</control>
 
 				<include content="PneumaLandscapeRow">
@@ -204,6 +214,7 @@
 					<param name="header" value="$LOCALIZE[31908]" />
 					<param name="content" value="plugin://script.pneuma.helper/?row=episodes&amp;id=$INFO[Window(Home).Property(Pneuma.Details.SeriesId)]&amp;season=$VAR[PneumaDetailsSeason]" />
 					<param name="visible" value="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode)" />
+					<param name="passed" value="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [[Control.HasFocus(220) + !String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode) + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]] | Control.HasFocus(230)]" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=play,id=$INFO[ListItem.Property(pneuma.id)],resume=true)" />
 				</include>
 				<include content="PneumaCastRow">

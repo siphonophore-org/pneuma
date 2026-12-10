@@ -49,6 +49,23 @@ def update_libraries():
         HOME.setProperty(prefix + "Type", view.get("CollectionType") or "")
 
 
+def update_counts():
+    """How many titles each Home row holds, so the skin shows a row only once it has some.
+    The rows then load these same requests from the cache."""
+    api = Jellyfin()
+    counts = {"Continue": 0, "NextUp": 0}
+    if api.ready:
+        counts["Continue"] = len(api.resume())
+        counts["NextUp"] = len(api.next_up())
+    for slot in range(1, LIBRARY_SLOTS + 1):
+        library = HOME.getProperty("Pneuma.Library.{}.Id".format(slot))
+        counts["Latest.{}".format(slot)] = len(api.latest(library)) if api.ready and library else 0
+    for name, count in counts.items():
+        value = str(count)
+        if HOME.getProperty("Pneuma.Count." + name) != value:
+            HOME.setProperty("Pneuma.Count." + name, value)
+
+
 # Home's backdrop changes only after focus rests on a title, so holding an arrow key
 # doesn't load and crossfade a full-screen image for every card it passes.
 TICK = 0.15
@@ -104,6 +121,8 @@ player = Player()
 actions.refresh()
 update_status()
 update_libraries()
+update_counts()
+counted = HOME.getProperty(actions.REFRESH_PROPERTY)
 backdrop = Backdrop()
 now_playing = NowPlaying()
 PLAYER_TICKS = 4
@@ -117,6 +136,9 @@ while not monitor.waitForAbort(TICK):
     if ticks < GUARD_TICKS:
         guard_prompts()
     ticks += 1
+    if HOME.getProperty(actions.REFRESH_PROPERTY) != counted:
+        counted = HOME.getProperty(actions.REFRESH_PROPERTY)
+        update_counts()
     if ticks % STATUS_TICKS:
         continue
     was_ready = HOME.getProperty("Pneuma.Ready")
