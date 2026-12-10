@@ -861,13 +861,13 @@
 				<control type="image">
 					<width>72</width>
 					<height>40</height>
-					<texture colordiffuse="pneuma_accent" border="20">pneuma/pill.png</texture>
+					<texture colordiffuse="pneuma_accent" >pneuma/switch.png</texture>
 					<visible>!String.IsEmpty(ListItem.Property(pneuma.on))</visible>
 				</control>
 				<control type="image">
 					<width>72</width>
 					<height>40</height>
-					<texture colordiffuse="66808088" border="20">pneuma/pill.png</texture>
+					<texture colordiffuse="66808088" >pneuma/switch.png</texture>
 					<visible>String.IsEmpty(ListItem.Property(pneuma.on))</visible>
 				</control>
 				<control type="image">
