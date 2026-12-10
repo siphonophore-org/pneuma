@@ -72,29 +72,20 @@
 				<visible>!Skin.HasSetting(pneuma.hide_heroplot) + $EXP[PneumaHeroHasPlot]</visible>
 			</control>
 		</control>
-		<control type="button" id="2050">
+		<control type="group">
 			<left>96</left>
 			<top>464</top>
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready)) + [ControlGroup(2001).HasFocus() | !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Id))]</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<animation effect="fade" start="100" end="0" time="300" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
-			<width>auto</width>
-			<height>76</height>
-			<textoffsetx>48</textoffsetx>
-			<align>center</align>
-			<aligny>center</aligny>
-			<font>pneuma_button</font>
-			<textcolor>pneuma_text</textcolor>
-			<focusedcolor>pneuma_ink</focusedcolor>
-			<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
-			<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-			<label>$VAR[PneumaHeroPlayLabel]</label>
-			<onup>SetFocus(9001)</onup>
-			<ondown>SetFocus($VAR[PneumaHomeFirstRow])</ondown>
-			<onleft>noop</onleft>
-			<onright>noop</onright>
-			<onback>SetFocus(9001)</onback>
-			<onclick>RunScript(script.pneuma.helper,action=play,id=$INFO[Window(Home).Property(Pneuma.Hero.Id)],resume=true)</onclick>
+			<include content="PneumaTitleButtons">
+				<param name="id" value="2050" />
+				<param name="props" value="Pneuma.Hero" />
+				<param name="play_label" value="$VAR[PneumaHeroPlayLabel]" />
+				<param name="onup" value="SetFocus(9001)" />
+				<param name="ondown" value="SetFocus($VAR[PneumaHomeFirstRow])" />
+				<param name="onback" value="SetFocus(9001)" />
+			</include>
 		</control>
 
 		<!-- While a tab's titles load, a spinner holds the middle of the screen. -->

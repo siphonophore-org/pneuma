@@ -72,7 +72,7 @@ SETTLE_TICKS = 2
 STATUS_TICKS = int(10 / TICK)
 ROWS_FOCUSED = "ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()"
 # Home's hero stays up from the tab bar and its Play button, with its title's backdrop.
-HERO_SHOWN = "ControlGroup(9000).HasFocus() | Control.HasFocus(2050)"
+HERO_SHOWN = "ControlGroup(9000).HasFocus() | ControlGroup(2050).HasFocus()"
 
 
 HERO_FIELDS = {
@@ -82,6 +82,11 @@ HERO_FIELDS = {
     "Plot": "ListItem.Plot",
     "Progress": "ListItem.Property(pneuma.progress)",
     "Fanart": "ListItem.Art(fanart)",
+    "Played": "ListItem.Property(pneuma.played)",
+    "Markable": "ListItem.Property(pneuma.markable)",
+    "Favorite": "ListItem.Property(pneuma.favorite)",
+    "Shuffle": "ListItem.Property(pneuma.shuffle)",
+    "Trailer": "ListItem.Property(pneuma.trailer)",
 }
 HOME_ROWS = (("2101", "continue", "Continue"), ("2102", "nextup", "NextUp"),
              ("2111", "movies", "Movies"), ("2112", "shows", "Shows"))
@@ -99,10 +104,10 @@ def first_home_row():
 
 def hero_source():
     """Where Home's hero reads from: the focused card, the card Down from the tab bar lands on,
-    or nothing new while the hero's own Play button has focus."""
+    or nothing new while the hero's own buttons have focus."""
     if xbmc.getCondVisibility("ControlGroup(2001).HasFocus()"):
         return "ListItem"
-    if xbmc.getCondVisibility("Control.HasFocus(2050)"):
+    if xbmc.getCondVisibility("ControlGroup(2050).HasFocus()"):
         return None
     row = first_home_row()
     return "Container({}).ListItem".format(row) if row else ""
@@ -119,10 +124,10 @@ def publish_hero():
         values = {key: xbmc.getInfoLabel(label.replace("ListItem", source, 1)) for key, label in HERO_FIELDS.items()}
         subtitle = xbmc.getInfoLabel(source + ".Property(pneuma.subtitle)")
         values["Name"] = subtitle or xbmc.getInfoLabel(source + ".Label")
-    if values.get("Id", "") == HOME.getProperty("Pneuma.Hero.Id"):
-        return
+    # Only what changed is set, so the hero follows a title being marked watched or favorite.
     for key in list(HERO_FIELDS) + ["Name"]:
-        HOME.setProperty("Pneuma.Hero." + key, values.get(key, ""))
+        if HOME.getProperty("Pneuma.Hero." + key) != values.get(key, ""):
+            HOME.setProperty("Pneuma.Hero." + key, values.get(key, ""))
 
 
 def focused_backdrop():

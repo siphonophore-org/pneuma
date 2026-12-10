@@ -34,6 +34,7 @@ How to write Pneuma's skin XML and the helper's Python.
 
 Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's dialogs itself. Every other window is Estuary's, in Pneuma's colors, with the shared dialog frame and buttons restyled.
 
+* A title's buttons are one include, `PneumaTitleButtons`, on the detail page and Home's hero. It reads the title's state from window properties named by `props`, and its buttons keep ids 100 to 105 in both places.
 * Never write an accent value into a window. Use `pneuma_accent`, `pneuma_accent_soft`, `pneuma_accent_tint` or `pneuma_accent_glow`, so the accent setting reaches it.
 * Restyle an Estuary window through colors and fonts first. Rewrite it only when it is a screen people use every day, such as the video OSD.
 * A rewritten window uses `Includes_Pneuma.xml` and nothing from Estuary's includes, so it can never break when an Estuary include changes.
@@ -46,7 +47,7 @@ Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's 
 * Every dynamic list's content ends in `$VAR[PneumaRefresh]`, so the helper can reload it after playback.
 * Read item data from `ListItem.Property(pneuma.*)`, which the helper sets on every item. Never rebuild a line of facts in XML.
 * Never put `$VAR[...]` inside a condition. Write an `<expression>` instead.
-* Control ids: 9000s the tab bar, 2000s home rows and the hero (2040, Play 2050), 3000s the library grids, 4000s search, 5000s the signed-out welcome, 6000s settings, 7000s Libraries, 90 to 230 the detail page, 600s to 800s the player.
+* Control ids: 9000s the tab bar, 2000s home rows and the hero (2040, its buttons 2050), 3000s the library grids, 4000s search, 5000s the signed-out welcome, 6000s settings, 7000s Libraries, 90 to 230 the detail page, 600s to 800s the player.
 * Run `xmllint --noout` on every file you touch.
 
 ## Python

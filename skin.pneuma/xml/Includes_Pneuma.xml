@@ -93,6 +93,10 @@
 				<!-- Focus stays on the first visible card and the row scrolls under it, both ways. -->
 				<control type="fixedlist" id="$PARAM[id]">
 					<focusposition>0</focusposition>
+					<!-- Near the end the row stops scrolling and focus walks right, so no empty space follows
+					     the last card. Right from the last card loops back to the first. -->
+					<movement>3</movement>
+					<onright>SetFocus($PARAM[id],0,absolute)</onright>
 					<top>40</top>
 					<left>60</left>
 					<width>1860</width>
@@ -250,6 +254,10 @@
 				<!-- Focus stays on the first visible card and the row scrolls under it, both ways. -->
 				<control type="fixedlist" id="$PARAM[id]">
 					<focusposition>0</focusposition>
+					<!-- Near the end the row stops scrolling and focus walks right, so no empty space follows
+					     the last card. Right from the last card loops back to the first. -->
+					<movement>6</movement>
+					<onright>SetFocus($PARAM[id],0,absolute)</onright>
 					<top>40</top>
 					<left>60</left>
 					<width>1860</width>
@@ -655,6 +663,10 @@
 				<!-- Focus stays on the first visible card and the row scrolls under it, both ways. -->
 				<control type="fixedlist" id="$PARAM[id]">
 					<focusposition>0</focusposition>
+					<!-- Near the end the row stops scrolling and focus walks right, so no empty space follows
+					     the last card. Right from the last card loops back to the first. -->
+					<movement>8</movement>
+					<onright>SetFocus($PARAM[id],0,absolute)</onright>
 					<top>40</top>
 					<left>60</left>
 					<width>1860</width>
@@ -874,11 +886,13 @@
 	<expression name="PneumaHomePassedContinue">[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] + [Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112)]</expression>
 	<expression name="PneumaHomePassedNextUp">[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + [Control.HasFocus(2111) | Control.HasFocus(2112)]</expression>
 	<variable name="PneumaPlayedLabel">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$LOCALIZE[31904]</value>
+		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$LOCALIZE[31904]</value>
+		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Played))">$LOCALIZE[31904]</value>
 		<value>$LOCALIZE[31905]</value>
 	</variable>
 	<variable name="PneumaFavoriteLabel">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Favorite))">$LOCALIZE[31906]</value>
+		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Favorite))">$LOCALIZE[31906]</value>
+		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Favorite))">$LOCALIZE[31906]</value>
 		<value>$LOCALIZE[31907]</value>
 	</variable>
 	<variable name="PneumaDetailsSeason">
@@ -1106,6 +1120,67 @@
 		</definition>
 	</include>
 	<!-- A round icon button for the detail page: glass at rest, white when focused, accent icon when on. -->
+	<!-- A title's buttons, shared by the detail page and Home's hero: Play or Resume in words, then start
+	     over, watched, favorite, shuffle and trailer as icons. props names the window properties the title's
+	     state comes from, such as Pneuma.Details. The icons keep ids 101 to 105 so PneumaDetailsHint names them. -->
+	<include name="PneumaTitleButtons">
+		<param name="id" />
+		<param name="props" />
+		<param name="play_label" />
+		<param name="play_visible" default="true" />
+		<param name="restart_visible" default="Integer.IsGreater(Window(Home).Property($PARAM[props].Progress),0)" />
+		<param name="onup" default="noop" />
+		<param name="ondown" default="noop" />
+		<param name="onback" default="noop" />
+		<definition>
+			<control type="grouplist" id="$PARAM[id]">
+				<width>1700</width>
+				<height>90</height>
+				<orientation>horizontal</orientation>
+				<itemgap>20</itemgap>
+				<onup>$PARAM[onup]</onup>
+				<ondown>$PARAM[ondown]</ondown>
+				<onback>$PARAM[onback]</onback>
+				<include content="PneumaButton">
+					<param name="id" value="100" />
+					<param name="label" value="$PARAM[play_label]" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=play,id=$INFO[Window(Home).Property($PARAM[props].Id)],resume=true)" />
+					<param name="visible" value="$PARAM[play_visible]" />
+				</include>
+				<include content="PneumaIconButton">
+					<param name="id" value="101" />
+					<param name="icon" value="pneuma/details/restart.png" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=restart,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
+					<param name="visible" value="$PARAM[restart_visible]" />
+				</include>
+				<include content="PneumaIconButton">
+					<param name="id" value="102" />
+					<param name="icon" value="pneuma/details/played.png" />
+					<param name="selected" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Played))" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=played,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Markable))" />
+				</include>
+				<include content="PneumaIconButton">
+					<param name="id" value="103" />
+					<param name="icon" value="pneuma/heart.png" />
+					<param name="selected" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Favorite))" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=favorite,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
+				</include>
+				<include content="PneumaIconButton">
+					<param name="id" value="104" />
+					<param name="icon" value="pneuma/details/shuffle.png" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=shuffle,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Shuffle))" />
+				</include>
+				<include content="PneumaIconButton">
+					<param name="id" value="105" />
+					<param name="icon" value="pneuma/details/trailer.png" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=trailer,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Trailer))" />
+				</include>
+			</control>
+		</definition>
+	</include>
 	<include name="PneumaIconButton">
 		<param name="id" />
 		<param name="icon" />

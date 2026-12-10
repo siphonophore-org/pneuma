@@ -18,7 +18,7 @@ import urllib.parse
 import xbmc
 import xbmcgui
 
-from .items import art, meta_line, rating, text, PLAYABLE, TICKS_PER_SECOND
+from .items import art, meta_line, rating, text, PLAYABLE, SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
 from .source import play_path
 
@@ -28,9 +28,7 @@ PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
           "Studio", "Fanart", "Logo", "Poster", "Landscape", "SeriesId", "SeasonId",
           "Progress", "Remaining", "PlayPath", "ResumePath", "PlayLabel", "Rating",
-          "Played", "Favorite", "Code", "Director", "Shuffle", "Trailer")
-# JellyCon plays every episode or track under these in random order.
-SHUFFLE_TYPES = ("Series", "Season", "Playlist", "MusicAlbum")
+          "Played", "Markable", "Favorite", "Code", "Director", "Shuffle", "Trailer")
 YOUTUBE = "plugin.video.youtube"
 
 
@@ -113,6 +111,7 @@ def open_details(item_id):
         "ResumePath": resume,
         "PlayLabel": label,
         "Played": "true" if user.get("Played") else "",
+        "Markable": "" if kind in UNMARKABLE else "true",
         "Favorite": "true" if user.get("IsFavorite") else "",
         "Code": "S{}:E{}".format(item.get("ParentIndexNumber"), item.get("IndexNumber"))
                 if kind == "Episode" else "",
@@ -207,7 +206,7 @@ def menu():
     choices = []
     if kind not in ("BoxSet", "CollectionFolder", "UserView"):
         choices.append((text(32001) if resumes else text(32000), lambda: play(item_id, resumes)))
-    if kind not in ("MusicAlbum", "Playlist", "TvChannel", "BoxSet", "CollectionFolder", "UserView", "Audio"):
+    if kind not in UNMARKABLE:
         choices.append((text(32014) if played else text(32013), lambda: toggle(item_id, "played")))
     choices.append((text(32016) if favorite else text(32015), lambda: toggle(item_id, "favorite")))
     if xbmc.getInfoLabel("ListItem.Property(pneuma.trailer)") == "true":

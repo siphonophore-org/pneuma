@@ -91,6 +91,10 @@ def rating(item):
 
 # Kinds that are watched one at a time, so an unwatched one gets a corner rather than a count.
 WATCHABLE = ("Movie", "Episode", "Video", "MusicVideo")
+# Kinds Jellyfin can't mark watched as a whole.
+UNMARKABLE = ("Playlist", "TvChannel", "CollectionFolder", "UserView", "MusicAlbum", "Audio")
+# JellyCon plays every episode or track under these in random order.
+SHUFFLE_TYPES = ("Series", "Season", "Playlist", "MusicAlbum")
 
 
 def fit(item, shape):
@@ -188,6 +192,8 @@ def list_item(api, item):
         "pneuma.seriesid": item.get("SeriesId", ""),
         "pneuma.progress": str(progress) if progress else "",
         "pneuma.played": "true" if user.get("Played") else "",
+        "pneuma.markable": "" if kind in UNMARKABLE else "true",
+        "pneuma.shuffle": "true" if kind in SHUFFLE_TYPES else "",
         "pneuma.new": "true" if kind in WATCHABLE and not user.get("Played") and not progress else "",
         "pneuma.trailer": "true" if item.get("RemoteTrailers") or item.get("LocalTrailerCount") else "",
         "pneuma.favorite": "true" if user.get("IsFavorite") else "",
