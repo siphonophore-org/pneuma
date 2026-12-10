@@ -97,6 +97,7 @@
 				<orientation>horizontal</orientation>
 				<itemgap>20</itemgap>
 				<ondown>200</ondown>
+				<animation effect="fade" start="100" end="0" time="250" condition="Control.HasFocus(230)">Conditional</animation>
 				<include content="PneumaButton">
 					<param name="id" value="100" />
 					<param name="label" value="$INFO[Window(Home).Property(Pneuma.Details.PlayLabel)]" />
@@ -179,6 +180,8 @@
 				<width>1920</width>
 				<height>4000</height>
 				<itemgap>10</itemgap>
+				<!-- On the last row, the rows rise a little more so its titles clear the bottom edge. -->
+				<animation effect="slide" end="0,-120" time="300" tween="cubic" easing="out" condition="Control.HasFocus(230)">Conditional</animation>
 				<!-- The list never scrolls itself. Rows above the focused one slide away, except that the last
 				     row keeps the row above it, so the page never scrolls past its end. -->
 				<animation effect="slide" end="0,-90" time="300" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [Control.HasFocus(220) | Control.HasFocus(230)]">Conditional</animation>

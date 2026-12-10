@@ -235,6 +235,16 @@ def grid_control(n):
     return 3000 + int(n)
 
 
+def focus_when_shown(control):
+    """Focuses a control once the skin shows it. A grid appears a moment after its tab changes,
+    and focus sent before then is lost."""
+    for _ in range(40):
+        if xbmc.getCondVisibility("Control.IsVisible({})".format(control)):
+            break
+        xbmc.sleep(25)
+    xbmc.executebuiltin("SetFocus({})".format(control))
+
+
 def _show_other(item_id, kind, square):
     HOME.setProperty("Pneuma.Library.{}.Id".format(OTHER), item_id)
     HOME.setProperty("Pneuma.Library.{}.Type".format(OTHER), kind)
@@ -243,7 +253,7 @@ def _show_other(item_id, kind, square):
     HOME.setProperty("Pneuma.Letter.Current", "")
     HOME.setProperty("Pneuma.Grid.{}".format(OTHER), library_path(OTHER))
     HOME.setProperty("Pneuma.Tab", "lib{}".format(OTHER))
-    xbmc.executebuiltin("SetFocus({})".format(grid_control(OTHER)))
+    focus_when_shown(grid_control(OTHER))
 
 
 def open_library(view_id, kind):
@@ -286,7 +296,7 @@ def library_back():
         _show_other(item_id, kind, square)
         return
     HOME.setProperty("Pneuma.Tab", "libraries")
-    xbmc.executebuiltin("SetFocus(7001)")
+    focus_when_shown(7001)
 
 
 def run(params):

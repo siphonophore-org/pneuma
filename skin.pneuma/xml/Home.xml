@@ -364,7 +364,7 @@
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<!-- The list never scrolls itself. Each row slides up out of the way once focus passes it, so the focused row always sits in the same place, with the next one peeking below. -->
 			<control type="grouplist" id="2001">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<top>560</top>
 				<width>1920</width>
 				<height>4000</height>
@@ -422,7 +422,7 @@
 		<control type="group" id="3000">
 			<visible>[String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)] + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<control type="panel" id="3001">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
@@ -449,7 +449,7 @@
 				<content>$VAR[PneumaGrid1]</content>
 			</control>
 			<control type="panel" id="3002">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
@@ -475,7 +475,7 @@
 				<content>$VAR[PneumaGrid2]</content>
 			</control>
 			<control type="panel" id="3003">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
@@ -501,7 +501,7 @@
 				<content>$VAR[PneumaGrid3]</content>
 			</control>
 			<control type="panel" id="3004">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
@@ -527,7 +527,7 @@
 				<content>$VAR[PneumaGrid4]</content>
 			</control>
 			<control type="panel" id="3005">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
@@ -553,7 +553,7 @@
 				<content>$VAR[PneumaGrid5]</content>
 			</control>
 			<control type="panel" id="3006">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
@@ -579,7 +579,7 @@
 				<content>$VAR[PneumaGrid6]</content>
 			</control>
 			<control type="panel" id="3007">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -606,7 +606,7 @@
 				<content>$VAR[PneumaGrid7]</content>
 			</control>
 			<control type="panel" id="3008">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -936,7 +936,7 @@
 		<control type="group" id="7000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<control type="panel" id="7001">
-				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
