@@ -21,6 +21,11 @@ FALLBACK = {
 def text(string_id):
     return xbmcaddon.Addon("script.pneuma.helper").getLocalizedString(string_id) or FALLBACK[string_id]
 
+# Images are fetched near the size they are drawn, with room for the focus zoom: smaller files decode faster.
+POSTER_WIDTH = 360
+LANDSCAPE_WIDTH = 480
+BACKDROP_WIDTH = 1280
+
 TICKS_PER_SECOND = 10000000
 KODI_TYPES = {
     "Movie": "movie", "Series": "tvshow", "Season": "season", "Episode": "episode",
@@ -80,18 +85,18 @@ def art(api, item):
     result = {}
 
     if tags.get("Primary"):
-        primary = api.image(item_id, "Primary", tags["Primary"], 600)
+        primary = api.image(item_id, "Primary", tags["Primary"], POSTER_WIDTH)
         result["thumb" if kind == "Episode" else "poster"] = primary
     if kind in ("Episode", "Season") and item.get("SeriesPrimaryImageTag"):
-        result["tvshow.poster"] = api.image(item["SeriesId"], "Primary", item["SeriesPrimaryImageTag"], 600)
+        result["tvshow.poster"] = api.image(item["SeriesId"], "Primary", item["SeriesPrimaryImageTag"], POSTER_WIDTH)
         result.setdefault("poster", result["tvshow.poster"])
 
     backdrops = item.get("BackdropImageTags") or []
     if backdrops:
-        result["fanart"] = api.image(item_id, "Backdrop", backdrops[0], 1920, 0)
+        result["fanart"] = api.image(item_id, "Backdrop", backdrops[0], BACKDROP_WIDTH, 0)
     elif item.get("ParentBackdropItemId") and item.get("ParentBackdropImageTags"):
         result["fanart"] = api.image(item["ParentBackdropItemId"], "Backdrop",
-                                     item["ParentBackdropImageTags"][0], 1920, 0)
+                                     item["ParentBackdropImageTags"][0], BACKDROP_WIDTH, 0)
 
     if tags.get("Logo"):
         result["clearlogo"] = api.image(item_id, "Logo", tags["Logo"], 800)
@@ -100,13 +105,13 @@ def art(api, item):
 
     # Landscape cards: the item's thumb, an episode's still, else the backdrop.
     if tags.get("Thumb"):
-        result["landscape"] = api.image(item_id, "Thumb", tags["Thumb"], 800)
+        result["landscape"] = api.image(item_id, "Thumb", tags["Thumb"], LANDSCAPE_WIDTH)
     elif kind == "Episode" and tags.get("Primary"):
-        result["landscape"] = api.image(item_id, "Primary", tags["Primary"], 800)
+        result["landscape"] = api.image(item_id, "Primary", tags["Primary"], LANDSCAPE_WIDTH)
     elif item.get("ParentThumbItemId") and item.get("ParentThumbImageTag"):
-        result["landscape"] = api.image(item["ParentThumbItemId"], "Thumb", item["ParentThumbImageTag"], 800)
+        result["landscape"] = api.image(item["ParentThumbItemId"], "Thumb", item["ParentThumbImageTag"], LANDSCAPE_WIDTH)
     elif "fanart" in result:
-        result["landscape"] = result["fanart"].replace("maxWidth=1920", "maxWidth=800")
+        result["landscape"] = result["fanart"].replace("maxWidth={}".format(BACKDROP_WIDTH), "maxWidth={}".format(LANDSCAPE_WIDTH))
 
     result.setdefault("thumb", result.get("poster") or result.get("landscape", ""))
     return result

@@ -528,11 +528,6 @@
 			</control>
 		</definition>
 	</include>
-	<variable name="PneumaHeroFanart">
-		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Art(fanart)]</value>
-		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Art(fanart)]</value>
-		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Art(fanart)]</value>
-	</variable>
 	<variable name="PneumaHeroLogo">
 		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Art(clearlogo)]</value>
 		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Art(clearlogo)]</value>

@@ -6,7 +6,7 @@
 	<onload condition="String.IsEmpty(Window(Home).Property(Pneuma.Tab))">SetProperty(Pneuma.Tab,home,Home)</onload>
 	<controls>
 		<include content="PneumaBackdrop">
-			<param name="image" value="$VAR[PneumaHeroFanart]" />
+			<param name="image" value="$INFO[Window(Home).Property(Pneuma.Backdrop)]" />
 		</include>
 		<control type="image">
 			<width>1920</width>

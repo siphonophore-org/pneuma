@@ -1,4 +1,4 @@
-"""Keeps Pneuma's rows current: refreshes them after playback and on library changes."""
+"""Keeps Pneuma's rows current, and holds Home's backdrop still until focus settles."""
 import xbmc
 import xbmcgui
 
@@ -8,7 +8,8 @@ from resources.lib.source import Source
 
 HOME = xbmcgui.Window(10000)
 LIBRARY_SLOTS = 6
-LIBRARY_TYPES = ("movies", "tvshows", "boxsets", "homevideos", "musicvideos", "mixed", "")
+# Tabs are real libraries. Jellyfin's Collections view (boxsets) is left out.
+LIBRARY_TYPES = ("movies", "tvshows", "homevideos", "musicvideos", "mixed", "")
 
 
 class Monitor(xbmc.Monitor):
@@ -47,16 +48,55 @@ def update_libraries():
         HOME.setProperty(prefix + "Type", view.get("CollectionType") or "")
 
 
+# Home's backdrop changes only after focus rests on a title, so holding an arrow key
+# doesn't load and crossfade a full-screen image for every card it passes.
+TICK = 0.15
+SETTLE_TICKS = 2
+STATUS_TICKS = int(10 / TICK)
+ROWS_FOCUSED = "ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()"
+
+
+def focused_backdrop():
+    """The focused card's backdrop, else the first Home row's, matching how Home picks its hero."""
+    if xbmc.getCondVisibility(ROWS_FOCUSED):
+        return xbmc.getInfoLabel("ListItem.Art(fanart)")
+    for row in (2101, 2102):
+        if xbmc.getCondVisibility("Integer.IsGreater(Container({}).NumItems,0)".format(row)):
+            return xbmc.getInfoLabel("Container({}).ListItem.Art(fanart)".format(row))
+    return ""
+
+
+class Backdrop:
+    def __init__(self):
+        self.seen = None
+        self.steady = 0
+
+    def tick(self):
+        if not xbmc.getCondVisibility("Window.IsActive(home)"):
+            return
+        image = focused_backdrop()
+        if image != self.seen:
+            self.seen, self.steady = image, 0
+            return
+        self.steady += 1
+        if self.steady == SETTLE_TICKS and image and image != HOME.getProperty("Pneuma.Backdrop"):
+            HOME.setProperty("Pneuma.Backdrop", image)
+
+
 monitor = Monitor()
 player = Player()
 actions.refresh()
 update_status()
 update_libraries()
+backdrop = Backdrop()
 ticks = 0
-while not monitor.waitForAbort(10):
+while not monitor.waitForAbort(TICK):
+    backdrop.tick()
     ticks += 1
+    if ticks % STATUS_TICKS:
+        continue
     was_ready = HOME.getProperty("Pneuma.Ready")
     update_status()
-    if HOME.getProperty("Pneuma.Ready") != was_ready or ticks % 60 == 0:
+    if HOME.getProperty("Pneuma.Ready") != was_ready or ticks % (STATUS_TICKS * 60) == 0:
         update_libraries()
         actions.refresh()

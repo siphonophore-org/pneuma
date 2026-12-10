@@ -36,7 +36,7 @@ CONTENT = {"Movie": "movies", "Series": "tvshows", "Episode": "episodes", "Seaso
 
 
 # A library's grid shows only its own top-level kind, so a Movies library never lists shows.
-LIBRARY_TYPES = {"movies": "Movie", "tvshows": "Series", "boxsets": "BoxSet", "musicvideos": "MusicVideo", "homevideos": "Video"}
+LIBRARY_TYPES = {"movies": "Movie", "tvshows": "Series", "musicvideos": "MusicVideo", "homevideos": "Video"}
 
 
 def open_path(item_id):
@@ -64,7 +64,7 @@ def run(argv):
 
     if row == "libraries":
         for view in api.views():
-            if view.get("CollectionType") not in ("movies", "tvshows", "boxsets", "homevideos", "musicvideos", None):
+            if view.get("CollectionType") not in ("movies", "tvshows", "homevideos", "musicvideos", None):
                 continue
             li = xbmcgui.ListItem(view["Name"], offscreen=True)
             li.setProperties({"pneuma.id": view["Id"], "pneuma.type": view.get("CollectionType") or ""})
