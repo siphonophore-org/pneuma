@@ -36,6 +36,26 @@ msgctxt "#32007"
 msgid "Books open in the Jellyfin app"
 msgstr ""
 
+msgctxt "#32008"
+msgid "Trailer"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Starts at %s"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Guide"
+msgstr ""
+
+msgctxt "#32011"
+msgid "No channels yet. Add a tuner or a channel list to your Jellyfin server to see the guide."
+msgstr ""
+
+msgctxt "#32012"
+msgid "Live"
+msgstr ""
+
 msgctxt "#32100"
 msgid "Account"
 msgstr ""
@@ -88,8 +108,12 @@ msgctxt "#32121"
 msgid "Next up"
 msgstr ""
 
-msgctxt "#32122"
-msgid "Recently added"
+msgctxt "#32124"
+msgid "Recently added movies"
+msgstr ""
+
+msgctxt "#32125"
+msgid "Recently added shows"
 msgstr ""
 
 msgctxt "#32123"

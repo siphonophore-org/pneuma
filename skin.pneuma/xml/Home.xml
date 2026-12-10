@@ -24,22 +24,31 @@
 			<animation effect="fade" time="300">VisibleChange</animation>
 		</control>
 
-		<!-- Hero: the focused item's logo or title, one line of facts, and a short plot. -->
-		<control type="group">
+		<!-- Hero: the title focus is on, or with the tab bar focused, the one Down lands on. It sits on the
+		     rows, so a title without a plot or logo closes up instead of leaving a gap, and the rows never move. -->
+		<control type="grouplist" id="2040">
 			<left>96</left>
-			<top>150</top>
-			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready)) + $EXP[PneumaHeroFocused]</visible>
+			<top>140</top>
+			<width>1100</width>
+			<height>400</height>
+			<orientation>vertical</orientation>
+			<align>bottom</align>
+			<itemgap>0</itemgap>
+			<usecontrolcoords>true</usecontrolcoords>
+			<onup>9001</onup>
+			<ondown>SetFocus($VAR[PneumaHomeFirstRow])</ondown>
+			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready)) + [ControlGroup(2001).HasFocus() | !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Id))]</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<animation effect="fade" start="100" end="0" time="300" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
 			<control type="image">
 				<width>720</width>
-				<height>190</height>
+				<height>140</height>
 				<aspectratio aligny="bottom" align="left">keep</aspectratio>
 				<fadetime>200</fadetime>
 				<texture background="true">$VAR[PneumaHeroLogo]</texture>
+				<visible>$EXP[PneumaHeroHasLogo]</visible>
 			</control>
 			<control type="label">
-				<top>90</top>
 				<width>1100</width>
 				<height>100</height>
 				<aligny>bottom</aligny>
@@ -49,22 +58,56 @@
 				<visible>!$EXP[PneumaHeroHasLogo]</visible>
 			</control>
 			<control type="label">
-				<top>206</top>
 				<width>1100</width>
-				<height>36</height>
+				<height>52</height>
+				<aligny>center</aligny>
 				<font>pneuma_meta</font>
 				<textcolor>pneuma_dim</textcolor>
 				<label>$VAR[PneumaHeroMeta]</label>
 			</control>
 			<control type="textbox">
-				<top>250</top>
 				<width>880</width>
-				<height>80</height>
+				<height>114</height>
 				<font>pneuma_plot</font>
 				<textcolor>pneuma_dim</textcolor>
 				<label>$VAR[PneumaHeroPlot]</label>
-				<visible>!Skin.HasSetting(pneuma.hide_heroplot)</visible>
+				<visible>!Skin.HasSetting(pneuma.hide_heroplot) + $EXP[PneumaHeroHasPlot]</visible>
 			</control>
+			<control type="image">
+				<height>18</height>
+				<texture />
+			</control>
+			<control type="button" id="2050">
+				<width>auto</width>
+				<height>76</height>
+				<textoffsetx>48</textoffsetx>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+				<label>$VAR[PneumaHeroPlayLabel]</label>
+				<onup>9001</onup>
+				<ondown>SetFocus($VAR[PneumaHomeFirstRow])</ondown>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<onback>SetFocus(9001)</onback>
+				<onclick>RunScript(script.pneuma.helper,action=play,id=$INFO[Window(Home).Property(Pneuma.Hero.Id)],resume=true)</onclick>
+			</control>
+		</control>
+
+		<!-- While a tab's titles load, a spinner holds the middle of the screen. -->
+		<control type="image">
+			<left>928</left>
+			<top>508</top>
+			<width>64</width>
+			<height>64</height>
+			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
+			<visible>[Control.IsVisible(2111) + Container(2111).IsUpdating] | [Control.IsVisible(3001) + Container(3001).IsUpdating] | [Control.IsVisible(3002) + Container(3002).IsUpdating] | [Control.IsVisible(3003) + Container(3003).IsUpdating] | [Control.IsVisible(3004) + Container(3004).IsUpdating] | [Control.IsVisible(3005) + Container(3005).IsUpdating] | [Control.IsVisible(3006) + Container(3006).IsUpdating] | [Control.IsVisible(3007) + Container(3007).IsUpdating] | [Control.IsVisible(3008) + Container(3008).IsUpdating] | [Control.IsVisible(7001) + Container(7001).IsUpdating]</visible>
 		</control>
 
 		<!-- Tab bar -->
@@ -95,7 +138,7 @@
 					<altlabel>$LOCALIZE[31913]</altlabel>
 					<visible>true</visible>
 					<onfocus>SetProperty(Pneuma.Tab,home,Home)</onfocus>
-					<onclick>SetFocus(2001)</onclick>
+					<onclick>SetFocus($VAR[PneumaHomeFirstRow])</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9011">
@@ -322,100 +365,55 @@
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<!-- The list never scrolls itself. Each row slides up out of the way once focus passes it, so the focused row always sits in the same place, with the next one peeking below. -->
 			<control type="grouplist" id="2001">
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
 				<top>560</top>
 				<width>1920</width>
 				<height>4000</height>
 				<itemgap>0</itemgap>
-				<onup>9000</onup>
-				<!-- With the tab bar focused there's no hero, so the rows sit right under the tabs. -->
-				<animation effect="slide" end="0,-400" time="300" tween="cubic" easing="out" condition="!ControlGroup(2000).HasFocus()">Conditional</animation>
+				<onup>2050</onup>
 				<animation effect="slide" end="0,-420" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePastFirst]">Conditional</animation>
-				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] + [[Control.HasFocus(2102) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2111) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2113) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]">Conditional</animation>
-				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + [[Control.HasFocus(2111) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2113) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]">Conditional</animation>
-				<animation effect="slide" end="0,-470" time="300" tween="cubic" easing="out" condition="[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] + [[Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2113) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]">Conditional</animation>
-				<animation effect="slide" end="0,-470" time="300" tween="cubic" easing="out" condition="[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] + [[Control.HasFocus(2113) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]">Conditional</animation>
-				<animation effect="slide" end="0,-470" time="300" tween="cubic" easing="out" condition="[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] + [[Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]">Conditional</animation>
-				<animation effect="slide" end="0,-470" time="300" tween="cubic" easing="out" condition="[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] + [[Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]">Conditional</animation>
-						<include content="PneumaLandscapeRow">
-							<param name="id" value="2101" />
-							<param name="onup" value="9000" />
-							<param name="onback" value="SetFocus(9000)" />
-							<param name="ondown" value="2102" />
-							<param name="header" value="$LOCALIZE[31900]" />
-							<param name="content" value="plugin://script.pneuma.helper/?row=continue" />
-							<param name="visible" value="!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)" />
-							<param name="passed" value="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] + [[Control.HasFocus(2102) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2111) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2113) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]" />
-						</include>
-						<include content="PneumaLandscapeRow">
-							<param name="id" value="2102" />
-							<param name="onup" value="2101" />
-							<param name="onback" value="SetFocus(9000)" />
-							<param name="ondown" value="2111" />
-							<param name="header" value="$LOCALIZE[31901]" />
-							<param name="content" value="plugin://script.pneuma.helper/?row=nextup" />
-							<param name="visible" value="!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)" />
-							<param name="passed" value="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + [[Control.HasFocus(2111) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2113) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]" />
-						</include>
-						<include content="PneumaPosterRow">
-							<param name="id" value="2111" />
-							<param name="onup" value="2102" />
-							<param name="onback" value="SetFocus(9000)" />
-							<param name="ondown" value="2112" />
-							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.1.Name)]" />
-							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.1.Id)]" />
-							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)" />
-							<param name="passed" value="[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)] + [[Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2113) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]" />
-						</include>
-						<include content="PneumaPosterRow">
-							<param name="id" value="2112" />
-							<param name="onup" value="2111" />
-							<param name="onback" value="SetFocus(9000)" />
-							<param name="ondown" value="2113" />
-							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.2.Name)]" />
-							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.2.Id)]" />
-							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)" />
-							<param name="passed" value="[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)] + [[Control.HasFocus(2113) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]" />
-						</include>
-						<include content="PneumaPosterRow">
-							<param name="id" value="2113" />
-							<param name="onup" value="2112" />
-							<param name="onback" value="SetFocus(9000)" />
-							<param name="ondown" value="2114" />
-							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.3.Name)]" />
-							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.3.Id)]" />
-							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)" />
-							<param name="passed" value="[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)] + [[Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] | [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]" />
-						</include>
-						<include content="PneumaPosterRow">
-							<param name="id" value="2114" />
-							<param name="onup" value="2113" />
-							<param name="onback" value="SetFocus(9000)" />
-							<param name="ondown" value="2115" />
-							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.4.Name)]" />
-							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.4.Id)]" />
-							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)" />
-							<param name="passed" value="[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)] + [[Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]]]" />
-						</include>
-						<include content="PneumaPosterRow">
-							<param name="id" value="2115" />
-							<param name="onup" value="2114" />
-							<param name="onback" value="SetFocus(9000)" />
-							<param name="ondown" value="2116" />
-							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.5.Name)]" />
-							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.5.Id)]" />
-							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)" />
-							<param name="passed" value="false" />
-						</include>
-						<include content="PneumaPosterRow">
-							<param name="id" value="2116" />
-							<param name="onup" value="2115" />
-							<param name="onback" value="SetFocus(9000)" />
-							<param name="ondown" value="2116" />
-							<param name="header" value="$LOCALIZE[31902] $INFO[Window(Home).Property(Pneuma.Library.6.Name)]" />
-							<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;id=$INFO[Window(Home).Property(Pneuma.Library.6.Id)]" />
-							<param name="visible" value="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)" />
-							<param name="passed" value="false" />
-						</include>
+				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedContinue]">Conditional</animation>
+				<animation effect="slide" end="0,-410" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedNextUp]">Conditional</animation>
+				<animation effect="slide" end="0,-490" time="300" tween="cubic" easing="out" condition="$EXP[PneumaHomePassedMovies]">Conditional</animation>
+				<include content="PneumaLandscapeRow">
+					<param name="id" value="2101" />
+					<param name="onup" value="2050" />
+					<param name="onback" value="SetFocus(9001)" />
+					<param name="ondown" value="2102" />
+					<param name="header" value="$LOCALIZE[31900]" />
+					<param name="content" value="plugin://script.pneuma.helper/?row=continue" />
+					<param name="visible" value="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]" />
+					<param name="passed" value="$EXP[PneumaHomePassedContinue]" />
+				</include>
+				<include content="PneumaLandscapeRow">
+					<param name="id" value="2102" />
+					<param name="onup" value="2101" />
+					<param name="onback" value="SetFocus(9001)" />
+					<param name="ondown" value="2111" />
+					<param name="header" value="$LOCALIZE[31901]" />
+					<param name="content" value="plugin://script.pneuma.helper/?row=nextup" />
+					<param name="visible" value="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]" />
+					<param name="passed" value="$EXP[PneumaHomePassedNextUp]" />
+				</include>
+				<include content="PneumaPosterRow">
+					<param name="id" value="2111" />
+					<param name="onup" value="2102" />
+					<param name="onback" value="SetFocus(9001)" />
+					<param name="ondown" value="2112" />
+					<param name="header" value="$LOCALIZE[31902]" />
+					<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;type=movies" />
+					<param name="visible" value="[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]" />
+					<param name="passed" value="$EXP[PneumaHomePassedMovies]" />
+				</include>
+				<include content="PneumaPosterRow">
+					<param name="id" value="2112" />
+					<param name="onup" value="2111" />
+					<param name="onback" value="SetFocus(9001)" />
+					<param name="ondown" value="noop" />
+					<param name="header" value="$LOCALIZE[31914]" />
+					<param name="content" value="plugin://script.pneuma.helper/?row=latest&amp;type=shows" />
+					<param name="visible" value="!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Shows),0)" />
+				</include>
 			</control>
 		</control>
 
@@ -423,7 +421,8 @@
 		<control type="group" id="3000">
 			<visible>[String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)] + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<control type="panel" id="3001">
-				<onback>SetFocus(9000)</onback>
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -433,7 +432,7 @@
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<!-- Left at the first column stays put instead of wrapping to the row's end. -->
 				<onleft>noop</onleft>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)</visible>
 				<itemlayout width="250" height="490">
@@ -449,7 +448,8 @@
 				<content>$VAR[PneumaGrid1]</content>
 			</control>
 			<control type="panel" id="3002">
-				<onback>SetFocus(9000)</onback>
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -458,7 +458,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onleft>noop</onleft>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)</visible>
 				<itemlayout width="250" height="490">
@@ -474,7 +474,8 @@
 				<content>$VAR[PneumaGrid2]</content>
 			</control>
 			<control type="panel" id="3003">
-				<onback>SetFocus(9000)</onback>
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -483,7 +484,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onleft>noop</onleft>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)</visible>
 				<itemlayout width="250" height="490">
@@ -499,7 +500,8 @@
 				<content>$VAR[PneumaGrid3]</content>
 			</control>
 			<control type="panel" id="3004">
-				<onback>SetFocus(9000)</onback>
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -508,7 +510,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onleft>noop</onleft>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)</visible>
 				<itemlayout width="250" height="490">
@@ -524,7 +526,8 @@
 				<content>$VAR[PneumaGrid4]</content>
 			</control>
 			<control type="panel" id="3005">
-				<onback>SetFocus(9000)</onback>
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -533,7 +536,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onleft>noop</onleft>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)</visible>
 				<itemlayout width="250" height="490">
@@ -549,7 +552,8 @@
 				<content>$VAR[PneumaGrid5]</content>
 			</control>
 			<control type="panel" id="3006">
-				<onback>SetFocus(9000)</onback>
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -558,7 +562,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onleft>noop</onleft>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)</visible>
 				<itemlayout width="250" height="490">
@@ -574,6 +578,7 @@
 				<content>$VAR[PneumaGrid6]</content>
 			</control>
 			<control type="panel" id="3007">
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -582,7 +587,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onleft>noop</onleft>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<!-- Grid 7 shows a library from the Libraries tab. Back goes up a folder, then out to the tab. -->
 				<onback>RunScript(script.pneuma.helper,action=libback)</onback>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
@@ -600,6 +605,7 @@
 				<content>$VAR[PneumaGrid7]</content>
 			</control>
 			<control type="panel" id="3008">
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -608,7 +614,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onleft>noop</onleft>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<!-- Grid 7 shows a library from the Libraries tab. Back goes up a folder, then out to the tab. -->
 				<onback>RunScript(script.pneuma.helper,action=libback)</onback>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
@@ -627,7 +633,7 @@
 			</control>
 			<!-- Letter bar: shows only titles that start with the letter. # is numbers and symbols. Picking the lit letter again shows everything. -->
 			<control type="list" id="3100">
-				<onback>SetFocus(9000)</onback>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>1848</left>
 				<top>150</top>
 				<width>48</width>
@@ -854,7 +860,7 @@
 				<visible>Control.HasFocus(4010)</visible>
 			</control>
 			<control type="edit" id="4010">
-				<onback>SetFocus(9000)</onback>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>136</left>
 				<top>140</top>
 				<width>1648</width>
@@ -866,7 +872,7 @@
 				<hinttext>$LOCALIZE[31911]</hinttext>
 				<texturefocus />
 				<texturenofocus />
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<ondown>4101</ondown>
 			</control>
 			<!-- One row per kind. Lists only load while shown, so every row stays shown during a search.
@@ -878,30 +884,30 @@
 				<itemgap>0</itemgap>
 				<!-- Movies slides away once focus moves below it, unless the focused row is the last one shown:
 				     then the row above it stays, so the stack never scrolls past its end. -->
-				<animation effect="slide" end="0,-470" time="300" tween="cubic" easing="out" condition="Integer.IsGreater(Container(4101).NumItems,0) + [[Control.HasFocus(4102) + Integer.IsGreater(Container(4103).NumItems,0)] | [Control.HasFocus(4103) + Integer.IsGreater(Container(4102).NumItems,0)]]">Conditional</animation>
+				<animation effect="slide" end="0,-490" time="300" tween="cubic" easing="out" condition="Integer.IsGreater(Container(4101).NumItems,0) + [[Control.HasFocus(4102) + Integer.IsGreater(Container(4103).NumItems,0)] | [Control.HasFocus(4103) + Integer.IsGreater(Container(4102).NumItems,0)]]">Conditional</animation>
 				<control type="group">
-					<height>470</height>
+					<height>490</height>
 					<visible>!String.IsEmpty(Control.GetLabel(4010).index(1))</visible>
 					<animation effect="fade" start="100" end="0" time="150" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
 					<animation effect="fade" start="100" end="0" time="200" condition="Integer.IsGreater(Container(4101).NumItems,0) + [[Control.HasFocus(4102) + Integer.IsGreater(Container(4103).NumItems,0)] | [Control.HasFocus(4103) + Integer.IsGreater(Container(4102).NumItems,0)]]">Conditional</animation>
 					<include content="PneumaPosterRow">
 						<param name="id" value="4101" />
 						<param name="onup" value="4010" />
-						<param name="onback" value="SetFocus(9000)" />
+						<param name="onback" value="SetFocus($VAR[PneumaTabButton])" />
 						<param name="ondown" value="4102" />
 						<param name="header" value="$LOCALIZE[31952]" />
 						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Control.GetLabel(4010).index(1)]&amp;type=movies" />
 					</include>
 				</control>
 				<control type="group">
-					<height>470</height>
+					<height>490</height>
 					<visible>!String.IsEmpty(Control.GetLabel(4010).index(1))</visible>
 					<animation effect="fade" start="100" end="0" time="150" condition="!Integer.IsGreater(Container(4102).NumItems,0) + !Container(4102).IsUpdating">Conditional</animation>
-					<animation effect="slide" end="0,-470" time="0" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
+					<animation effect="slide" end="0,-490" time="0" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
 					<include content="PneumaPosterRow">
 						<param name="id" value="4102" />
 						<param name="onup" value="4101" />
-						<param name="onback" value="SetFocus(9000)" />
+						<param name="onback" value="SetFocus($VAR[PneumaTabButton])" />
 						<param name="ondown" value="4103" />
 						<param name="header" value="$LOCALIZE[31953]" />
 						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Control.GetLabel(4010).index(1)]&amp;type=shows" />
@@ -911,12 +917,12 @@
 					<height>410</height>
 					<visible>!String.IsEmpty(Control.GetLabel(4010).index(1))</visible>
 					<animation effect="fade" start="100" end="0" time="150" condition="!Integer.IsGreater(Container(4103).NumItems,0) + !Container(4103).IsUpdating">Conditional</animation>
-					<animation effect="slide" end="0,-470" time="0" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
-					<animation effect="slide" end="0,-470" time="0" condition="!Integer.IsGreater(Container(4102).NumItems,0) + !Container(4102).IsUpdating">Conditional</animation>
+					<animation effect="slide" end="0,-490" time="0" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
+					<animation effect="slide" end="0,-490" time="0" condition="!Integer.IsGreater(Container(4102).NumItems,0) + !Container(4102).IsUpdating">Conditional</animation>
 					<include content="PneumaLandscapeRow">
 						<param name="id" value="4103" />
 						<param name="onup" value="4102" />
-						<param name="onback" value="SetFocus(9000)" />
+						<param name="onback" value="SetFocus($VAR[PneumaTabButton])" />
 						<param name="ondown" value="4103" />
 						<param name="header" value="$LOCALIZE[31954]" />
 						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Control.GetLabel(4010).index(1)]&amp;type=episodes" />
@@ -929,14 +935,15 @@
 		<control type="group" id="7000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<control type="panel" id="7001">
-				<onback>SetFocus(9000)</onback>
+				<animation effect="fade" start="0" end="100" time="250" delay="80">Visible</animation>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
 				<width>1860</width>
 				<height>940</height>
 				<orientation>vertical</orientation>
 				<onleft>noop</onleft>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onclick>RunScript(script.pneuma.helper,action=library,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])</onclick>
 				<itemlayout width="456" height="370">
@@ -1007,9 +1014,9 @@
 				<width>500</width>
 				<height>620</height>
 				<orientation>vertical</orientation>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onright>6002</onright>
-				<onback>SetFocus(9000)</onback>
+				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<itemlayout width="500" height="80">
 					<control type="label">
@@ -1104,7 +1111,7 @@
 				<width>1176</width>
 				<height>800</height>
 				<orientation>vertical</orientation>
-				<onup>9000</onup>
+				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onleft>6001</onleft>
 				<onback>SetFocus(6001)</onback>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>

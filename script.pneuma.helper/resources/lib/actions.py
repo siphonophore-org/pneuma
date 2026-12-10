@@ -3,6 +3,9 @@
     open      fill the detail page's properties and open it
     play      play through JellyCon, resuming when resume=true
     restart   play from the beginning
+    shuffle   play a show's episodes in random order
+    guide     open the Live TV guide
+    trailer   play a title's trailer
     played    toggle watched
     favorite  toggle favorite
     refresh   reload every row
@@ -25,7 +28,10 @@ PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
           "Studio", "Fanart", "Logo", "Poster", "Landscape", "SeriesId", "SeasonId",
           "Progress", "Remaining", "PlayPath", "ResumePath", "PlayLabel", "Rating",
-          "Played", "Favorite", "Code", "Director")
+          "Played", "Favorite", "Code", "Director", "Shuffle", "Trailer")
+# JellyCon plays every episode or track under these in random order.
+SHUFFLE_TYPES = ("Series", "Season", "Playlist", "MusicAlbum")
+YOUTUBE = "plugin.video.youtube"
 
 
 def refresh():
@@ -110,6 +116,8 @@ def open_details(item_id):
         "Favorite": "true" if user.get("IsFavorite") else "",
         "Code": "S{}:E{}".format(item.get("ParentIndexNumber"), item.get("IndexNumber"))
                 if kind == "Episode" else "",
+        "Shuffle": "true" if kind in SHUFFLE_TYPES else "",
+        "Trailer": "true" if item.get("LocalTrailerCount") or _youtube_trailers(item) else "",
     })
     if xbmcgui.getCurrentWindowId() != 10000 + DETAILS_WINDOW:
         xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
@@ -123,6 +131,45 @@ def play(item_id, resume):
         return
     position = (target.get("UserData") or {}).get("PlaybackPositionTicks", 0) if resume else 0
     xbmc.executebuiltin("PlayMedia({})".format(play_path(target["Id"], position)))
+
+
+def shuffle(item_id):
+    xbmc.executebuiltin("PlayMedia({}&action=shuffle)".format(play_path(item_id)))
+
+
+def _youtube_trailers(item):
+    trailers = []
+    for trailer in item.get("RemoteTrailers") or []:
+        query = urllib.parse.urlparse(trailer.get("Url", "")).query
+        video = urllib.parse.parse_qs(query).get("v", [""])[0]
+        if video:
+            trailers.append((trailer.get("Name") or "", video))
+    return trailers
+
+
+def trailer(item_id):
+    """Plays the trailer, or lets the viewer pick one when there are several. Local trailers play
+    through JellyCon. YouTube trailers need the YouTube add-on, which Kodi offers to install."""
+    api = Jellyfin()
+    item = api.item(item_id)
+    if not item:
+        return
+    choices = [(t.get("Name") or "", play_path(t["Id"], 0)) for t in api.local_trailers(item_id)]
+    choices += [(name, "plugin://{}/play/?video_id={}".format(YOUTUBE, video))
+                for name, video in _youtube_trailers(item)]
+    if not choices:
+        return
+    pick = 0
+    if len(choices) > 1:
+        names = [name or "{} {}".format(text(32008), n + 1) for n, (name, _) in enumerate(choices)]
+        pick = xbmcgui.Dialog().select(text(32008), names)
+        if pick < 0:
+            return
+    path = choices[pick][1]
+    if YOUTUBE in path and not xbmc.getCondVisibility("System.HasAddon({})".format(YOUTUBE)):
+        xbmc.executebuiltin("InstallAddon({})".format(YOUTUBE))
+        return
+    xbmc.executebuiltin("PlayMedia({})".format(path))
 
 
 def toggle(item_id, field):
@@ -173,16 +220,16 @@ def letter(n, chosen, init=False):
 # albums open in the same grid, and Back walks out one level at a time.
 OTHER = 7
 FOLDERS = ("BoxSet", "Playlist", "MusicAlbum", "Folder", "CollectionFolder")
-DIRECT = ("Audio", "AudioBook", "TvChannel")
+DIRECT = ("Audio", "AudioBook")
 STACK = "Pneuma.Library.7.Stack"
 
 
-SQUARE_LIBRARIES = ("music", "playlists", "livetv")
+SQUARE_LIBRARIES = ("music", "playlists")
 SQUARE_FOLDERS = ("MusicAlbum", "Playlist")
 
 
 def grid_control(n):
-    """Grid 7 has a square twin for music, playlists and channels."""
+    """Grid 7 has a square twin for music and playlists."""
     if int(n) == OTHER and HOME.getProperty("Pneuma.Library.7.Square"):
         return 3008
     return 3000 + int(n)
@@ -200,13 +247,18 @@ def _show_other(item_id, kind, square):
 
 
 def open_library(view_id, kind):
-    """Every library opens in grid 7 inside the Libraries tab, so Back returns there."""
+    """Every library opens in grid 7 inside the Libraries tab, so Back returns there.
+    Live TV opens the guide."""
+    if kind == "livetv":
+        from . import guide
+        guide.show()
+        return
     HOME.setProperty(STACK, "")
     _show_other(view_id, kind, kind in SQUARE_LIBRARIES)
 
 
 def open_item(item_id):
-    """Opens a grid card: folders open in grid 7, music and channels play, anything else gets its page."""
+    """Opens a grid card: folders open in grid 7, music plays, anything else gets its page."""
     if HOME.getProperty("Pneuma.Tab") != "lib{}".format(OTHER):
         return open_details(item_id)
     item = Jellyfin().item(item_id)
@@ -246,6 +298,13 @@ def run(params):
         play(item_id, params.get("resume") == "true")
     elif action == "restart":
         play(item_id, False)
+    elif action == "guide":
+        from . import guide
+        guide.show()
+    elif action == "shuffle":
+        shuffle(item_id)
+    elif action == "trailer":
+        trailer(item_id)
     elif action in ("played", "favorite"):
         toggle(item_id, action)
     elif action == "library":

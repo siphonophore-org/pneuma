@@ -24,7 +24,7 @@ FIELDS = ",".join([
 ])
 
 # Cast and streams are slow to list across many items, so only one item's page asks for them.
-DETAIL_FIELDS = FIELDS + ",People,MediaStreams"
+DETAIL_FIELDS = FIELDS + ",People,MediaStreams,RemoteTrailers,LocalTrailerCount"
 
 CACHE_SECONDS = 300
 REFRESH_PROPERTY = "Pneuma.Refresh"
@@ -133,12 +133,20 @@ class Jellyfin:
     def views(self):
         return self.get("/UserViews", {"userId": self.user}).get("Items", [])
 
-    def latest(self, parent_id, limit=24):
+    def latest_movies(self, limit=24):
+        """The newest movies across every library."""
         data = self.get("/Items/Latest", {
-            "userId": self.user, "ParentId": parent_id, "Limit": limit,
-            "Fields": FIELDS, "GroupItems": "true",
+            "userId": self.user, "IncludeItemTypes": "Movie", "Limit": limit, "Fields": FIELDS,
         })
         return data if isinstance(data, list) else []
+
+    def latest_shows(self, limit=24):
+        """Shows by their newest episode, so a show that just got one comes first."""
+        return self.get("/Items", {
+            "userId": self.user, "IncludeItemTypes": "Series", "Recursive": "true",
+            "SortBy": "DateLastContentAdded", "SortOrder": "Descending", "Limit": limit,
+            "Fields": FIELDS, "EnableTotalRecordCount": "false",
+        }).get("Items", [])
 
     def items(self, parent_id, sort="SortName", order="Ascending", types=None, letter=""):
         """A whole library in one request. Without cast and streams, thousands of items take a second or two."""
@@ -161,18 +169,28 @@ class Jellyfin:
         query["IncludeItemTypes"] = types or "Movie,Series,BoxSet,MusicVideo,Video"
         return self.get("/Items", query).get("Items", [])
 
-    def channels(self, letter=""):
-        """Live TV channels. They live outside the library's folder, so they have their own endpoint."""
-        query = {"userId": self.user, "Fields": FIELDS, "SortBy": "SortName", "EnableTotalRecordCount": "false"}
-        items = self.get("/LiveTv/Channels", query, cache=False).get("Items", [])
-        if letter == "num":
-            return [i for i in items if not i.get("Name", "")[:1].isalpha()]
-        if letter:
-            return [i for i in items if i.get("Name", "").upper().startswith(letter)]
-        return items
+    def channels(self):
+        """Live TV channels, in the server's channel order."""
+        return self.get("/LiveTv/Channels", {
+            "userId": self.user, "EnableTotalRecordCount": "false", "EnableImageTypes": "Primary",
+        }, cache=False).get("Items", [])
+
+    def programs(self, channel_ids, start, end):
+        """Programs on these channels that end after start and begin before end."""
+        return self.get("/LiveTv/Programs", {
+            "userId": self.user, "ChannelIds": ",".join(channel_ids),
+            "MinEndDate": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "MaxStartDate": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "Fields": "Overview", "EnableImages": "false", "SortBy": "StartDate",
+            "EnableTotalRecordCount": "false",
+        }, cache=False).get("Items", [])
 
     def item(self, item_id):
         return self.get("/Items/{}".format(item_id), {"userId": self.user, "Fields": DETAIL_FIELDS}, cache=False)
+
+    def local_trailers(self, item_id):
+        data = self.get("/Users/{}/Items/{}/LocalTrailers".format(self.user, item_id), cache=False)
+        return data if isinstance(data, list) else []
 
     def seasons(self, series_id):
         return self.get("/Shows/{}/Seasons".format(series_id), {

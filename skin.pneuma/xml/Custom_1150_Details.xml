@@ -79,7 +79,7 @@
 				<control type="textbox">
 					<top>378</top>
 					<width>960</width>
-					<height>152</height>
+					<height>114</height>
 					<font>pneuma_plot</font>
 					<textcolor>pneuma_dim</textcolor>
 					<label>$INFO[Window(Home).Property(Pneuma.Details.Tagline),[B],[/B][CR]]$INFO[Window(Home).Property(Pneuma.Details.Plot)]</label>
@@ -87,10 +87,11 @@
 				</control>
 			</control>
 
-			<!-- Buttons -->
+			<!-- Buttons: Play or Resume in words, then icons. The line under them names the focused
+			     icon, or shows how far in a title is and the time left. -->
 			<control type="grouplist" id="90">
 				<left>96</left>
-				<top>670</top>
+				<top>630</top>
 				<width>1700</width>
 				<height>90</height>
 				<orientation>horizontal</orientation>
@@ -98,38 +99,76 @@
 				<ondown>200</ondown>
 				<include content="PneumaButton">
 					<param name="id" value="100" />
-					<param name="label" value="$INFO[Window(Home).Property(Pneuma.Details.PlayLabel)]$INFO[Window(Home).Property(Pneuma.Details.Remaining),  ·  ,]" />
+					<param name="label" value="$INFO[Window(Home).Property(Pneuma.Details.PlayLabel)]" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=play,id=$INFO[Window(Home).Property(Pneuma.Details.Id)],resume=true)" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.PlayPath))" />
 				</include>
-				<include content="PneumaButton">
+				<include content="PneumaIconButton">
 					<param name="id" value="101" />
-					<param name="label" value="$LOCALIZE[31903]" />
+					<param name="icon" value="pneuma/details/restart.png" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=restart,id=$INFO[Window(Home).Property(Pneuma.Details.Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.ResumePath))" />
 				</include>
-				<include content="PneumaButton">
+				<include content="PneumaIconButton">
 					<param name="id" value="102" />
-					<param name="label" value="$VAR[PneumaPlayedLabel]" />
+					<param name="icon" value="pneuma/details/played.png" />
+					<param name="selected" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=played,id=$INFO[Window(Home).Property(Pneuma.Details.Id)])" />
 				</include>
-				<include content="PneumaButton">
+				<include content="PneumaIconButton">
 					<param name="id" value="103" />
-					<param name="label" value="$VAR[PneumaFavoriteLabel]" />
+					<param name="icon" value="pneuma/heart.png" />
+					<param name="selected" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Favorite))" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=favorite,id=$INFO[Window(Home).Property(Pneuma.Details.Id)])" />
 				</include>
+				<include content="PneumaIconButton">
+					<param name="id" value="104" />
+					<param name="icon" value="pneuma/details/shuffle.png" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=shuffle,id=$INFO[Window(Home).Property(Pneuma.Details.Id)])" />
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Shuffle))" />
+				</include>
+				<include content="PneumaIconButton">
+					<param name="id" value="105" />
+					<param name="icon" value="pneuma/details/trailer.png" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=trailer,id=$INFO[Window(Home).Property(Pneuma.Details.Id)])" />
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Trailer))" />
+				</include>
 			</control>
-			<control type="progress">
-				<left>136</left>
-				<top>752</top>
-				<width>220</width>
-				<height>6</height>
-				<info>Window(Home).Property(Pneuma.Details.Progress)</info>
-				<texturebg colordiffuse="40FFFFFF">pneuma/white.png</texturebg>
-				<lefttexture />
-				<midtexture colordiffuse="pneuma_accent">pneuma/white.png</midtexture>
-				<righttexture />
-				<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Details.Progress))</visible>
+			<control type="grouplist">
+				<left>100</left>
+				<top>718</top>
+				<width>1400</width>
+				<height>34</height>
+				<orientation>horizontal</orientation>
+				<itemgap>16</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<animation effect="fade" start="100" end="0" time="250" condition="ControlGroup(200).HasFocus()">Conditional</animation>
+				<control type="progress">
+					<top>14</top>
+					<width>160</width>
+					<height>6</height>
+					<info>Window(Home).Property(Pneuma.Details.Progress)</info>
+					<texturebg colordiffuse="40FFFFFF">pneuma/white.png</texturebg>
+					<lefttexture />
+					<midtexture colordiffuse="pneuma_accent">pneuma/white.png</midtexture>
+					<righttexture />
+					<visible>!$EXP[PneumaDetailsIconFocused] + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Progress))</visible>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>34</height>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$VAR[PneumaDetailsHint]</label>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>34</height>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[Window(Home).Property(Pneuma.Details.Remaining)]</label>
+					<visible>!$EXP[PneumaDetailsIconFocused]</visible>
+				</control>
 			</control>
 
 			<!-- Rows under the buttons -->

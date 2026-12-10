@@ -19,7 +19,7 @@ JELLYCON = "plugin.video.jellycon"
 REV = "Pneuma.Settings.Rev"
 
 # Home rows are on unless hidden, so a fresh install shows everything.
-HOME_ROWS = [("continue", 32120), ("nextup", 32121), ("latest", 32122), ("heroplot", 32123)]
+HOME_ROWS = [("continue", 32120), ("nextup", 32121), ("movies", 32124), ("shows", 32125), ("heroplot", 32123)]
 SORTS = [("name", 32131), ("added", 32132), ("released", 32133), ("rating", 32134)]
 BITRATES = ["0.5 Mbps", "1 Mbps", "1.5 Mbps", "2 Mbps", "2.5 Mbps", "3 Mbps", "4 Mbps", "5 Mbps", "6 Mbps",
             "7 Mbps", "8 Mbps", "9 Mbps", "10 Mbps", "12 Mbps", "14 Mbps", "16 Mbps", "18 Mbps", "20 Mbps",

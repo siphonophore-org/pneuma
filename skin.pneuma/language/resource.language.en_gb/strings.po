@@ -933,7 +933,11 @@ msgid "Next up"
 msgstr ""
 
 msgctxt "#31902"
-msgid "Recently added in"
+msgid "Recently added movies"
+msgstr ""
+
+msgctxt "#31914"
+msgid "Recently added shows"
 msgstr ""
 
 msgctxt "#31903"
@@ -994,6 +998,14 @@ msgstr ""
 
 msgctxt "#31920"
 msgid "Kodi settings"
+msgstr ""
+
+msgctxt "#31921"
+msgid "Shuffle"
+msgstr ""
+
+msgctxt "#31923"
+msgid "Trailer"
 msgstr ""
 
 msgctxt "#31934"

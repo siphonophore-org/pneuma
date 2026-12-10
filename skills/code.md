@@ -18,13 +18,15 @@ How to write Pneuma's skin XML and the helper's Python.
 | `script.pneuma.helper/resources/lib/source.py` | Reads JellyCon's server and saved sign-in. Builds JellyCon play paths. |
 | `script.pneuma.helper/resources/lib/signin.py` | The sign-in window: server, who's watching, password, Quick Connect. Saves into JellyCon. |
 | `script.pneuma.helper/resources/lib/settings.py` | The rows of each Settings section, and what changing one does. |
+| `script.pneuma.helper/resources/lib/guide.py` | The Live TV guide. Draws its own cells and moves its own focus, as Kodi's lists can't size an item by its length. |
+| `script.pneuma.helper/resources/skins/default/1080i/PneumaGuide.xml` | The guide window's heading, clock and focused program. |
 | `script.pneuma.helper/resources/lib/player.py` | What's playing: logo, segments, the skip label, Up next. Subtitle and audio pickers. |
 | `script.pneuma.helper/resources/skins/default/1080i/PneumaSignIn.xml` | The sign-in window's layout. |
 | `script.pneuma.helper/resources/lib/jellyfin.py` | Jellyfin calls with a short file cache. |
 | `script.pneuma.helper/resources/lib/items.py` | Jellyfin items to Kodi list items, with art and `pneuma.*` properties. |
 | `script.pneuma.helper/resources/lib/rows.py` | The `?row=` plugin paths the skin's lists read. |
 | `script.pneuma.helper/resources/lib/actions.py` | `RunScript` actions: open, play, restart, played, favorite, library, setting, signin, subtitles, audio, refresh. |
-| `script.pneuma.helper/service.py` | Publishes libraries and Home row counts, holds the backdrop still, fills the player's properties, and opens sign-in when signed out. |
+| `script.pneuma.helper/service.py` | Publishes libraries and Home row counts, fills Home's hero off the rows, holds the backdrop still, fills the player's properties, and opens sign-in when signed out. |
 | `dev/` | The Docker Kodi. See [testing.md](testing.md). |
 
 ## Pneuma Owns Few Windows
@@ -42,7 +44,7 @@ Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's 
 * Every dynamic list's content ends in `$VAR[PneumaRefresh]`, so the helper can reload it after playback.
 * Read item data from `ListItem.Property(pneuma.*)`, which the helper sets on every item. Never rebuild a line of facts in XML.
 * Never put `$VAR[...]` inside a condition. Write an `<expression>` instead.
-* Control ids: 9000s the tab bar, 2000s home rows, 3000s the library grids, 4000s search, 5000s the signed-out welcome, 6000s settings, 7000s Libraries, 90 to 230 the detail page, 600s to 800s the player.
+* Control ids: 9000s the tab bar, 2000s home rows and the hero (2040, Play 2050), 3000s the library grids, 4000s search, 5000s the signed-out welcome, 6000s settings, 7000s Libraries, 90 to 230 the detail page, 600s to 800s the player.
 * Run `xmllint --noout` on every file you touch.
 
 ## Python
@@ -64,6 +66,9 @@ Kodi runs every plugin path in a fresh Python process, and a skin can open ten o
 
 ### The Service
 
+* Up and Back from a tab's body go to `$VAR[PneumaTabButton]`, the tab's own button. Never send them to the grouplist 9000, which can land on another tab.
+* Kodi can't test a `$VAR` with `String.IsEmpty`. Write an expression with the same conditions instead.
+* Python-drawn images ignore a texture's border, and a drawn label keeps its color. The guide builds a cell from two rounded caps and a middle, and lays dark text over the focused cell.
 * The service ticks every 0.15 seconds for the backdrop and reads what's playing every 0.6 seconds. It checks the sign-in every 10 seconds. Network calls wait for a change: row counts on a refresh, segments when the playing item changes.
 * Never block in a player callback. Set a property and return.
 

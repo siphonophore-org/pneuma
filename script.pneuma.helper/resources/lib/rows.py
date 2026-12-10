@@ -5,7 +5,7 @@
     ?row=libraries                the user's libraries, for the tab bar
     ?row=views                    every library, for the Libraries tab
     ?row=settings&section=home    one section of the Settings page
-    ?row=latest&id=library        Recently Added in one library
+    ?row=latest&type=movies|shows Recently added movies, or shows by their newest episode
     ?row=library&id=library&sort= every item in one library
     ?row=seasons&id=series
     ?row=episodes&id=series&season=season
@@ -125,9 +125,7 @@ def run(argv):
     elif row == "nextup":
         items = api.next_up(series_id=item_id or None)
     elif row == "latest":
-        items = api.latest(item_id) if item_id else []
-    elif row == "library" and params.get("type") == "livetv":
-        items = api.channels(params.get("letter", ""))
+        items = api.latest_shows() if params.get("type") == "shows" else api.latest_movies()
     elif row == "library":
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
         items = api.items(item_id, sort, order, types=LIBRARY_TYPES.get(params.get("type", "")),

@@ -40,6 +40,13 @@ A shot lands in `dev/shots/`. `kodi.py log` tails `kodi.log`.
 * With JellyCon signed out, Home shows the welcome screen, Pneuma's sign-in opens, and JellyCon's own prompts stay closed.
 * A setting changed in Pneuma shows the same value in JellyCon's own settings.
 * The player: the seek bar, every button, the subtitle and audio pickers, and the skip, Up next and resume dialogs.
+* Home with an empty row: the next row is the top, and the hero and rows don't move between the tab bar and the first row.
+* Up from every tab's titles lands on that tab, never the one beside it.
+* The guide: every arrow, paging past the last row shown, and scrolling the time line both ways.
+
+### The Guide Without Channels
+
+`guide.show(channels, programs)` takes a listing, so a short script can open the guide with sample channels. Each channel is `{"id", "name", "number", "logo"}`, and `programs` maps a channel id to programs with `id`, `name`, `episode`, `overview`, and `start` and `end` in epoch seconds. Run it with `RunScript(/tmp/guide_test.py)` after copying it into the container.
 
 ### The Player Without a Server Item
 

@@ -36,7 +36,7 @@ def update_status():
 
 
 def update_libraries():
-    """Publishes up to six libraries for the tab bar and the Recently Added rows."""
+    """Publishes up to six libraries for the tab bar."""
     views = []
     api = Jellyfin()
     if api.ready:
@@ -53,13 +53,12 @@ def update_counts():
     """How many titles each Home row holds, so the skin shows a row only once it has some.
     The rows then load these same requests from the cache."""
     api = Jellyfin()
-    counts = {"Continue": 0, "NextUp": 0}
+    counts = {"Continue": 0, "NextUp": 0, "Movies": 0, "Shows": 0}
     if api.ready:
         counts["Continue"] = len(api.resume())
         counts["NextUp"] = len(api.next_up())
-    for slot in range(1, LIBRARY_SLOTS + 1):
-        library = HOME.getProperty("Pneuma.Library.{}.Id".format(slot))
-        counts["Latest.{}".format(slot)] = len(api.latest(library)) if api.ready and library else 0
+        counts["Movies"] = len(api.latest_movies())
+        counts["Shows"] = len(api.latest_shows())
     for name, count in counts.items():
         value = str(count)
         if HOME.getProperty("Pneuma.Count." + name) != value:
@@ -72,12 +71,67 @@ TICK = 0.15
 SETTLE_TICKS = 2
 STATUS_TICKS = int(10 / TICK)
 ROWS_FOCUSED = "ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()"
+# Home's hero stays up from the tab bar and its Play button, with its title's backdrop.
+HERO_SHOWN = "ControlGroup(9000).HasFocus() | Control.HasFocus(2050)"
+
+
+HERO_FIELDS = {
+    "Id": "ListItem.Property(pneuma.id)",
+    "Logo": "ListItem.Art(clearlogo)",
+    "Meta": "ListItem.Property(pneuma.meta)",
+    "Plot": "ListItem.Plot",
+    "Progress": "ListItem.Property(pneuma.progress)",
+    "Fanart": "ListItem.Art(fanart)",
+}
+HOME_ROWS = (("2101", "continue", "Continue"), ("2102", "nextup", "NextUp"),
+             ("2111", "movies", "Movies"), ("2112", "shows", "Shows"))
+
+
+def first_home_row():
+    """The first Home row shown, where Down from the tab bar lands."""
+    for control, key, count in HOME_ROWS:
+        if xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)):
+            continue
+        if xbmc.getCondVisibility("Integer.IsGreater(Window(Home).Property(Pneuma.Count.{}),0)".format(count)):
+            return control
+    return ""
+
+
+def hero_source():
+    """Where Home's hero reads from: the focused card, the card Down from the tab bar lands on,
+    or nothing new while the hero's own Play button has focus."""
+    if xbmc.getCondVisibility("ControlGroup(2001).HasFocus()"):
+        return "ListItem"
+    if xbmc.getCondVisibility("Control.HasFocus(2050)"):
+        return None
+    row = first_home_row()
+    return "Container({}).ListItem".format(row) if row else ""
+
+
+def publish_hero():
+    if HOME.getProperty("Pneuma.Tab") != "home":
+        return
+    source = hero_source()
+    if source is None:
+        return
+    values = {}
+    if source:
+        values = {key: xbmc.getInfoLabel(label.replace("ListItem", source, 1)) for key, label in HERO_FIELDS.items()}
+        subtitle = xbmc.getInfoLabel(source + ".Property(pneuma.subtitle)")
+        values["Name"] = subtitle or xbmc.getInfoLabel(source + ".Label")
+    if values.get("Id", "") == HOME.getProperty("Pneuma.Hero.Id"):
+        return
+    for key in list(HERO_FIELDS) + ["Name"]:
+        HOME.setProperty("Pneuma.Hero." + key, values.get(key, ""))
 
 
 def focused_backdrop():
-    """The focused card's backdrop. Anywhere else the screen stays dark, so no title lingers behind focus."""
+    """The focused card's backdrop, or on Home the hero's. Anywhere else the screen stays dark,
+    so no title lingers behind focus."""
     if xbmc.getCondVisibility(ROWS_FOCUSED):
         return xbmc.getInfoLabel("ListItem.Art(fanart)")
+    if HOME.getProperty("Pneuma.Tab") == "home" and xbmc.getCondVisibility(HERO_SHOWN):
+        return HOME.getProperty("Pneuma.Hero.Fanart")
     return ""
 
 
@@ -91,6 +145,7 @@ class Backdrop:
     def tick(self):
         if not xbmc.getCondVisibility("Window.IsActive(home)"):
             return
+        publish_hero()
         image = focused_backdrop()
         if not image:
             self.seen = ""

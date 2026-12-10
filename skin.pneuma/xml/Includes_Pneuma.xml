@@ -231,7 +231,7 @@
 		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
 		<definition>
 			<control type="group">
-				<height>470</height>
+				<height>490</height>
 				<visible>$PARAM[visible]</visible>
 				<!-- Fades out once a row below has focus, so rows above the focused one never show under the hero. -->
 				<animation effect="fade" start="100" end="0" time="200" condition="$PARAM[passed]">Conditional</animation>
@@ -249,7 +249,7 @@
 					<top>40</top>
 					<left>60</left>
 					<width>1860</width>
-					<height>430</height>
+					<height>450</height>
 					<orientation>horizontal</orientation>
 					<onup>$PARAM[onup]</onup>
 					<ondown>$PARAM[ondown]</ondown>
@@ -257,7 +257,7 @@
 					<scrolltime tween="cubic" easing="out">300</scrolltime>
 					<preloaditems>2</preloaditems>
 					<onclick>$PARAM[onclick]</onclick>
-					<itemlayout width="262" height="430">
+					<itemlayout width="262" height="450">
 						<include content="PneumaPosterCard">
 							<param name="focused" value="false" />
 						</include>
@@ -678,26 +678,50 @@
 			</control>
 		</definition>
 	</include>
+	<!-- The hero follows the focused Home card. Off the rows it shows the title the service holds:
+	     the first row's card from the tab bar, or the last card focused from the Play button. -->
 	<variable name="PneumaHeroLogo">
-		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Art(clearlogo)]</value>
+		<value condition="ControlGroup(2001).HasFocus()">$INFO[ListItem.Art(clearlogo)]</value>
+		<value>$INFO[Window(Home).Property(Pneuma.Hero.Logo)]</value>
 	</variable>
 	<variable name="PneumaHeroMeta">
-		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Property(pneuma.meta)]</value>
+		<value condition="ControlGroup(2001).HasFocus()">$INFO[ListItem.Property(pneuma.meta)]</value>
+		<value>$INFO[Window(Home).Property(Pneuma.Hero.Meta)]</value>
 	</variable>
 	<variable name="PneumaHeroPlot">
-		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Plot]</value>
+		<value condition="ControlGroup(2001).HasFocus()">$INFO[ListItem.Plot]</value>
+		<value>$INFO[Window(Home).Property(Pneuma.Hero.Plot)]</value>
 	</variable>
+	<variable name="PneumaHeroName">
+		<value condition="ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Property(pneuma.subtitle))">$INFO[ListItem.Property(pneuma.subtitle)]</value>
+		<value condition="ControlGroup(2001).HasFocus()">$INFO[ListItem.Label]</value>
+		<value>$INFO[Window(Home).Property(Pneuma.Hero.Name)]</value>
+	</variable>
+	<variable name="PneumaHeroPlayLabel">
+		<value condition="Integer.IsGreater(Window(Home).Property(Pneuma.Hero.Progress),0)">$LOCALIZE[13404]</value>
+		<value>$LOCALIZE[208]</value>
+	</variable>
+	<expression name="PneumaHeroHasLogo">[ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Art(clearlogo))] | [!ControlGroup(2001).HasFocus() + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))]</expression>
+	<expression name="PneumaHeroHasPlot">[ControlGroup(2001).HasFocus() + !String.IsEmpty(ListItem.Plot)] | [!ControlGroup(2001).HasFocus() + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Plot))]</expression>
 	<!-- Home's first row shown. Down from the tab bar lands here, so Home always opens at its top. -->
 	<variable name="PneumaHomeFirstRow">
-		<value condition="!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)">2101</value>
-		<value condition="!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)">2102</value>
-		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)">2111</value>
-		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)">2112</value>
-		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)">2113</value>
-		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)">2114</value>
-		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)">2115</value>
-		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.6),0)">2116</value>
-		<value>2001</value>
+		<value condition="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]">2101</value>
+		<value condition="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]">2102</value>
+		<value condition="[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)]">2111</value>
+		<value>2112</value>
+	</variable>
+	<!-- The tab bar button for the tab on screen. Up and Back from a tab's body land on it, never on another tab. -->
+	<variable name="PneumaTabButton">
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">9011</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">9012</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">9013</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">9014</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">9015</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">9016</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) | String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">9025</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">9020</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">9030</value>
+		<value>9001</value>
 	</variable>
 	<variable name="PneumaTabBody">
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">$VAR[PneumaHomeFirstRow]</value>
@@ -714,14 +738,12 @@
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">6001</value>
 		<value>9000</value>
 	</variable>
+	<!-- A Home row is passed once focus is on a row below it. Passed rows slide up and fade. -->
+	<expression name="PneumaHomePassedContinue">[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)] + [Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112)]</expression>
+	<expression name="PneumaHomePassedNextUp">[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)] + [Control.HasFocus(2111) | Control.HasFocus(2112)]</expression>
+	<expression name="PneumaHomePassedMovies">[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Movies),0)] + Control.HasFocus(2112)</expression>
 	<!-- True once focus is on a Home row below the first one shown. The hero then gives its space to the rows. -->
-	<expression name="PneumaHomePastFirst">[[Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Continue),0)]] | [[Control.HasFocus(2111) | Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.NextUp),0)]] | [[Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.1),0)]] | [[Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.2),0)]] | [[Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.3),0)]] | [[Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.4),0)]] | [[Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.Latest.5),0)]]</expression>
-	<expression name="PneumaHeroFocused">ControlGroup(2000).HasFocus()</expression>
-	<expression name="PneumaHeroHasLogo">$EXP[PneumaHeroFocused] + !String.IsEmpty(ListItem.Art(clearlogo))</expression>
-	<variable name="PneumaHeroName">
-		<value condition="$EXP[PneumaHeroFocused] + !String.IsEmpty(ListItem.Property(pneuma.subtitle))">$INFO[ListItem.Property(pneuma.subtitle)]</value>
-		<value condition="$EXP[PneumaHeroFocused]">$INFO[ListItem.Label]</value>
-	</variable>
+	<expression name="PneumaHomePastFirst">$EXP[PneumaHomePassedContinue] | $EXP[PneumaHomePassedNextUp] | $EXP[PneumaHomePassedMovies]</expression>
 	<variable name="PneumaPlayedLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$LOCALIZE[31904]</value>
 		<value>$LOCALIZE[31905]</value>
@@ -945,6 +967,42 @@
 			</control>
 		</definition>
 	</include>
+	<!-- A round icon button for the detail page: glass at rest, white when focused, accent icon when on. -->
+	<include name="PneumaIconButton">
+		<param name="id" />
+		<param name="icon" />
+		<param name="selected" default="false" />
+		<param name="onclick" />
+		<param name="visible" default="true" />
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>76</width>
+				<height>76</height>
+				<label />
+				<texturefocus colordiffuse="pneuma_glass_focus">pneuma/circle.png</texturefocus>
+				<texturenofocus colordiffuse="pneuma_glass">pneuma/circle.png</texturenofocus>
+				<textureradioofffocus colordiffuse="pneuma_ink">$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="pneuma_text">$PARAM[icon]</textureradiooffnofocus>
+				<textureradioonfocus colordiffuse="pneuma_accent">$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="pneuma_accent">$PARAM[icon]</textureradioonnofocus>
+				<radiowidth>36</radiowidth>
+				<radioheight>36</radioheight>
+				<radioposx>20</radioposx>
+				<radioposy>20</radioposy>
+				<selected>$PARAM[selected]</selected>
+				<onclick>$PARAM[onclick]</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<expression name="PneumaDetailsIconFocused">Control.HasFocus(101) | Control.HasFocus(102) | Control.HasFocus(103) | Control.HasFocus(104) | Control.HasFocus(105)</expression>
+	<variable name="PneumaDetailsHint">
+		<value condition="Control.HasFocus(101)">$LOCALIZE[31903]</value>
+		<value condition="Control.HasFocus(102)">$VAR[PneumaPlayedLabel]</value>
+		<value condition="Control.HasFocus(103)">$VAR[PneumaFavoriteLabel]</value>
+		<value condition="Control.HasFocus(104)">$LOCALIZE[31921]</value>
+		<value condition="Control.HasFocus(105)">$LOCALIZE[31923]</value>
+	</variable>
 	<variable name="PneumaSkipLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Player.Skip))">$INFO[Window(Home).Property(Pneuma.Player.Skip)]</value>
 		<value>$ADDON[script.pneuma.helper 32305]</value>
