@@ -5,6 +5,7 @@ server runs on one worker thread, so a slow request never stalls the hero or the
 """
 import hashlib
 import queue
+import sys
 import threading
 import time
 
@@ -272,8 +273,24 @@ def guard_prompts():
             xbmc.executebuiltin("Dialog.Close({},true)".format(name))
 
 
+SKIN = "skin.pneuma"
+
+
+def wait_for_skin(monitor):
+    """Waits until Pneuma is Kodi's skin. Its windows need the skin, so nothing runs before that.
+
+    Right after a switch Kodi asks whether to keep the skin. Pneuma waits for that answer too, so
+    sign-in doesn't open over it and the prompt guard doesn't close it."""
+    if xbmc.getSkinDir() == SKIN:
+        return
+    while xbmc.getSkinDir() != SKIN or xbmc.getCondVisibility("Window.IsVisible(yesnodialog)"):
+        if monitor.waitForAbort(1):
+            sys.exit()
+
+
 monitor = Monitor()
 player = Player()
+wait_for_skin(monitor)
 threading.Thread(target=work, args=(monitor,), daemon=True).start()
 actions.refresh()
 update_status()
@@ -294,6 +311,9 @@ if not HOME.getProperty("Pneuma.Ready"):
     xbmc.executebuiltin("RunScript(script.pneuma.helper,action=signin)")
 ticks = 0
 while not monitor.waitForAbort(TICK):
+    if xbmc.getSkinDir() != SKIN:
+        wait_for_skin(monitor)
+        actions.refresh()
     ticks += 1
     backdrop.tick()
     # The preview under the Live tab, while the guide itself isn't open over it.
