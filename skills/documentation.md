@@ -12,7 +12,7 @@ Documentation describes the release it ships with. It reads as if this version w
 ## Writing Style
 
 * Short sentences. One idea each.
-* Sentence case headings in the README, title case in the skills guides.
+* Title case headings in the README, the docs and the skills guides. Sentence case is for what's on screen.
 * Name the on-screen label exactly, in bold: **Continue watching**, **Start over**.
 * No em dashes. An en dash only in a numeric range.
 

@@ -381,6 +381,8 @@ class Preview(Grid):
         self.hour = 0
         self.moved = 0
         self.now_line = None
+        # Set by the service when it asks for a drawing, so one isn't asked for twice.
+        self.busy = False
 
     def _add(self, controls):
         self.window = HOME
@@ -400,17 +402,22 @@ class Preview(Grid):
 
     def due(self):
         """Whether the grid needs drawing again, rather than just its now line moved."""
+        if self.busy:
+            return False
         now = time.time()
         return (not HOME.getProperty(self.DRAWN) or int(now // 3600) != self.hour
                 or now - self.loaded > self.STALE)
 
     def draw(self):
         """Loads the listing and draws the grid. Runs on the service's worker, off the GUI loop."""
-        now = time.time()
-        self.loaded, self.hour, self.moved = now, int(now // 3600), now
-        self.show_listing(*load())
-        self._begin()
-        HOME.setProperty(self.DRAWN, "true")
+        try:
+            now = time.time()
+            self.loaded, self.hour, self.moved = now, int(now // 3600), now
+            self.show_listing(*load())
+            self._begin()
+            HOME.setProperty(self.DRAWN, "true")
+        finally:
+            self.busy = False
 
     def move_now_line(self):
         now = time.time()

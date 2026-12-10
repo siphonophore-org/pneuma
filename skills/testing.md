@@ -12,7 +12,7 @@ cd dev && docker compose up -d --build
 * JSON-RPC: http://localhost:8085/jsonrpc
 * `skin.pneuma` and `script.pneuma.helper` are mounted from this checkout, so an edit shows after a skin reload.
 
-On a fresh volume, sign in once through Pneuma's sign-in in the noVNC screen, with server `http://host.docker.internal:8096`. The volume keeps the sign-in. The dev Kodi has mouse input off, so the pointer in the noVNC page never steals focus from the arrow keys.
+On a fresh volume, sign in once through Pneuma's sign-in in the noVNC screen, with server `http://host.docker.internal:8096`. The volume keeps the sign-in. The container adds the Jellyfin Kodi repository on its first start. Install JellyCon from it once, then `kodi.py enable` switches on the two mounted add-ons. The dev Kodi has mouse input off, so the pointer in the noVNC page never steals focus from the arrow keys.
 
 ## Drive It
 

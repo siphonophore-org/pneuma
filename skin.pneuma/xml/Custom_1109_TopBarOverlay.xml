@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Estuary's player top bar. Pneuma's DialogSeekBar shows the time and title instead, so this stays empty. -->
-<window type="dialog" id="1109">
-	<visible>false</visible>
-	<controls />
-</window>

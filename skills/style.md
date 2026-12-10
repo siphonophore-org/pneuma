@@ -6,13 +6,13 @@ How Pneuma looks and reads. The target is the feel of a tvOS Jellyfin client: da
 
 1. **Art first.** A full-bleed backdrop behind every screen, a logo instead of a title when there is one.
 2. **One focus, kept light.** The focused card gets a white ring that follows its corners. Buttons, tabs and rows turn white. Nothing grows, moves or fades on focus: Kodi redraws every frame of motion, and a slow box feels it. In card rows, focus stays on the first visible card and the row scrolls under it.
-3. **Badges sit in the corner.** A poster's unwatched count, or a check once watched, is an accent tab flush with the card's top-right corner, with both rounded corners matching the card's 12 px radius. The tab is as wide as the count needs: one, two or three digits. An unwatched movie or episode gets an accent corner there instead. A favorite gets a red tab with a white heart flush with the top-left corner, and its button fills red, as the watched button fills with the accent, and a partly watched title an accent bar along the bottom. Each mark has its own switch under **Settings → Libraries**.
+3. **Badges sit in the corner.** A poster's unwatched count, or a check once watched, is an accent tab flush with the card's top-right corner, with both rounded corners matching the card's 12 px radius. The tab is as wide as the count needs: one, two or three digits. An unwatched movie or episode gets an accent corner there instead. A favorite gets a red tab with a white heart flush with the top-left corner, and its button fills red, as the watched button fills with the accent, and a partly watched title an accent bar along the bottom. Each mark has its own switch under **Settings → Appearance**.
 4. **Few words.** A row header is two or three words. A button is one or two.
 5. **The same thing looks the same everywhere.** A movie poster is the same card on Home, in a library, and in search.
 
 ## Writing
 
-* Sentence case for everything on screen: **Continue watching**, **Recently added in Movies**, **Start over**.
+* Sentence case for everything on screen: **Continue watching**, **Recently added movies**, **Start over**.
 * Facts in one line, joined by a spaced middle dot: `2019  ·  PG-13  ·  2h 4m  ·  ★ 7.8`.
 * No em dashes. An en dash only in a numeric range, such as `2015–2019`.
 * Empty states say what to do: "Sign in to your Jellyfin server to start watching."
@@ -46,8 +46,8 @@ The left edge of every Pneuma screen is 96 pixels in.
 
 ## Motion
 
-* Focus zoom is 100 to 108 percent, 220 ms, cubic out.
-* Buttons zoom to 106 percent.
+* Nothing zooms on focus. A focused card's picture shows at once, with no fade, as it is already loaded.
+* Art fades in over 160 ms as it arrives.
 * The detail page slides its rows up when they take focus.
 * Backdrops fade over 400 ms.
 

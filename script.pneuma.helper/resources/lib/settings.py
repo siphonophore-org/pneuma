@@ -28,10 +28,9 @@ HOME_ROWS = [(key, label) for key, _, _, label, _ in ROWS] + [("heroplot", 32123
 MARKS = [("played", 32136), ("unplayed", 32137), ("favorite", 32138), ("progress", 32139)]
 IMAGE_QUALITIES = [("low", 32186), ("standard", 32187), ("high", 32188), ("original", 32189)]
 SORTS = [("name", 32131), ("added", 32132), ("released", 32133), ("rating", 32134)]
-BITRATES = ["0.5 Mbps", "1 Mbps", "1.5 Mbps", "2 Mbps", "2.5 Mbps", "3 Mbps", "4 Mbps", "5 Mbps", "6 Mbps",
-            "7 Mbps", "8 Mbps", "9 Mbps", "10 Mbps", "12 Mbps", "14 Mbps", "16 Mbps", "18 Mbps", "20 Mbps",
-            "25 Mbps", "30 Mbps", "35 Mbps", "40 Mbps", "100 Mbps", "1000 Mbps", None]
-# Appearance's place in the section list on the Settings page.
+# JellyCon's bitrate choices in Mbps, in its own order. The last is no limit.
+BITRATES = ["0.5", "1", "1.5", "2", "2.5", "3", "4", "5", "6", "7", "8", "9", "10", "12", "14", "16", "18", "20",
+            "25", "30", "35", "40", "100", "1000", None]
 JUMP_BACK = [0, 5, 10, 15, 30]
 # How long before an episode ends the Up next card shows. Off shows it only once the episode ends.
 UP_NEXT = [0, 15, 30, 45, 60, 90, 120]
@@ -94,8 +93,12 @@ def _seconds(amount):
     return text(32144) % amount if amount else text(32145)
 
 
+def _bitrates():
+    return [text(32154) % b if b else text(32153) for b in BITRATES]
+
+
 def _bitrate_label(index):
-    names = [b or text(32153) for b in BITRATES]
+    names = _bitrates()
     return names[index] if 0 <= index < len(names) else names[-2]
 
 
@@ -178,7 +181,7 @@ def _apply(key):
         # The service works out Home's first row again.
         HOME.setProperty("Pneuma.Home.Settings", str(time.time()))
     elif key in ("titles", "backdrops") or key in dict(MARKS):
-        xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key))
+        xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key), True)
     elif key == "quality":
         current = xbmc.getInfoLabel("Skin.String(pneuma.image_quality)") or "standard"
         keys = [k for k, _ in IMAGE_QUALITIES]
@@ -197,7 +200,7 @@ def _apply(key):
         chosen = _pick(text(32130), [text(label) for _, label in SORTS], keys.index(current) if current in keys else 0)
         if chosen < 0:
             return False
-        xbmc.executebuiltin("Skin.SetString(pneuma.sort,{})".format(keys[chosen]))
+        xbmc.executebuiltin("Skin.SetString(pneuma.sort,{})".format(keys[chosen]), True)
         for n in range(1, 8):
             HOME.clearProperty("Pneuma.Grid.{}".format(n))
     elif key == "accent":
@@ -208,11 +211,10 @@ def _apply(key):
             return False
         # The skin reads these live, so everything recolors in place.
         color = ACCENTS[chosen][2]
-        xbmc.executebuiltin("Skin.SetString(pneuma.accent,{})".format(color))
-        xbmc.executebuiltin("Skin.SetString(pneuma.accent.light,{})".format(_lighter(color)))
+        xbmc.executebuiltin("Skin.SetString(pneuma.accent,{})".format(color), True)
+        xbmc.executebuiltin("Skin.SetString(pneuma.accent.light,{})".format(_lighter(color)), True)
     elif key == "bitrate":
-        names = [b or text(32153) for b in BITRATES]
-        chosen = _pick(text(32140), names, int(_jc_get("max_stream_bitrate", "23")))
+        chosen = _pick(text(32140), _bitrates(), int(_jc_get("max_stream_bitrate", "23")))
         if chosen < 0:
             return False
         _jc_set("max_stream_bitrate", chosen)

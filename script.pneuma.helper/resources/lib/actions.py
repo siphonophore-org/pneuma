@@ -1,24 +1,32 @@
 """Actions the skin runs with RunScript(script.pneuma.helper,action=...,id=...).
 
-    open      fill the detail page's properties and open it
-    play      play through JellyCon, resuming when resume=true
-    restart   play from the beginning
-    shuffle   play a show's episodes in random order
-    guide     open the Live TV guide
-    trailer   play a title's trailer
-    played    toggle watched
-    favorite  toggle favorite
-    refresh   reload every row
-    letter    filter a library grid to one letter, or clear it when that letter is picked again
+    open       open a card: its page, its contents, or play it, by its kind (type=)
+    play       play through JellyCon, resuming when resume=true
+    restart    play from the beginning
+    shuffle    play a show's episodes in random order
+    trailer    play a title's trailer
+    played     toggle watched
+    favorite   toggle favorite
+    menu       Pneuma's menu for the focused card
+    library    open a library from the Libraries tab
+    libback    Back inside an opened library or folder
+    letter     filter a library grid to one letter, or clear it when that letter is picked again
+    guide      open the Live TV guide
+    subtitles  pick a subtitle track while playing
+    audio      pick an audio track while playing
+    setting    change the Settings row with this key
+    signin     open sign-in
+    expired    the server turned the saved sign-in away
+    refresh    reload what the server changed
 """
 import time
-
-import urllib.parse
 
 import xbmc
 import xbmcgui
 
-from .items import art, clip, episode_code, PLOT_DETAILS, PLOT_LINE, meta_line, rating, text, PLAYABLE, SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE
+from .items import (art, clip, episode_code, has_trailer, meta_line, rating, text, youtube_trailers,
+                    CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE,
+                    SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE)
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
 from .source import play_path, start
 from .ui import HOME, focus, set_props, wait_for
@@ -33,9 +41,19 @@ YOUTUBE = "plugin.video.youtube"
 
 
 def refresh():
-    """Something changed on the server: the cache goes, library grids and pages reload, and the
+    """Something changed on the server. The cache goes and the grid on screen reloads. Grids that
+    aren't showing empty, and load again when their tab opens. Pages reload their rows, and the
     service checks Home's rows, reloading only the ones that changed."""
     Jellyfin().clear_cache()
+    shown = HOME.getProperty("Pneuma.Tab")
+    for n in range(1, OTHER + 1):
+        path = HOME.getProperty("Pneuma.Grid.{}".format(n))
+        if not path:
+            continue
+        if shown == "lib{}".format(n):
+            HOME.setProperty("Pneuma.Grid.{}".format(n), path.split("&r=")[0] + "&r={}".format(time.time()))
+        else:
+            HOME.clearProperty("Pneuma.Grid.{}".format(n))
     HOME.setProperty(REFRESH_PROPERTY, str(time.time()))
 
 
@@ -113,7 +131,7 @@ def open_details(item_id):
         "Markable": "" if kind in UNMARKABLE else "true",
         "Favorite": "true" if user.get("IsFavorite") else "",
         "Shuffle": "true" if kind in SHUFFLE_TYPES else "",
-        "Trailer": "true" if item.get("LocalTrailerCount") or _youtube_trailers(item) else "",
+        "Trailer": "true" if has_trailer(item) else "",
     })
     if xbmcgui.getCurrentWindowId() != 10000 + DETAILS_WINDOW:
         xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
@@ -145,9 +163,14 @@ def _select(control, item_id, timeout=3.0):
     return False
 
 
-def play(item_id, resume):
+def play(item_id, resume, kind=""):
+    """Plays a title, a show's next episode, or a season, album or playlist from its start."""
     api = Jellyfin()
-    item = api.item(item_id)
+    item = {} if kind in DIRECT + PLAYS_ALL else api.item(item_id)
+    kind = kind or item.get("Type", "")
+    if kind in DIRECT + PLAYS_ALL:
+        start(play_path(item_id))
+        return
     target = _play_target(api, item) if item else None
     if not target:
         return
@@ -159,16 +182,6 @@ def shuffle(item_id):
     start(play_path(item_id, shuffle=True))
 
 
-def _youtube_trailers(item):
-    trailers = []
-    for trailer in item.get("RemoteTrailers") or []:
-        query = urllib.parse.urlparse(trailer.get("Url", "")).query
-        video = urllib.parse.parse_qs(query).get("v", [""])[0]
-        if video:
-            trailers.append((trailer.get("Name") or "", video))
-    return trailers
-
-
 def trailer(item_id):
     """Plays the trailer, or lets the viewer pick one when there are several. Local trailers play
     through JellyCon. YouTube trailers need the YouTube add-on, which Kodi offers to install."""
@@ -178,7 +191,7 @@ def trailer(item_id):
         return
     choices = [(t.get("Name") or "", play_path(t["Id"], 0)) for t in api.local_trailers(item_id)]
     choices += [(name, "plugin://{}/play/?video_id={}".format(YOUTUBE, video))
-                for name, video in _youtube_trailers(item)]
+                for name, video in youtube_trailers(item)]
     if not choices:
         return
     pick = 0
@@ -232,8 +245,8 @@ def menu():
     favorite = xbmc.getInfoLabel("ListItem.Property(pneuma.favorite)") == "true"
     resumes = bool(xbmc.getInfoLabel("ListItem.Property(pneuma.progress)"))
     choices = []
-    if kind not in ("BoxSet", "CollectionFolder", "UserView"):
-        choices.append((text(32001) if resumes else text(32000), lambda: play(item_id, resumes)))
+    if kind in CAN_PLAY:
+        choices.append((text(32001) if resumes else text(32000), lambda: play(item_id, resumes, kind)))
     if kind not in UNMARKABLE:
         choices.append((text(32014) if played else text(32013), lambda: toggle(item_id, "played")))
     choices.append((text(32016) if favorite else text(32015), lambda: toggle(item_id, "favorite")))
@@ -271,10 +284,11 @@ def letter(n, chosen, init=False):
 # Libraries open in grid 7, inside the Libraries tab. Collections, playlists and
 # albums open in the same grid, and Back walks out one level at a time.
 OTHER = 7
-FOLDERS = ("BoxSet", "Playlist", "MusicAlbum", "Folder", "CollectionFolder")
-DIRECT = ("Audio", "AudioBook", "TvChannel")
 STACK = "Pneuma.Library.7.Stack"
+# The tab a folder was opened from, and the control that had focus there, for Back.
 CAME_FROM = "Pneuma.Library.7.From"
+CAME_FROM_FOCUS = "Pneuma.Library.7.Focus"
+LIBRARY_TABS = ["lib{}".format(n) for n in range(1, OTHER + 1)]
 
 
 SQUARE_LIBRARIES = ("music", "playlists", "livetv")
@@ -300,6 +314,10 @@ def _switch_grid(tab, control):
     would fall to the tab bar and leave for Home."""
     if xbmc.getCondVisibility("Control.IsVisible(3100)"):
         xbmc.executebuiltin("SetFocus(3100)", True)
+    n = tab[3:]
+    if tab in LIBRARY_TABS and not HOME.getProperty("Pneuma.Grid." + n):
+        # A grid that emptied while it was out of sight loads again.
+        letter(n, "", init=True)
     HOME.setProperty("Pneuma.Tab", tab)
     focus(control)
 
@@ -312,29 +330,30 @@ def open_library(view_id, kind):
     _show_other(view_id, kind, kind in SQUARE_LIBRARIES)
 
 
-def open_item(item_id):
-    """Opens a grid card: folders open in grid 7, music and channels play, anything else gets its page."""
-    tab = HOME.getProperty("Pneuma.Tab")
-    if tab not in ["lib{}".format(n) for n in range(1, OTHER + 1)]:
-        return open_details(item_id)
-    item = Jellyfin().item(item_id)
-    if not item:
+def open_item(item_id, kind=""):
+    """Opens a card by its kind: folders open in grid 7, music and channels play, a book says where
+    it reads, and anything else gets its page. The skin passes the kind; without it the server is asked."""
+    if not item_id:
         return
-    kind = item.get("Type")
-    if kind in FOLDERS:
+    if not kind:
+        kind = Jellyfin().item(item_id).get("Type", "")
+    tab = HOME.getProperty("Pneuma.Tab")
+    on_page = xbmcgui.getCurrentWindowId() == 10000 + DETAILS_WINDOW
+    if kind in FOLDERS and not on_page:
         if tab == "lib{}".format(OTHER):
             here = ":".join(HOME.getProperty("Pneuma.Library.7." + key) for key in ("Id", "Type", "Square"))
             HOME.setProperty(STACK, "|".join(x for x in (HOME.getProperty(STACK), here) if x))
         else:
-            # A folder in a library's own tab opens in grid 7, and Back returns to that tab.
+            # A folder opened from a tab's own cards opens in grid 7, and Back returns to that card.
             HOME.setProperty(STACK, "")
             HOME.setProperty(CAME_FROM, tab)
+            HOME.setProperty(CAME_FROM_FOCUS, xbmc.getInfoLabel("System.CurrentControlId"))
         _show_other(item_id, "folder", kind in SQUARE_FOLDERS)
     elif kind in DIRECT:
         start(play_path(item_id))
     elif kind == "Book":
-        xbmcgui.Dialog().notification(item.get("Name", ""), text(32007), time=3000)
-    else:
+        xbmcgui.Dialog().notification(xbmc.getInfoLabel("ListItem.Label"), text(32007), time=3000)
+    elif kind not in FOLDERS:
         open_details(item_id)
 
 
@@ -347,8 +366,12 @@ def library_back():
         _show_other(item_id, kind, square)
         return
     came_from = HOME.getProperty(CAME_FROM)
-    if came_from:
+    if came_from in LIBRARY_TABS:
         _switch_grid(came_from, grid_control(came_from[3:]))
+        return
+    if came_from:
+        HOME.setProperty("Pneuma.Tab", came_from)
+        focus(HOME.getProperty(CAME_FROM_FOCUS) or 9001)
         return
     HOME.setProperty("Pneuma.Tab", "libraries")
     focus(7001)
@@ -358,7 +381,7 @@ def run(params):
     action = params.get("action")
     item_id = params.get("id", "")
     if action == "open":
-        open_item(item_id)
+        open_item(item_id, params.get("type", ""))
     elif action == "play":
         play(item_id, params.get("resume") == "true")
     elif action == "restart":
@@ -382,6 +405,9 @@ def run(params):
     elif action == "signin":
         from . import signin
         signin.start(change_server=params.get("server") == "true")
+    elif action == "expired":
+        from . import signin
+        signin.expired()
     elif action == "subtitles":
         from . import player
         player.choose_subtitles()

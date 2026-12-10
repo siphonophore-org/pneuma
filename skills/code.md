@@ -15,7 +15,7 @@ How to write Pneuma's skin XML and the helper's Python.
 | `skin.pneuma/xml/*` (the rest) | Estuary's windows, recolored through `colors/defaults.xml`. |
 | `skin.pneuma/colors/defaults.xml` | Estuary's color names with Pneuma's values, then the `pneuma_` colors. |
 | `PneumaAccent` variables | The accent, read live from `Skin.String(pneuma.accent)` and `pneuma.accent.light` (RRGGBB) in `Includes_Pneuma.xml`, purple when unset. Settings writes both, so nothing reloads. `ACCENTS` in the helper's `settings.py` and its `media/accent` circles list the choices. |
-| `skin.pneuma/media/pneuma/` | Pneuma's own textures: card masks, the pill, shadows, gradients. |
+| `skin.pneuma/media/pneuma/` | Pneuma's own textures: card masks, the pill, gradients. |
 | `script.pneuma.helper/resources/lib/source.py` | Reads JellyCon's server and saved sign-in. Builds JellyCon play paths. |
 | `script.pneuma.helper/resources/lib/signin.py` | The sign-in window: server, who's watching, password, Quick Connect. Saves into JellyCon. |
 | `script.pneuma.helper/resources/lib/settings.py` | The rows of each Settings section, and what changing one does. |
@@ -28,7 +28,7 @@ How to write Pneuma's skin XML and the helper's Python.
 | `script.pneuma.helper/resources/lib/jellyfin.py` | Jellyfin calls with a short file cache. |
 | `script.pneuma.helper/resources/lib/items.py` | Jellyfin items to Kodi list items, with art and `pneuma.*` properties. |
 | `script.pneuma.helper/resources/lib/rows.py` | The `?row=` plugin paths the skin's lists read. |
-| `script.pneuma.helper/resources/lib/actions.py` | `RunScript` actions: open, play, restart, played, favorite, library, setting, signin, subtitles, audio, refresh. |
+| `script.pneuma.helper/resources/lib/actions.py` | `RunScript` actions, listed at the top of the file: open, play, restart, shuffle, trailer, played, favorite, menu, library, libback, letter, guide, subtitles, audio, setting, signin, expired, refresh. |
 | `script.pneuma.helper/service.py` | Publishes library tabs and Home row counts, fills Home's hero once focus rests and holds the backdrop the same way, draws the Live tab's guide, fills the player's properties, and opens sign-in when signed out. |
 | `dev/` | The Docker Kodi. See [testing.md](testing.md). |
 
@@ -37,7 +37,7 @@ How to write Pneuma's skin XML and the helper's Python.
 Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's dialogs itself. Every other window is Estuary's, in Pneuma's colors, with the shared dialog frame and buttons restyled.
 
 * A title's buttons are one include, `PneumaTitleButtons`, on the detail page and Home's hero. It reads the title's state from window properties named by `props`, and its buttons keep ids 100 to 105 in both places.
-* Never write an accent value into a window, and never use a color file for it. Use `$VAR[PneumaAccent]`, `PneumaAccentSoft`, `PneumaAccentTint`, `PneumaAccentGlow`, `PneumaAccentAlt`, `PneumaAccentBack` or `PneumaAccentLight`, so the accent setting reaches it live.
+* Never write an accent value into a window, and never use a color file for it. Use `$VAR[PneumaAccent]` or one of its shades in `Includes_Pneuma.xml`, so the accent setting reaches it live. Inside an `$INFO[...]` prefix a `$VAR` isn't read, so text there takes a named color such as `pneuma_dim`.
 * Restyle an Estuary window through colors and fonts first. Rewrite it only when it is a screen people use every day, such as the video OSD.
 * A rewritten window uses `Includes_Pneuma.xml` and nothing from Estuary's includes, so it can never break when an Estuary include changes.
 * Never edit an Estuary include to change a Pneuma screen. Add a Pneuma include instead.
@@ -88,8 +88,11 @@ Kodi runs every plugin path in a fresh Python process, and a skin can open ten o
 * A texture's `diffuse` mask is cropped with the picture under `aspectratio` scale, which rounds corners unevenly. Cards stretch a picture close to their shape and keep any other whole, from the `pneuma.fit.*` properties.
 * Kodi can't test a `$VAR` with `String.IsEmpty`. Write an expression with the same conditions instead.
 * Python-drawn images ignore a texture's border, and a drawn label keeps its color. The guide builds a cell from two rounded caps and a middle, and lays dark text over the focused cell.
-* The service's loop only reads and writes GUI state: every 0.15 seconds for the hero and backdrop, every 0.6 seconds for what's playing, every 10 seconds for the sign-in. Anything that calls the server is a job for its worker thread (`schedule`), so a slow request never stalls focus.
+* The service's loop only reads and writes GUI state: every 0.15 seconds for the hero and backdrop, every 0.6 seconds for what's playing, every 10 seconds for the sign-in. The Search tab's rows follow `Pneuma.Search.Query`, which the loop sets once typing pauses. Anything that calls the server is a job for its worker thread (`schedule`), so a slow request never stalls focus.
 * The hero reads only the focused title's id while focus moves, and its other fields once focus settles.
+* `actions.refresh` is what follows any change on the server. It clears the cache, reloads the grid on screen by changing its address, and empties the hidden grids, which load again when their tab opens. Pages and the Libraries list reload through `$VAR[PneumaRefresh]`. Library grids never use that variable, or every one of them would reload at once.
+* A card's `onclick` passes its kind (`type=`), so opening it needs no request to learn what it is.
+* A focused list item is a second copy of the card. Its picture takes `fade` 0, or the placeholder flashes under it on every move.
 * Rows are checked after playback, when JellyCon's `jellycon_widget_reload` changes (its server connection heard of a change), after a change in Pneuma, and every 10 minutes.
 * The Live preview is drawn once an hour, when its listing is five minutes old, or after Home loads. In between only the now line moves.
 * Waiting on the skin goes through `ui.wait_for` and `ui.focus`. Writing properties goes through `ui.set_props`, which writes only what changed.

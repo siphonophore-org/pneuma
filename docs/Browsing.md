@@ -4,7 +4,7 @@ Pneuma moves like a remote: arrows move, Enter selects and Back goes back. The c
 
 ## Tab Bar
 
-The pills across the top: **Home**, a tab for each movie and show library, **Libraries**, **Search** and **Settings**. Library tabs and Live can be turned off or moved under [Settings → Libraries](Settings.md#libraries).
+The pills across the top: **Home**, a tab for each movie and show library, **Libraries**, **Search** and **Settings**. Library tabs and Live can be turned off or moved under [Settings → Libraries](Settings.md#libraries). The bar holds up to six of them, and the first six switched on show.
 
 A tab shows once focus rests on it, so moving across the bar skips the tabs in between. Down or Select on a tab goes straight into it.
 
@@ -40,13 +40,15 @@ Movie and show libraries get a tab by default, so the tab bar starts as **Home**
 
 Every library on the server. Each opens right there in a grid with the letter bar, and Back returns to Libraries. Collections, playlists and albums open in the same grid, and Back goes up one level. Tracks play. Books stay in the Jellyfin app. Live TV lists its channels with what each is showing, and a channel plays.
 
+An album, collection or playlist card on Home or in search opens the same grid, and Back returns to the card it opened from.
+
 ## Live
 
-When the server has Live TV, a **Live** tab can join the tab bar under [Settings → Libraries](Settings.md#libraries). It shows the guide: channels down the side and programs across a time line, with a line at the current time. Down moves into the guide, and Up from the first channel returns to the tab bar. The focused program's title, time, episode and overview sit above the grid. Enter on a program that's airing plays its channel.
+When the server has Live TV, a **Live** tab can join the tab bar under [Settings → Libraries](Settings.md#libraries). It shows the guide: channels down the side and programs across a time line, with a line at the current time. Down moves into the guide, and Up from the first channel returns to the tab bar. The focused program's title, time, episode and overview sit above the grid. Enter on a program that's airing plays its channel. On a later program it says when the program starts.
 
 ## Search
 
-A full-width field. Results fill as you type, in one row each for movies, shows and episodes.
+A full-width field. Results fill when typing pauses, in one row each for movies, shows and episodes. Down in the last row, the rows move up and the field fades, so the row clears the bottom of the screen.
 
 ## Detail Pages
 

@@ -6,10 +6,10 @@ How work moves between `unstable` and `main`.
 
 | Branch | Holds | Releases from it |
 | :--- | :--- | :--- |
-| `unstable` | Feature work, until it is tested in the dev Kodi. | Unstable add-on repository |
-| `main` | What is released, and patch fixes. | Stable add-on repository |
+| `unstable` | Feature work, until it is tested in the dev Kodi. | Nothing |
+| `main` | What is released, and patch fixes. | The Siphonophore repository and the docs, at `kodi.siphonophore.org` |
 
-No other branch lives on the remote. Work on `unstable` directly. A short branch for a parallel agent is fine, but merge it back and delete it the same day.
+No other branch lives on the remote. Work on `unstable` directly. A short branch for parallel work is fine, but merge it back and delete it the same day.
 
 ## Which Branch
 

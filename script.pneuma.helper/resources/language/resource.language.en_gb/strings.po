@@ -392,6 +392,10 @@ msgctxt "#32153"
 msgid "No limit"
 msgstr ""
 
+msgctxt "#32154"
+msgid "%s Mbps"
+msgstr ""
+
 msgctxt "#32200"
 msgid "Connect to your server"
 msgstr ""
@@ -530,6 +534,14 @@ msgstr ""
 
 msgctxt "#32326"
 msgid "Audio settings"
+msgstr ""
+
+msgctxt "#32327"
+msgid "Mono"
+msgstr ""
+
+msgctxt "#32329"
+msgid "Stereo"
 msgstr ""
 
 msgctxt "#32330"

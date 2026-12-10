@@ -19,6 +19,7 @@ Then open http://localhost:8080/pneuma.html. Arrows move, Enter selects and Back
 | `kodi.py key down` | Presses a key: up, down, left, right, select, back, home, info or menu. |
 | `kodi.py shot name` | Saves a screenshot to `dev/shots/name.png`. |
 | `kodi.py log 60` | Shows the end of `kodi.log`. |
+| `kodi.py enable addon.id` | Enables an add-on Kodi found on disk. |
 
 ## Build the Repository
 
@@ -26,7 +27,7 @@ Then open http://localhost:8080/pneuma.html. Arrows move, Enter selects and Back
 python3 tools/package.py
 ```
 
-It builds the Siphonophore repository into `dist/repo`: each add-on's zip, `addons.xml` with its checksum, and `repository.siphonophore.zip` for **Install from zip file**. The docs workflow publishes that folder at `kodi.siphonophore.org/repo/`.
+It builds the Siphonophore repository into `dist/repo`: each add-on's zip, `addons.xml` with its checksum, and `repository.siphonophore.zip` for **Install from zip file**. The docs workflow publishes that folder at `kodi.siphonophore.org/repo/`, with `--keep` so a version that is already published is copied over unchanged. Building the same files twice gives the same zips.
 
 To try it in a dev Kodi, serve `dist/` and build against that address:
 

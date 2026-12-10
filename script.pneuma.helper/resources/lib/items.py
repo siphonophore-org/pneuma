@@ -2,16 +2,16 @@
 
 Properties every item carries:
     pneuma.id, pneuma.type, pneuma.progress (0-100), pneuma.subtitle, pneuma.code, pneuma.runtime,
-    pneuma.meta (one line: year, rating, runtime), and the marks: played, unplayed, new, favorite
+    pneuma.meta (one line: year, rating, runtime), the marks: played, unplayed, new, favorite,
+    and what its buttons offer: playable, markable, shuffle, trailer
 Art: poster, fanart, landscape, clearlogo, thumb.
 """
 import os
 import re
+import urllib.parse
 
 import xbmcaddon
 import xbmcgui
-
-
 
 # English for each string id, used when Kodi hasn't loaded the language file.
 _ENGLISH = {}
@@ -36,7 +36,7 @@ def text(string_id):
     _ADDON = _ADDON or xbmcaddon.Addon("script.pneuma.helper")
     return _ADDON.getLocalizedString(string_id) or _english().get(string_id, "")
 
-# Images are fetched near the size they are drawn, with room for the focus zoom: smaller files decode faster.
+# Images are fetched near the size they are drawn: smaller files decode faster.
 POSTER_WIDTH = 360
 LANDSCAPE_WIDTH = 480
 BACKDROP_WIDTH = 1280
@@ -48,6 +48,14 @@ KODI_TYPES = {
     "CollectionFolder": "", "UserView": "",
 }
 PLAYABLE = ("Movie", "Episode", "MusicVideo", "Video")
+# Kinds with no page of their own: Select plays them.
+DIRECT = ("Audio", "AudioBook", "TvChannel")
+# Kinds JellyCon plays whole, one episode or track after another.
+PLAYS_ALL = ("Season", "MusicAlbum", "Playlist")
+# Everything Play can start. A show plays its next episode.
+CAN_PLAY = PLAYABLE + DIRECT + PLAYS_ALL + ("Series",)
+# Kinds that hold other titles: Select opens their contents.
+FOLDERS = ("BoxSet", "Playlist", "MusicAlbum", "Folder", "CollectionFolder")
 
 
 def runtime(ticks):
@@ -95,7 +103,7 @@ def meta_line(item):
         year = str(item["ProductionYear"])
         if kind == "Series" and item.get("Status") == "Continuing":
             year = text(32006) % year
-        elif kind == "Series" and item.get("EndDate", "")[:4] and item["EndDate"][:4] != year:
+        elif kind == "Series" and (item.get("EndDate") or "")[:4] not in ("", year):
             year += "–" + item["EndDate"][:4]
         parts.append(year)
     if item.get("OfficialRating"):
@@ -118,6 +126,23 @@ WATCHABLE = ("Movie", "Episode", "Video", "MusicVideo")
 UNMARKABLE = ("Playlist", "TvChannel", "CollectionFolder", "UserView", "MusicAlbum", "Audio")
 # JellyCon plays every episode or track under these in random order.
 SHUFFLE_TYPES = ("Series", "Season", "Playlist", "MusicAlbum")
+
+
+def youtube_trailers(item):
+    """The title's trailers on YouTube, as (name, video id). Other sites can't be played."""
+    trailers = []
+    for trailer in item.get("RemoteTrailers") or []:
+        address = urllib.parse.urlparse(trailer.get("Url") or "")
+        video = urllib.parse.parse_qs(address.query).get("v", [""])[0]
+        if not video and address.netloc.endswith("youtu.be"):
+            video = address.path.strip("/")
+        if video:
+            trailers.append((trailer.get("Name") or "", video))
+    return trailers
+
+
+def has_trailer(item):
+    return bool(item.get("LocalTrailerCount") or youtube_trailers(item))
 
 
 def fit(item, shape):
@@ -218,8 +243,9 @@ def list_item(api, item):
         "pneuma.played": "true" if user.get("Played") else "",
         "pneuma.markable": "" if kind in UNMARKABLE else "true",
         "pneuma.shuffle": "true" if kind in SHUFFLE_TYPES else "",
+        "pneuma.playable": "true" if kind in CAN_PLAY else "",
         "pneuma.new": "true" if kind in WATCHABLE and not user.get("Played") and not progress else "",
-        "pneuma.trailer": "true" if item.get("RemoteTrailers") or item.get("LocalTrailerCount") else "",
+        "pneuma.trailer": "true" if has_trailer(item) else "",
         "pneuma.favorite": "true" if user.get("IsFavorite") else "",
         "pneuma.unplayed": str(user.get("UnplayedItemCount") or ""),
         "pneuma.subtitle": subtitle,

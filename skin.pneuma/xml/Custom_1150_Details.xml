@@ -3,6 +3,8 @@
 <window id="1150">
 	<defaultcontrol always="true">100</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
+	<!-- A title with nothing to play has no Play button, so focus starts on Favorite. -->
+	<onload condition="String.IsEmpty(Window(Home).Property(Pneuma.Details.PlayPath))">SetFocus(103)</onload>
 	<controls>
 		<include content="PneumaBackdrop">
 			<param name="image" value="$INFO[Window(Home).Property(Pneuma.Details.Fanart)]" />
@@ -29,6 +31,8 @@
 					<height>220</height>
 					<aspectratio aligny="bottom" align="left">keep</aspectratio>
 					<texture background="true">$INFO[Window(Home).Property(Pneuma.Details.Logo)]</texture>
+					<!-- An episode shows its own title here, and its show's name above. -->
+					<visible>!String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode)</visible>
 				</control>
 				<control type="textbox">
 					<top>40</top>
@@ -232,7 +236,7 @@
 					<param name="onup" value="211" />
 					<param name="ondown" value="230" />
 					<param name="header" value="$LOCALIZE[31909]" />
-					<param name="content" value="plugin://script.pneuma.helper/?row=cast&amp;id=$INFO[Window(Home).Property(Pneuma.Details.Id)]" />
+					<param name="content" value="plugin://script.pneuma.helper/?row=cast&amp;id=$INFO[Window(Home).Property(Pneuma.Details.Id)]$VAR[PneumaRefresh]" />
 					<param name="visible" value="Integer.IsGreater(Container(220).NumItems,0) | Container(220).IsUpdating" />
 				</include>
 				<include content="PneumaPosterRow">

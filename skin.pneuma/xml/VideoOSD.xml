@@ -8,9 +8,12 @@
 	<zorder>2</zorder>
 	<animation effect="fade" time="200">WindowOpen</animation>
 	<animation effect="fade" time="200">WindowClose</animation>
+	<!-- Play and pause hides for a stream that can't pause, so focus starts on the next button. -->
+	<onload condition="!Player.PauseEnabled">SetFocus(603)</onload>
+	<onunload>ClearProperty(Pneuma.Player.Scrub,home)</onunload>
 	<controls>
 		<control type="group">
-			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(1101) | Window.IsVisible(selectdialog)]</visible>
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(selectdialog)]</visible>
 			<animation effect="fade" time="150">VisibleChange</animation>
 			<animation effect="slide" start="0,40" end="0,0" time="240" tween="cubic" easing="out">WindowOpen</animation>
 
@@ -27,6 +30,9 @@
 				<onup>noop</onup>
 				<ondown>602</ondown>
 				<onclick>PlayerControl(Play)</onclick>
+				<!-- The seek bar is another window, so it reads this to draw the bar thick while scrubbing. -->
+				<onfocus>SetProperty(Pneuma.Player.Scrub,true,home)</onfocus>
+				<onunfocus>ClearProperty(Pneuma.Player.Scrub,home)</onunfocus>
 				<visible>Player.SeekEnabled</visible>
 			</control>
 

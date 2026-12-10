@@ -2,10 +2,8 @@
 <colors>
 	<!-- Estuary names, Pneuma values -->
 	<color name="primary_background">FF101014</color>
-	<color name="secondary_background">33AA5CC3</color>
 	<color name="dialog_tint">FF1C1C22</color>
 	<color name="background">FF000000</color>
-	<color name="bg_image">FF808080</color>
 	<color name="bg_overlay">20FFFFFF</color>
 	<color name="black">FF000000</color>
 	<color name="white">FFF5F5F7</color>
@@ -13,7 +11,6 @@
 	<color name="blue">FFC08ADB</color>
 	<color name="red">FFE5484D</color>
 	<color name="button_focus">FFAA5CC3</color>
-	<color name="button_alt_focus">80AA5CC3</color>
 	<color name="text_shadow">22000000</color>
 	<color name="border_alpha">40FFFFFF</color>
 	<color name="disabled">40FFFFFF</color>
@@ -24,11 +21,8 @@
 	<color name="pneuma_dim">B3F5F5F7</color>
 	<color name="pneuma_faint">66F5F5F7</color>
 	<color name="pneuma_ink">FF111114</color>
-	<!-- The accent, which the colors files beside this one change. Keep ACCENTS in the helper's settings.py in step. -->
-	<color name="pneuma_accent">FFAA5CC3</color>
-	<color name="pneuma_accent_soft">CCC48DD5</color>
-	<color name="pneuma_accent_tint">30AA5CC3</color>
-	<color name="pneuma_accent_glow">40AA5CC3</color>
+	<!-- The accent isn't a color here. The skin draws it through $VAR[PneumaAccent] and its shades
+	     (Includes_Pneuma.xml), which read Settings → Appearance → Accent color. -->
 	<!-- Favorites are red whatever the accent. -->
 	<color name="pneuma_favorite">FFE5484D</color>
 	<color name="pneuma_card">FF24242A</color>
@@ -39,6 +33,14 @@
 	<!-- Behind dialogs, and behind bars and text over pictures. -->
 	<color name="pneuma_scrim">B3000000</color>
 	<color name="pneuma_scrim_soft">99000000</color>
+	<color name="pneuma_scrim_deep">CC000000</color>
+	<!-- Under the player's controls, and the panel of the Up next card. -->
+	<color name="pneuma_shade">F5000000</color>
+	<color name="pneuma_panel">E6141418</color>
+	<color name="pneuma_text_soft">CCF5F5F7</color>
+	<color name="pneuma_switch_off">66808088</color>
+	<!-- Sign-in's page. -->
+	<color name="pneuma_page">FF0B0B0E</color>
 	<!-- The empty part of a progress bar on a dark page. -->
 	<color name="pneuma_track">40FFFFFF</color>
 	<!-- Nothing: a button with no idle pill. -->

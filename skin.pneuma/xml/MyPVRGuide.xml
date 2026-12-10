@@ -85,7 +85,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label>
-								<textcolor>lightgrey</textcolor>
+								<textcolor>grey</textcolor>
 							</control>
 						</itemlayout>
 						<focusedlayout height="50" width="368">
@@ -194,7 +194,7 @@
 							<width>30%</width>
 							<height>30</height>
 							<align>right</align>
-							<label>[COLOR $VAR[PneumaAccent]]$INFO[ListItem.StartTime,[COLOR grey]$LOCALIZE[555]:[/COLOR] ][/COLOR]$INFO[ListItem.EndTime,[COLOR $VAR[PneumaAccent]] - ,[/COLOR]]</label>
+							<label>[COLOR $VAR[PneumaAccent]]$INFO[ListItem.StartTime,[COLOR grey]$LOCALIZE[555]:[/COLOR] ][/COLOR]$INFO[ListItem.EndTime,[COLOR pneuma_dim] - ,[/COLOR]]</label>
 						</control>
 						<control type="label">
 							<top>35</top>

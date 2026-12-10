@@ -143,7 +143,7 @@
 						<right>0</right>
 						<top>0</top>
 						<bottom>0</bottom>
-						<texture colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texture>
+						<texture colordiffuse="pneuma_glass">lists/focus.png</texture>
 						<visible>Control.HasFocus($PARAM[list_id])</visible>
 					</control>
 					<control type="label">
@@ -334,7 +334,7 @@
 							<param name="width" value="540" />
 							<param name="sortby" value="year" />
 							<param name="sortorder" value="ascending" />
-							<param name="item_label" value="$INFO[ListItem.Year,[COLOR $VAR[PneumaAccent]],[/COLOR]  -  ]$INFO[ListItem.Label]" />
+							<param name="item_label" value="$INFO[ListItem.Year,[COLOR pneuma_dim],[/COLOR]  -  ]$INFO[ListItem.Label]" />
 							<param name="visible" value="String.IsEqual(ListItem.DBType,artist)" />
 						</include>
 						<include content="InfoList">
@@ -343,7 +343,7 @@
 							<param name="width" value="540" />
 							<param name="sortby" value="track" />
 							<param name="sortorder" value="ascending" />
-							<param name="item_label" value="$INFO[ListItem.Duration,[COLOR $VAR[PneumaAccent]],[/COLOR]  -  ]$INFO[ListItem.Label]" />
+							<param name="item_label" value="$INFO[ListItem.Duration,[COLOR pneuma_dim],[/COLOR]  -  ]$INFO[ListItem.Label]" />
 							<param name="visible" value="String.IsEqual(ListItem.DBType,album)" />
 						</include>
 					</control>

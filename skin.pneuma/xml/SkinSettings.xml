@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Kodi's Configure skin. Pneuma's settings live on its own Settings tab, so this opens that. -->
+<!-- Kodi's Configure skin. Pneuma's settings live on its own Settings tab, so this opens that. Signed out it opens the welcome screen. -->
 <window>
-	<onload>SetProperty(Pneuma.Tab,settings,Home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(Pneuma.Ready))">SetProperty(Pneuma.Tab,settings,Home)</onload>
 	<onload>ReplaceWindow(home)</onload>
 	<controls />
 </window>

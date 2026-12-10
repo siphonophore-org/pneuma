@@ -13,7 +13,7 @@
 		<control type="image">
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="CC000000">pneuma/white.png</texture>
+			<texture colordiffuse="pneuma_scrim_deep">pneuma/white.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings) | [String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)] | String.IsEqual(Window(Home).Property(Pneuma.Tab),search)</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 		</control>
@@ -83,6 +83,7 @@
 			<include content="PneumaTitleButtons">
 				<param name="id" value="2050" />
 				<param name="props" value="Pneuma.Hero" />
+				<param name="play_visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Playable))" />
 				<param name="restart_visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Progress))" />
 				<param name="play_label" value="$VAR[PneumaHeroPlayLabel]" />
 				<param name="onup" value="SetFocus(9001)" />
@@ -432,21 +433,26 @@
 			</control>
 		</control>
 
-		<!-- Search: type straight into the field, or press select for the keyboard. Results fill as you type. -->
+		<!-- Search: type straight into the field, or press select for the keyboard. Results fill once typing pauses. -->
 		<control type="group" id="4000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),search) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
-			<include content="PneumaEditField">
-				<param name="id" value="4010" />
-				<param name="width" value="1728" />
-				<onback>SetFocus($VAR[PneumaTabButton])</onback>
-				<left>96</left>
-				<top>140</top>
-				<hinttext>$LOCALIZE[31911]</hinttext>
-				<onup>SetFocus($VAR[PneumaTabButton])</onup>
-				<ondown>4101</ondown>
-			</include>
-			<!-- One row per kind. Lists only load while shown, so every row stays shown during a search.
-			     An empty row fades and the rows after it close the gap. -->
+			<!-- The field fades while Episodes holds focus with a row above it, as the rows move up over it. -->
+			<control type="group">
+				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(4103) + [Integer.IsGreater(Container(4101).NumItems,0) | Integer.IsGreater(Container(4102).NumItems,0)]">Conditional</animation>
+				<include content="PneumaEditField">
+					<param name="id" value="4010" />
+					<param name="width" value="1728" />
+					<onback>SetFocus($VAR[PneumaTabButton])</onback>
+					<left>96</left>
+					<top>140</top>
+					<hinttext>$LOCALIZE[31911]</hinttext>
+					<onup>SetFocus($VAR[PneumaTabButton])</onup>
+					<ondown>4101</ondown>
+				</include>
+			</control>
+			<!-- One row per kind. The service names the search in Pneuma.Search.Query once typing pauses,
+			     so the rows load once per search and not once per letter. Lists only load while shown,
+			     so every row stays shown during a search. An empty row fades and the rows after it close the gap. -->
 			<control type="grouplist" id="4100">
 				<top>262</top>
 				<width>1920</width>
@@ -455,9 +461,11 @@
 				<!-- Movies slides away once focus moves below it, unless the focused row is the last one shown:
 				     then the row above it stays, so the stack never scrolls past its end. -->
 				<animation effect="slide" end="0,-490" time="300" tween="cubic" easing="out" condition="Integer.IsGreater(Container(4101).NumItems,0) + [[Control.HasFocus(4102) + Integer.IsGreater(Container(4103).NumItems,0)] | [Control.HasFocus(4103) + Integer.IsGreater(Container(4102).NumItems,0)]]">Conditional</animation>
+				<!-- Episodes, the last row, moves up to clear the bottom of the screen when a row sits above it. -->
+				<animation effect="slide" end="0,-150" time="300" tween="cubic" easing="out" condition="Control.HasFocus(4103) + [Integer.IsGreater(Container(4101).NumItems,0) | Integer.IsGreater(Container(4102).NumItems,0)]">Conditional</animation>
 				<control type="group">
 					<height>490</height>
-					<visible>!String.IsEmpty(Control.GetLabel(4010).index(1))</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query))</visible>
 					<animation effect="fade" start="100" end="0" time="150" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
 					<animation effect="fade" start="100" end="0" time="200" condition="Integer.IsGreater(Container(4101).NumItems,0) + [[Control.HasFocus(4102) + Integer.IsGreater(Container(4103).NumItems,0)] | [Control.HasFocus(4103) + Integer.IsGreater(Container(4102).NumItems,0)]]">Conditional</animation>
 					<include content="PneumaPosterRow">
@@ -466,12 +474,12 @@
 						<param name="onback" value="SetFocus($VAR[PneumaTabButton])" />
 						<param name="ondown" value="4102" />
 						<param name="header" value="$LOCALIZE[31952]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Control.GetLabel(4010).index(1)]&amp;type=movies" />
+						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]&amp;type=movies" />
 					</include>
 				</control>
 				<control type="group">
 					<height>490</height>
-					<visible>!String.IsEmpty(Control.GetLabel(4010).index(1))</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query))</visible>
 					<animation effect="fade" start="100" end="0" time="150" condition="!Integer.IsGreater(Container(4102).NumItems,0) + !Container(4102).IsUpdating">Conditional</animation>
 					<animation effect="slide" end="0,-490" time="0" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
 					<include content="PneumaPosterRow">
@@ -480,12 +488,12 @@
 						<param name="onback" value="SetFocus($VAR[PneumaTabButton])" />
 						<param name="ondown" value="4103" />
 						<param name="header" value="$LOCALIZE[31953]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Control.GetLabel(4010).index(1)]&amp;type=shows" />
+						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]&amp;type=shows" />
 					</include>
 				</control>
 				<control type="group">
 					<height>410</height>
-					<visible>!String.IsEmpty(Control.GetLabel(4010).index(1))</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query))</visible>
 					<animation effect="fade" start="100" end="0" time="150" condition="!Integer.IsGreater(Container(4103).NumItems,0) + !Container(4103).IsUpdating">Conditional</animation>
 					<animation effect="slide" end="0,-490" time="0" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
 					<animation effect="slide" end="0,-490" time="0" condition="!Integer.IsGreater(Container(4102).NumItems,0) + !Container(4102).IsUpdating">Conditional</animation>
@@ -495,7 +503,7 @@
 						<param name="onback" value="SetFocus($VAR[PneumaTabButton])" />
 						<param name="ondown" value="4103" />
 						<param name="header" value="$LOCALIZE[31954]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Control.GetLabel(4010).index(1)]&amp;type=episodes" />
+						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]&amp;type=episodes" />
 					</include>
 				</control>
 			</control>
@@ -523,6 +531,7 @@
 				</itemlayout>
 				<focusedlayout width="456" height="370">
 					<include content="PneumaLandscapeCard">
+						<param name="fade" value="0" />
 						<param name="focused" value="Control.HasFocus(7001)" />
 					</include>
 				</focusedlayout>
@@ -542,7 +551,7 @@
 		<!-- Settings: sections on the left, the chosen section's rows on the right. Rows come from the
 		     helper, which changes Pneuma's own settings and JellyCon's, so both are set here. -->
 		<control type="group" id="6000">
-			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)</visible>
+			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<control type="image">
 				<left>96</left>

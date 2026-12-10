@@ -142,7 +142,7 @@
 		</control>
 	</include>
 	<include name="InfoList">
-		<param name="item_label">$INFO[ListItem.Year,[COLOR $VAR[PneumaAccent]],[/COLOR]  -  ]$INFO[ListItem.Label]</param>
+		<param name="item_label">$INFO[ListItem.Year,[COLOR pneuma_dim],[/COLOR]  -  ]$INFO[ListItem.Label]</param>
 		<param name="path">$VAR[InfoListPathVar]</param>
 		<param name="item_height">40</param>
 		<param name="bottom">100</param>
@@ -266,7 +266,7 @@
 					<top>0</top>
 					<right>0</right>
 					<bottom>0</bottom>
-					<texture colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texture>
+					<texture colordiffuse="pneuma_glass">lists/focus.png</texture>
 					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
 				</control>
 				<control type="group">
@@ -575,7 +575,7 @@
 						<top>0</top>
 						<right>0</right>
 						<bottom>0</bottom>
-						<texture colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texture>
+						<texture colordiffuse="pneuma_glass">lists/focus.png</texture>
 						<animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus($PARAM[list_id])">Conditional</animation>
 					</control>
 					<control type="image">
@@ -891,7 +891,7 @@
 			<control type="group">
 				<animation effect="slide" end="0,-112" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
 				<depth>DepthBars</depth>
-				<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(startup)] + !Window.IsVisible(1109)">WindowOpen</animation>
+				<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(startup)]">WindowOpen</animation>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -1089,7 +1089,6 @@
 					<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 				</control>
 			</control>
-			<include condition="Skin.HasSetting(touchmode) + !Window.IsActive(home)">TouchBackButton</include>
 		</definition>
 	</include>
 	<include name="TopBarLabels">
@@ -1265,7 +1264,6 @@
 						<texturenofocus />
 					</control>
 				</control>
-				<include>TouchButtons</include>
 			</control>
 		</definition>
 	</include>
@@ -1405,107 +1403,6 @@
 			</control>
 		</definition>
 	</include>
-	<include name="TouchButtons">
-		<control type="grouplist" id="700">
-			<orientation>horizontal</orientation>
-			<visible>Skin.HasSetting(touchmode)</visible>
-			<visible>!Window.IsActive(home) + !Window.IsActive(filemanager)</visible>
-			<animation effect="fade" start="0" end="100" time="400" condition="Window.Previous(home)">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(home)">WindowClose</animation>
-			<itemgap>0</itemgap>
-			<left>-8</left>
-			<width>480</width>
-			<height>110</height>
-			<bottom>0</bottom>
-			<onup>noop</onup>
-			<ondown>9000</ondown>
-			<onright>2000</onright>
-			<align>justify</align>
-			<usecontrolcoords>true</usecontrolcoords>
-			<include content="IconButton">
-				<param name="control_id" value="" />
-				<param name="onclick" value="SetFocus(9000)" />
-				<param name="icon" value="icons/settings.png" />
-				<param name="label" value="$LOCALIZE[10004]" />
-				<param name="visible" value="Window.IsMedia" />
-			</include>
-			<include content="IconButton">
-				<param name="control_id" value="" />
-				<param name="onclick" value="ActivateWindow(shutdownmenu)" />
-				<param name="icon" value="icons/power.png" />
-				<param name="label" value="$LOCALIZE[33060]" />
-				<param name="visible" value="!Window.IsMedia" />
-			</include>
-			<control type="group">
-				<width>120</width>
-				<control type="button">
-					<top>0</top>
-					<width>120</width>
-					<height>120</height>
-					<label></label>
-					<onclick>ActivateWindow(1103)</onclick>
-					<texturefocus colordiffuse="$VAR[PneumaAccent]">buttons/roundbutton-fo.png</texturefocus>
-					<texturenofocus />
-				</control>
-				<control type="image">
-					<left>34</left>
-					<top>34</top>
-					<width>52</width>
-					<height>52</height>
-					<texture colordiffuse="grey">$VAR[VolumeIconVar]</texture>
-				</control>
-			</control>
-			<include content="IconButton">
-				<param name="control_id" value="" />
-				<param name="onclick" value="ActivateWindow(favouritesbrowser)" />
-				<param name="icon" value="icons/favourites.png" />
-				<param name="label" value="$LOCALIZE[10134]" />
-			</include>
-		</control>
-	</include>
-	<include name="TouchBackButton">
-		<control type="radiobutton" id="799">
-			<left>-10</left>
-			<top>-10</top>
-			<width>120</width>
-			<height>120</height>
-			<align>center</align>
-			<aligny>center</aligny>
-			<onclick>Action(Back)</onclick>
-			<animation effect="fade" start="0" end="100" time="400" condition="Window.Previous(home)">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(home)">WindowClose</animation>
-			<texturefocus colordiffuse="$VAR[PneumaAccent]">buttons/roundbutton-fo.png</texturefocus>
-			<texturenofocus />
-			<radioposx>30</radioposx>
-			<radiowidth>60</radiowidth>
-			<radioheight>60</radioheight>
-			<textureradioonfocus>icons/back.png</textureradioonfocus>
-			<textureradioonnofocus colordiffuse="grey">icons/back.png</textureradioonnofocus>
-			<textureradioofffocus>icons/back.png</textureradioofffocus>
-			<textureradiooffnofocus colordiffuse="grey">icons/back.png</textureradiooffnofocus>
-		</control>
-	</include>
-	<include name="TouchBackSlideshowButton">
-		<control type="radiobutton" id="13">
-			<left>-10</left>
-			<top>-10</top>
-			<width>120</width>
-			<height>120</height>
-			<align>center</align>
-			<aligny>center</aligny>
-			<onfocus>Action(Back)</onfocus>
-			<texturefocus colordiffuse="$VAR[PneumaAccent]">buttons/roundbutton-fo.png</texturefocus>
-			<texturenofocus />
-			<radioposx>30</radioposx>
-			<radiowidth>60</radiowidth>
-			<radioheight>60</radioheight>
-			<textureradioonfocus>icons/back.png</textureradioonfocus>
-			<textureradioonnofocus colordiffuse="grey">icons/back.png</textureradioonnofocus>
-			<textureradioofffocus>icons/back.png</textureradioofffocus>
-			<textureradiooffnofocus colordiffuse="grey">icons/back.png</textureradiooffnofocus>
-			<visible>!Window.IsVisible(PictureInfo)</visible>
-		</control>
-	</include>
 	<include name="SettingsPanel">
 		<itemlayout height="260" width="400">
 			<control type="image">
@@ -1620,7 +1517,7 @@
 					<top>0</top>
 					<right>0</right>
 					<bottom>0</bottom>
-					<texture colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texture>
+					<texture colordiffuse="pneuma_glass">lists/focus.png</texture>
 					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
 				</control>
 				<control type="image">

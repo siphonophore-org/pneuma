@@ -151,7 +151,7 @@
 							<left>0</left>
 							<right>0</right>
 							<bottom>0</bottom>
-							<texture colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texture>
+							<texture colordiffuse="pneuma_glass">lists/focus.png</texture>
 							<visible>Control.HasFocus(120)</visible>
 						</control>
 						<control type="image">

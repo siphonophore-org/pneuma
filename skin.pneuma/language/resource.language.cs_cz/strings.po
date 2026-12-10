@@ -1,6 +1,6 @@
 # Kodi Media Center language file
-# Addon Name: Estuary
-# Addon id: skin.estuary
+# Addon Name: Pneuma
+# Addon id: skin.pneuma
 # Addon Provider: Team Kodi
 msgid ""
 msgstr ""
@@ -17,96 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 "X-Generator: Weblate 4.18.2\n"
 
-msgctxt "Addon Summary"
-msgid "Estuary skin by phil65. (Kodi's default skin)"
-msgstr "Vzhled Estuary od autora phil65. (Výchozí vzhled Kodi)"
-
-msgctxt "Addon Description"
-msgid "Estuary is the default skin for Kodi 17.0 and above. It attempts to be easy for first time Kodi users to understand and use."
-msgstr "Estuary je výchozí vzhled pro Kodi 17.0 a vyšší. Snaží se být jednoduše pochopitelný a použitelný pro nové uživatele Kodi."
-
-msgctxt "Addon Disclaimer"
-msgid "Estuary is the default skin for Kodi, removing it may cause issues"
-msgstr "Estuary je výchozí vzhled pro Kodi, jeho odebrání může způsobit problémy"
-
 msgctxt "#31000"
 msgid "Now playing"
 msgstr "Přehrává se"
-
-msgctxt "#31001"
-msgid "Search..."
-msgstr "Hledat…"
-
-msgctxt "#31002"
-msgid "Show media fanart as background"
-msgstr "Zobrazit fanart médií jako pozadí"
 
 msgctxt "#31003"
 msgid "Cinema mode"
 msgstr "Režim kino"
 
-msgctxt "#31004"
-msgid "Change mode"
-msgstr "Změnit režim"
-
-msgctxt "#31005"
-msgid "Watch as 2D"
-msgstr "Sledovat jako 2D"
-
-msgctxt "#31006"
-msgid "Random movies"
-msgstr "Náhodné filmy"
-
-msgctxt "#31007"
-msgid "Unwatched movies"
-msgstr "Nezhlédnuté filmy"
-
-msgctxt "#31008"
-msgid "Enable category widgets"
-msgstr "Povolit widgety kategorií"
-
 msgctxt "#31009"
 msgid "Download icons"
 msgstr "Stáhnout ikony"
 
-msgctxt "#31010"
-msgid "In progress movies"
-msgstr "Nedokoukané filmy"
-
-msgctxt "#31011"
-msgid "Most played albums"
-msgstr "Nejpřehrávanější alba"
-
-msgctxt "#31012"
-msgid "Random albums"
-msgstr "Náhodná alba"
-
-msgctxt "#31013"
-msgid "Random artists"
-msgstr "Náhodní interpreti"
-
-msgctxt "#31014"
-msgid "Unplayed albums"
-msgstr "Nepřehraná alba"
-
-#. home screen recordings widget: recent tv / radio recordings
-msgctxt "#31015"
-msgid "Recent recordings"
-msgstr "Nedávné nahrávky"
-
-#. home screen channel widget: recently played tv channels. (please note that in some non-english languages #31018 and #31016 might not be equal)
-msgctxt "#31016"
-msgid "Recently played channels"
-msgstr "Nedávno sledované kanály"
-
 msgctxt "#31017"
 msgid "Rated"
 msgstr "Certifikace"
-
-#. home screen channel widget: recently played radio channels. (please note that in some non-english languages #31018 and #31016 might not be equal)
-msgctxt "#31018"
-msgid "Recently played channels"
-msgstr "Nedávno sledované programy"
 
 msgctxt "#31019"
 msgid "Forecast"
@@ -127,22 +52,6 @@ msgstr "Řadit podle"
 msgctxt "#31023"
 msgid "Viewtype"
 msgstr "Typ zobrazení"
-
-msgctxt "#31024"
-msgid "Choose rating to display for media items"
-msgstr "Zvolte hodnocení zobrazené pro položky médií"
-
-msgctxt "#31025"
-msgid "No favourites found. You can add any item from media views to this list by using the context menu."
-msgstr "Nenalezeny žádné oblíbené. Pomocí místní nabídky můžete na tento seznam přidat jakoukoliv položku ze zobrazení médií."
-
-msgctxt "#31026"
-msgid "Timeshift"
-msgstr "Časový posun"
-
-msgctxt "#31027"
-msgid "Next aired"
-msgstr "Další vysílané"
 
 msgctxt "#31028"
 msgid "Show fanart"
@@ -185,14 +94,6 @@ msgctxt "#31037"
 msgid "Selected track"
 msgstr "Vybraná stopa"
 
-msgctxt "#31038"
-msgid "Rewind"
-msgstr "Přetočit zpět"
-
-msgctxt "#31039"
-msgid "Fast forward"
-msgstr "Přetočit vpřed"
-
 msgctxt "#31041"
 msgid "Camera manufacturer"
 msgstr "Výrobce fotoaparátu"
@@ -229,14 +130,6 @@ msgctxt "#31053"
 msgid "Arial based"
 msgstr "Založeno na Arial"
 
-msgctxt "#31054"
-msgid "Press [B]Left[/B] to step back, or [B]Right[/B] to step forward"
-msgstr "Stiskněte [B]Vlevo[/B] pro krok zpět nebo [B]Vpravo[/B] pro krok vpřed"
-
-msgctxt "#31055"
-msgid "Press [B]Right[/B] to frame advance"
-msgstr "Stiskněte [B]Vpravo[/B] pro posunutí o snímek vpřed"
-
 msgctxt "#31056"
 msgid "Go to playlist"
 msgstr "Přejít na seznam stop"
@@ -249,18 +142,6 @@ msgctxt "#31058"
 msgid "Automatic Login on startup"
 msgstr "Automatické přihlášení po spuštění"
 
-msgctxt "#31061"
-msgid "Main menu items"
-msgstr "Položky hlavní nabídky"
-
-msgctxt "#31062"
-msgid "Choose weather fanart pack"
-msgstr "Zvolte balíček fanartů počasí"
-
-msgctxt "#31063"
-msgid "Sections"
-msgstr "Sekce"
-
 msgctxt "#31065"
 msgid "Video playlist"
 msgstr "Seznam stop videí"
@@ -272,10 +153,6 @@ msgstr "Seznam stop hudby"
 msgctxt "#31067"
 msgid "Event log"
 msgstr "Protokol událostí"
-
-msgctxt "#31068"
-msgid "Choose presets"
-msgstr "Zvolte předvolby"
 
 msgctxt "#31069"
 msgid "Last Updated"
@@ -297,45 +174,13 @@ msgctxt "#31074"
 msgid "Total duration"
 msgstr "Celková doba trvání"
 
-msgctxt "#31075"
-msgid "Movie sets"
-msgstr "Sbírky filmů"
-
 msgctxt "#31079"
 msgid "Cast not available"
 msgstr "Obsazení není dostupné"
 
-msgctxt "#31080"
-msgid "Ends at"
-msgstr "Končí v"
-
-msgctxt "#31082"
-msgid "Lyrics add-on"
-msgstr "Doplněk textů skladeb"
-
-msgctxt "#31083"
-msgid "Lyrics add-on settings"
-msgstr "Nastavení doplňku textů skladeb"
-
-msgctxt "#31084"
-msgid "Visualisation settings"
-msgstr "Nastavení vizualizací"
-
 msgctxt "#31089"
 msgid "Available groups"
 msgstr "Dostupné skupiny"
-
-msgctxt "#31092"
-msgid "Video menu"
-msgstr "Nabídka videa"
-
-msgctxt "#31093"
-msgid "Show weather info in top bar"
-msgstr "Zobrazit informace o počasí v horním panelu"
-
-msgctxt "#31095"
-msgid "Use slide animations"
-msgstr "Aktivovat animaci snímků"
 
 msgctxt "#31096"
 msgid "Local subtitle available"
@@ -373,74 +218,18 @@ msgctxt "#31103"
 msgid "Enter text here..."
 msgstr "Sem zadejte text…"
 
-msgctxt "#31104"
-msgid "Your library is currently empty. In order to populate it with your personal media, enter \"Files\" section, add a media source and configure it. After the source has been added and indexed you will be able to browse your library."
-msgstr "Vaše knihovna je aktuálně prázdná. Abyste ji naplnili svými médii, vstupte do sekce „Soubory“, přidejte zdroj medií a nakonfigurujte ho. Poté, co bude zdroj přidán a zaindexován, budete moci procházet svou knihovnu."
-
-msgctxt "#31105"
-msgid "Add video sources and set the appropriate content type in order to populate your video libraries."
-msgstr "Přidejte zdroje videí a nastavte vhodný typ obsahu pro naplnění vašich knihoven videí."
-
-msgctxt "#31106"
-msgid "Teletext"
-msgstr "Teletext"
-
 #. viewtype name
 msgctxt "#31107"
 msgid "WideList"
 msgstr "Široký seznam"
 
-msgctxt "#31110"
-msgid "Enter files section"
-msgstr "Vstoupit do sekce souborů"
-
 msgctxt "#31111"
 msgid "View your personal pictures or download one of the many image add-ons from the official repository."
 msgstr "Zobrazte vlastní obrázky nebo si stáhněte jeden z mnoha doplňků obrázků z oficiálního repozitáře."
 
-msgctxt "#31112"
-msgid "Toggle audio stream"
-msgstr "Přepnout zvukovou stopu"
-
-msgctxt "#31113"
-msgid "Search local library"
-msgstr "Vyhledat v místní knihovně"
-
-msgctxt "#31114"
-msgid "Search YouTube"
-msgstr "Vyhledat na YouTube"
-
-msgctxt "#31115"
-msgid "Toggle subtitle"
-msgstr "Přepnout titulky"
-
-msgctxt "#31116"
-msgid "Remove this main menu item"
-msgstr "Odebrat tuto položku hlavní nabídky"
-
 msgctxt "#31117"
 msgid "Edit nodes"
 msgstr "Upravit uzly"
-
-msgctxt "#31118"
-msgid "Enter add-on browser"
-msgstr "Vstoupit do prohlížeče doplňků"
-
-msgctxt "#31119"
-msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
-msgstr "Zatím nemáte nainstalovány žádné doplňky. Použijte náš prohlížeč doplňků pro procházení naší kolekce a vylepšení vašeho Kodi."
-
-msgctxt "#31120"
-msgid "You did not set up a weather provider yet. In order to view weather information, choose a weather provider and set up your location."
-msgstr "Zatím jste nenastavili poskytovatele informací o počasí. Aby bylo možné zobrazit informace o počasí, zvolte poskytovatele a nastavte svou polohu."
-
-msgctxt "#31121"
-msgid "Set weather provider"
-msgstr "Nastavte poskytovatele počasí"
-
-msgctxt "#31122"
-msgid "Unwatched TV Shows"
-msgstr "Nezhlédnuté seriály"
 
 msgctxt "#31123"
 msgid "Same director"
@@ -458,10 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Zobrazit ikony"
 
-msgctxt "#31128"
-msgid "Contributors"
-msgstr "Přispěvatelé"
-
 msgctxt "#31129"
 msgid "General settings applying to all areas of the skin."
 msgstr "Obecná nastavení použitá na všechny oblasti vzhledu."
@@ -469,22 +254,6 @@ msgstr "Obecná nastavení použitá na všechny oblasti vzhledu."
 msgctxt "#31130"
 msgid "Main menu-related settings: Configure the home screen to your likings."
 msgstr "Nastavení související s hlavní nabídkou: Konfigurujte domovskou obrazovku podle svých představ."
-
-msgctxt "#31131"
-msgid "Choose skin fanart pack"
-msgstr "Zvolte balíček fanartů vzhledu"
-
-msgctxt "#31132"
-msgid "Select Program"
-msgstr "Vybrat program"
-
-msgctxt "#31133"
-msgid "Select Resolution"
-msgstr "Vyberte rozlišení"
-
-msgctxt "#31134"
-msgid "Remaining"
-msgstr "Zbývá"
 
 msgctxt "#31135"
 msgid "Binary"
@@ -522,49 +291,13 @@ msgctxt "#31142"
 msgid "Play speed"
 msgstr "Rychlost přehrávání"
 
-msgctxt "#31143"
-msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
-msgstr "Zatím jste nenastavili PVR. Abyste mohli používat PVR, zvolte doplněk klienta PVR a nakonfigurujte jej. Pokud chcete zjistit více, navštivte http://kodi.wiki/view/PVR."
-
-msgctxt "#31144"
-msgid "Enter add-on browser"
-msgstr "Vstoupit do prohlížeče doplňků"
-
-msgctxt "#31145"
-msgid "Search add-ons"
-msgstr "Hledat doplňky"
-
-msgctxt "#31146"
-msgid "In cinemas"
-msgstr "V kinech"
-
-msgctxt "#31147"
-msgid "In cinemas soon"
-msgstr "Brzy v kinech"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Kategorie"
 
-msgctxt "#31149"
-msgid "Select genre fanart pack"
-msgstr "Zvolte balíček fanartů žánru"
-
 msgctxt "#31150"
 msgid "Origin"
 msgstr "Původ"
-
-msgctxt "#31151"
-msgid "Unwatched music videos"
-msgstr "Nezhlédnuté hudební videoklipy"
-
-msgctxt "#31152"
-msgid "Random music videos"
-msgstr "Náhodné hudební videoklipy"
-
-msgctxt "#31153"
-msgid "You do not have any add-ons of this type installed. Enter the add-on browser to download add-ons created by our community."
-msgstr "Nemáte nainstalovány žádné doplňky tohoto typu. Vstupte do prohlížeče doplňků pro stažení doplňků vytvořených naší komunitou."
 
 msgctxt "#31154"
 msgid "Press OK to switch between locations"
@@ -574,42 +307,9 @@ msgctxt "#31155"
 msgid "No bookmarks created yet."
 msgstr "Zatím nebyly vytvořeny žádné záložky."
 
-msgctxt "#31156"
-msgid "Choose background pattern"
-msgstr "Zvolte vzor pozadí"
-
-msgctxt "#31157"
-msgid "Edit categories"
-msgstr "Upravit kategorie"
-
-msgctxt "#31158"
-msgid "Touch mode"
-msgstr "Dotykový režim"
-
-msgctxt "#31159"
-msgid "Artwork"
-msgstr "Obrázek"
-
-msgctxt "#31160"
-msgid "Show media flags"
-msgstr "Zobrazit příznaky médií"
-
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Číselná klávesnice"
-
-msgctxt "#31162"
-msgid "Play your personal games or download one of the many game add-ons from the official repository."
-msgstr "Hrajte své vlastní hry nebo si stáhněte jeden z mnoha doplňků her z oficiálního repozitáře."
-
-msgctxt "#31163"
-msgid "Show Fanart background"
-msgstr "Zobrazit fanart na pozadí"
-
-#. Choose profile identifier
-msgctxt "#31164"
-msgid "Choose kind of profile identification"
-msgstr "Zvolte typ identifikace profilu"
 
 #. Label for the kind of profile identification
 msgctxt "#31165"
@@ -621,55 +321,15 @@ msgctxt "#31166"
 msgid "Profile avatar"
 msgstr "Avatar profilu"
 
-#. Label of a setting
-msgctxt "#31167"
-msgid "Animate background"
-msgstr "Animovat pozadí"
-
-#. Label of a setting
-msgctxt "#31168"
-msgid "Show posters instead of thumbs for musicvideos"
-msgstr "Zobrazit plakáty místo miniatur pro hudební videa"
-
 #. Description label for skin settings area
 msgctxt "#31169"
 msgid "Artwork related settings."
 msgstr "Nastavení související s grafikou alb."
 
-#. Label for OSD settings category
-msgctxt "#31170"
-msgid "On screen display"
-msgstr "Nabídka na obrazovce"
-
 #. Helper text for the label of OSD settings category
 msgctxt "#31171"
 msgid "On screen display (OSD) related settings"
 msgstr "Nastavení k nabídce na obrazovce (OSD)"
-
-#. Setting Automatically close video OSD
-msgctxt "#31172"
-msgid "Automatically close video OSD"
-msgstr "Automaticky zavřít OSD u videa"
-
-#. Setting auto close time for video osd
-msgctxt "#31173"
-msgid "Video OSD autoclose time (seconds)"
-msgstr "Čas automatického uzavření OSD u videa (sekundy)"
-
-#. Setting to control what happens when clicking a music album on the home screen
-msgctxt "#31174"
-msgid "Default select action for albums on the home screen"
-msgstr "Výchozí akce pro alba na hlavní obrazovce"
-
-#. Setting to control what happens when clicking a TV show on the home screen
-msgctxt "#31175"
-msgid "Default select action for TV shows on the home screen"
-msgstr "Výchozí akce pro seriály na hlavní obrazovce"
-
-#. Setting to control what happens when clicking a movie set on the home screen
-msgctxt "#31176"
-msgid "Default select action for movie sets on the home screen"
-msgstr "Výchozí akce pro filmy na hlavní obrazovce"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

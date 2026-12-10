@@ -20,6 +20,7 @@ import xbmcvfs
 
 from .ui import HOME, focus, wait_for
 from .items import text
+from .source import header_value, ssl_context, verify_setting
 
 JELLYCON = "plugin.video.jellycon"
 ADDON_PATH = xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("path")
@@ -41,10 +42,11 @@ class Server:
         self.address = normalize(address)
         self.device_id = device_id
         self.token = ""
+        self.context = ssl_context(verify_setting())
 
     def _headers(self):
         auth = 'MediaBrowser Client="Kodi JellyCon", Device="{}", DeviceId="{}", Version="{}"'.format(
-            device_name(), self.device_id, jellycon_version())
+            header_value(device_name()), self.device_id, jellycon_version())
         if self.token:
             auth += ', Token="{}"'.format(self.token)
         return {"Authorization": auth, "Content-Type": "application/json", "Accept": "application/json"}
@@ -53,7 +55,7 @@ class Server:
         data = json.dumps(body).encode() if body is not None else None
         request = urllib.request.Request(self.address + path, data=data, headers=self._headers(),
                                          method="POST" if data is not None else "GET")
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        with urllib.request.urlopen(request, timeout=TIMEOUT, context=self.context) as response:
             raw = response.read()
         return json.loads(raw) if raw else {}
 
@@ -74,14 +76,21 @@ class Server:
 
 
 def normalize(address):
-    """A bare host gets https, and the address loses trailing slashes and paths like /web."""
+    """The address without trailing slashes and paths like /web."""
     address = address.strip().rstrip("/")
-    if address and "://" not in address:
-        address = "https://" + address
     for tail in ("/web/index.html", "/web"):
         if address.endswith(tail):
             address = address[:-len(tail)]
-    return address
+    return address.rstrip("/")
+
+
+def candidates(address):
+    """The addresses to try for what was typed. A bare host such as 192.168.1.20:8096 is tried
+    over https first, then http, as most servers at home have no certificate."""
+    address = normalize(address)
+    if not address or "://" in address:
+        return [address] if address else []
+    return ["https://" + address, "http://" + address]
 
 
 def device_name():
@@ -173,12 +182,32 @@ def save(server, user_name, user_id, token):
     xbmc.executebuiltin("NotifyAll(script.pneuma.helper,signedin)")
 
 
-def sign_out():
-    """Forgets this user's token, here and in JellyCon, and opens sign-in."""
+def expired():
+    """The server turned the saved sign-in away. One more request makes sure, then the dead token
+    is forgotten and sign-in opens."""
+    from .jellyfin import Jellyfin, UNAUTHORIZED
+    HOME.clearProperty(UNAUTHORIZED)
+    api = Jellyfin()
+    if not api.ready:
+        return
+    try:
+        api._request("GET", "/Users/Me")
+    except urllib.error.HTTPError as error:
+        if error.code == 401:
+            sign_out(revoke=False)
+    except (urllib.error.URLError, ValueError, OSError):
+        pass
+
+
+def sign_out(revoke=True):
+    """Ends this user's session on the server, forgets the token here and in JellyCon, and opens sign-in."""
     try:
         addon = xbmcaddon.Addon(JELLYCON)
     except RuntimeError:
         return
+    if revoke:
+        from .jellyfin import Jellyfin
+        Jellyfin().post("/Sessions/Logout")
     user_name = HOME.getProperty(JELLYCON + "-user_name") or addon.getSetting("username")
     path = os.path.join(xbmcvfs.translatePath(addon.getAddonInfo("profile")), "auth.json")
     try:
@@ -236,26 +265,35 @@ class SignIn(xbmcgui.WindowXMLDialog):
 
     def _discover(self):
         self.found = discover()
-        found = self.getControl(SERVER_FOUND)
-        found.reset()
-        for server in self.found:
-            item = xbmcgui.ListItem(server.get("Name", ""), server["Address"])
-            found.addItem(item)
-        self.setProperty("found", "true" if self.found else "")
+        try:
+            found = self.getControl(SERVER_FOUND)
+            found.reset()
+            for server in self.found:
+                item = xbmcgui.ListItem(server.get("Name", ""), server["Address"])
+                found.addItem(item)
+            self.setProperty("found", "true" if self.found else "")
+        except RuntimeError:  # sign-in closed before the search came back
+            pass
 
     def connect(self, address):
-        address = normalize(address)
-        if not address:
+        tries = candidates(address)
+        if not tries:
             return
         self.setProperty("busy", "true")
-        try:
-            server = Server(address, device_id())
-            info = server.info()
-        except (urllib.error.URLError, ValueError, OSError):
+        server = info = None
+        for address in tries:
+            try:
+                server = Server(address, device_id())
+                info = server.info()
+                break
+            except (urllib.error.URLError, ValueError, OSError):
+                server = None
+        if not server:
             self.setProperty("busy", "")
             self.step("server", SERVER_EDIT)
             self.setProperty("error", text(32203))
             return
+        self.getControl(SERVER_EDIT).setText(server.address)
         self.server = server
         self.setProperty("servername", info.get("ServerName", ""))
         self.setProperty("serveraddress", server.address)
@@ -398,6 +436,7 @@ def start(change_server=False):
         window = SignIn("PneumaSignIn.xml", ADDON_PATH, "default", "1080i")
         window.change_server = change_server
         window.doModal()
+        signed_in = window.done
         del window
     finally:
         HOME.clearProperty("Pneuma.SignIn.Open")
@@ -407,7 +446,8 @@ def start(change_server=False):
         return
     if not xbmc.getCondVisibility("Window.IsActive(home)"):
         return
-    if HOME.getProperty("Pneuma.Ready") or wait_for("!String.IsEmpty(Window(Home).Property(Pneuma.Ready))", 5):
+    # The service marks Home ready a moment after a sign-in. Backed out of, there's nothing to wait for.
+    if HOME.getProperty("Pneuma.Ready") or (signed_in and wait_for("!String.IsEmpty(Window(Home).Property(Pneuma.Ready))", 5)):
         focus(9001, 5)
     else:
         focus(5001, 2)

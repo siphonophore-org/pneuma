@@ -2,8 +2,8 @@
 import hashlib
 import json
 import os
-import ssl
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -11,7 +11,8 @@ import xbmc
 import xbmcaddon
 import xbmcvfs
 
-from .source import Source, log
+from .source import Source, header_value, log, ssl_context
+from .ui import HOME
 
 # What a card needs. Lists ask for only these, as every field costs time on large libraries.
 FIELDS = ",".join([
@@ -31,7 +32,13 @@ LIST = {"Fields": FIELDS, "ImageTypeLimit": 1, "EnableImageTypes": "Primary,Back
 DETAIL_FIELDS = FIELDS + ",People,MediaStreams,Taglines,Studios"
 
 CACHE_SECONDS = 300
+# One item's page reads it a few times in a row: the page, its cast row, its Play button.
+ITEM_SECONDS = 20
 REFRESH_PROPERTY = "Pneuma.Refresh"
+# Set when the server turns the saved token away, so the service can ask for sign-in again.
+UNAUTHORIZED = "Pneuma.Unauthorized"
+# Channel ids travel in the request's address, so a long channel list is asked for in parts.
+CHANNELS_PER_REQUEST = 50
 
 
 class Jellyfin:
@@ -40,7 +47,7 @@ class Jellyfin:
         profile = xbmcvfs.translatePath(xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("profile"))
         self.cache_dir = os.path.join(profile, "cache")
         os.makedirs(self.cache_dir, exist_ok=True)
-        self.context = None if self.source.verify else ssl._create_unverified_context()
+        self.context = ssl_context(self.source.verify)
         # Fresh reads skip the cache, to see whether the server changed. They still fill it.
         self.fresh = False
 
@@ -60,7 +67,7 @@ class Jellyfin:
         auth = (
             'MediaBrowser Client="Kodi JellyCon", Device="{}", DeviceId="{}", '
             'Version="{}", Token="{}"'
-        ).format(device_name(), self.source.device_id, jellycon_version(), self.source.token)
+        ).format(header_value(device_name()), self.source.device_id, jellycon_version(), self.source.token)
         return {"Authorization": auth, "Accept": "application/json"}
 
     def _request(self, method, path, query=None):
@@ -74,7 +81,7 @@ class Jellyfin:
             body = resp.read()
         return json.loads(body) if body else {}
 
-    def get(self, path, query=None, cache=True):
+    def get(self, path, query=None, cache=True, seconds=CACHE_SECONDS):
         if not self.ready:
             return {}
         key = None
@@ -83,7 +90,7 @@ class Jellyfin:
             raw = "|".join([self.source.user_id, path, json.dumps(query, sort_keys=True)])
             key = os.path.join(self.cache_dir, hashlib.md5(raw.encode()).hexdigest() + ".json")
             try:
-                if not self.fresh and time.time() - os.path.getmtime(key) < CACHE_SECONDS:
+                if not self.fresh and time.time() - os.path.getmtime(key) < seconds:
                     with open(key, "rb") as handle:
                         return json.load(handle)
             except (OSError, ValueError):
@@ -91,11 +98,16 @@ class Jellyfin:
         try:
             data = self._request("GET", path, query)
         except Exception as error:  # network, auth or server errors all mean "no rows"
+            if isinstance(error, urllib.error.HTTPError) and error.code == 401:
+                HOME.setProperty(UNAUTHORIZED, "true")
             log("GET {} failed: {}".format(path, error))
             return {}
         if key:
-            with open(key, "w") as handle:
-                json.dump(data, handle)
+            try:
+                with open(key, "w") as handle:
+                    json.dump(data, handle)
+            except OSError as error:  # a full or read-only disk only costs the cache
+                log("cache write failed: {}".format(error))
         return data
 
     def post(self, path):
@@ -210,16 +222,22 @@ class Jellyfin:
 
     def programs(self, channel_ids, start, end, cache=False):
         """Programs on these channels that end after start and begin before end."""
-        return self.get("/LiveTv/Programs", {
-            "userId": self.user, "ChannelIds": ",".join(channel_ids),
-            "MinEndDate": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "MaxStartDate": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "Fields": "Overview", "EnableImages": "false", "SortBy": "StartDate",
-            "EnableTotalRecordCount": "false",
-        }, cache=cache).get("Items", [])
+        found = []
+        for first in range(0, len(channel_ids), CHANNELS_PER_REQUEST):
+            found += self.get("/LiveTv/Programs", {
+                "userId": self.user, "ChannelIds": ",".join(channel_ids[first:first + CHANNELS_PER_REQUEST]),
+                "MinEndDate": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "MaxStartDate": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "Fields": "Overview", "EnableImages": "false", "SortBy": "StartDate",
+                "EnableTotalRecordCount": "false",
+            }, cache=cache).get("Items", [])
+        return found
 
     def item(self, item_id):
-        return self.get("/Items/{}".format(item_id), {"userId": self.user, "Fields": DETAIL_FIELDS}, cache=False)
+        if not item_id:
+            return {}
+        return self.get("/Items/{}".format(item_id), {"userId": self.user, "Fields": DETAIL_FIELDS},
+                        seconds=ITEM_SECONDS)
 
     def local_trailers(self, item_id):
         data = self.get("/Users/{}/Items/{}/LocalTrailers".format(self.user, item_id), cache=False)

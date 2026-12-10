@@ -8,7 +8,7 @@ How the helper writes to Kodi's log. Kodi has no activity log, so the Siphonopho
 | :--- | :--- |
 | `LOGDEBUG` | A Jellyfin call that failed, a cache miss, a skipped row. Seen only with debug logging on. |
 | `LOGINFO` | Never on a normal day. |
-| `LOGWARNING` | JellyCon is installed but its saved sign-in can't be read. |
+| `LOGWARNING` | JellyCon's saved sign-in can't be read, or a job on the service's worker thread failed. |
 | `LOGERROR` | A plugin run that failed outright. |
 
 ## Messages

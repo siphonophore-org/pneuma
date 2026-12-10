@@ -161,7 +161,7 @@
 					</include>
 					<include content="InfoDialogMetadata">
 						<param name="control_id" value="147" />
-						<param name="label" value="$INFO[ListItem.Director,[COLOR $VAR[PneumaAccent]]$LOCALIZE[20339]: [/COLOR]]" />
+						<param name="label" value="$INFO[ListItem.Director,[COLOR pneuma_dim]$LOCALIZE[20339]: [/COLOR]]" />
 						<param name="altlabel" value="$INFO[ListItem.Director,$LOCALIZE[20339]: ]" />
 						<param name="onclick_condition" value="System.AddonIsEnabled(script.embuary.info)" />
 						<param name="onclick" value="RunScript(script.embuary.info,call=person,query='$ESCINFO[ListItem.Director]')" />
@@ -171,7 +171,7 @@
 					</include>
 					<include content="InfoDialogMetadata">
 						<param name="control_id" value="148" />
-						<param name="label" value="$INFO[ListItem.Writer,[COLOR $VAR[PneumaAccent]]$LOCALIZE[20417]: [/COLOR]]" />
+						<param name="label" value="$INFO[ListItem.Writer,[COLOR pneuma_dim]$LOCALIZE[20417]: [/COLOR]]" />
 						<param name="altlabel" value="$INFO[ListItem.Writer,$LOCALIZE[20417]: ]" />
 						<param name="onclick_condition" value="System.AddonIsEnabled(script.embuary.info)" />
 						<param name="onclick" value="RunScript(script.embuary.info,call=person,query='$ESCINFO[ListItem.Writer]')" />
@@ -743,6 +743,5 @@
 				</control>
 			</control>
 		</control>
-		<include condition="Skin.HasSetting(touchmode)">TouchBackButton</include>
 	</controls>
 </window>

@@ -6,6 +6,8 @@ Signed out, rows stay empty and the skin shows its welcome screen.
 import hashlib
 import json
 import os
+import ssl
+import urllib.parse
 
 import xbmc
 import xbmcaddon
@@ -38,7 +40,7 @@ class Source:
         except RuntimeError:
             return
         self.server = addon.getSetting("server_address").rstrip("/")
-        self.verify = addon.getSetting("verify_cert") != "false"
+        self.verify = verify_setting()
 
         # JellyCon keeps the active user on the home window and in its settings.
         user = HOME.getProperty(JELLYCON + "-user_name")
@@ -48,7 +50,10 @@ class Source:
         try:
             with open(os.path.join(profile, "auth.json"), "rb") as handle:
                 users = json.load(handle)
-        except (OSError, ValueError):
+        except OSError:  # signed out: JellyCon hasn't saved anyone
+            return
+        except ValueError as error:
+            log("JellyCon's saved sign-in can't be read: {}".format(error), xbmc.LOGWARNING)
             return
         entry = users.get(self.user_name) or {}
         self.user_id = entry.get("user_id", "")
@@ -74,6 +79,25 @@ def play_path(item_id, resume_ticks=None, shuffle=False):
     if shuffle:
         path += "&action=shuffle"
     return path
+
+
+def header_value(words):
+    """Text made safe for a request header. Headers carry Latin-1 only and the value sits in quotes,
+    so anything else is percent-encoded, which Jellyfin decodes."""
+    return urllib.parse.quote(words, safe=" !#$&'()*+,-./:;=?@[]^_`{|}~")
+
+
+def ssl_context(verify):
+    """None checks the server's certificate. JellyCon's setting can switch the check off, for a
+    server with a self-signed one."""
+    return None if verify else ssl._create_unverified_context()
+
+
+def verify_setting():
+    try:
+        return xbmcaddon.Addon(JELLYCON).getSetting("verify_cert") != "false"
+    except RuntimeError:
+        return True
 
 
 def log(message, level=xbmc.LOGDEBUG):

@@ -9,7 +9,7 @@ Rows marked *JellyCon* change JellyCon's own setting, so the change shows in Jel
 | Row | Does |
 | :--- | :--- |
 | **Server** | Opens sign-in at the server step, to sign in to another server. |
-| **Signed in as** | Opens sign-in at **Who's watching**, to switch user. |
+| **Signed in as** | Opens sign-in at **Who's watching?**, to switch user. |
 | **Device name** | The name this Kodi shows under in Jellyfin's dashboard. Starts as Kodi's own device name, set in Kodi under **Settings → Services → General**. *JellyCon* |
 | **Refresh from server** | Reads every row and page again from the server. |
 | **Sign out** | Asks first, then signs out. |
@@ -26,7 +26,7 @@ A switch for each Home row: **Continue watching**, **Next up**, and **Recently a
 | :--- | :--- |
 | **Sort libraries by** | How library tabs and grids sort: **Name**, **Date added**, **Release date** or **Rating**. |
 | **Change tab order** | Moves library tabs and Live along the tab bar. |
-| One switch per library | Shows or hides the library's tab. Live has a switch when the server has Live TV. |
+| One switch per library | Shows or hides the library's tab. Live has a switch when the server has Live TV. The tab bar holds the first six that are on. |
 
 ## Appearance
 

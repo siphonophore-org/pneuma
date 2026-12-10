@@ -13,9 +13,9 @@ The agreed name for every concept in Pneuma. The skin, the docs, and the code us
 | Row | A header and a horizontal list of cards | `Pneuma*Row` | Widget, shelf |
 | Card | One item in a row: a poster, a 16:9 image, or a round photo | `Pneuma*Card` | Tile, thumb |
 | Detail page | The page for one movie, show, or episode | `Custom_1150_Details.xml` | Info screen |
-| Continue watching | The row of items started but not finished | `row=continue` | Resume, In progress |
-| Next up | The next episode of each show being watched | `row=nextup` | Up next |
-| Recently added | The newest items in one library | `row=latest` | Latest, New |
+| Continue watching | The row of items started but not finished | `row=home&key=continue` | Resume, In progress |
+| Next up | The next episode of each show being watched | `row=home&key=nextup` | Up next |
+| Recently added | The newest items in one library | `row=home&key=movies` and the other keys in `home_rows.py` | Latest, New |
 | Library | One Jellyfin library, shown as a tab | `Pneuma.Library.N` | View, collection |
 | Refresh | Reloading lists after a change; each Home row has its own | `Pneuma.Refresh`, `Pneuma.Refresh.<key>` | Reload |
 | Dev Kodi | The Kodi in Docker that Pneuma is built against | `dev/` | Test box |

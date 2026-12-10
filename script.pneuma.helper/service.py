@@ -8,13 +8,14 @@ import queue
 import sys
 import threading
 import time
+import urllib.parse
 
 import xbmc
 
 from resources.lib import actions, guide, tabs
 from resources.lib.home_rows import ROWS
 from resources.lib.items import PLOT_HERO, clip
-from resources.lib.jellyfin import REFRESH_PROPERTY, Jellyfin
+from resources.lib.jellyfin import REFRESH_PROPERTY, UNAUTHORIZED, Jellyfin
 from resources.lib.player import NowPlaying
 from resources.lib.source import Source, log
 from resources.lib.ui import HOME, Settle, set_props, wait_for
@@ -131,11 +132,13 @@ def update_status():
 
 
 live = guide.Preview()
+now_playing = NowPlaying()
 JOBS = {
     "rows": sync_rows,
     "check": check_rows,
     "tabs": tabs.publish,
     "live": live.draw,
+    "player": now_playing.load,
 }
 
 
@@ -153,6 +156,11 @@ class Monitor(xbmc.Monitor):
     def onNotification(self, sender, method, data):
         if method in ("Player.OnStop", "VideoLibrary.OnUpdate"):
             check_soon()
+        elif sender == "script.pneuma.helper" and method.endswith("signedin"):
+            # Sign-in saved a session: Home shows at once, with that user's rows and tabs.
+            update_status()
+            schedule("rows")
+            schedule("tabs")
 
 
 # The focused Pneuma title, kept while no dialog is open. Inside the context menu ListItem means the
@@ -188,6 +196,24 @@ class Player(xbmc.Player):
         check_soon()
 
 
+# Leaving the player stops the video, so nothing plays on behind Home. Kodi keeps playing when Back
+# leaves its player window, so a video still going with that window gone for a moment is stopped
+# here. Stopping from the window's own unload would close Home along with it.
+LEFT_PLAYER = ("Player.HasVideo + !Window.IsActive(fullscreenvideo)"
+               " + !String.IsEmpty(Window(Home).Property(Pneuma.Player.Started))")
+LEFT_PLAYER_TICKS = 5
+
+
+class LeftPlayer:
+    def __init__(self):
+        self.settle = Settle(LEFT_PLAYER_TICKS)
+
+    def tick(self):
+        if self.settle.settled(xbmc.getCondVisibility(LEFT_PLAYER)) and self.settle.seen:
+            self.settle.steady = 0
+            xbmc.executebuiltin("PlayerControl(Stop)")
+
+
 # Home's hero and backdrop
 
 ROWS_FOCUSED = "ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()"
@@ -204,6 +230,7 @@ HERO_FIELDS = {
     "Markable": "ListItem.Property(pneuma.markable)",
     "Favorite": "ListItem.Property(pneuma.favorite)",
     "Shuffle": "ListItem.Property(pneuma.shuffle)",
+    "Playable": "ListItem.Property(pneuma.playable)",
     "Trailer": "ListItem.Property(pneuma.trailer)",
 }
 # A shown title is read again now and then, as a reload can change its progress or state.
@@ -363,17 +390,34 @@ class TabSwitch:
         HOME.setProperty("Pneuma.Tab", wanted)
 
 
-# Home shows the tab bar once signed in and the welcome screen's buttons before. Kodi gives focus to
-# whichever it's told, shown or not, so this keeps focus on the one that shows.
-SIGNED_OUT_ON_TABS = "Window.IsActive(home) + String.IsEmpty(Window(Home).Property(Pneuma.Ready)) + ControlGroup(9000).HasFocus()"
-SIGNED_IN_ON_WELCOME = "Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready)) + ControlGroup(5000).HasFocus()"
+# Signed out, Home shows only the welcome screen's two buttons. Home opens with focus on the tab bar,
+# which is hidden then and can't take it, so focus is put on Sign in whenever neither button has it.
+WELCOME_UNFOCUSED = ("Window.IsActive(home) + !System.HasActiveModalDialog + !ControlGroup(5000).HasFocus()"
+                     " + String.IsEmpty(Window(Home).Property(Pneuma.Ready))"
+                     " + String.IsEmpty(Window(Home).Property(Pneuma.SignIn.Open))")
 
 
-def keep_home_focus():
-    if xbmc.getCondVisibility(SIGNED_OUT_ON_TABS):
+def keep_welcome_focus():
+    if xbmc.getCondVisibility(WELCOME_UNFOCUSED):
         xbmc.executebuiltin("SetFocus(5001)")
-    elif xbmc.getCondVisibility(SIGNED_IN_ON_WELCOME):
-        xbmc.executebuiltin("SetFocus(9001)")
+
+
+# The Search tab's rows list what Pneuma.Search.Query names. It follows the search field once
+# typing pauses, so a search runs once and not once per letter.
+SEARCH_FIELD = "Control.GetLabel(4010).index(1)"
+SEARCH_TICKS = 3
+
+
+class Search:
+    def __init__(self):
+        self.settle = Settle(SEARCH_TICKS)
+
+    def tick(self):
+        if HOME.getProperty("Pneuma.Tab") != "search" or not xbmc.getCondVisibility("Window.IsActive(home)"):
+            return
+        typed = xbmc.getInfoLabel(SEARCH_FIELD).strip()
+        if self.settle.settled(typed):
+            set_props("Pneuma.Search.", {"Query": urllib.parse.quote(typed, safe="")})
 
 
 SKIN = "skin.pneuma"
@@ -410,7 +454,8 @@ home_settings = HOME.getProperty(HOME_SETTINGS)
 jellycon_changed = HOME.getProperty(JELLYCON_CHANGED)
 backdrop = Backdrop()
 tab_switch = TabSwitch()
-now_playing = NowPlaying()
+search = Search()
+left_player = LeftPlayer()
 if not HOME.getProperty("Pneuma.Ready"):
     xbmc.executebuiltin("RunScript(script.pneuma.helper,action=signin)")
 ticks = 0
@@ -420,18 +465,25 @@ while not monitor.waitForAbort(TICK):
         actions.refresh()
     ticks += 1
     track_menu_item()
-    keep_home_focus()
+    keep_welcome_focus()
     tab_switch.tick()
+    search.tick()
+    left_player.tick()
     backdrop.tick()
     # The preview under the Live tab, while the guide itself isn't open over it.
     if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility(
             "Window.IsActive(home) + !Window.IsVisible(PneumaGuide.xml)"):
         if live.due():
+            live.busy = True
             schedule("live")
         else:
             live.move_now_line()
-    if ticks % PLAYER_TICKS == 0:
-        now_playing.tick()
+    if ticks % PLAYER_TICKS == 0 and now_playing.tick():
+        schedule("player")
+    if HOME.getProperty(UNAUTHORIZED):
+        # The server turned the token away. Sign-in checks, and asks again when it's dead.
+        HOME.clearProperty(UNAUTHORIZED)
+        xbmc.executebuiltin("RunScript(script.pneuma.helper,action=expired)")
     if ticks < GUARD_TICKS:
         guard_prompts()
     if checks and time.time() >= min(checks):

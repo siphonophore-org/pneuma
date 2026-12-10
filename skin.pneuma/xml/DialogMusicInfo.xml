@@ -293,7 +293,7 @@
 							<font>font27_narrow</font>
 							<align>center</align>
 							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label2,[COLOR $VAR[PneumaAccent]], - [/COLOR]]$INFO[ListItem.Label]</label>
+							<label>$INFO[ListItem.Label2,[COLOR pneuma_dim], - [/COLOR]]$INFO[ListItem.Label]</label>
 						</control>
 						<control type="group">
 							<left>230</left>
@@ -330,7 +330,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<autoscroll delay="1000" time="1000" repeat="1000">true</autoscroll>
-								<label>$INFO[ListItem.Label2,[COLOR $VAR[PneumaAccent]], - [/COLOR]]$INFO[ListItem.Label]</label>
+								<label>$INFO[ListItem.Label2,[COLOR pneuma_dim], - [/COLOR]]$INFO[ListItem.Label]</label>
 							</control>
 							<control type="group">
 								<left>230</left>
@@ -460,7 +460,7 @@
 									<width>410</width>
 									<height>30</height>
 									<font>font27_narrow</font>
-									<label>$INFO[ListItem.Label,[COLOR $VAR[PneumaAccent]],[/COLOR]] $INFO[ListItem.Label2]</label>
+									<label>$INFO[ListItem.Label,[COLOR pneuma_dim],[/COLOR]] $INFO[ListItem.Label2]</label>
 								</control>
 							</itemlayout>
 							<focusedlayout height="35">
@@ -469,7 +469,7 @@
 									<top>1</top>
 									<width>446</width>
 									<height>33</height>
-									<texture colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texture>
+									<texture colordiffuse="pneuma_glass">lists/focus.png</texture>
 									<visible>Control.HasFocus(41)</visible>
 								</control>
 								<control type="label">
@@ -488,7 +488,7 @@
 									<width>410</width>
 									<height>30</height>
 									<font>font27_narrow</font>
-									<label>$INFO[ListItem.Label,[COLOR $VAR[PneumaAccent]],[/COLOR]] $INFO[ListItem.Label2]</label>
+									<label>$INFO[ListItem.Label,[COLOR pneuma_dim],[/COLOR]] $INFO[ListItem.Label2]</label>
 									<scroll>false</scroll>
 									<visible>!Control.HasFocus(41)</visible>
 								</control>
@@ -534,6 +534,5 @@
 			<height>70</height>
 			<include>MediaFlags</include>
 		</control>
-		<include condition="Skin.HasSetting(touchmode)">TouchBackButton</include>
 	</controls>
 </window>

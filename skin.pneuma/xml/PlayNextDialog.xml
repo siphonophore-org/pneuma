@@ -18,7 +18,7 @@
 				<top>-24</top>
 				<width>608</width>
 				<height>624</height>
-				<texture colordiffuse="E6141418" border="30">pneuma/rounded.png</texture>
+				<texture colordiffuse="pneuma_panel" border="30">pneuma/rounded.png</texture>
 			</control>
 			<control type="label">
 				<width>560</width>

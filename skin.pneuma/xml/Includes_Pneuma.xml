@@ -8,27 +8,28 @@
 		<value>&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh)]</value>
 	</variable>
 
-	<!-- A library grid's listing, empty until its tab first opens, so hidden grids load nothing. -->
+	<!-- A library grid's listing, empty until its tab opens, so hidden grids load nothing. The helper
+	     changes the listing's address to reload the grid on screen, and empties the others. -->
 	<variable name="PneumaGrid1">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.1))">$INFO[Window(Home).Property(Pneuma.Grid.1)]$VAR[PneumaRefresh]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.1))">$INFO[Window(Home).Property(Pneuma.Grid.1)]</value>
 	</variable>
 	<variable name="PneumaGrid2">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.2))">$INFO[Window(Home).Property(Pneuma.Grid.2)]$VAR[PneumaRefresh]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.2))">$INFO[Window(Home).Property(Pneuma.Grid.2)]</value>
 	</variable>
 	<variable name="PneumaGrid3">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.3))">$INFO[Window(Home).Property(Pneuma.Grid.3)]$VAR[PneumaRefresh]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.3))">$INFO[Window(Home).Property(Pneuma.Grid.3)]</value>
 	</variable>
 	<variable name="PneumaGrid4">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.4))">$INFO[Window(Home).Property(Pneuma.Grid.4)]$VAR[PneumaRefresh]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.4))">$INFO[Window(Home).Property(Pneuma.Grid.4)]</value>
 	</variable>
 	<variable name="PneumaGrid5">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.5))">$INFO[Window(Home).Property(Pneuma.Grid.5)]$VAR[PneumaRefresh]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.5))">$INFO[Window(Home).Property(Pneuma.Grid.5)]</value>
 	</variable>
 	<variable name="PneumaGrid6">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.6))">$INFO[Window(Home).Property(Pneuma.Grid.6)]$VAR[PneumaRefresh]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.6))">$INFO[Window(Home).Property(Pneuma.Grid.6)]</value>
 	</variable>
 	<variable name="PneumaGrid7">
-		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.7))">$INFO[Window(Home).Property(Pneuma.Grid.7)]$VAR[PneumaRefresh]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.7))">$INFO[Window(Home).Property(Pneuma.Grid.7)]</value>
 	</variable>
 
 	<!-- Full-bleed backdrop with the shade that keeps text readable on the left and bottom. -->
@@ -37,11 +38,6 @@
 		<param name="image" />
 		<param name="dim" default="false" />
 		<definition>
-			<control type="image">
-				<width>1920</width>
-				<height>1080</height>
-				<texture colordiffuse="FF000000">pneuma/white.png</texture>
-			</control>
 			<control type="image">
 				<width>1920</width>
 				<height>1080</height>
@@ -75,7 +71,6 @@
 		</definition>
 	</include>
 
-	<!-- A row header, then a horizontal list of 16:9 cards with a title and subtitle under each. -->
 	<!-- A row header, then a horizontal list of cards. The row types below set the card and its sizes. -->
 	<include name="PneumaCardRow">
 		<param name="card" />
@@ -94,7 +89,7 @@
 		<param name="onup" />
 		<param name="ondown" />
 		<param name="onback" />
-		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
+		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		<definition>
 			<control type="group">
 				<height>$PARAM[height]</height>
@@ -135,6 +130,7 @@
 					</itemlayout>
 					<focusedlayout width="$PARAM[item_width]" height="$PARAM[list_height]">
 						<include content="$PARAM[card]">
+							<param name="fade" value="0" />
 							<param name="focused" value="Control.HasFocus($PARAM[id])" />
 						</include>
 					</focusedlayout>
@@ -157,7 +153,7 @@
 		<param name="onup" />
 		<param name="ondown" />
 		<param name="onback" />
-		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
+		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		<definition>
 			<include content="PneumaCardRow">
 				<param name="card" value="PneumaLandscapeCard" />
@@ -182,6 +178,7 @@
 
 	<include name="PneumaLandscapeCard">
 		<param name="focused" />
+		<param name="fade" default="160" />
 		<definition>
 			<control type="group">
 				<left>36</left>
@@ -195,8 +192,9 @@
 					<width>420</width>
 					<height>236</height>
 					<aspectratio>scale</aspectratio>
-					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
-					<fadetime>160</fadetime>
+					<!-- Art fades in as it arrives, so scrolling never pops it in. The focused copy of a card shows at once:
+					     its picture is already loaded, and a fade would flash the placeholder under it. -->
+					<fadetime>$PARAM[fade]</fadetime>
 					<texture diffuse="pneuma/landscape.png" background="true">$INFO[ListItem.Art(landscape)]</texture>
 				</control>
 				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
@@ -281,7 +279,7 @@
 		<param name="onup" />
 		<param name="ondown" />
 		<param name="onback" />
-		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
+		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		<definition>
 			<include content="PneumaCardRow">
 				<param name="card" value="PneumaPosterCard" />
@@ -316,7 +314,7 @@
 		<param name="onup" />
 		<param name="ondown" />
 		<param name="onback" />
-		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
+		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		<definition>
 			<include content="PneumaCardRow">
 				<param name="card" value="PneumaSquareCard" />
@@ -471,6 +469,7 @@
 	<!-- A 2:3 poster card, or with square sizes the square card. -->
 	<include name="PneumaPosterCard">
 		<param name="focused" />
+		<param name="fade" default="160" />
 		<param name="art_height" default="342" />
 		<param name="ring_height" default="354" />
 		<param name="bar_top" default="316" />
@@ -496,6 +495,7 @@
 					<font>pneuma_card_bold</font>
 					<textcolor>pneuma_dim</textcolor>
 					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Art(thumb))</visible>
 				</control>
 				<!-- The corner mask stretches with the picture, so a picture close to the card's shape fills it
 				     exactly and any other shows whole inside it. Cropping would cut the corners unevenly. -->
@@ -504,7 +504,7 @@
 					<height>$PARAM[art_height]</height>
 					<aspectratio>stretch</aspectratio>
 					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
-					<fadetime>160</fadetime>
+					<fadetime>$PARAM[fade]</fadetime>
 					<texture diffuse="pneuma/$PARAM[shape].png" background="true">$VAR[PneumaPosterArt]</texture>
 					<visible>String.IsEmpty(ListItem.Property(pneuma.fit.$PARAM[shape]))</visible>
 				</control>
@@ -513,7 +513,7 @@
 					<height>$PARAM[art_height]</height>
 					<aspectratio>keep</aspectratio>
 					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
-					<fadetime>160</fadetime>
+					<fadetime>$PARAM[fade]</fadetime>
 					<texture diffuse="pneuma/$PARAM[shape].png" background="true">$VAR[PneumaPosterArt]</texture>
 					<visible>!String.IsEmpty(ListItem.Property(pneuma.fit.$PARAM[shape]))</visible>
 				</control>
@@ -555,9 +555,11 @@
 	<!-- Music, playlists and channels: the poster card with square art. -->
 	<include name="PneumaSquareCard">
 		<param name="focused" />
+		<param name="fade" default="160" />
 		<definition>
 			<include content="PneumaPosterCard">
 				<param name="focused" value="$PARAM[focused]" />
+				<param name="fade" value="$PARAM[fade]" />
 				<param name="art_height" value="228" />
 				<param name="ring_height" value="240" />
 				<param name="bar_top" value="202" />
@@ -617,6 +619,7 @@
 					</itemlayout>
 					<focusedlayout width="200" height="340">
 						<include content="PneumaCastCard">
+							<param name="fade" value="0" />
 							<param name="focused" value="Control.HasFocus($PARAM[id])" />
 						</include>
 					</focusedlayout>
@@ -628,6 +631,7 @@
 
 	<include name="PneumaCastCard">
 		<param name="focused" />
+		<param name="fade" default="160" />
 		<definition>
 			<control type="group">
 				<left>36</left>
@@ -654,7 +658,7 @@
 					<height>228</height>
 					<aspectratio>scale</aspectratio>
 					<!-- Art fades in as it arrives, so scrolling never pops it in. -->
-					<fadetime>160</fadetime>
+					<fadetime>$PARAM[fade]</fadetime>
 					<texture diffuse="pneuma/poster.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
 				</control>
 				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
@@ -752,8 +756,6 @@
 			</control>
 		</definition>
 	</include>
-	<!-- The hero follows the focused Home card. Off the rows it shows the title the service holds:
-	     the first row's card from the tab bar, or the last card focused from the Play button. -->
 	<!-- The hero shows the title the service publishes once focus rests on it, as the backdrop does,
 	     so holding an arrow key doesn't flash every logo it passes. -->
 	<variable name="PneumaHeroLogo">
@@ -774,8 +776,6 @@
 	</variable>
 	<expression name="PneumaHeroHasLogo">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))</expression>
 	<expression name="PneumaHeroHasPlot">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Plot))</expression>
-	<!-- While the guide is open, focus is in it, though Home still has the Live tab focused. The tab
-	     then looks chosen, not focused. -->
 	<!-- Library grid n (1 to 6 for the tab slots, 7 for a folder). Music and playlists get square cards. -->
 	<include name="PneumaLibraryGrid">
 		<param name="n" />
@@ -794,7 +794,7 @@
 				<onright>3100</onright>
 				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onback>$PARAM[onback]</onback>
-				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
+				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n])</visible>
 				<itemlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Square))">
 					<include content="PneumaSquareCard">
@@ -803,6 +803,7 @@
 				</itemlayout>
 				<focusedlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Square))">
 					<include content="PneumaSquareCard">
+						<param name="fade" value="0" />
 						<param name="focused" value="Control.HasFocus(300$PARAM[n])" />
 					</include>
 				</focusedlayout>
@@ -813,6 +814,7 @@
 				</itemlayout>
 				<focusedlayout width="250" height="490">
 					<include content="PneumaPosterCard">
+						<param name="fade" value="0" />
 						<param name="focused" value="Control.HasFocus(300$PARAM[n])" />
 					</include>
 				</focusedlayout>
@@ -940,11 +942,13 @@
 		<value condition="Window.IsVisible(PneumaGuide.xml)">pneuma_glass</value>
 		<value>pneuma_glass_focus</value>
 	</variable>
+	<!-- While the guide is open, focus is in it, though Home still has the Live tab focused. The tab
+	     then looks chosen, not focused. -->
 	<variable name="PneumaTabFocusText">
 		<value condition="Window.IsVisible(PneumaGuide.xml)">pneuma_text</value>
 		<value>pneuma_ink</value>
 	</variable>
-	<!-- The tab bar button for the tab on screen. Up and Back from a tab's body land on it, never on another tab. -->
+	<!-- Where Down from the tab bar lands in the tab on screen. -->
 	<variable name="PneumaTabButton">
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">9011</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">9012</value>
@@ -991,8 +995,8 @@
 		<value>$LOCALIZE[31905]</value>
 	</variable>
 	<variable name="PneumaPlayedCircle">
-		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">pneuma_accent</value>
-		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Played))">pneuma_accent</value>
+		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$VAR[PneumaAccent]</value>
+		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Played))">$VAR[PneumaAccent]</value>
 		<value>pneuma_glass</value>
 	</variable>
 	<variable name="PneumaFavoriteCircle">
@@ -1096,7 +1100,7 @@
 				<control type="image">
 					<width>72</width>
 					<height>40</height>
-					<texture colordiffuse="66808088" >pneuma/switch.png</texture>
+					<texture colordiffuse="pneuma_switch_off">pneuma/switch.png</texture>
 					<visible>String.IsEmpty(ListItem.Property(pneuma.on))</visible>
 				</control>
 				<control type="image">
@@ -1182,7 +1186,7 @@
 	</variable>
 	<!-- Player -->
 	<!-- When DialogSeekBar shows: seeking, paused, info, or the controls open. -->
-	<expression name="PneumaPlayerOverlay">[Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(videoosd) | !String.IsEmpty(Player.SeekNumeric)] + ![Window.IsActive(sliderdialog) | Window.IsActive(1110) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(1101) | Window.IsActive(selectdialog)]</expression>
+	<expression name="PneumaPlayerOverlay">[Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(videoosd) | !String.IsEmpty(Player.SeekNumeric)] + ![Window.IsActive(sliderdialog) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(selectdialog)]</expression>
 	<expression name="PneumaPlayerFull">Window.IsActive(videoosd) | Player.ShowInfo | Window.IsActive(fullscreeninfo) | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3)]</expression>
 	<!-- Music and audiobook now playing -->
 	<variable name="PneumaMusicBackdrop">
@@ -1262,7 +1266,6 @@
 			</control>
 		</definition>
 	</include>
-	<!-- A round icon button for the detail page: glass at rest, white when focused, accent icon when on. -->
 	<!-- A title's buttons, shared by the detail page and Home's hero: Play or Resume in words, then start
 	     over, watched, favorite, shuffle and trailer as icons. props names the window properties the title's
 	     state comes from, such as Pneuma.Details. The icons keep ids 101 to 105 so PneumaDetailsHint names them. -->
@@ -1309,7 +1312,6 @@
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=played,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Markable))" />
 					<param name="on_color" value="$VAR[PneumaAccent]" />
-					<param name="on_icon" value="$VAR[PneumaAccent]" />
 				</include>
 				<include content="PneumaRoundButton">
 					<param name="id" value="103" />
@@ -1358,10 +1360,6 @@
 		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">FF$INFO[Skin.String(pneuma.accent)]</value>
 		<value>FFAA5CC3</value>
 	</variable>
-	<variable name="PneumaAccentAlt">
-		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">80$INFO[Skin.String(pneuma.accent)]</value>
-		<value>80AA5CC3</value>
-	</variable>
 	<variable name="PneumaAccentBack">
 		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">33$INFO[Skin.String(pneuma.accent)]</value>
 		<value>33AA5CC3</value>
@@ -1373,10 +1371,6 @@
 	<variable name="PneumaAccentGlow">
 		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">40$INFO[Skin.String(pneuma.accent)]</value>
 		<value>40AA5CC3</value>
-	</variable>
-	<variable name="PneumaAccentLight">
-		<value condition="!String.IsEmpty(Skin.String(pneuma.accent.light))">FF$INFO[Skin.String(pneuma.accent.light)]</value>
-		<value>FFC48DD5</value>
 	</variable>
 	<variable name="PneumaAccentSoft">
 		<value condition="!String.IsEmpty(Skin.String(pneuma.accent.light))">CC$INFO[Skin.String(pneuma.accent.light)]</value>
@@ -1418,7 +1412,7 @@
 				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<info>Window(Home).Property(Pneuma.Player.Segments)</info>
-				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
+				<texturebg colordiffuse="pneuma_clear" border="8,0,8,0">pneuma/bar.png</texturebg>
 				<lefttexture />
 				<righttexture />
 				<midtexture colordiffuse="$VAR[PneumaAccentSoft]" border="8,0,8,0">pneuma/bar.png</midtexture>
@@ -1428,7 +1422,7 @@
 				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<info>Player.Progress</info>
-				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
+				<texturebg colordiffuse="pneuma_clear" border="8,0,8,0">pneuma/bar.png</texturebg>
 				<midtexture colordiffuse="pneuma_text" border="8,0,8,0">pneuma/bar.png</midtexture>
 				<lefttexture />
 				<righttexture />
@@ -1439,7 +1433,7 @@
 				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<info>Player.Chapters</info>
-				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
+				<texturebg colordiffuse="pneuma_clear" border="8,0,8,0">pneuma/bar.png</texturebg>
 				<lefttexture colordiffuse="pneuma_scrim">pneuma/white.png</lefttexture>
 				<midtexture />
 				<righttexture />
@@ -1459,7 +1453,7 @@
 	</variable>
 	<variable name="PneumaChoiceCheck">
 		<value condition="$EXP[PneumaChoiceFocused]">pneuma_ink</value>
-		<value>pneuma_accent</value>
+		<value>$VAR[PneumaAccent]</value>
 	</variable>
 	<!-- One row of the choice list. With an icon (list 6) the label moves right to make room. -->
 	<include name="PneumaChoiceRow">
@@ -1530,6 +1524,7 @@
 				<onup>$PARAM[id]</onup>
 				<ondown>9001</ondown>
 				<onright>61</onright>
+				<pagecontrol>61</pagecontrol>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<itemlayout width="680" height="80">
 					<include content="PneumaChoiceRow">

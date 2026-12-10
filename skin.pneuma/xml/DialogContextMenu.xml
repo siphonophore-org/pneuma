@@ -20,7 +20,7 @@
 			<height>3240</height>
 			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
-			<texture colordiffuse="B0FFFFFF">colors/black.png</texture>
+			<texture colordiffuse="pneuma_scrim">pneuma/white.png</texture>
 		</control>
 		<control type="button">
 			<left>-1920</left>
@@ -32,14 +32,15 @@
 			<onclick>Action(close)</onclick>
 		</control>
 		<control type="group">
-			<animation effect="slide" end="0,175" time="0" condition="Window.IsActive(home)">conditional</animation>
 			<control type="image" id="999">
 				<description>background image</description>
 				<left>0</left>
 				<top>0</top>
-				<width>450</width>
-				<height>780</height>
-				<texture colordiffuse="dialog_tint">colors/white.png</texture>
+				<left>-12</left>
+				<top>-12</top>
+				<width>474</width>
+				<height>804</height>
+				<texture colordiffuse="dialog_tint" border="30">pneuma/rounded.png</texture>
 			</control>
 			<control type="grouplist" id="996">
 				<description>grouplist for context buttons</description>
@@ -63,7 +64,10 @@
 			<width>450</width>
 			<height>65</height>
 			<align>center</align>
-			<texturefocus colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texturefocus>
+			<font>pneuma_button</font>
+			<textcolor>pneuma_text</textcolor>
+			<focusedcolor>pneuma_ink</focusedcolor>
+			<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
 			<texturenofocus />
 		</control>
 		</control>

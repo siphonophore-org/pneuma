@@ -17,7 +17,7 @@
 			<top>380</top>
 			<width>1920</width>
 			<height>700</height>
-			<texture colordiffuse="F5000000">pneuma/gradient_bottom.png</texture>
+			<texture colordiffuse="pneuma_shade">pneuma/gradient_bottom.png</texture>
 		</control>
 		<control type="image">
 			<width>1920</width>
@@ -63,7 +63,8 @@
 					<font>pneuma_hero</font>
 					<textcolor>pneuma_text</textcolor>
 					<label>$VAR[PneumaPlayerTitle]</label>
-					<visible>String.IsEmpty(Window(Home).Property(Pneuma.Player.Logo))</visible>
+					<!-- Hidden whenever PneumaPlayerLogo draws a logo: the helper's, or Kodi's own for a title it hasn't loaded. -->
+					<visible>String.IsEmpty(Window(Home).Property(Pneuma.Player.Logo)) + [!String.IsEmpty(Window(Home).Property(Pneuma.Player.Id)) | [String.IsEmpty(Player.Art(tvshow.clearlogo)) + String.IsEmpty(Player.Art(clearlogo))]]</visible>
 				</control>
 				<control type="label">
 					<top>888</top>
@@ -79,14 +80,14 @@
 			<control type="group">
 				<top>950</top>
 				<control type="group">
-					<visible>!Control.HasFocus(700)</visible>
+					<visible>String.IsEmpty(Window(Home).Property(Pneuma.Player.Scrub))</visible>
 					<include content="PneumaPlayerBar">
 						<param name="height" value="8" />
 						<param name="top" value="0" />
 					</include>
 				</control>
 				<control type="group">
-					<visible>Control.HasFocus(700)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Scrub))</visible>
 					<include content="PneumaPlayerBar">
 						<param name="height" value="16" />
 						<param name="top" value="-4" />
@@ -118,7 +119,7 @@
 			<top>492</top>
 			<width>96</width>
 			<height>96</height>
-			<texture colordiffuse="CCF5F5F7">pneuma/player/pause.png</texture>
+			<texture colordiffuse="pneuma_text_soft">pneuma/player/pause.png</texture>
 			<visible>Player.Paused + !Window.IsActive(videoosd) + !Player.Seeking + !Player.Caching</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 		</control>

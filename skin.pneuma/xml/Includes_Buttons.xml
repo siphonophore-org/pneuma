@@ -30,7 +30,7 @@
 				<textoffsetx>16</textoffsetx>
 				<aligny>center</aligny>
 				<font>font12</font>
-				<texturefocus colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texturefocus>
+				<texturefocus colordiffuse="pneuma_glass">lists/focus.png</texturefocus>
 				<alttexturefocus colordiffuse="$VAR[PneumaAccent]">lists/focus.png</alttexturefocus>
 				<texturenofocus />
 				<alttexturenofocus />
@@ -70,8 +70,8 @@
 		<label></label>
 		<align>center</align>
 		<aligny>center</aligny>
-		<font>font25_title</font>
-		<textcolor>grey</textcolor>
+		<font>pneuma_card_bold</font>
+		<textcolor>pneuma_dim</textcolor>
 	</include>
 	<include name="SettingsItemCommon">
 		<texturenofocus border="40">buttons/dialogbutton-nofo.png</texturenofocus>
@@ -135,7 +135,7 @@
 				<height>110</height>
 				<align>left</align>
 				<aligny>top</aligny>
-				<texturefocus colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texturefocus>
+				<texturefocus colordiffuse="pneuma_glass">lists/focus.png</texturefocus>
 				<texturenofocus />
 				<textoffsetx>40</textoffsetx>
 				<textoffsety>35</textoffsety>
@@ -327,7 +327,7 @@
 				<top>0</top>
 				<width>600</width>
 				<height>70</height>
-				<texture colordiffuse="$VAR[PneumaAccent]">lists/focus.png</texture>
+				<texture colordiffuse="pneuma_glass">lists/focus.png</texture>
 			</control>
 			<control type="label">
 				<left>0</left>

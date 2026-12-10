@@ -6,6 +6,7 @@
 	<depth>DepthOSD</depth>
 	<animation effect="fade" time="200">WindowOpen</animation>
 	<animation effect="fade" time="200">WindowClose</animation>
+	<onunload>ClearProperty(Pneuma.Player.Scrub,home)</onunload>
 	<controls>
 		<control type="group">
 			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(selectdialog) | Window.IsVisible(VideoBookmarks)]</visible>
@@ -23,6 +24,9 @@
 				<onup>noop</onup>
 				<ondown>602</ondown>
 				<onclick>PlayerControl(Play)</onclick>
+				<!-- The seek bar is another window, so it reads this to draw the bar thick while scrubbing. -->
+				<onfocus>SetProperty(Pneuma.Player.Scrub,true,home)</onfocus>
+				<onunfocus>ClearProperty(Pneuma.Player.Scrub,home)</onunfocus>
 				<visible>Player.SeekEnabled</visible>
 			</control>
 

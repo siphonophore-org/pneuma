@@ -13,6 +13,8 @@
 		<platform>all</platform>
 		<license>GPL-3.0-or-later. Estuary parts: GPL-2.0-or-later and CC BY-SA 4.0</license>
 		<source>https://github.com/siphonophore-org/pneuma</source>
+		<website>https://kodi.siphonophore.org</website>
+		<news>0.1.0: the first release.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

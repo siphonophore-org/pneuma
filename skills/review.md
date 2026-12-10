@@ -35,7 +35,7 @@ The check to run on your own changes before you call them done.
 
 * [ ] A listing makes one Jellyfin call and ends with `endOfDirectory`.
 * [ ] Images are asked for at card size.
-* [ ] The service does nothing heavy in its 10 second loop.
+* [ ] The service's loop calls no server. Server work is a job for its worker thread.
 
 ## Docs
 

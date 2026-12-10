@@ -23,7 +23,7 @@ Both add-ons share one `MAJOR.MINOR.PATCH` version, starting at `0.1.0`.
 
 Pneuma ships through the Siphonophore repository at `kodi.siphonophore.org/repo/`. `tools/package.py` builds it into `dist/repo`, and the docs workflow builds and publishes it with the docs on every push to the default branch.
 
-Kodi installs an update when `addons.xml` lists a higher version than the one installed. A release is a version raise merged to the default branch: every Kodi with the repository picks it up on its next check, with nothing for the user to do.
+Kodi installs an update when `addons.xml` lists a higher version than the one installed. The workflow builds with `--keep`, so a version that is published stays as it was published, and work merged since reaches no one until the version is raised. A release is a version raise merged to the default branch: every Kodi with the repository picks it up on its next check, with nothing for the user to do.
 
 `repository.siphonophore` has its own version. Raise it only when its `addon.xml` changes, such as a moved address. It reads Jellyfin's Kodi repository too, so JellyCon installs with Pneuma. When Jellyfin moves that repository, update its three addresses to match `repository.jellyfin.kodi`.
 
@@ -31,5 +31,5 @@ Kodi installs an update when `addons.xml` lists a higher version than the one in
 
 * [ ] Both versions match, and the skin imports that helper version.
 * [ ] `python3 tools/package.py` runs clean.
-* [ ] Pneuma installs from the repository in a fresh dev Kodi, JellyCon and the helper with it, per [docs/Develop.md](../docs/Develop.md).
+* [ ] Pneuma installs from the repository in a fresh Kodi container with nothing mounted, JellyCon and the helper with it, per [docs/Develop.md](../docs/Develop.md). The dev Kodi mounts both add-ons, so it can't show this.
 * [ ] Screenshots, README, and guides match the release.

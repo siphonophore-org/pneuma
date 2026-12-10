@@ -9,19 +9,23 @@ The title or its logo sits at the top, with a seek bar that marks intros, recaps
 | Button | Does |
 | :--- | :--- |
 | Stop | On the left. Stops and returns to where you were. |
+| Previous | Goes back a chapter, or to the title before this one in a queue. Shows when there is one. |
 | Back 10 | Jumps back 10 seconds. |
 | Play and pause | In the middle. |
 | Forward 30 | Jumps forward 30 seconds. |
+| Next | Goes on a chapter, or to the next title in a queue. Shows when there is one. |
 | Subtitles | Picks a subtitle track. **Subtitle settings** at the end opens Kodi's subtitle settings. |
 | Audio | Picks an audio track, named by language, codec and channels, such as English · AC3 · 5.1. **Audio settings** at the end opens Kodi's audio settings. |
 | Chapters | Jumps to a chapter. |
-| Video settings | Opens Kodi's video settings. |
+| Settings | Opens Kodi's video settings. |
 
-Up from the buttons scrubs the seek bar.
+Up from the buttons moves to the seek bar, which grows thicker. Left and Right scrub from there, and Select plays or pauses.
+
+Back closes the buttons, and Back again leaves the player. Leaving the player stops the video, so nothing plays on behind Home.
 
 ## Skipping Segments
 
-When the server knows a title's segments, such as from the Intro Skipper plugin, **Skip intro** or **Skip credits** shows while one plays, named for what it skips. Whether Pneuma asks, skips on its own or does nothing is set per segment under [Settings → Skip segments](Settings.md#skip-segments).
+When the server knows a title's segments, such as from the Intro Skipper plugin, a skip button shows while one plays, named for what it skips: **Skip intro**, **Skip recap**, **Skip credits**, **Skip preview** or **Skip ad**. Whether Pneuma asks, skips on its own or does nothing is set per segment under [Settings → Skip segments](Settings.md#skip-segments).
 
 ## Up Next
 

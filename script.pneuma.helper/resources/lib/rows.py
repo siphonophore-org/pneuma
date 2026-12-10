@@ -1,8 +1,5 @@
 """Plugin paths the skin uses for its rows and grids.
 
-    ?row=continue                 Continue Watching
-    ?row=nextup[&id=series]       Next Up
-    ?row=libraries                the user's libraries, for the tab bar
     ?row=views                    every library, for the Libraries tab
     ?row=settings&section=home    one section of the Settings page
     ?row=home&key=movies          one of Home's rows, by its key in home_rows.py
@@ -14,7 +11,9 @@
     ?row=similar&id=item
     ?row=library&id=view&type=movies&sort=name&letter=M
     ?row=search&q=text&type=movies|shows|episodes
-    ?action=open&id=item          opens the detail page (items' own path)
+    ?action=open&id=item          opens the item (items' own path)
+
+A row that names no id, such as a page's rows before the page has a title, lists nothing.
 """
 import sys
 import urllib.parse
@@ -26,6 +25,7 @@ import xbmcplugin
 from . import actions
 from .items import LANDSCAPE_WIDTH, list_item
 from .jellyfin import Jellyfin
+from .source import log
 
 ADDON = "plugin://script.pneuma.helper/"
 SORTS = {
@@ -74,6 +74,10 @@ def _views(api, params):
         yield ADDON + "?row=library&id=" + view["Id"], li, True
 
 
+# Rows about one title, which list nothing until the page names it.
+NEED_ID = ("library", "seasons", "episodes", "similar")
+
+
 def _cast(api, params):
     item = api.item(params.get("id", ""))
     # One card per person, with every role they play, in the server's order.
@@ -107,6 +111,8 @@ def _items(api, params):
     row, item_id = params.get("row", ""), params.get("id", "")
     if row == "home":
         return api.home_row(params.get("key", ""))
+    if row in NEED_ID and not item_id or row == "episodes" and not params.get("season"):
+        return []
     if row == "library":
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
         return api.items(item_id, sort, order, types=LIBRARY_TYPES.get(params.get("type", "")),
@@ -165,5 +171,5 @@ def main():
     try:
         run(sys.argv)
     except Exception as error:  # never leave Kodi waiting on a broken listing
-        xbmc.log("[Pneuma] row failed: {}".format(error), xbmc.LOGERROR)
+        log("row failed: {}".format(error), xbmc.LOGERROR)
         xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False)

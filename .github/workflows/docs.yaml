@@ -1,7 +1,8 @@
 name: '📚 Publish Docs'
 
 # Publishes the docs and the Siphonophore Kodi repository from the default branch, the one readers
-# and every installed Kodi follow. The repository lands at kodi.siphonophore.org/repo/.
+# and every installed Kodi follow. The repository lands at kodi.siphonophore.org/repo/. A version it
+# already holds is copied over as published, so a push changes what Kodi installs only with a version raise.
 
 on:
   push:
@@ -48,7 +49,7 @@ jobs:
 
       - name: Build Repository
         run: |
-          python3 tools/package.py
+          python3 tools/package.py --keep https://kodi.siphonophore.org/repo/
           cp -r dist/repo site/repo
 
       - name: Upload Site

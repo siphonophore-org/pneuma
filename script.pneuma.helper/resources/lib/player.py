@@ -33,8 +33,12 @@ def _subtitle(item):
 
 
 class NowPlaying:
+    """The service's loop calls tick. A title's details come from the server, so tick only notes
+    which title started, and the worker thread loads it."""
+
     def __init__(self):
         self.item_id = None
+        self.wanted = None
         self.segments = []
         self.duration = 0
         self.player = xbmc.Player()
@@ -42,28 +46,37 @@ class NowPlaying:
     def clear(self):
         if self.item_id is None:
             return
-        self.item_id, self.segments, self.duration = None, [], 0
+        self.item_id, self.wanted, self.segments, self.duration = None, None, [], 0
         for name in PROPERTIES:
             HOME.clearProperty(PREFIX + name)
 
     def tick(self):
+        """Returns whether a title started that the worker should load."""
         if not self.player.isPlayingVideo():
             # JellyCon shows Up next after the episode stops, and the card reads these until it closes.
             if not xbmc.getCondVisibility("Window.IsVisible(PlayNextDialog.xml)"):
                 self.clear()
-            return
+            return False
         try:
             play_data = json.loads(HOME.getProperty(NOW_PLAYING) or "{}")
         except ValueError:
             play_data = {}
         item_id = play_data.get("item_id")
         if not item_id:
-            return
+            return False
         if item_id != self.item_id:
-            self.load(item_id, play_data)
+            if self.wanted and self.wanted[0] == item_id:
+                return False
+            self.wanted = (item_id, play_data)
+            return True
         self.update_segments()
+        return False
 
-    def load(self, item_id, play_data):
+    def load(self):
+        """Loads the title tick noted. Runs on the service's worker thread."""
+        if not self.wanted:
+            return
+        item_id, play_data = self.wanted
         self.clear()
         self.item_id = item_id
         _set("Id", item_id)
@@ -116,8 +129,8 @@ def _streams(kind):
     return reply.get("result", {})
 
 
-# Channel counts read the way Jellyfin writes them.
-LAYOUTS = {1: "Mono", 2: "Stereo", 3: "2.1", 6: "5.1", 7: "6.1", 8: "7.1"}
+# Channel counts read the way Jellyfin writes them. Mono and stereo are string ids.
+LAYOUTS = {1: 32327, 2: 32329, 3: "2.1", 6: "5.1", 7: "6.1", 8: "7.1"}
 
 
 def _language(code):
@@ -133,6 +146,7 @@ def _stream_label(stream):
     language = _language(stream.get("language"))
     parts = [language, name if name.lower() != language.lower() else ""]
     layout = LAYOUTS.get(stream.get("channels") or 0, "")
+    layout = items.text(layout) if isinstance(layout, int) else layout
     # Kodi's name often holds the layout already, such as AAC-LC mono.
     if layout and layout.lower() not in name.lower():
         parts.append(layout)

@@ -6,7 +6,9 @@ Sign-in opens on its own the first time Pneuma starts, and whenever no one is si
 
 Type your server's address, such as `jellyfin.example.com` or `192.168.1.20:8096`, and pick **Connect**. Servers found on your network show under **Servers on your network**; pick one to skip typing.
 
-If the server can't be reached, Pneuma says so and keeps the address so you can fix it.
+An address with no `http://` or `https://` in front is tried over https first, then http. If the server can't be reached, Pneuma says so and keeps the address so you can fix it.
+
+A server with a self-signed certificate needs JellyCon's certificate check switched off first, under **Settings → System → JellyCon settings**.
 
 ## Who's Watching
 
@@ -29,7 +31,11 @@ Open **Settings → Account**.
 | Row | Does |
 | :--- | :--- |
 | **Server** | Opens sign-in at the server step, to sign in to another server. |
-| **Signed in as** | Opens sign-in at **Who's watching**, to switch user on this server. |
+| **Signed in as** | Opens sign-in at **Who's watching?**, to switch user on this server. |
 | **Device name** | The name this Kodi shows under in Jellyfin's dashboard. Starts as Kodi's own device name. |
 | **Refresh from server** | Reads every row and page again from the server. |
-| **Sign out** | Asks first, then signs out and returns to the signed-out screen. |
+| **Sign out** | Asks first, then ends this Kodi's session on the server and returns to the signed-out screen. |
+
+## When the Server Ends Your Session
+
+If the server turns the saved sign-in away, such as after the device is removed in Jellyfin's dashboard, Pneuma forgets it and opens sign-in again.
