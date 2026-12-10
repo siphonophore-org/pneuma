@@ -1,6 +1,7 @@
 name: '📚 Publish Docs'
 
-# Publishes the docs from the repository's default branch, the one its readers follow.
+# Publishes the docs and the Siphonophore Kodi repository from the default branch, the one readers
+# and every installed Kodi follow. The repository lands at kodi.siphonophore.org/repo/.
 
 on:
   push:
@@ -12,6 +13,10 @@ on:
       - 'mkdocs.yml'
       - '.github/docs/**'
       - '.github/workflows/docs.yaml'
+      - 'skin.pneuma/**'
+      - 'script.pneuma.helper/**'
+      - 'repository.siphonophore/**'
+      - 'tools/package.py'
   workflow_dispatch:
 
 permissions:
@@ -40,6 +45,11 @@ jobs:
         run: |
           pip install -r .github/docs/requirements.txt
           mkdocs build --strict
+
+      - name: Build Repository
+        run: |
+          python3 tools/package.py
+          cp -r dist/repo site/repo
 
       - name: Upload Site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5

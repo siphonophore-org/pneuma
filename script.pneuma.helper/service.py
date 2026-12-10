@@ -363,6 +363,19 @@ class TabSwitch:
         HOME.setProperty("Pneuma.Tab", wanted)
 
 
+# Home shows the tab bar once signed in and the welcome screen's buttons before. Kodi gives focus to
+# whichever it's told, shown or not, so this keeps focus on the one that shows.
+SIGNED_OUT_ON_TABS = "Window.IsActive(home) + String.IsEmpty(Window(Home).Property(Pneuma.Ready)) + ControlGroup(9000).HasFocus()"
+SIGNED_IN_ON_WELCOME = "Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready)) + ControlGroup(5000).HasFocus()"
+
+
+def keep_home_focus():
+    if xbmc.getCondVisibility(SIGNED_OUT_ON_TABS):
+        xbmc.executebuiltin("SetFocus(5001)")
+    elif xbmc.getCondVisibility(SIGNED_IN_ON_WELCOME):
+        xbmc.executebuiltin("SetFocus(9001)")
+
+
 SKIN = "skin.pneuma"
 
 
@@ -407,6 +420,7 @@ while not monitor.waitForAbort(TICK):
         actions.refresh()
     ticks += 1
     track_menu_item()
+    keep_home_focus()
     tab_switch.tick()
     backdrop.tick()
     # The preview under the Live tab, while the guide itself isn't open over it.

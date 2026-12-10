@@ -4,28 +4,19 @@ This guide starts from a fresh Kodi 21 on Estuary, its default skin, and ends at
 
 ![A fresh Kodi](screenshots/setup/01-first-start.jpg)
 
+Pneuma installs from the Siphonophore repository at `kodi.siphonophore.org`. The repository brings JellyCon along with Pneuma, and Kodi keeps all of them up to date from it.
+
 The steps in order:
 
 1. Allow add-ons from unknown sources.
-2. Add the Jellyfin repository as a file source.
-3. Install the Jellyfin repository.
-4. Install JellyCon from it.
-5. Install Pneuma's two zips.
-6. Switch to Pneuma.
-
-## Get Pneuma's Zips
-
-Pneuma is two zip files, `script.pneuma.helper` and `skin.pneuma`. Pneuma isn't in a Kodi repository, so build the zips from the source with:
-
-```bash
-tools/package.sh
-```
-
-The zips land in `dist/`. Put them somewhere Kodi can read, such as a USB drive, a network share or the device's own storage.
+2. Add the Siphonophore source.
+3. Install the Siphonophore repository.
+4. Install Pneuma from it.
+5. Switch to Pneuma.
 
 ## 1. Allow Unknown Sources
 
-Kodi installs zip files only once unknown sources are allowed.
+Kodi installs a repository from a zip only once unknown sources are allowed.
 
 1. Open **Settings** (the gear), then **System**.
 2. Pick **Add-ons** on the left.
@@ -37,9 +28,9 @@ Kodi warns that add-ons get access to your data. Pick **Yes**.
 
 ![The unknown sources warning](screenshots/setup/04-unknown-sources-warning.jpg)
 
-## 2. Add the Jellyfin Source
+## 2. Add the Siphonophore Source
 
-JellyCon comes from the Jellyfin Kodi repository. Kodi reads the repository's zip from a file source.
+Kodi reads the repository's zip from a file source.
 
 1. Open **Settings**, then **File manager**.
 2. Pick **Add source**.
@@ -49,57 +40,40 @@ JellyCon comes from the Jellyfin Kodi repository. Kodi reads the repository's zi
 3. Pick `<None>` and type this address, then **OK**:
 
     ```
-    https://kodi.jellyfin.org
+    https://kodi.siphonophore.org/repo/
     ```
 
     ![The address](screenshots/setup/07-source-address.jpg)
 
-4. Under **Enter a name for this media source**, type `Jellyfin`, then pick **OK**.
+4. Under **Enter a name for this media source**, type `Siphonophore`, then pick **OK**.
 
-    ![The named source](screenshots/setup/08-source-named.jpg)
-
-## 3. Install the Jellyfin Repository
+## 3. Install the Siphonophore Repository
 
 1. Open **Add-ons** from Kodi's home menu, then the box icon at the top left for the **Add-on browser**.
 
     ![The add-on browser](screenshots/setup/09-addon-browser.jpg)
 
-2. Pick **Install from zip file**, then **Jellyfin**.
-3. Pick `repository.jellyfin.kodi.zip`. Kodi shows **Add-on installed** in the corner.
+2. Pick **Install from zip file**, then **Siphonophore**.
+3. Pick `repository.siphonophore.zip`. Kodi shows **Add-on installed** in the corner.
 
-    ![The Jellyfin source](screenshots/setup/11-jellyfin-repo-zip.jpg)
+    ![The Siphonophore source](screenshots/setup/11-repository-zip.jpg)
 
-## 4. Install JellyCon
+## 4. Install Pneuma
 
-1. In the Add-on browser, pick **Install from repository**, then **Kodi Jellyfin Addons**.
+1. In the Add-on browser, pick **Install from repository**, then **Siphonophore**.
+2. Pick **Look and feel**, then **Skin**, then **Pneuma**.
 
-    ![Repositories](screenshots/setup/12-repositories.jpg)
+    ![Pneuma in the repository](screenshots/setup/13-pneuma-info.jpg)
 
-2. Pick **Video add-ons**, then **JellyCon**. Pick JellyCon, not Jellyfin: Jellyfin is a different add-on that syncs into Kodi's own library.
+3. Pick **Install**. Kodi lists what Pneuma needs: **JellyCon**, which plays everything and keeps your sign-in, and **Pneuma Helper**. Pick **OK**.
 
-    ![Video add-ons](screenshots/setup/14-video-addons.jpg)
+    ![What installs with Pneuma](screenshots/setup/14-dependencies.jpg)
 
-3. Pick **Install**. Kodi installs JellyCon and what it needs.
+Kodi downloads all three, with JellyCon's own modules from Kodi's repository. If a download times out, pick **Install** again: Kodi keeps what it already has and fetches the rest.
 
-    ![JellyCon](screenshots/setup/15-jellycon-info.jpg)
+Pneuma's helper waits quietly until Pneuma is Kodi's skin, so nothing of Pneuma's shows in Estuary. If JellyCon asks to look for a server, pick **No**. Pneuma's sign-in sets JellyCon up for you.
 
-4. JellyCon asks to look for a server once it starts. Pick **No**. Pneuma's sign-in sets JellyCon up for you.
-
-    ![JellyCon's first question](screenshots/setup/17-after-jellycon.jpg)
-
-## 5. Install Pneuma
-
-Install the helper first, since the skin needs it.
-
-1. In the Add-on browser, pick **Install from zip file**.
-2. Go to where you put Pneuma's zips and pick `script.pneuma.helper`.
-3. Pick **Install from zip file** again and pick `skin.pneuma`.
-
-![Pneuma's zips](screenshots/setup/18-pneuma-zips.jpg)
-
-Pneuma's helper waits quietly until Pneuma is Kodi's skin, so nothing of Pneuma's shows in Estuary.
-
-## 6. Switch to Pneuma
+## 5. Switch to Pneuma
 
 Once the skin installs, Kodi offers to switch. Pick **Yes**.
 
@@ -116,3 +90,13 @@ Pneuma's sign-in opens next.
 ![Sign-in](screenshots/setup/22-sign-in.jpg)
 
 Next: [Sign In](SignIn.md).
+
+## Updates
+
+Kodi checks its repositories on its own and installs updates as they come out, so Pneuma, its helper and JellyCon stay current with nothing to do. Kodi's choice is under **Settings → System → Add-ons → Updates**, and **Install updates automatically** is its default.
+
+To update at once, open the Add-on browser and pick **Available updates**, or open **My add-ons → Look and feel → Skin → Pneuma** and pick **Update**.
+
+## Already Using JellyCon
+
+The Siphonophore repository reads the same Jellyfin repository as `repository.jellyfin.kodi`, so a JellyCon that's already installed, and its sign-in, stay as they are. Pneuma signs in with the server and user JellyCon already has.

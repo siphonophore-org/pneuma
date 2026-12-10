@@ -31,6 +31,6 @@ See [Browsing](Browsing.md) and [Playback](Playback.md) for the full tour.
 
 * Kodi 21 (Omega).
 * A Jellyfin server.
-* JellyCon, from the Jellyfin Kodi repository. [Installation](Installation.md) covers it.
+* JellyCon, which installs with Pneuma from the Siphonophore repository.
 
 Next: [Installation](Installation.md).

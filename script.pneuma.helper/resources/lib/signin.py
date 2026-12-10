@@ -383,7 +383,8 @@ class SignIn(xbmcgui.WindowXMLDialog):
             self.step("users", USERS)
         elif step == "users":
             self.step("server", SERVER_EDIT)
-        elif HOME.getProperty("Pneuma.Ready"):
+        else:
+            # Signed out, Home's welcome screen holds Sign in and Kodi settings.
             self.close()
 
 

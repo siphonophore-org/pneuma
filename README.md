@@ -30,16 +30,19 @@ A clean, Swiftfin-style Kodi skin for Jellyfin. Home rows and detail pages come 
 
 ## Docs
 
-The full guide, from a fresh Kodi to every setting, is in [docs/](docs/index.md). Build it with MkDocs; see [docs/Develop.md](docs/Develop.md).
+The full guide, from a fresh Kodi to every setting, is at [kodi.siphonophore.org](https://kodi.siphonophore.org). Its source is in [docs/](docs/index.md), built with MkDocs; see [docs/Develop.md](docs/Develop.md).
 
 ## Install
 
-1. Install JellyCon from the [Jellyfin Kodi repository](https://kodi.jellyfin.org). Pneuma signs it in for you. [docs/Installation.md](docs/Installation.md) walks through every step from a fresh Kodi.
-2. Build the zips with `tools/package.sh`.
-3. In Kodi, install `script.pneuma.helper` and then `skin.pneuma` with **Install from zip file**.
-4. Pick **Pneuma** in **Settings → Interface → Skin**. Sign-in opens on its own.
+Pneuma installs from the Siphonophore repository, which brings JellyCon along and keeps everything up to date.
 
-Pneuma targets Kodi 21.
+1. In Kodi, turn on **Settings → System → Add-ons → Unknown sources**.
+2. In **Settings → File manager**, add the source `https://kodi.siphonophore.org/repo/`.
+3. In the Add-on browser, use **Install from zip file** on `repository.siphonophore.zip` from that source.
+4. Use **Install from repository → Siphonophore → Look and feel → Skin → Pneuma**. JellyCon and Pneuma Helper install with it.
+5. Switch to Pneuma when Kodi asks. Sign-in opens on its own.
+
+[Installation](https://kodi.siphonophore.org/Installation/) walks through every step with screenshots. Pneuma targets Kodi 21.
 
 ## Develop
 

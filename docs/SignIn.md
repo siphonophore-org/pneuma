@@ -20,7 +20,7 @@ Home fills with your rows as soon as you're in.
 
 ## The Signed-Out Screen
 
-With no one signed in, Home shows **Welcome to Pneuma** with two buttons. **Sign in** opens sign-in again, and **Kodi settings** opens Kodi's own settings.
+With no one signed in, Back from the server address closes sign-in, and Home shows **Welcome to Pneuma** with two buttons. **Sign in** opens sign-in again, and **Kodi settings** opens Kodi's own settings.
 
 ## Change Server or User
 

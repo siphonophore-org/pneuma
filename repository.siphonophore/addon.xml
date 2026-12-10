@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.siphonophore" name="Siphonophore" version="1.0.0" provider-name="Siphonophore">
+    <requires>
+        <import addon="xbmc.addon" version="12.0.0"/>
+    </requires>
+    <extension point="xbmc.addon.repository" name="Siphonophore">
+        <!-- Pneuma and its helper, built from this repository by tools/package.py. -->
+        <dir>
+            <info compressed="false">https://kodi.siphonophore.org/repo/addons.xml</info>
+            <checksum>https://kodi.siphonophore.org/repo/addons.xml.md5</checksum>
+            <datadir zip="true">https://kodi.siphonophore.org/repo/</datadir>
+        </dir>
+        <!-- Jellyfin's own Kodi repository, the same one repository.jellyfin.kodi reads, so JellyCon
+             installs with Pneuma. -->
+        <dir>
+            <info compressed="false">https://repo.jellyfin.org/files/client/kodi/py3/addons.xml</info>
+            <checksum>https://repo.jellyfin.org/files/client/kodi/py3/addons.xml.md5</checksum>
+            <datadir zip="true">https://repo.jellyfin.org/files/client/kodi/py3/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Pneuma, a Swiftfin-style Kodi skin for Jellyfin</summary>
+        <description lang="en_GB">Installs Pneuma with its helper and JellyCon, and keeps them up to date.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <source>https://github.com/siphonophore-org/pneuma</source>
+        <website>https://kodi.siphonophore.org</website>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
