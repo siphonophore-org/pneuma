@@ -108,10 +108,6 @@ msgctxt "#32106"
 msgid "Appearance"
 msgstr ""
 
-msgctxt "#32107"
-msgid "Tab bar"
-msgstr ""
-
 msgctxt "#32108"
 msgid "Move which tab?"
 msgstr ""
@@ -141,7 +137,7 @@ msgid "Refresh from server"
 msgstr ""
 
 msgctxt "#32116"
-msgid "Change order"
+msgid "Change tab order"
 msgstr ""
 
 msgctxt "#32120"
@@ -230,10 +226,6 @@ msgstr ""
 
 msgctxt "#32141"
 msgid "Play files from their path"
-msgstr ""
-
-msgctxt "#32142"
-msgid "Resume without asking"
 msgstr ""
 
 msgctxt "#32143"

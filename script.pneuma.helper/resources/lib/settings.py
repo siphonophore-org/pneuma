@@ -110,11 +110,6 @@ def rows(section):
     if section == "home":
         return [_toggle("home." + key, label, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)))
                 for key, label in HOME_ROWS]
-    if section == "tabs":
-        from . import tabs
-        return [_action("taborder", 32116)] + [
-            dict(_toggle("tab." + view["Id"], 32012, tabs.shown(view)), label=view.get("Name", ""))
-            for view in tabs.entries()]
     if section == "appearance":
         quality = xbmc.getInfoLabel("Skin.String(pneuma.image_quality)") or "standard"
         return [
@@ -125,14 +120,17 @@ def rows(section):
         ] + [_toggle(key, label, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)))
              for key, label in MARKS]
     if section == "libraries":
+        # How libraries sort, then which show as tabs and in what order.
+        from . import tabs
         current = xbmc.getInfoLabel("Skin.String(pneuma.sort)") or "name"
-        return [_choice("sort", 32130, text(dict(SORTS).get(current, 32131)))]
+        return [_choice("sort", 32130, text(dict(SORTS).get(current, 32131))), _action("taborder", 32116)] + [
+            dict(_toggle("tab." + view["Id"], 32012, tabs.shown(view)), label=view.get("Name", ""))
+            for view in tabs.entries()]
     if section == "playback":
         jump = int(_jc_get("jump_back_amount", "15") or 0)
         return [
             _choice("bitrate", 32140, _bitrate_label(int(_jc_get("max_stream_bitrate", "23")))),
             _toggle("directfile", 32141, _jc_get("allow_direct_file_play") == "true"),
-            _toggle("autoresume", 32142, _jc_get("forceAutoResume", "true") == "true"),
             _choice("jumpback", 32143, text(32144) % jump if jump else text(32145)),
             _toggle("nextprompt", 32146, _jc_get("promptPlayNextEpisodePercentage_prompt", "true") == "true"),
             _choice("subprompt", 32149, text(SUBTITLE_PROMPT[min(int(_jc_get("direct_stream_sub_select", "0")), 2)])),
@@ -224,10 +222,10 @@ def _apply(key):
         if chosen < 0:
             return False
         _jc_set("max_stream_bitrate", chosen)
-    elif key in ("directfile", "autoresume", "nextprompt", "intros"):
-        setting = {"directfile": "allow_direct_file_play", "autoresume": "forceAutoResume",
+    elif key in ("directfile", "nextprompt", "intros"):
+        setting = {"directfile": "allow_direct_file_play",
                    "nextprompt": "promptPlayNextEpisodePercentage_prompt", "intros": "play_cinema_intros"}[key]
-        default = "true" if key in ("autoresume", "nextprompt") else "false"
+        default = "true" if key == "nextprompt" else "false"
         _jc_set(setting, "false" if _jc_get(setting, default) == "true" else "true")
     elif key == "jumpback":
         current = int(_jc_get("jump_back_amount", "15") or 0)
