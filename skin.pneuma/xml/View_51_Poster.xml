@@ -193,7 +193,7 @@
 				<width>476</width>
 				<height>1</height>
 				<texturebg></texturebg>
-				<midtexture colordiffuse="button_focus" border="3">progress/texturebg_alt_white.png</midtexture>
+				<midtexture colordiffuse="$VAR[PneumaAccent]" border="3">progress/texturebg_alt_white.png</midtexture>
 				<info>ListItem.PercentPlayed</info>
 				<visible>!Integer.IsEqual(ListItem.PercentPlayed,0)</visible>
 			</control>
@@ -204,7 +204,7 @@
 				<height>721</height>
 				<visible>Control.HasFocus(51)</visible>
 				<animation effect="fade" time="100">VisibleChange</animation>
-				<texture border="8" colordiffuse="button_focus">buttons/thumbnail_focused.png</texture>
+				<texture border="8" colordiffuse="$VAR[PneumaAccent]">buttons/thumbnail_focused.png</texture>
 			</control>
 			<control type="group">
 				<left>216</left>

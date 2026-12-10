@@ -14,7 +14,7 @@ How to write Pneuma's skin XML and the helper's Python.
 | `skin.pneuma/xml/DialogSelect.xml`, `DialogNotification.xml` | Kodi's choice list and toasts in Pneuma's look. |
 | `skin.pneuma/xml/*` (the rest) | Estuary's windows, recolored through `colors/defaults.xml`. |
 | `skin.pneuma/colors/defaults.xml` | Estuary's color names with Pneuma's values, then the `pneuma_` colors. |
-| `skin.pneuma/colors/<accent>.xml` | One file per accent color, over `defaults.xml`. Settings picks one through Kodi's `lookandfeel.skincolors`, which reloads the skin. `ACCENTS` in the helper's `settings.py` and its `media/accent` circles follow the same list. |
+| `PneumaAccent` variables | The accent, read live from `Skin.String(pneuma.accent)` and `pneuma.accent.light` (RRGGBB) in `Includes_Pneuma.xml`, purple when unset. Settings writes both, so nothing reloads. `ACCENTS` in the helper's `settings.py` and its `media/accent` circles list the choices. |
 | `skin.pneuma/media/pneuma/` | Pneuma's own textures: card masks, the pill, shadows, gradients. |
 | `script.pneuma.helper/resources/lib/source.py` | Reads JellyCon's server and saved sign-in. Builds JellyCon play paths. |
 | `script.pneuma.helper/resources/lib/signin.py` | The sign-in window: server, who's watching, password, Quick Connect. Saves into JellyCon. |
@@ -37,7 +37,7 @@ How to write Pneuma's skin XML and the helper's Python.
 Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's dialogs itself. Every other window is Estuary's, in Pneuma's colors, with the shared dialog frame and buttons restyled.
 
 * A title's buttons are one include, `PneumaTitleButtons`, on the detail page and Home's hero. It reads the title's state from window properties named by `props`, and its buttons keep ids 100 to 105 in both places.
-* Never write an accent value into a window. Use `pneuma_accent`, `pneuma_accent_soft`, `pneuma_accent_tint` or `pneuma_accent_glow`, so the accent setting reaches it.
+* Never write an accent value into a window, and never use a color file for it. Use `$VAR[PneumaAccent]`, `PneumaAccentSoft`, `PneumaAccentTint`, `PneumaAccentGlow`, `PneumaAccentAlt`, `PneumaAccentBack` or `PneumaAccentLight`, so the accent setting reaches it live.
 * Restyle an Estuary window through colors and fonts first. Rewrite it only when it is a screen people use every day, such as the video OSD.
 * A rewritten window uses `Includes_Pneuma.xml` and nothing from Estuary's includes, so it can never break when an Estuary include changes.
 * Never edit an Estuary include to change a Pneuma screen. Add a Pneuma include instead.

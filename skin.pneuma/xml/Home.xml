@@ -229,7 +229,7 @@
 							<top>1</top>
 							<width>32</width>
 							<height>32</height>
-							<texture colordiffuse="pneuma_accent" border="8">pneuma/key.png</texture>
+							<texture colordiffuse="$VAR[PneumaAccent]" border="8">pneuma/key.png</texture>
 							<visible>String.IsEqual(ListItem.Property(letter),Window(Home).Property(Pneuma.Letter.Current))</visible>
 						</control>
 						<control type="label">
@@ -278,7 +278,7 @@
 							<top>1</top>
 							<width>32</width>
 							<height>32</height>
-							<texture colordiffuse="pneuma_accent" border="8">pneuma/key.png</texture>
+							<texture colordiffuse="$VAR[PneumaAccent]" border="8">pneuma/key.png</texture>
 							<visible>!Control.HasFocus(3100) + String.IsEqual(ListItem.Property(letter),Window(Home).Property(Pneuma.Letter.Current))</visible>
 						</control>
 						<control type="label">

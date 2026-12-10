@@ -27,7 +27,7 @@
 				<top>180</top>
 				<width>780</width>
 				<height>25</height>
-				<textcolor>button_focus</textcolor>
+				<textcolor>$VAR[PneumaAccent]</textcolor>
 				<font>font36_title</font>
 				<label>$LOCALIZE[179]</label>
 			</control>
@@ -79,7 +79,7 @@
 				<top>595</top>
 				<width>780</width>
 				<height>25</height>
-				<textcolor>button_focus</textcolor>
+				<textcolor>$VAR[PneumaAccent]</textcolor>
 				<font>font36_title</font>
 				<label>$LOCALIZE[29909]</label>
 			</control>
@@ -115,7 +115,7 @@
 				<top>180</top>
 				<width>780</width>
 				<height>25</height>
-				<textcolor>button_focus</textcolor>
+				<textcolor>$VAR[PneumaAccent]</textcolor>
 				<font>font36_title</font>
 				<label>$LOCALIZE[29908]</label>
 			</control>
@@ -167,7 +167,7 @@
 				<top>595</top>
 				<width>780</width>
 				<height>25</height>
-				<textcolor>button_focus</textcolor>
+				<textcolor>$VAR[PneumaAccent]</textcolor>
 				<font>font36_title</font>
 				<label>$LOCALIZE[29913]</label>
 			</control>
@@ -200,7 +200,7 @@
 				<control type="label">
 					<width>780</width>
 					<height>25</height>
-					<textcolor>button_focus</textcolor>
+					<textcolor>$VAR[PneumaAccent]</textcolor>
 					<font>font36_title</font>
 					<label>$LOCALIZE[29915]</label>
 				</control>
@@ -209,7 +209,7 @@
 					<width>780</width>
 					<height>170</height>
 					<align>justify</align>
-					<label>$INFO[RDS.InfoNews,[COLOR button_focus]$LOCALIZE[29916]:[/COLOR] ,[CR]]$INFO[RDS.InfoNewsLocal,[COLOR button_focus]$LOCALIZE[29917]:[/COLOR] ,[CR]]$INFO[RDS.InfoStock,[COLOR button_focus]$LOCALIZE[29920]:[/COLOR] ,[CR]]$INFO[RDS.InfoSport,[COLOR button_focus]$LOCALIZE[29918]:[/COLOR] ,[CR]]$INFO[RDS.Infolottery,[COLOR button_focus]$LOCALIZE[29919]:[/COLOR] ,[CR]]$INFO[RDS.InfoWeather,[COLOR button_focus]$LOCALIZE[400]:[/COLOR] ,[CR]]$INFO[RDS.InfoCinema,$[COLOR button_focus]LOCALIZE[19602]:[/COLOR] ,[CR]]$INFO[RDS.InfoHoroscope,[COLOR button_focus]$LOCALIZE[29922]:[/COLOR] ,[CR]]$INFO[RDS.InfoOther,[COLOR button_focus]$LOCALIZE[29921]:[/COLOR] ,[CR]]</label>
+					<label>$INFO[RDS.InfoNews,[COLOR $VAR[PneumaAccent]]$LOCALIZE[29916]:[/COLOR] ,[CR]]$INFO[RDS.InfoNewsLocal,[COLOR $VAR[PneumaAccent]]$LOCALIZE[29917]:[/COLOR] ,[CR]]$INFO[RDS.InfoStock,[COLOR $VAR[PneumaAccent]]$LOCALIZE[29920]:[/COLOR] ,[CR]]$INFO[RDS.InfoSport,[COLOR $VAR[PneumaAccent]]$LOCALIZE[29918]:[/COLOR] ,[CR]]$INFO[RDS.Infolottery,[COLOR $VAR[PneumaAccent]]$LOCALIZE[29919]:[/COLOR] ,[CR]]$INFO[RDS.InfoWeather,[COLOR $VAR[PneumaAccent]]$LOCALIZE[400]:[/COLOR] ,[CR]]$INFO[RDS.InfoCinema,$[COLOR $VAR[PneumaAccent]]LOCALIZE[19602]:[/COLOR] ,[CR]]$INFO[RDS.InfoHoroscope,[COLOR $VAR[PneumaAccent]]$LOCALIZE[29922]:[/COLOR] ,[CR]]$INFO[RDS.InfoOther,[COLOR $VAR[PneumaAccent]]$LOCALIZE[29921]:[/COLOR] ,[CR]]</label>
 					<autoscroll delay="5000" time="3000" repeat="10000">true</autoscroll>
 				</control>
 			</control>
@@ -227,7 +227,7 @@
 				<control type="label">
 					<width>780</width>
 					<height>25</height>
-					<textcolor>button_focus</textcolor>
+					<textcolor>$VAR[PneumaAccent]</textcolor>
 					<font>font36_title</font>
 					<label>$LOCALIZE[14304]</label>
 				</control>

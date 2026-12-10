@@ -8,7 +8,6 @@ how the app looks and plays. Each row is a dict:
     value    the current value's label, or ""
     on       for toggles, whether it is on
 """
-import json
 
 import time
 
@@ -16,7 +15,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 
-from .ui import HOME, focus, wait_for
+from .ui import HOME, wait_for
 from .home_rows import ROWS
 from .items import text
 
@@ -33,15 +32,14 @@ BITRATES = ["0.5 Mbps", "1 Mbps", "1.5 Mbps", "2 Mbps", "2.5 Mbps", "3 Mbps", "4
             "7 Mbps", "8 Mbps", "9 Mbps", "10 Mbps", "12 Mbps", "14 Mbps", "16 Mbps", "18 Mbps", "20 Mbps",
             "25 Mbps", "30 Mbps", "35 Mbps", "40 Mbps", "100 Mbps", "1000 Mbps", None]
 # Appearance's place in the section list on the Settings page.
-SECTION_APPEARANCE = 3
 JUMP_BACK = [0, 5, 10, 15, 30]
 # How long before an episode ends the Up next card shows. Off shows it only once the episode ends.
 UP_NEXT = [0, 15, 30, 45, 60, 90, 120]
 SUBTITLE_PROMPT = [32150, 32151, 32152]
 # JellyCon's skip actions, in its own order: ask, skip, do nothing.
 SKIP_ACTIONS = [32165, 32166, 32167]
-# The accent colors, each a colors file of the skin (SKINDEFAULT is defaults.xml): file, name, color.
-# Keep in step with skin.pneuma/colors.
+# The accent colors: swatch, name, color. The skin reads the color from Skin.String(pneuma.accent),
+# and the first is its default.
 ACCENTS = [("SKINDEFAULT", 32191, "AA5CC3"), ("blue", 32192, "00A4DC"), ("cyan", 32193, "22B8CF"), ("green", 32194, "30A46C"), ("yellow", 32195, "F5B800"), ("orange", 32196, "F2711C"), ("red", 32197, "E5484D"), ("pink", 32198, "E5609A")]
 SKIPS = [("intro", 32160), ("recap", 32161), ("credit", 32162), ("preview", 32163), ("commercial", 32164)]
 
@@ -73,19 +71,16 @@ def _action(key, label, value=""):
     return {"key": key, "label": text(label), "kind": "action", "value": value, "on": False}
 
 
-def _kodi_setting(key, value=None):
-    """Reads one of Kodi's own settings, or sets it when value is given."""
-    method = "Settings.GetSettingValue" if value is None else "Settings.SetSettingValue"
-    params = {"setting": key} if value is None else {"setting": key, "value": value}
-    reply = json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})))
-    result = reply.get("result")
-    return result.get("value") if isinstance(result, dict) else result
-
-
 def accent():
-    """The chosen accent: its colors file, name and color."""
-    chosen = _kodi_setting("lookandfeel.skincolors") or "SKINDEFAULT"
-    return next((a for a in ACCENTS if a[0] == chosen), ACCENTS[0])
+    """The chosen accent: its swatch, name and color."""
+    chosen = xbmc.getInfoLabel("Skin.String(pneuma.accent)").upper()
+    return next((a for a in ACCENTS if a[2] == chosen), ACCENTS[0])
+
+
+def _lighter(color):
+    """The accent's lighter shade, about a quarter of the way to white."""
+    channels = [int(color[i:i + 2], 16) for i in (0, 2, 4)]
+    return "".join("{:02X}".format(c + (255 - c) * 28 // 100) for c in channels)
 
 
 def _swatch(entry):
@@ -211,19 +206,10 @@ def _apply(key):
                                          useDetails=True)
         if chosen < 0 or ACCENTS[chosen] == current:
             return False
-        position = int(xbmc.getInfoLabel("Container(6002).CurrentItem") or 1) - 1
-        # Kodi reloads the skin for a new colors file, which brings Home back on its first tab. Once it
-        # has, focus goes back to this row.
-        _kodi_setting("lookandfeel.skincolors", ACCENTS[chosen][0])
-        wait_for("!String.IsEqual(Window(Home).Property(Pneuma.Tab),settings) + Control.IsVisible(9030)", 10)
-        focus(9030)
-        wait_for("String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)", 1)
-        focus(6001)
-        xbmc.executebuiltin("SetFocus(6001,{},absolute)".format(SECTION_APPEARANCE))
-        wait_for("Container(6002).IsUpdating", 0.3)
-        wait_for("!Container(6002).IsUpdating + Control.IsVisible(6002)", 2)
-        xbmc.executebuiltin("SetFocus(6002,{},absolute)".format(position))
-        return False
+        # The skin reads these live, so everything recolors in place.
+        color = ACCENTS[chosen][2]
+        xbmc.executebuiltin("Skin.SetString(pneuma.accent,{})".format(color))
+        xbmc.executebuiltin("Skin.SetString(pneuma.accent.light,{})".format(_lighter(color)))
     elif key == "bitrate":
         names = [b or text(32153) for b in BITRATES]
         chosen = _pick(text(32140), names, int(_jc_get("max_stream_bitrate", "23")))

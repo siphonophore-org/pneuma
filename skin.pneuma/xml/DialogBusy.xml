@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pneuma's busy indicator: a small spinner in the top right corner, clear of the clock. The screen stays as it is. -->
+<!-- Pneuma's busy indicator: a small spinner right of the clock, on its line. The screen stays as it is. -->
 <window>
 	<animation effect="fade" end="100" time="300" delay="400">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 	<controls>
 		<control type="group">
 			<visible>!Window.IsActive(startup) + !Player.Caching</visible>
-			<right>24</right>
-			<top>24</top>
+			<right>48</right>
+			<top>56</top>
 			<width>32</width>
 			<height>32</height>
 			<depth>DepthMax</depth>

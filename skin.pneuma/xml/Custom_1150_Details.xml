@@ -119,7 +119,7 @@
 					<info>Window(Home).Property(Pneuma.Details.Progress)</info>
 					<texturebg colordiffuse="pneuma_track">pneuma/white.png</texturebg>
 					<lefttexture />
-					<midtexture colordiffuse="pneuma_accent">pneuma/white.png</midtexture>
+					<midtexture colordiffuse="$VAR[PneumaAccent]">pneuma/white.png</midtexture>
 					<righttexture />
 					<visible>!$EXP[PneumaDetailsIconFocused] + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Progress))</visible>
 				</control>

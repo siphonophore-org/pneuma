@@ -92,7 +92,7 @@
 				<width>880</width>
 				<height>35</height>
 				<align>left</align>
-				<label>[COLOR button_focus]$LOCALIZE[737]: [/COLOR]$INFO[Container(6).ListItem.Label,, - ]$INFO[Container(6).ListItem.Label2,#,]</label>
+				<label>[COLOR $VAR[PneumaAccent]]$LOCALIZE[737]: [/COLOR]$INFO[Container(6).ListItem.Label,, - ]$INFO[Container(6).ListItem.Label2,#,]</label>
 			</control>
 			<control type="label">
 				<left>925</left>

@@ -32,7 +32,7 @@ A switch for each Home row: **Continue watching**, **Next up**, and **Recently a
 
 | Row | Does |
 | :--- | :--- |
-| **Accent color** | The color of progress, badges, toggles and focus. Purple by default. Kodi keeps it as the skin's **Colors** setting. |
+| **Accent color** | The color of progress, badges, toggles and focus. Purple by default. Everything recolors in place. |
 | **Image quality** | **Low**, **Standard**, **High** or **Original** art. High suits a 4K screen. Low loads fastest. |
 | **Backdrops in rows and libraries** | Off keeps the backdrop to Home's hero and first row, with black behind everything else. |
 | **Titles under posters** | The title and year under each poster. |

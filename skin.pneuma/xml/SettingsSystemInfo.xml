@@ -114,7 +114,7 @@
 				<top>-3</top>
 				<right>0</right>
 				<height>3</height>
-				<texture colordiffuse="button_focus" border="2">dialogs/separator-grey.png</texture>
+				<texture colordiffuse="$VAR[PneumaAccent]" border="2">dialogs/separator-grey.png</texture>
 			</control>
 			<control type="group" id="102">
 				<description>System Info page that shows a QR code linking to https://kodi.tv/donate/</description>
@@ -238,7 +238,7 @@
 				<top>30</top>
 				<right>0</right>
 				<height>3</height>
-				<texture colordiffuse="button_focus" border="2">dialogs/separator-grey.png</texture>
+				<texture colordiffuse="$VAR[PneumaAccent]" border="2">dialogs/separator-grey.png</texture>
 			</control>
 			<control type="grouplist">
 				<left>420</left>
@@ -311,7 +311,7 @@
 						<height>40</height>
 						<font>font12</font>
 						<label>$INFO[System.BuildVersionShort]$INFO[System.BuildVersionCode, (,)]</label>
-						<textcolor>button_focus</textcolor>
+						<textcolor>$VAR[PneumaAccent]</textcolor>
 						<shadowcolor>black</shadowcolor>
 					</control>
 				</control>
@@ -336,7 +336,7 @@
 						<height>40</height>
 						<font>font12</font>
 						<label>$INFO[System.BuildVersionGit]</label>
-						<textcolor>button_focus</textcolor>
+						<textcolor>$VAR[PneumaAccent]</textcolor>
 						<shadowcolor>black</shadowcolor>
 					</control>
 				</control>
@@ -360,7 +360,7 @@
 						<width>auto</width>
 						<height>40</height>
 						<font>font12</font>
-						<textcolor>button_focus</textcolor>
+						<textcolor>$VAR[PneumaAccent]</textcolor>
 						<shadowcolor>black</shadowcolor>
 					</control>
 				</control>

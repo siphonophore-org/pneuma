@@ -356,7 +356,7 @@
 					<control type="image">
 						<width>44</width>
 						<height>40</height>
-						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
+						<texture colordiffuse="$VAR[PneumaAccent]">pneuma/tab_44.png</texture>
 					</control>
 					<control type="label">
 						<left>2</left>
@@ -375,7 +375,7 @@
 					<control type="image">
 						<width>58</width>
 						<height>40</height>
-						<texture colordiffuse="pneuma_accent">pneuma/tab_58.png</texture>
+						<texture colordiffuse="$VAR[PneumaAccent]">pneuma/tab_58.png</texture>
 					</control>
 					<control type="label">
 						<left>2</left>
@@ -394,7 +394,7 @@
 					<control type="image">
 						<width>74</width>
 						<height>40</height>
-						<texture colordiffuse="pneuma_accent">pneuma/tab_74.png</texture>
+						<texture colordiffuse="$VAR[PneumaAccent]">pneuma/tab_74.png</texture>
 					</control>
 					<control type="label">
 						<left>2</left>
@@ -413,7 +413,7 @@
 					<control type="image">
 						<width>44</width>
 						<height>40</height>
-						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
+						<texture colordiffuse="$VAR[PneumaAccent]">pneuma/tab_44.png</texture>
 					</control>
 					<!-- Centered in the tab. -->
 					<control type="image">
@@ -429,7 +429,7 @@
 					<left>-40</left>
 					<width>40</width>
 					<height>40</height>
-					<texture colordiffuse="pneuma_accent">pneuma/corner.png</texture>
+					<texture colordiffuse="$VAR[PneumaAccent]">pneuma/corner.png</texture>
 					<visible>String.IsEqual(ListItem.Property(pneuma.new),true) + !Skin.HasSetting(pneuma.hide_unplayed)</visible>
 				</control>
 			</control>
@@ -462,7 +462,7 @@
 					<info>ListItem.Property(pneuma.progress)</info>
 					<texturebg colordiffuse="pneuma_track" border="3,0,3,0">pneuma/bar.png</texturebg>
 					<lefttexture />
-					<midtexture colordiffuse="pneuma_accent" border="3,0,3,0">pneuma/bar.png</midtexture>
+					<midtexture colordiffuse="$VAR[PneumaAccent]" border="3,0,3,0">pneuma/bar.png</midtexture>
 					<righttexture />
 				</control>
 			</control>
@@ -842,7 +842,7 @@
 						<top>10</top>
 						<width>84</width>
 						<height>34</height>
-						<texture colordiffuse="pneuma_accent" border="8">pneuma/key.png</texture>
+						<texture colordiffuse="$VAR[PneumaAccent]" border="8">pneuma/key.png</texture>
 					</control>
 					<control type="label">
 						<top>10</top>
@@ -1088,7 +1088,7 @@
 				<control type="image">
 					<width>72</width>
 					<height>40</height>
-					<texture colordiffuse="pneuma_accent" >pneuma/switch.png</texture>
+					<texture colordiffuse="$VAR[PneumaAccent]" >pneuma/switch.png</texture>
 					<visible>!String.IsEmpty(ListItem.Property(pneuma.on))</visible>
 				</control>
 				<control type="image">
@@ -1294,8 +1294,8 @@
 					<param name="icon" value="pneuma/details/restart.png" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=restart,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="$PARAM[restart_visible]" />
-					<param name="on_color" value="pneuma_accent" />
-					<param name="on_icon" value="pneuma_accent" />
+					<param name="on_color" value="$VAR[PneumaAccent]" />
+					<param name="on_icon" value="$VAR[PneumaAccent]" />
 				</include>
 				<include content="PneumaRoundButton">
 					<param name="id" value="102" />
@@ -1306,8 +1306,8 @@
 					<param name="circle" value="$VAR[PneumaPlayedCircle]" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=played,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Markable))" />
-					<param name="on_color" value="pneuma_accent" />
-					<param name="on_icon" value="pneuma_accent" />
+					<param name="on_color" value="$VAR[PneumaAccent]" />
+					<param name="on_icon" value="$VAR[PneumaAccent]" />
 				</include>
 				<include content="PneumaRoundButton">
 					<param name="id" value="103" />
@@ -1324,16 +1324,16 @@
 					<param name="icon" value="pneuma/details/shuffle.png" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=shuffle,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Shuffle))" />
-					<param name="on_color" value="pneuma_accent" />
-					<param name="on_icon" value="pneuma_accent" />
+					<param name="on_color" value="$VAR[PneumaAccent]" />
+					<param name="on_icon" value="$VAR[PneumaAccent]" />
 				</include>
 				<include content="PneumaRoundButton">
 					<param name="id" value="105" />
 					<param name="icon" value="pneuma/details/trailer.png" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=trailer,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Trailer))" />
-					<param name="on_color" value="pneuma_accent" />
-					<param name="on_icon" value="pneuma_accent" />
+					<param name="on_color" value="$VAR[PneumaAccent]" />
+					<param name="on_icon" value="$VAR[PneumaAccent]" />
 				</include>
 			</control>
 		</definition>
@@ -1349,6 +1349,36 @@
 	<variable name="PneumaSkipLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Player.Skip))">$INFO[Window(Home).Property(Pneuma.Player.Skip)]</value>
 		<value>$ADDON[script.pneuma.helper 32305]</value>
+	</variable>
+	<!-- The accent color, from Skin.String(pneuma.accent) and its lighter shade pneuma.accent.light, both
+	     RRGGBB. Kodi reads them live, so picking an accent recolors everything without reloading the skin. -->
+	<variable name="PneumaAccent">
+		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">FF$INFO[Skin.String(pneuma.accent)]</value>
+		<value>FFAA5CC3</value>
+	</variable>
+	<variable name="PneumaAccentAlt">
+		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">80$INFO[Skin.String(pneuma.accent)]</value>
+		<value>80AA5CC3</value>
+	</variable>
+	<variable name="PneumaAccentBack">
+		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">33$INFO[Skin.String(pneuma.accent)]</value>
+		<value>33AA5CC3</value>
+	</variable>
+	<variable name="PneumaAccentTint">
+		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">30$INFO[Skin.String(pneuma.accent)]</value>
+		<value>30AA5CC3</value>
+	</variable>
+	<variable name="PneumaAccentGlow">
+		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">40$INFO[Skin.String(pneuma.accent)]</value>
+		<value>40AA5CC3</value>
+	</variable>
+	<variable name="PneumaAccentLight">
+		<value condition="!String.IsEmpty(Skin.String(pneuma.accent.light))">FF$INFO[Skin.String(pneuma.accent.light)]</value>
+		<value>FFC48DD5</value>
+	</variable>
+	<variable name="PneumaAccentSoft">
+		<value condition="!String.IsEmpty(Skin.String(pneuma.accent.light))">CC$INFO[Skin.String(pneuma.accent.light)]</value>
+		<value>CCC48DD5</value>
 	</variable>
 	<variable name="PneumaOSDHint">
 		<value condition="Control.HasFocus(700)">$ADDON[script.pneuma.helper 32338]</value>
@@ -1389,7 +1419,7 @@
 				<texturebg colordiffuse="00FFFFFF" border="8,0,8,0">pneuma/bar.png</texturebg>
 				<lefttexture />
 				<righttexture />
-				<midtexture colordiffuse="pneuma_accent_soft" border="8,0,8,0">pneuma/bar.png</midtexture>
+				<midtexture colordiffuse="$VAR[PneumaAccentSoft]" border="8,0,8,0">pneuma/bar.png</midtexture>
 			</control>
 			<control type="progress">
 				<top>$PARAM[top]</top>
@@ -1506,7 +1536,7 @@
 						<param name="label_left" value="$PARAM[label_left]" />
 						<param name="text" value="pneuma_text" />
 						<param name="dim" value="pneuma_dim" />
-						<param name="check" value="pneuma_accent" />
+						<param name="check" value="$VAR[PneumaAccent]" />
 					</include>
 				</itemlayout>
 				<focusedlayout width="680" height="80">

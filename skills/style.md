@@ -25,7 +25,7 @@ How Pneuma looks and reads. The target is the feel of a tvOS Jellyfin client: da
 | `pneuma_dim` | Body text, unfocused card titles |
 | `pneuma_faint` | Subtitles and counts |
 | `pneuma_ink` | Text on a focused pill |
-| `pneuma_accent` | Progress, badges, and Estuary's focus color. Jellyfin purple by default, set under **Settings → Appearance** |
+| `$VAR[PneumaAccent]` | Progress, badges, and Estuary's focus color. Jellyfin purple by default, set live under **Settings → Appearance** |
 | `pneuma_glass` / `pneuma_glass_focus` | Pills: idle and focused |
 | `pneuma_card` | The placeholder behind a card before its art loads |
 
