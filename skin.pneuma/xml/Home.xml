@@ -372,7 +372,8 @@
 			<control type="panel" id="3001">
 				<left>60</left>
 				<top>140</top>
-				<width>1860</width>
+				<width>1760</width>
+				<onright>3100</onright>
 				<height>940</height>
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
@@ -380,12 +381,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.1,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)</visible>
-				<itemlayout width="262" height="430">
+				<itemlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="262" height="430">
+				<focusedlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3001)" />
 					</include>
@@ -395,7 +396,8 @@
 			<control type="panel" id="3002">
 				<left>60</left>
 				<top>140</top>
-				<width>1860</width>
+				<width>1760</width>
+				<onright>3100</onright>
 				<height>940</height>
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
@@ -403,12 +405,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.2,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)</visible>
-				<itemlayout width="262" height="430">
+				<itemlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="262" height="430">
+				<focusedlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3002)" />
 					</include>
@@ -418,7 +420,8 @@
 			<control type="panel" id="3003">
 				<left>60</left>
 				<top>140</top>
-				<width>1860</width>
+				<width>1760</width>
+				<onright>3100</onright>
 				<height>940</height>
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
@@ -426,12 +429,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.3,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)</visible>
-				<itemlayout width="262" height="430">
+				<itemlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="262" height="430">
+				<focusedlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3003)" />
 					</include>
@@ -441,7 +444,8 @@
 			<control type="panel" id="3004">
 				<left>60</left>
 				<top>140</top>
-				<width>1860</width>
+				<width>1760</width>
+				<onright>3100</onright>
 				<height>940</height>
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
@@ -449,12 +453,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.4,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)</visible>
-				<itemlayout width="262" height="430">
+				<itemlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="262" height="430">
+				<focusedlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3004)" />
 					</include>
@@ -464,7 +468,8 @@
 			<control type="panel" id="3005">
 				<left>60</left>
 				<top>140</top>
-				<width>1860</width>
+				<width>1760</width>
+				<onright>3100</onright>
 				<height>940</height>
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
@@ -472,12 +477,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.5,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)</visible>
-				<itemlayout width="262" height="430">
+				<itemlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="262" height="430">
+				<focusedlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3005)" />
 					</include>
@@ -487,7 +492,8 @@
 			<control type="panel" id="3006">
 				<left>60</left>
 				<top>140</top>
-				<width>1860</width>
+				<width>1760</width>
+				<onright>3100</onright>
 				<height>940</height>
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
@@ -495,17 +501,174 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.6,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)</visible>
-				<itemlayout width="262" height="430">
+				<itemlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="262" height="430">
+				<focusedlayout width="250" height="430">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3006)" />
 					</include>
 				</focusedlayout>
 				<content>$INFO[Window(Home).Property(Pneuma.Grid.6)]$VAR[PneumaRefresh]</content>
+			</control>
+			<!-- Letter bar: jumps the grid to the first title from that letter on. Shown when sorting by name. -->
+			<control type="list" id="3100">
+				<left>1848</left>
+				<top>150</top>
+				<width>48</width>
+				<height>918</height>
+				<orientation>vertical</orientation>
+				<onleft>SetFocus($VAR[PneumaTabBody])</onleft>
+				<onup>noop</onup>
+				<visible>String.IsEmpty(Skin.String(pneuma.sort)) | String.IsEqual(Skin.String(pneuma.sort),name)</visible>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">SetProperty(Pneuma.Grid.1,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.1.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.1.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">SetProperty(Pneuma.Grid.2,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.2.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.2.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">SetProperty(Pneuma.Grid.3,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.3.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.3.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)">SetProperty(Pneuma.Grid.4,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.4.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.4.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">SetProperty(Pneuma.Grid.5,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.5.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.5.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">SetProperty(Pneuma.Grid.6,plugin://script.pneuma.helper/?row=library&amp;id=$INFO[Window(Home).Property(Pneuma.Library.6.Id)]&amp;type=$INFO[Window(Home).Property(Pneuma.Library.6.Type)]&amp;sort=$INFO[Skin.String(pneuma.sort)]&amp;from=$INFO[ListItem.Property(from)],Home)</onclick>
+				<onclick>SetFocus($VAR[PneumaTabBody])</onclick>
+				<itemlayout width="48" height="34">
+						<control type="label">
+							<width>48</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>pneuma_small</font>
+							<textcolor>pneuma_faint</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+				</itemlayout>
+				<focusedlayout width="48" height="34">
+						<control type="image">
+							<left>8</left>
+							<top>1</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="pneuma_text">pneuma/circle.png</texture>
+						</control>
+						<control type="label">
+							<width>48</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>pneuma_small</font>
+							<textcolor>pneuma_ink</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+				</focusedlayout>
+				<content>
+					<item>
+						<label>#</label>
+						<property name="from"></property>
+					</item>
+					<item>
+						<label>A</label>
+						<property name="from">A</property>
+					</item>
+					<item>
+						<label>B</label>
+						<property name="from">B</property>
+					</item>
+					<item>
+						<label>C</label>
+						<property name="from">C</property>
+					</item>
+					<item>
+						<label>D</label>
+						<property name="from">D</property>
+					</item>
+					<item>
+						<label>E</label>
+						<property name="from">E</property>
+					</item>
+					<item>
+						<label>F</label>
+						<property name="from">F</property>
+					</item>
+					<item>
+						<label>G</label>
+						<property name="from">G</property>
+					</item>
+					<item>
+						<label>H</label>
+						<property name="from">H</property>
+					</item>
+					<item>
+						<label>I</label>
+						<property name="from">I</property>
+					</item>
+					<item>
+						<label>J</label>
+						<property name="from">J</property>
+					</item>
+					<item>
+						<label>K</label>
+						<property name="from">K</property>
+					</item>
+					<item>
+						<label>L</label>
+						<property name="from">L</property>
+					</item>
+					<item>
+						<label>M</label>
+						<property name="from">M</property>
+					</item>
+					<item>
+						<label>N</label>
+						<property name="from">N</property>
+					</item>
+					<item>
+						<label>O</label>
+						<property name="from">O</property>
+					</item>
+					<item>
+						<label>P</label>
+						<property name="from">P</property>
+					</item>
+					<item>
+						<label>Q</label>
+						<property name="from">Q</property>
+					</item>
+					<item>
+						<label>R</label>
+						<property name="from">R</property>
+					</item>
+					<item>
+						<label>S</label>
+						<property name="from">S</property>
+					</item>
+					<item>
+						<label>T</label>
+						<property name="from">T</property>
+					</item>
+					<item>
+						<label>U</label>
+						<property name="from">U</property>
+					</item>
+					<item>
+						<label>V</label>
+						<property name="from">V</property>
+					</item>
+					<item>
+						<label>W</label>
+						<property name="from">W</property>
+					</item>
+					<item>
+						<label>X</label>
+						<property name="from">X</property>
+					</item>
+					<item>
+						<label>Y</label>
+						<property name="from">Y</property>
+					</item>
+					<item>
+						<label>Z</label>
+						<property name="from">Z</property>
+					</item>
+				</content>
 			</control>
 		</control>
 
@@ -580,45 +743,87 @@
 		<!-- Settings: Pneuma's own options first, then Jellyfin, then Kodi at the bottom -->
 		<control type="group" id="6000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
-			<control type="grouplist" id="6001">
-				<left>96</left>
+			<!-- Rows sit at fixed places with explicit up and down. The list slides up once focus reaches Jellyfin or Kodi. -->
+			<control type="group" id="6001">
+				<left>724</left>
 				<top>130</top>
-				<width>1100</width>
-				<height>950</height>
-				<itemgap>4</itemgap>
-				<scrolltime tween="cubic" easing="out">200</scrolltime>
-				<onup>9000</onup>
-				<include content="PneumaSettingHeader">
-					<param name="label" value="$LOCALIZE[31913]" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6101" />
-					<param name="label" value="$LOCALIZE[31900]" />
-					<param name="label2" value="$VAR[PneumaToggle_continue]" />
-					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_continue)" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6102" />
-					<param name="label" value="$LOCALIZE[31901]" />
-					<param name="label2" value="$VAR[PneumaToggle_nextup]" />
-					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_nextup)" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6103" />
-					<param name="label" value="$LOCALIZE[31947]" />
-					<param name="label2" value="$VAR[PneumaToggle_latest]" />
-					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_latest)" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6104" />
-					<param name="label" value="$LOCALIZE[31948]" />
-					<param name="label2" value="$VAR[PneumaToggle_heroplot]" />
-					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_heroplot)" />
-				</include>
-				<include content="PneumaSettingHeader">
-					<param name="label" value="$LOCALIZE[31951]" />
-				</include>
+				<defaultcontrol always="true">6101</defaultcontrol>
+				<animation effect="slide" end="0,-520" time="300" tween="cubic" easing="out" condition="Control.HasFocus(6122) | Control.HasFocus(6123) | Control.HasFocus(6131) | Control.HasFocus(6132) | Control.HasFocus(6133)">Conditional</animation>
+				<control type="label">
+					<top>0</top>
+					<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(6122) | Control.HasFocus(6123) | Control.HasFocus(6131) | Control.HasFocus(6132) | Control.HasFocus(6133)">Conditional</animation>
+					<width>1100</width>
+					<height>56</height>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$LOCALIZE[31913]</label>
+				</control>
+				<control type="group">
+					<top>56</top>
+					<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(6122) | Control.HasFocus(6123) | Control.HasFocus(6131) | Control.HasFocus(6132) | Control.HasFocus(6133)">Conditional</animation>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6101" />
+						<param name="onup" value="9000" />
+						<param name="ondown" value="6102" />
+						<param name="label" value="$LOCALIZE[31900]" />
+						<param name="label2" value="$VAR[PneumaToggle_continue]" />
+						<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_continue)" />
+					</include>
+				</control>
+				<control type="group">
+					<top>144</top>
+					<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(6122) | Control.HasFocus(6123) | Control.HasFocus(6131) | Control.HasFocus(6132) | Control.HasFocus(6133)">Conditional</animation>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6102" />
+						<param name="onup" value="6101" />
+						<param name="ondown" value="6103" />
+						<param name="label" value="$LOCALIZE[31901]" />
+						<param name="label2" value="$VAR[PneumaToggle_nextup]" />
+						<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_nextup)" />
+					</include>
+				</control>
+				<control type="group">
+					<top>232</top>
+					<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(6122) | Control.HasFocus(6123) | Control.HasFocus(6131) | Control.HasFocus(6132) | Control.HasFocus(6133)">Conditional</animation>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6103" />
+						<param name="onup" value="6102" />
+						<param name="ondown" value="6104" />
+						<param name="label" value="$LOCALIZE[31947]" />
+						<param name="label2" value="$VAR[PneumaToggle_latest]" />
+						<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_latest)" />
+					</include>
+				</control>
+				<control type="group">
+					<top>320</top>
+					<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(6122) | Control.HasFocus(6123) | Control.HasFocus(6131) | Control.HasFocus(6132) | Control.HasFocus(6133)">Conditional</animation>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6104" />
+						<param name="onup" value="6103" />
+						<param name="ondown" value="6113" />
+						<param name="label" value="$LOCALIZE[31948]" />
+						<param name="label2" value="$VAR[PneumaToggle_heroplot]" />
+						<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_heroplot)" />
+					</include>
+				</control>
+				<control type="label">
+					<top>432</top>
+					<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(6122) | Control.HasFocus(6123) | Control.HasFocus(6131) | Control.HasFocus(6132) | Control.HasFocus(6133)">Conditional</animation>
+					<width>1100</width>
+					<height>56</height>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$LOCALIZE[31951]</label>
+				</control>
 				<control type="button" id="6113">
+					<top>488</top>
+					<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(6122) | Control.HasFocus(6123) | Control.HasFocus(6131) | Control.HasFocus(6132) | Control.HasFocus(6133)">Conditional</animation>
+					<onup>6104</onup>
+					<ondown>6111</ondown>
 					<width>1100</width>
 					<height>84</height>
 					<textoffsetx>40</textoffsetx>
@@ -635,63 +840,117 @@
 					<onclick condition="String.IsEqual(Skin.String(pneuma.sort),released)">Skin.SetString(pneuma.sort,rating)</onclick>
 					<onclick condition="String.IsEqual(Skin.String(pneuma.sort),rating)">Skin.SetString(pneuma.sort,name)</onclick>
 				</control>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6111" />
-					<param name="label" value="$LOCALIZE[31949]" />
-					<param name="label2" value="$VAR[PneumaToggle_titles]" />
-					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_titles)" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6112" />
-					<param name="label" value="$LOCALIZE[31950]" />
-					<param name="label2" value="$VAR[PneumaToggle_badges]" />
-					<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_badges)" />
-				</include>
-				<include content="PneumaSettingHeader">
-					<param name="label" value="Jellyfin" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6121" />
-					<param name="label" value="$LOCALIZE[31922]" />
-					<param name="label2" value="" />
-					<param name="onclick" value="Addon.OpenSettings(plugin.video.jellycon)" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6122" />
-					<param name="label" value="$LOCALIZE[31924]" />
-					<param name="label2" value="$INFO[Window(Home).Property(Pneuma.User)]" />
-					<param name="onclick" value="RunPlugin(plugin://plugin.video.jellycon/?mode=CHANGE_USER)" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6123" />
-					<param name="label" value="$LOCALIZE[31928]" />
-					<param name="label2" value="" />
-					<param name="onclick" value="RunScript(script.pneuma.helper,action=refresh)" />
-				</include>
-				<include content="PneumaSettingHeader">
-					<param name="label" value="Kodi" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6131" />
-					<param name="label" value="$LOCALIZE[31920]" />
-					<param name="label2" value="" />
-					<param name="onclick" value="ActivateWindow(Settings)" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6132" />
-					<param name="label" value="$LOCALIZE[31930]" />
-					<param name="label2" value="" />
-					<param name="onclick" value="ActivateWindow(SystemInfo)" />
-				</include>
-				<include content="PneumaSettingButton">
-					<param name="id" value="6133" />
-					<param name="label" value="$LOCALIZE[31932]" />
-					<param name="label2" value="" />
-					<param name="onclick" value="ActivateWindow(ShutdownMenu)" />
-				</include>
+				<control type="group">
+					<top>576</top>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6111" />
+						<param name="onup" value="6113" />
+						<param name="ondown" value="6112" />
+						<param name="label" value="$LOCALIZE[31949]" />
+						<param name="label2" value="$VAR[PneumaToggle_titles]" />
+						<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_titles)" />
+					</include>
+				</control>
+				<control type="group">
+					<top>664</top>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6112" />
+						<param name="onup" value="6111" />
+						<param name="ondown" value="6121" />
+						<param name="label" value="$LOCALIZE[31950]" />
+						<param name="label2" value="$VAR[PneumaToggle_badges]" />
+						<param name="onclick" value="Skin.ToggleSetting(pneuma.hide_badges)" />
+					</include>
+				</control>
+				<control type="label">
+					<top>776</top>
+					<width>1100</width>
+					<height>56</height>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>Jellyfin</label>
+				</control>
+				<control type="group">
+					<top>832</top>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6121" />
+						<param name="onup" value="6112" />
+						<param name="ondown" value="6122" />
+						<param name="label" value="$LOCALIZE[31922]" />
+						<param name="label2" value="" />
+						<param name="onclick" value="Addon.OpenSettings(plugin.video.jellycon)" />
+					</include>
+				</control>
+				<control type="group">
+					<top>920</top>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6122" />
+						<param name="onup" value="6121" />
+						<param name="ondown" value="6123" />
+						<param name="label" value="$LOCALIZE[31924]" />
+						<param name="label2" value="$INFO[Window(Home).Property(Pneuma.User)]" />
+						<param name="onclick" value="RunPlugin(plugin://plugin.video.jellycon/?mode=CHANGE_USER)" />
+					</include>
+				</control>
+				<control type="group">
+					<top>1008</top>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6123" />
+						<param name="onup" value="6122" />
+						<param name="ondown" value="6131" />
+						<param name="label" value="$LOCALIZE[31928]" />
+						<param name="label2" value="" />
+						<param name="onclick" value="RunScript(script.pneuma.helper,action=refresh)" />
+					</include>
+				</control>
+				<control type="label">
+					<top>1120</top>
+					<width>1100</width>
+					<height>56</height>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>Kodi</label>
+				</control>
+				<control type="group">
+					<top>1176</top>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6131" />
+						<param name="onup" value="6123" />
+						<param name="ondown" value="6132" />
+						<param name="label" value="$LOCALIZE[31920]" />
+						<param name="label2" value="" />
+						<param name="onclick" value="ActivateWindow(Settings)" />
+					</include>
+				</control>
+				<control type="group">
+					<top>1264</top>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6132" />
+						<param name="onup" value="6131" />
+						<param name="ondown" value="6133" />
+						<param name="label" value="$LOCALIZE[31930]" />
+						<param name="label2" value="" />
+						<param name="onclick" value="ActivateWindow(SystemInfo)" />
+					</include>
+				</control>
+				<control type="group">
+					<top>1352</top>
+					<include content="PneumaSettingButton">
+						<param name="id" value="6133" />
+						<param name="onup" value="6132" />
+						<param name="ondown" value="6133" />
+						<param name="label" value="$LOCALIZE[31932]" />
+						<param name="label2" value="" />
+						<param name="onclick" value="ActivateWindow(ShutdownMenu)" />
+					</include>
+				</control>
 			</control>
 			<control type="group">
-				<left>1300</left>
+				<left>96</left>
 				<top>190</top>
 				<control type="image">
 					<left>110</left>

@@ -538,6 +538,8 @@
 				<label>$PARAM[label]</label>
 				<label2>$PARAM[label2]</label2>
 				<onclick>$PARAM[onclick]</onclick>
+				<onup>$PARAM[onup]</onup>
+				<ondown>$PARAM[ondown]</ondown>
 			</control>
 		</definition>
 	</include>

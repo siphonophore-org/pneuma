@@ -140,7 +140,7 @@ class Jellyfin:
         })
         return data if isinstance(data, list) else []
 
-    def items(self, parent_id, sort="SortName", order="Ascending", start=0, limit=0, types=None):
+    def items(self, parent_id, sort="SortName", order="Ascending", start=0, limit=0, types=None, from_name=""):
         """Returns one page of a library and how many items it holds in all."""
         query = {
             "userId": self.user, "ParentId": parent_id, "Fields": FIELDS,
@@ -149,6 +149,9 @@ class Jellyfin:
         }
         if limit:
             query["Limit"] = limit
+        if from_name:
+            # The letter bar: start the list at the first name from this letter on.
+            query["NameStartsWithOrGreater"] = from_name
         query["IncludeItemTypes"] = types or "Movie,Series,BoxSet,MusicVideo,Video"
         data = self.get("/Items", query)
         return data.get("Items", []), data.get("TotalRecordCount", 0)
