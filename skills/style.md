@@ -5,7 +5,7 @@ How Pneuma looks and reads. The target is the feel of a tvOS Jellyfin client: da
 ## Principles
 
 1. **Art first.** A full-bleed backdrop behind every screen, a logo instead of a title when there is one.
-2. **One focus.** The focused card grows to 110% with a slight overshoot, lifts 8 px, fades in its shadow and catches a soft light in its top corner. Buttons and tabs grow a little with the same overshoot. Nothing else moves.
+2. **One focus.** The focused card grows to 108% with a slight overshoot, lifts 8 px, fades in its shadow and catches a soft light in its top corner. Buttons and tabs grow a little with the same overshoot. Nothing else moves.
 3. **Few words.** A row header is two or three words. A button is one or two.
 4. **The same thing looks the same everywhere.** A movie poster is the same card on Home, in a library, and in search.
 

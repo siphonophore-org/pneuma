@@ -98,7 +98,7 @@
 				<left>36</left>
 				<top>24</top>
 				<animation type="Conditional" condition="$PARAM[focused]">
-					<effect type="zoom" start="100" end="110" center="228,150" time="340" tween="back" easing="out" />
+					<effect type="zoom" start="100" end="108" center="228,150" time="340" tween="back" easing="out" />
 					<effect type="slide" end="0,-8" time="340" tween="cubic" easing="out" />
 				</animation>
 				<control type="image">
@@ -252,7 +252,7 @@
 				<left>36</left>
 				<top>22</top>
 				<animation type="Conditional" condition="$PARAM[focused]">
-					<effect type="zoom" start="100" end="110" center="114,170" time="340" tween="back" easing="out" />
+					<effect type="zoom" start="100" end="108" center="114,170" time="340" tween="back" easing="out" />
 					<effect type="slide" end="0,-8" time="340" tween="cubic" easing="out" />
 				</animation>
 				<control type="image">
@@ -411,7 +411,7 @@
 				<left>36</left>
 				<top>20</top>
 				<animation type="Conditional" condition="$PARAM[focused]">
-					<effect type="zoom" start="100" end="110" center="76,114" time="340" tween="back" easing="out" />
+					<effect type="zoom" start="100" end="108" center="76,114" time="340" tween="back" easing="out" />
 					<effect type="slide" end="0,-8" time="340" tween="cubic" easing="out" />
 				</animation>
 				<control type="image">

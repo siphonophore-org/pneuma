@@ -399,12 +399,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.1,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)</visible>
-				<itemlayout width="250" height="430">
+				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="250" height="430">
+				<focusedlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3001)" />
 					</include>
@@ -423,12 +423,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.2,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)</visible>
-				<itemlayout width="250" height="430">
+				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="250" height="430">
+				<focusedlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3002)" />
 					</include>
@@ -447,12 +447,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.3,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)</visible>
-				<itemlayout width="250" height="430">
+				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="250" height="430">
+				<focusedlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3003)" />
 					</include>
@@ -471,12 +471,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.4,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4)</visible>
-				<itemlayout width="250" height="430">
+				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="250" height="430">
+				<focusedlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3004)" />
 					</include>
@@ -495,12 +495,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.5,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)</visible>
-				<itemlayout width="250" height="430">
+				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="250" height="430">
+				<focusedlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3005)" />
 					</include>
@@ -519,12 +519,12 @@
 				<onclick condition="String.IsEmpty(ListItem.Property(pneuma.more))">RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
 				<onclick condition="!String.IsEmpty(ListItem.Property(pneuma.more))">SetProperty(Pneuma.Grid.6,$INFO[ListItem.Property(pneuma.more)],Home)</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)</visible>
-				<itemlayout width="250" height="430">
+				<itemlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="250" height="430">
+				<focusedlayout width="250" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(3006)" />
 					</include>
@@ -744,12 +744,12 @@
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<onup>4010</onup>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])</onclick>
-				<itemlayout width="262" height="430">
+				<itemlayout width="262" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="262" height="430">
+				<focusedlayout width="262" height="490">
 					<include content="PneumaPosterCard">
 						<param name="focused" value="Control.HasFocus(4001)" />
 					</include>
