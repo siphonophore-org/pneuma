@@ -3,6 +3,7 @@
     ?row=continue                 Continue Watching
     ?row=nextup[&id=series]       Next Up
     ?row=libraries                the user's libraries, for the tab bar
+    ?row=views                    every library, for the Libraries tab
     ?row=latest&id=library        Recently Added in one library
     ?row=library&id=library&sort= every item in one library
     ?row=seasons&id=series
@@ -21,7 +22,7 @@ import xbmcgui
 import xbmcplugin
 
 from . import actions
-from .items import list_item
+from .items import LANDSCAPE_WIDTH, list_item
 from .jellyfin import Jellyfin
 
 ADDON = "plugin://script.pneuma.helper/"
@@ -70,6 +71,19 @@ def run(argv):
             if view.get("CollectionType") not in ("movies", "tvshows", "homevideos", "musicvideos", None):
                 continue
             li = xbmcgui.ListItem(view["Name"], offscreen=True)
+            li.setProperties({"pneuma.id": view["Id"], "pneuma.type": view.get("CollectionType") or ""})
+            entries.append((ADDON + "?row=library&id=" + view["Id"], li, True))
+        xbmcplugin.addDirectoryItems(handle, entries)
+        xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+        return
+
+    if row == "views":
+        # Every library, for the Libraries tab. Library images are wide, so they fill landscape cards.
+        for view in api.views():
+            li = xbmcgui.ListItem(view["Name"], offscreen=True)
+            tag = (view.get("ImageTags") or {}).get("Primary")
+            image = api.image(view["Id"], "Primary", tag, LANDSCAPE_WIDTH) if tag else ""
+            li.setArt({"landscape": image, "thumb": image})
             li.setProperties({"pneuma.id": view["Id"], "pneuma.type": view.get("CollectionType") or ""})
             entries.append((ADDON + "?row=library&id=" + view["Id"], li, True))
         xbmcplugin.addDirectoryItems(handle, entries)

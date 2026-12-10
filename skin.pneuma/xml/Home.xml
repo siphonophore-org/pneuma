@@ -12,7 +12,7 @@
 			<width>1920</width>
 			<height>1080</height>
 			<texture colordiffuse="CC000000">pneuma/white.png</texture>
-			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings) | String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) | String.IsEqual(Window(Home).Property(Pneuma.Tab),search)</visible>
+			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),settings) | [String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)] | String.IsEqual(Window(Home).Property(Pneuma.Tab),search)</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 		</control>
 
@@ -263,6 +263,27 @@
 					<onclick>SetFocus(4010)</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
+				<control type="togglebutton" id="9025">
+					<width>auto</width>
+					<height>64</height>
+					<textoffsetx>34</textoffsetx>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>pneuma_tab</font>
+					<textcolor>pneuma_dim</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<texturenofocus />
+					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
+					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
+					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)</usealttexture>
+					<label>$LOCALIZE[31955]</label>
+					<altlabel>$LOCALIZE[31955]</altlabel>
+					<visible>true</visible>
+					<onfocus>SetProperty(Pneuma.Tab,libraries,Home)</onfocus>
+					<onclick>SetFocus(7001)</onclick>
+					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+				</control>
 				<control type="togglebutton" id="9030">
 					<width>auto</width>
 					<height>64</height>
@@ -391,7 +412,7 @@
 
 		<!-- One poster grid per library, so each keeps its own items and place -->
 		<control type="group" id="3000">
-			<visible>String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
+			<visible>[String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)] + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<control type="panel" id="3001">
 				<left>60</left>
 				<top>140</top>
@@ -743,7 +764,7 @@
 			<control type="image">
 				<left>96</left>
 				<top>140</top>
-				<width>1000</width>
+				<width>1728</width>
 				<height>84</height>
 				<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
 				<visible>!Control.HasFocus(4010)</visible>
@@ -751,7 +772,7 @@
 			<control type="image">
 				<left>96</left>
 				<top>140</top>
-				<width>1000</width>
+				<width>1728</width>
 				<height>84</height>
 				<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
 				<visible>Control.HasFocus(4010)</visible>
@@ -759,7 +780,7 @@
 			<control type="edit" id="4010">
 				<left>136</left>
 				<top>140</top>
-				<width>920</width>
+				<width>1648</width>
 				<height>84</height>
 				<aligny>center</aligny>
 				<font>pneuma_button</font>
@@ -821,6 +842,32 @@
 						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Control.GetLabel(4010).index(1)]&amp;type=episodes" />
 					</include>
 				</control>
+			</control>
+		</control>
+
+		<!-- Libraries: every library on the server. Movies and Shows open their tabs, the rest open in JellyCon. -->
+		<control type="group" id="7000">
+			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
+			<control type="panel" id="7001">
+				<left>60</left>
+				<top>140</top>
+				<width>1860</width>
+				<height>940</height>
+				<orientation>vertical</orientation>
+				<onup>9000</onup>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<onclick>RunScript(script.pneuma.helper,action=library,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])</onclick>
+				<itemlayout width="456" height="370">
+					<include content="PneumaLandscapeCard">
+						<param name="focused" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="456" height="370">
+					<include content="PneumaLandscapeCard">
+						<param name="focused" value="Control.HasFocus(7001)" />
+					</include>
+				</focusedlayout>
+				<content>plugin://script.pneuma.helper/?row=views$VAR[PneumaRefresh]</content>
 			</control>
 		</control>
 

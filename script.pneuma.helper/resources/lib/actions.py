@@ -10,6 +10,8 @@
 """
 import time
 
+import urllib.parse
+
 import xbmc
 import xbmcgui
 
@@ -167,6 +169,30 @@ def letter(n, chosen, init=False):
         xbmc.executebuiltin("SetFocus({})".format(3000 + int(n)))
 
 
+JELLYCON = "plugin://plugin.video.jellycon/"
+
+
+def jellycon_path(view_id, kind):
+    """The JellyCon listing for a library Pneuma has no tab for, built the way JellyCon builds its own."""
+    if kind in ("boxsets", "playlists"):
+        # The library's own children are its collections or playlists.
+        query = {"ParentId": view_id, "ImageTypeLimit": 1, "format": "json"}
+        url = "/Users/{userid}/Items?" + urllib.parse.urlencode(query)
+        return JELLYCON + "?url=" + urllib.parse.quote(url) + "&mode=GET_CONTENT&media_type=" + kind
+    return JELLYCON + "?mode=SHOW_ADDON_MENU&type=library_item&view_id=" + view_id
+
+
+def open_library(view_id, kind):
+    # A library with its own tab opens there. Any other opens in JellyCon.
+    for n in range(1, 7):
+        if HOME.getProperty("Pneuma.Library.{}.Id".format(n)) == view_id:
+            xbmc.executebuiltin("SetFocus({})".format(9010 + n))
+            xbmc.sleep(300)
+            xbmc.executebuiltin("SetFocus({})".format(3000 + n))
+            return
+    xbmc.executebuiltin("ActivateWindow(Videos,{},return)".format(jellycon_path(view_id, kind)))
+
+
 def run(params):
     action = params.get("action")
     item_id = params.get("id", "")
@@ -178,6 +204,8 @@ def run(params):
         play(item_id, False)
     elif action in ("played", "favorite"):
         toggle(item_id, action)
+    elif action == "library":
+        open_library(item_id, params.get("type", ""))
     elif action == "letter":
         letter(params.get("grid", "1"), params.get("letter", ""), params.get("init") == "true")
     elif action == "refresh":

@@ -6,7 +6,8 @@ A clean, Swiftfin-style Kodi skin for Jellyfin. Home rows and detail pages come 
 
 * **Home in rows.** **Continue watching**, **Next up** and **Recently added** for each library, under a full-bleed backdrop with the focused title's logo. Past the first row, the hero steps aside and the focused row moves up under the tabs.
 * **A tab for each library.** Every library, apart from Jellyfin's Collections view, is a poster grid, one tab along the top, with a letter bar on the right that shows only titles starting with that letter. Pick the lit letter again to see everything.
-* **Search.** Results fill as you type, in one row each for movies, shows and episodes.
+* **Libraries.** Every library on the server. Movies and Shows open their tabs, and the rest open in JellyCon.
+* **Search.** A full-width bar, with results that fill as you type, in one row each for movies, shows and episodes.
 * **Settings.** Pneuma's own options for Home and the libraries come first, then JellyCon, then Kodi.
 * **Detail pages.** Logo, facts, plot, **Resume** with the time left, **Start over**, watched and favorite toggles, seasons, episodes, cast and similar titles.
 * **Live data.** Everything is read from the server as you browse, so it always matches your other Jellyfin apps.

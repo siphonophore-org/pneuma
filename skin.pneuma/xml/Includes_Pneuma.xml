@@ -605,6 +605,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5)">3005</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6)">3006</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">4010</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">7001</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">6001</value>
 		<value>9000</value>
 	</variable>
