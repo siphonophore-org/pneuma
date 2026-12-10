@@ -244,6 +244,10 @@ msgctxt "#32146"
 msgid "Ask before the next episode"
 msgstr ""
 
+msgctxt "#32147"
+msgid "Up next before the end"
+msgstr ""
+
 msgctxt "#32148"
 msgid "Cinema intros"
 msgstr ""

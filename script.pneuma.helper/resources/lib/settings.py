@@ -35,6 +35,8 @@ BITRATES = ["0.5 Mbps", "1 Mbps", "1.5 Mbps", "2 Mbps", "2.5 Mbps", "3 Mbps", "4
 # Appearance's place in the section list on the Settings page.
 SECTION_APPEARANCE = 3
 JUMP_BACK = [0, 5, 10, 15, 30]
+# How long before an episode ends the Up next card shows. Off shows it only once the episode ends.
+UP_NEXT = [0, 15, 30, 45, 60, 90, 120]
 SUBTITLE_PROMPT = [32150, 32151, 32152]
 # JellyCon's skip actions, in its own order: ask, skip, do nothing.
 SKIP_ACTIONS = [32165, 32166, 32167]
@@ -93,6 +95,10 @@ def _swatch(entry):
     return item
 
 
+def _seconds(amount):
+    return text(32144) % amount if amount else text(32145)
+
+
 def _bitrate_label(index):
     names = [b or text(32153) for b in BITRATES]
     return names[index] if 0 <= index < len(names) else names[-2]
@@ -131,7 +137,8 @@ def rows(section):
         return [
             _choice("bitrate", 32140, _bitrate_label(int(_jc_get("max_stream_bitrate", "23")))),
             _toggle("directfile", 32141, _jc_get("allow_direct_file_play") == "true"),
-            _choice("jumpback", 32143, text(32144) % jump if jump else text(32145)),
+            _choice("jumpback", 32143, _seconds(jump)),
+            _choice("upnext", 32147, _seconds(int(_jc_get("play_next_trigger_time", "0") or 0))),
             _toggle("nextprompt", 32146, _jc_get("promptPlayNextEpisodePercentage_prompt", "true") == "true"),
             _choice("subprompt", 32149, text(SUBTITLE_PROMPT[min(int(_jc_get("direct_stream_sub_select", "0")), 2)])),
             _toggle("intros", 32148, _jc_get("play_cinema_intros") == "true"),
@@ -229,11 +236,17 @@ def _apply(key):
         _jc_set(setting, "false" if _jc_get(setting, default) == "true" else "true")
     elif key == "jumpback":
         current = int(_jc_get("jump_back_amount", "15") or 0)
-        options = [text(32144) % s if s else text(32145) for s in JUMP_BACK]
+        options = [_seconds(s) for s in JUMP_BACK]
         chosen = _pick(text(32143), options, JUMP_BACK.index(current) if current in JUMP_BACK else 3)
         if chosen < 0:
             return False
         _jc_set("jump_back_amount", JUMP_BACK[chosen])
+    elif key == "upnext":
+        current = int(_jc_get("play_next_trigger_time", "0") or 0)
+        chosen = _pick(text(32147), [_seconds(s) for s in UP_NEXT], UP_NEXT.index(current) if current in UP_NEXT else 0)
+        if chosen < 0:
+            return False
+        _jc_set("play_next_trigger_time", UP_NEXT[chosen])
     elif key == "subprompt":
         chosen = _pick(text(32149), [text(s) for s in SUBTITLE_PROMPT], int(_jc_get("direct_stream_sub_select", "0")))
         if chosen < 0:
