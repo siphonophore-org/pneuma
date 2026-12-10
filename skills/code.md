@@ -67,6 +67,7 @@ Kodi runs every plugin path in a fresh Python process, and a skin can open ten o
 ### The Service
 
 * Up and Back from a tab's body go to `$VAR[PneumaTabButton]`, the tab's own button. Never send them to the grouplist 9000, which can land on another tab.
+* A texture's `diffuse` mask is cropped with the picture under `aspectratio` scale, which rounds corners unevenly. Cards stretch a picture close to their shape and keep any other whole, from the `pneuma.fit.*` properties.
 * Kodi can't test a `$VAR` with `String.IsEmpty`. Write an expression with the same conditions instead.
 * Python-drawn images ignore a texture's border, and a drawn label keeps its color. The guide builds a cell from two rounded caps and a middle, and lays dark text over the focused cell.
 * The service ticks every 0.15 seconds for the backdrop and reads what's playing every 0.6 seconds. It checks the sign-in every 10 seconds. Network calls wait for a change: row counts on a refresh, segments when the playing item changes.

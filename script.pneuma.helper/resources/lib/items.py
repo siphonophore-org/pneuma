@@ -89,6 +89,16 @@ def rating(item):
     return "{:.1f}".format(item["CommunityRating"]) if item.get("CommunityRating") else ""
 
 
+def fit(item, shape):
+    """How a card shows its own picture. Kodi crops a picture's rounded-corner mask along with the
+    picture, so one close to the card's shape is stretched to fit it exactly, and anything else
+    is shown whole inside the card: "keep"."""
+    ratio = item.get("PrimaryImageAspectRatio")
+    if not ratio or not (item.get("ImageTags") or {}).get("Primary"):
+        return ""
+    return "" if abs(ratio / shape - 1) <= 0.12 else "keep"
+
+
 def art(api, item):
     item_id = item["Id"]
     tags = item.get("ImageTags") or {}
@@ -167,6 +177,8 @@ def list_item(api, item):
     if position and item.get("RunTimeTicks"):
         progress = int(position * 100 / item["RunTimeTicks"])
     li.setProperties({
+        "pneuma.fit.poster": fit(item, 2 / 3),
+        "pneuma.fit.square": fit(item, 1),
         "pneuma.id": item["Id"],
         "pneuma.type": kind,
         "pneuma.seriesid": item.get("SeriesId", ""),

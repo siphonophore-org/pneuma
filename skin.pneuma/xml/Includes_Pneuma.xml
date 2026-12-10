@@ -299,11 +299,21 @@
 					<textcolor>pneuma_dim</textcolor>
 					<label>$INFO[ListItem.Label]</label>
 				</control>
+				<!-- The corner mask stretches with the picture, so a picture close to the card's shape fills it
+				     exactly and any other shows whole inside it. Cropping would cut the corners unevenly. -->
 				<control type="image">
 					<width>228</width>
 					<height>342</height>
-					<aspectratio>scale</aspectratio>
+					<aspectratio>stretch</aspectratio>
 					<texture diffuse="pneuma/poster.png" background="true">$VAR[PneumaPosterArt]</texture>
+					<visible>String.IsEmpty(ListItem.Property(pneuma.fit.poster))</visible>
+				</control>
+				<control type="image">
+					<width>228</width>
+					<height>342</height>
+					<aspectratio>keep</aspectratio>
+					<texture diffuse="pneuma/poster.png" background="true">$VAR[PneumaPosterArt]</texture>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.fit.poster))</visible>
 				</control>
 				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
 				<control type="image">
@@ -433,11 +443,21 @@
 					<textcolor>pneuma_dim</textcolor>
 					<label>$INFO[ListItem.Label]</label>
 				</control>
+				<!-- The corner mask stretches with the picture, so a picture close to the card's shape fills it
+				     exactly and any other shows whole inside it. Cropping would cut the corners unevenly. -->
 				<control type="image">
 					<width>228</width>
 					<height>228</height>
-					<aspectratio>scale</aspectratio>
+					<aspectratio>stretch</aspectratio>
 					<texture diffuse="pneuma/square.png" background="true">$VAR[PneumaPosterArt]</texture>
+					<visible>String.IsEmpty(ListItem.Property(pneuma.fit.square))</visible>
+				</control>
+				<control type="image">
+					<width>228</width>
+					<height>228</height>
+					<aspectratio>keep</aspectratio>
+					<texture diffuse="pneuma/square.png" background="true">$VAR[PneumaPosterArt]</texture>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.fit.square))</visible>
 				</control>
 				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
 				<control type="image">
