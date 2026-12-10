@@ -49,6 +49,7 @@
 		<param name="passed" default="false" />
 		<param name="onup" />
 		<param name="ondown" />
+		<param name="onback" />
 		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
 		<definition>
 			<control type="group">
@@ -74,6 +75,7 @@
 					<orientation>horizontal</orientation>
 					<onup>$PARAM[onup]</onup>
 					<ondown>$PARAM[ondown]</ondown>
+					<onback>$PARAM[onback]</onback>
 					<scrolltime tween="cubic" easing="out">300</scrolltime>
 					<preloaditems>2</preloaditems>
 					<onclick>$PARAM[onclick]</onclick>
@@ -177,6 +179,16 @@
 		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode)">$INFO[ListItem.Property(pneuma.subtitle)]</value>
 		<value>$INFO[ListItem.Label]</value>
 	</variable>
+	<!-- Poster cards name the show for an episode or season, with the episode code or season below. The details page lists seasons by their own name. -->
+	<variable name="PneumaPosterTitle">
+		<value condition="[String.IsEqual(ListItem.Property(pneuma.type),Episode) | String.IsEqual(ListItem.Property(pneuma.type),Season)] + !Window.IsActive(1150) + !String.IsEmpty(ListItem.Property(pneuma.subtitle))">$INFO[ListItem.Property(pneuma.subtitle)]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="PneumaPosterSubtitle">
+		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode)">$INFO[ListItem.Property(pneuma.code)]</value>
+		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Season) + !Window.IsActive(1150)">$INFO[ListItem.Label]</value>
+		<value>$INFO[ListItem.Year]</value>
+	</variable>
 	<variable name="PneumaCardSubtitle">
 		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode) + Window.IsActive(1150)">$INFO[ListItem.Property(pneuma.code)]$INFO[ListItem.Duration,  ·  ,]</value>
 		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode)">$INFO[ListItem.Property(pneuma.code),, · ]$INFO[ListItem.Label]</value>
@@ -192,6 +204,7 @@
 		<param name="passed" default="false" />
 		<param name="onup" />
 		<param name="ondown" />
+		<param name="onback" />
 		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)])" />
 		<definition>
 			<control type="group">
@@ -217,6 +230,7 @@
 					<orientation>horizontal</orientation>
 					<onup>$PARAM[onup]</onup>
 					<ondown>$PARAM[ondown]</ondown>
+					<onback>$PARAM[onback]</onback>
 					<scrolltime tween="cubic" easing="out">300</scrolltime>
 					<preloaditems>2</preloaditems>
 					<onclick>$PARAM[onclick]</onclick>
@@ -354,7 +368,7 @@
 					<height>32</height>
 					<font>pneuma_card</font>
 					<textcolor>pneuma_dim</textcolor>
-					<label>$INFO[ListItem.Label]</label>
+					<label>$VAR[PneumaPosterTitle]</label>
 					<visible>!Skin.HasSetting(pneuma.hide_titles)</visible>
 				</control>
 				<control type="label">
@@ -363,7 +377,7 @@
 					<height>28</height>
 					<font>pneuma_small</font>
 					<textcolor>pneuma_faint</textcolor>
-					<label>$INFO[ListItem.Year]</label>
+					<label>$VAR[PneumaPosterSubtitle]</label>
 					<visible>!Skin.HasSetting(pneuma.hide_titles)</visible>
 				</control>
 			</control>
@@ -488,7 +502,7 @@
 					<height>32</height>
 					<font>pneuma_card</font>
 					<textcolor>pneuma_dim</textcolor>
-					<label>$INFO[ListItem.Label]</label>
+					<label>$VAR[PneumaPosterTitle]</label>
 					<visible>!Skin.HasSetting(pneuma.hide_titles)</visible>
 				</control>
 				<control type="label">
@@ -497,7 +511,7 @@
 					<height>28</height>
 					<font>pneuma_small</font>
 					<textcolor>pneuma_faint</textcolor>
-					<label>$INFO[ListItem.Year]</label>
+					<label>$VAR[PneumaPosterSubtitle]</label>
 					<visible>!Skin.HasSetting(pneuma.hide_titles)</visible>
 				</control>
 			</control>
@@ -517,6 +531,7 @@
 		<param name="visible" default="true" />
 		<param name="onup" />
 		<param name="ondown" />
+		<param name="onback" />
 		<definition>
 			<control type="group">
 				<height>380</height>
@@ -539,6 +554,7 @@
 					<orientation>horizontal</orientation>
 					<onup>$PARAM[onup]</onup>
 					<ondown>$PARAM[ondown]</ondown>
+					<onback>$PARAM[onback]</onback>
 					<scrolltime tween="cubic" easing="out">300</scrolltime>
 					<itemlayout width="200" height="340">
 						<include content="PneumaCastCard">
@@ -641,28 +657,12 @@
 	</include>
 	<variable name="PneumaHeroLogo">
 		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Art(clearlogo)]</value>
-		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Art(clearlogo)]</value>
-		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Art(clearlogo)]</value>
-	</variable>
-	<variable name="PneumaHeroTitle">
-		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Label]</value>
-		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Label]</value>
-		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Label]</value>
-	</variable>
-	<variable name="PneumaHeroSubtitle">
-		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Property(pneuma.subtitle)]</value>
-		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Property(pneuma.subtitle)]</value>
-		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Property(pneuma.subtitle)]</value>
 	</variable>
 	<variable name="PneumaHeroMeta">
 		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Property(pneuma.meta)]</value>
-		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Property(pneuma.meta)]</value>
-		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Property(pneuma.meta)]</value>
 	</variable>
 	<variable name="PneumaHeroPlot">
 		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Plot]</value>
-		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Plot]</value>
-		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Plot]</value>
 	</variable>
 	<variable name="PneumaToggle_continue">
 		<value condition="Skin.HasSetting(pneuma.hide_continue)">$LOCALIZE[31946]</value>
@@ -714,6 +714,7 @@
 				<onclick>$PARAM[onclick]</onclick>
 				<onup>$PARAM[onup]</onup>
 				<ondown>$PARAM[ondown]</ondown>
+				<onback>SetFocus(9000)</onback>
 			</control>
 		</definition>
 	</include>
@@ -730,8 +731,20 @@
 			</control>
 		</definition>
 	</include>
+	<!-- Home's first row shown. Down from the tab bar lands here, so Home always opens at its top. -->
+	<variable name="PneumaHomeFirstRow">
+		<value condition="!Skin.HasSetting(pneuma.hide_continue) + [Integer.IsGreater(Container(2101).NumItems,0) | Container(2101).IsUpdating]">2101</value>
+		<value condition="!Skin.HasSetting(pneuma.hide_nextup) + [Integer.IsGreater(Container(2102).NumItems,0) | Container(2102).IsUpdating]">2102</value>
+		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + [Integer.IsGreater(Container(2111).NumItems,0) | Container(2111).IsUpdating]">2111</value>
+		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + [Integer.IsGreater(Container(2112).NumItems,0) | Container(2112).IsUpdating]">2112</value>
+		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + [Integer.IsGreater(Container(2113).NumItems,0) | Container(2113).IsUpdating]">2113</value>
+		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + [Integer.IsGreater(Container(2114).NumItems,0) | Container(2114).IsUpdating]">2114</value>
+		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + [Integer.IsGreater(Container(2115).NumItems,0) | Container(2115).IsUpdating]">2115</value>
+		<value condition="!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + [Integer.IsGreater(Container(2116).NumItems,0) | Container(2116).IsUpdating]">2116</value>
+		<value>2001</value>
+	</variable>
 	<variable name="PneumaTabBody">
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">2001</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">$VAR[PneumaHomeFirstRow]</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">3001</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">3002</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">3003</value>
@@ -748,14 +761,10 @@
 	<!-- True once focus is on a Home row below the first one shown. The hero then gives its space to the rows. -->
 	<expression name="PneumaHomePastFirst">[[Control.HasFocus(2102) | Control.HasFocus(2111) | Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_continue) + [Integer.IsGreater(Container(2101).NumItems,0) | Container(2101).IsUpdating]]] | [[Control.HasFocus(2111) | Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_nextup) + [Integer.IsGreater(Container(2102).NumItems,0) | Container(2102).IsUpdating]]] | [[Control.HasFocus(2112) | Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + [Integer.IsGreater(Container(2111).NumItems,0) | Container(2111).IsUpdating]]] | [[Control.HasFocus(2113) | Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + [Integer.IsGreater(Container(2112).NumItems,0) | Container(2112).IsUpdating]]] | [[Control.HasFocus(2114) | Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + [Integer.IsGreater(Container(2113).NumItems,0) | Container(2113).IsUpdating]]] | [[Control.HasFocus(2115) | Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + [Integer.IsGreater(Container(2114).NumItems,0) | Container(2114).IsUpdating]]] | [[Control.HasFocus(2116)] + [!Skin.HasSetting(pneuma.hide_latest) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + [Integer.IsGreater(Container(2115).NumItems,0) | Container(2115).IsUpdating]]]</expression>
 	<expression name="PneumaHeroFocused">ControlGroup(2000).HasFocus()</expression>
-	<expression name="PneumaHeroHasLogo">[$EXP[PneumaHeroFocused] + !String.IsEmpty(ListItem.Art(clearlogo))] | [!$EXP[PneumaHeroFocused] + Integer.IsGreater(Container(2101).NumItems,0) + !String.IsEmpty(Container(2101).ListItem.Art(clearlogo))] | [!$EXP[PneumaHeroFocused] + !Integer.IsGreater(Container(2101).NumItems,0) + !String.IsEmpty(Container(2102).ListItem.Art(clearlogo))]</expression>
+	<expression name="PneumaHeroHasLogo">$EXP[PneumaHeroFocused] + !String.IsEmpty(ListItem.Art(clearlogo))</expression>
 	<variable name="PneumaHeroName">
 		<value condition="$EXP[PneumaHeroFocused] + !String.IsEmpty(ListItem.Property(pneuma.subtitle))">$INFO[ListItem.Property(pneuma.subtitle)]</value>
 		<value condition="$EXP[PneumaHeroFocused]">$INFO[ListItem.Label]</value>
-		<value condition="Integer.IsGreater(Container(2101).NumItems,0) + !String.IsEmpty(Container(2101).ListItem.Property(pneuma.subtitle))">$INFO[Container(2101).ListItem.Property(pneuma.subtitle)]</value>
-		<value condition="Integer.IsGreater(Container(2101).NumItems,0)">$INFO[Container(2101).ListItem.Label]</value>
-		<value condition="Integer.IsGreater(Container(2102).NumItems,0) + !String.IsEmpty(Container(2102).ListItem.Property(pneuma.subtitle))">$INFO[Container(2102).ListItem.Property(pneuma.subtitle)]</value>
-		<value condition="Integer.IsGreater(Container(2102).NumItems,0)">$INFO[Container(2102).ListItem.Label]</value>
 	</variable>
 	<variable name="PneumaPlayedLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$LOCALIZE[31904]</value>

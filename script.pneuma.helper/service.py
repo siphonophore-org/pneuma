@@ -57,16 +57,15 @@ ROWS_FOCUSED = "ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | 
 
 
 def focused_backdrop():
-    """The focused card's backdrop, else the first Home row's, matching how Home picks its hero."""
+    """The focused card's backdrop. Anywhere else the screen stays dark, so no title lingers behind focus."""
     if xbmc.getCondVisibility(ROWS_FOCUSED):
         return xbmc.getInfoLabel("ListItem.Art(fanart)")
-    for row in (2101, 2102):
-        if xbmc.getCondVisibility("Integer.IsGreater(Container({}).NumItems,0)".format(row)):
-            return xbmc.getInfoLabel("Container({}).ListItem.Art(fanart)".format(row))
     return ""
 
 
 class Backdrop:
+    """Shows a card's backdrop once focus rests on it, and clears it as soon as focus leaves."""
+
     def __init__(self):
         self.seen = None
         self.steady = 0
@@ -75,11 +74,16 @@ class Backdrop:
         if not xbmc.getCondVisibility("Window.IsActive(home)"):
             return
         image = focused_backdrop()
+        if not image:
+            self.seen = ""
+            if HOME.getProperty("Pneuma.Backdrop"):
+                HOME.clearProperty("Pneuma.Backdrop")
+            return
         if image != self.seen:
             self.seen, self.steady = image, 0
             return
         self.steady += 1
-        if self.steady == SETTLE_TICKS and image and image != HOME.getProperty("Pneuma.Backdrop"):
+        if self.steady == SETTLE_TICKS and image != HOME.getProperty("Pneuma.Backdrop"):
             HOME.setProperty("Pneuma.Backdrop", image)
 
 

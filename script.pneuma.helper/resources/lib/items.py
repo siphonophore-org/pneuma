@@ -123,7 +123,7 @@ def list_item(api, item):
     user = item.get("UserData") or {}
     title = item.get("Name", "")
     subtitle = ""
-    if kind == "Episode":
+    if kind in ("Episode", "Season"):
         subtitle = item.get("SeriesName", "")
     li = xbmcgui.ListItem(title, offscreen=True)
     li.setLabel2(subtitle)
