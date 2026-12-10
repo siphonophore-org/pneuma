@@ -120,6 +120,7 @@ def rows(section):
         return [
             _choice("accent", 32190, text(accent()[1])),
             _choice("quality", 32185, text(dict(IMAGE_QUALITIES).get(quality, 32187))),
+            _toggle("backdrops", 32184, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_backdrops)")),
             _toggle("titles", 32135, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_titles)")),
         ] + [_toggle(key, label, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)))
              for key, label in MARKS]
@@ -176,7 +177,7 @@ def _apply(key):
         xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key[5:]), True)
         # The service works out Home's first row again.
         HOME.setProperty("Pneuma.Home.Settings", str(time.time()))
-    elif key == "titles" or key in dict(MARKS):
+    elif key in ("titles", "backdrops") or key in dict(MARKS):
         xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key))
     elif key == "quality":
         current = xbmc.getInfoLabel("Skin.String(pneuma.image_quality)") or "standard"

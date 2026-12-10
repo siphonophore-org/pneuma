@@ -211,8 +211,8 @@
 				</control>
 				<include content="PneumaCardMarks">
 					<param name="card_width" value="420" />
-					<param name="bar_top" value="216" />
-					<param name="bar_width" value="396" />
+					<param name="bar_top" value="210" />
+					<param name="bar_width" value="392" />
 				</include>
 				<control type="label">
 					<top>250</top>
@@ -339,82 +339,82 @@
 			<!-- Right-edge marks, each placed back from the card's width. -->
 			<control type="group">
 				<left>$PARAM[card_width]</left>
-			<!-- Unwatched episode count, or a check once watched, in a tab flush with the card's top-right corner. An unwatched title with no count gets an accent corner instead. The tab is square up to two digits, and just wide enough for more. -->
-			<control type="group">
-				<left>-44</left>
-				<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_unplayed) + !Integer.IsGreater(ListItem.Property(pneuma.unplayed),99)</visible>
-				<control type="image">
-					<width>44</width>
-					<height>40</height>
-					<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
+				<!-- Unwatched episode count, or a check once watched, in a tab flush with the card's top-right corner. An unwatched title with no count gets an accent corner instead. The tab is square up to two digits, and just wide enough for more. -->
+				<control type="group">
+					<left>-44</left>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_unplayed) + !Integer.IsGreater(ListItem.Property(pneuma.unplayed),99)</visible>
+					<control type="image">
+						<width>44</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
+					</control>
+					<control type="label">
+						<left>2</left>
+						<width>42</width>
+						<height>40</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>pneuma_badge</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
+					</control>
 				</control>
-				<control type="label">
-					<left>2</left>
-					<width>42</width>
-					<height>40</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_badge</font>
-					<textcolor>pneuma_text</textcolor>
-					<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
+				<control type="group">
+					<left>-58</left>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_unplayed) + Integer.IsGreater(ListItem.Property(pneuma.unplayed),99) + !Integer.IsGreater(ListItem.Property(pneuma.unplayed),999)</visible>
+					<control type="image">
+						<width>58</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_58.png</texture>
+					</control>
+					<control type="label">
+						<left>2</left>
+						<width>56</width>
+						<height>40</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>pneuma_badge</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<left>-58</left>
-				<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_unplayed) + Integer.IsGreater(ListItem.Property(pneuma.unplayed),99) + !Integer.IsGreater(ListItem.Property(pneuma.unplayed),999)</visible>
-				<control type="image">
-					<width>58</width>
-					<height>40</height>
-					<texture colordiffuse="pneuma_accent">pneuma/tab_58.png</texture>
+				<control type="group">
+					<left>-74</left>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_unplayed) + Integer.IsGreater(ListItem.Property(pneuma.unplayed),999)</visible>
+					<control type="image">
+						<width>74</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_74.png</texture>
+					</control>
+					<control type="label">
+						<left>2</left>
+						<width>72</width>
+						<height>40</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>pneuma_badge</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
+					</control>
 				</control>
-				<control type="label">
-					<left>2</left>
-					<width>56</width>
-					<height>40</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_badge</font>
-					<textcolor>pneuma_text</textcolor>
-					<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
+				<control type="group">
+					<left>-44</left>
+					<visible>String.IsEmpty(ListItem.Property(pneuma.unplayed)) + String.IsEqual(ListItem.Property(pneuma.played),true) + !Skin.HasSetting(pneuma.hide_played)</visible>
+					<control type="image">
+						<width>44</width>
+						<height>40</height>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
+					</control>
+					<!-- Centered in the tab. -->
+					<control type="image">
+						<left>5</left>
+						<top>3</top>
+						<width>34</width>
+						<height>34</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="pneuma_text">pneuma/check.png</texture>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<left>-74</left>
-				<visible>!String.IsEmpty(ListItem.Property(pneuma.unplayed)) + !Skin.HasSetting(pneuma.hide_unplayed) + Integer.IsGreater(ListItem.Property(pneuma.unplayed),999)</visible>
-				<control type="image">
-					<width>74</width>
-					<height>40</height>
-					<texture colordiffuse="pneuma_accent">pneuma/tab_74.png</texture>
-				</control>
-				<control type="label">
-					<left>2</left>
-					<width>72</width>
-					<height>40</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_badge</font>
-					<textcolor>pneuma_text</textcolor>
-					<label>$INFO[ListItem.Property(pneuma.unplayed)]</label>
-				</control>
-			</control>
-			<control type="group">
-				<left>-44</left>
-				<visible>String.IsEmpty(ListItem.Property(pneuma.unplayed)) + String.IsEqual(ListItem.Property(pneuma.played),true) + !Skin.HasSetting(pneuma.hide_played)</visible>
-				<control type="image">
-					<width>44</width>
-					<height>40</height>
-					<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
-				</control>
-				<!-- Centered in the tab. -->
-				<control type="image">
-					<left>5</left>
-					<top>3</top>
-					<width>34</width>
-					<height>34</height>
-					<aspectratio>keep</aspectratio>
-					<texture colordiffuse="pneuma_text">pneuma/check.png</texture>
-				</control>
-			</control>
 				<control type="image">
 					<left>-40</left>
 					<width>40</width>
@@ -440,22 +440,19 @@
 					<texture colordiffuse="pneuma_text">pneuma/heart.png</texture>
 				</control>
 			</control>
+			<!-- How far in: a thin accent line on a light track, inset from the card's edges. -->
 			<control type="group">
-				<left>12</left>
+				<left>14</left>
 				<top>$PARAM[bar_top]</top>
 				<visible>!String.IsEmpty(ListItem.Property(pneuma.progress)) + !Skin.HasSetting(pneuma.hide_progress)</visible>
-				<control type="image">
-					<width>$PARAM[bar_width]</width>
-					<height>8</height>
-					<texture colordiffuse="pneuma_scrim_soft" border="4,0,4,0">pneuma/bar.png</texture>
-				</control>
+				<!-- The fill takes its height from the track (texturebg), so the two always line up. -->
 				<control type="progress">
 					<width>$PARAM[bar_width]</width>
-					<height>8</height>
+					<height>6</height>
 					<info>ListItem.Property(pneuma.progress)</info>
-					<texturebg />
+					<texturebg colordiffuse="pneuma_track" border="3,0,3,0">pneuma/bar.png</texturebg>
 					<lefttexture />
-					<midtexture colordiffuse="pneuma_accent" border="4,0,4,0">pneuma/bar.png</midtexture>
+					<midtexture colordiffuse="pneuma_accent" border="3,0,3,0">pneuma/bar.png</midtexture>
 					<righttexture />
 				</control>
 			</control>
@@ -466,7 +463,7 @@
 		<param name="focused" />
 		<param name="art_height" default="342" />
 		<param name="ring_height" default="354" />
-		<param name="bar_top" default="322" />
+		<param name="bar_top" default="316" />
 		<param name="title_top" default="356" />
 		<param name="subtitle_top" default="388" />
 		<param name="shape" default="poster" />
@@ -522,7 +519,7 @@
 				<include content="PneumaCardMarks">
 					<param name="card_width" value="228" />
 					<param name="bar_top" value="$PARAM[bar_top]" />
-					<param name="bar_width" value="204" />
+					<param name="bar_width" value="200" />
 				</include>
 				<control type="label">
 					<top>$PARAM[title_top]</top>
@@ -553,7 +550,7 @@
 				<param name="focused" value="$PARAM[focused]" />
 				<param name="art_height" value="228" />
 				<param name="ring_height" value="240" />
-				<param name="bar_top" value="208" />
+				<param name="bar_top" value="202" />
 				<param name="title_top" value="242" />
 				<param name="subtitle_top" value="274" />
 				<param name="shape" value="square" />

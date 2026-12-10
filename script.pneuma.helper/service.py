@@ -223,10 +223,17 @@ class Hero:
         set_props("Pneuma.Hero.", values)
 
 
+# Settings → Appearance can keep backdrops to Home's hero: its tab bar, buttons and first row.
+HERO_ONLY = "Skin.HasSetting(pneuma.hide_backdrops)"
+
+
 def focused_backdrop():
     """The focused card's backdrop, or on Home the hero's. Anywhere else the screen stays dark,
     so no title lingers behind focus."""
     if xbmc.getCondVisibility(ROWS_FOCUSED):
+        first = HOME.getProperty("Pneuma.Home.First")
+        if xbmc.getCondVisibility(HERO_ONLY) and not (first and xbmc.getCondVisibility("Control.HasFocus({})".format(first))):
+            return ""
         return xbmc.getInfoLabel("ListItem.Art(fanart)")
     if HOME.getProperty("Pneuma.Tab") == "home" and xbmc.getCondVisibility(HERO_SHOWN):
         return HOME.getProperty("Pneuma.Hero.Fanart")

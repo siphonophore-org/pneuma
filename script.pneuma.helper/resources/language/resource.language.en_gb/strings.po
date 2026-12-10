@@ -328,6 +328,10 @@ msgctxt "#32182"
 msgid "Sign out of %s?"
 msgstr ""
 
+msgctxt "#32184"
+msgid "Backdrops in rows and libraries"
+msgstr ""
+
 msgctxt "#32185"
 msgid "Image quality"
 msgstr ""
