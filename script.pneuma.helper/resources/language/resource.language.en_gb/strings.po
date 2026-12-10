@@ -112,6 +112,14 @@ msgctxt "#32107"
 msgid "Tab bar"
 msgstr ""
 
+msgctxt "#32108"
+msgid "Move which tab?"
+msgstr ""
+
+msgctxt "#32109"
+msgid "Move %s to"
+msgstr ""
+
 msgctxt "#32110"
 msgid "Server"
 msgstr ""
@@ -130,6 +138,10 @@ msgstr ""
 
 msgctxt "#32115"
 msgid "Refresh from server"
+msgstr ""
+
+msgctxt "#32116"
+msgid "Change order"
 msgstr ""
 
 msgctxt "#32120"

@@ -875,7 +875,12 @@
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib6)">9016</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) | String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">9025</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">9020</value>
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),live)">9018</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">9011</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">9012</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">9013</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">9014</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">9015</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">9016</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">9030</value>
 		<value>9001</value>
 	</variable>

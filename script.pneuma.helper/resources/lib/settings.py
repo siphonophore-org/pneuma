@@ -109,9 +109,9 @@ def rows(section):
                 for key, label in HOME_ROWS]
     if section == "tabs":
         from . import tabs
-        return [_toggle("tab.live", 32012, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_live)"))] + [
+        return [_action("taborder", 32116)] + [
             dict(_toggle("tab." + view["Id"], 32012, tabs.shown(view)), label=view.get("Name", ""))
-            for view in tabs.libraries()]
+            for view in tabs.entries()]
     if section == "appearance":
         return [_choice("accent", 32190, text(accent()[1]))]
     if section == "libraries":
@@ -160,8 +160,9 @@ def change(key):
 def _apply(key):
     """Makes the change. Returns False when nothing changed, so the list isn't reloaded."""
     from . import actions, signin
-    if key == "tab.live":
-        xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_live)")
+    if key == "taborder":
+        from . import tabs
+        tabs.reorder()
     elif key.startswith("tab."):
         from . import tabs
         tabs.toggle(key[4:])

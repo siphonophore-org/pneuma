@@ -20,14 +20,16 @@ ADDON = xbmcaddon.Addon("script.pneuma.helper")
 # Layout, in the window's 1920x1080 coordinates.
 GRID_LEFT = 340
 GRID_WIDTH = 1500
-GRID_TOP = 330
+GRID_TOP = 390
 ROW_HEIGHT = 96
 ROW_GAP = 8
-ROWS = 7
+ROWS = 6
 WINDOW_MINUTES = 180
 STEP_MINUTES = 90
 PIXELS_PER_MINUTE = GRID_WIDTH / WINDOW_MINUTES
 CELL_GAP = 6
+# A program narrower than this is left out, as nothing in it could be read.
+MIN_CELL = 64
 HOURS_LOADED = 12
 
 ACTION_LEFT, ACTION_RIGHT, ACTION_UP, ACTION_DOWN = 1, 2, 3, 4
@@ -206,7 +208,7 @@ class Grid:
                 left = max(self._x(program["start"]), GRID_LEFT)
                 right = min(self._x(program["end"]), GRID_LEFT + GRID_WIDTH)
                 width = int(right - left) - CELL_GAP
-                if width < 8:
+                if width < MIN_CELL:
                     continue
                 airing = program["start"] <= time.time() < program["end"]
                 box = cell(int(left), y, width, ROW_HEIGHT, AIRING if airing else CARD)

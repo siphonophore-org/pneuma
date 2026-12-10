@@ -144,16 +144,20 @@
 					<texturenofocus />
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib1)]</usealttexture>
+					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) | [String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib1)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.1.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.1.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id))</visible>
-					<onfocus>SetProperty(Pneuma.Tab,lib1,Home)</onfocus>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">SetProperty(Pneuma.Tab,lib1,Home)</onfocus>
+					<!-- A slot can hold the Live tab, which is the guide. -->
+					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.1))">RunScript(script.pneuma.helper,action=letter,grid=1,letter=,init=true)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.1)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=1,letter=,init=true)</onfocus>
 					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.1)],Home)</onfocus>
-					<onclick>SetFocus(3001)</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">SetFocus(3001)</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
+					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
 				</control>
 				<control type="togglebutton" id="9012">
 					<width>auto</width>
@@ -168,16 +172,20 @@
 					<texturenofocus />
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib2)]</usealttexture>
+					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) | [String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib2)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.2.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.2.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id))</visible>
-					<onfocus>SetProperty(Pneuma.Tab,lib2,Home)</onfocus>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">SetProperty(Pneuma.Tab,lib2,Home)</onfocus>
+					<!-- A slot can hold the Live tab, which is the guide. -->
+					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.2))">RunScript(script.pneuma.helper,action=letter,grid=2,letter=,init=true)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.2)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=2,letter=,init=true)</onfocus>
 					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.2)],Home)</onfocus>
-					<onclick>SetFocus(3002)</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">SetFocus(3002)</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
+					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
 				</control>
 				<control type="togglebutton" id="9013">
 					<width>auto</width>
@@ -192,16 +200,20 @@
 					<texturenofocus />
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib3)]</usealttexture>
+					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) | [String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib3)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.3.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.3.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id))</visible>
-					<onfocus>SetProperty(Pneuma.Tab,lib3,Home)</onfocus>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">SetProperty(Pneuma.Tab,lib3,Home)</onfocus>
+					<!-- A slot can hold the Live tab, which is the guide. -->
+					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.3))">RunScript(script.pneuma.helper,action=letter,grid=3,letter=,init=true)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.3)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=3,letter=,init=true)</onfocus>
 					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.3)],Home)</onfocus>
-					<onclick>SetFocus(3003)</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">SetFocus(3003)</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
+					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
 				</control>
 				<control type="togglebutton" id="9014">
 					<width>auto</width>
@@ -216,16 +228,20 @@
 					<texturenofocus />
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib4)]</usealttexture>
+					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) | [String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib4)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.4.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.4.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id))</visible>
-					<onfocus>SetProperty(Pneuma.Tab,lib4,Home)</onfocus>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">SetProperty(Pneuma.Tab,lib4,Home)</onfocus>
+					<!-- A slot can hold the Live tab, which is the guide. -->
+					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.4))">RunScript(script.pneuma.helper,action=letter,grid=4,letter=,init=true)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.4)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=4,letter=,init=true)</onfocus>
 					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.4)],Home)</onfocus>
-					<onclick>SetFocus(3004)</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">SetFocus(3004)</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
+					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
 				</control>
 				<control type="togglebutton" id="9015">
 					<width>auto</width>
@@ -240,16 +256,20 @@
 					<texturenofocus />
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib5)]</usealttexture>
+					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) | [String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib5)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.5.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.5.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id))</visible>
-					<onfocus>SetProperty(Pneuma.Tab,lib5,Home)</onfocus>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">SetProperty(Pneuma.Tab,lib5,Home)</onfocus>
+					<!-- A slot can hold the Live tab, which is the guide. -->
+					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.5))">RunScript(script.pneuma.helper,action=letter,grid=5,letter=,init=true)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.5)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=5,letter=,init=true)</onfocus>
 					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.5)],Home)</onfocus>
-					<onclick>SetFocus(3005)</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
+					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">SetFocus(3005)</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
+					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
 				</control>
 				<control type="togglebutton" id="9016">
 					<width>auto</width>
@@ -264,39 +284,20 @@
 					<texturenofocus />
 					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
 					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib6)]</usealttexture>
+					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) | [String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib6)]</usealttexture>
 					<label>$INFO[Window(Home).Property(Pneuma.Library.6.Name)]</label>
 					<altlabel>$INFO[Window(Home).Property(Pneuma.Library.6.Name)]</altlabel>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id))</visible>
-					<onfocus>SetProperty(Pneuma.Tab,lib6,Home)</onfocus>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">SetProperty(Pneuma.Tab,lib6,Home)</onfocus>
+					<!-- A slot can hold the Live tab, which is the guide. -->
+					<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">SetProperty(Pneuma.Tab,live,Home)</onfocus>
 					<!-- The grid loads the first time its tab is visited, then keeps its items and place. -->
-					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.6))">RunScript(script.pneuma.helper,action=letter,grid=6,letter=,init=true)</onfocus>
+					<onfocus condition="String.IsEmpty(Window(Home).Property(Pneuma.Grid.6)) + !String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">RunScript(script.pneuma.helper,action=letter,grid=6,letter=,init=true)</onfocus>
 					<onfocus>SetProperty(Pneuma.Letter.Current,$INFO[Window(Home).Property(Pneuma.Letter.6)],Home)</onfocus>
-					<onclick>SetFocus(3006)</onclick>
-					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
-				</control>
-				<!-- Live: only when the server has channels. The tab is the guide: the service draws it on Home,
-				     and OK or Down moves focus into it. -->
-				<control type="togglebutton" id="9018">
-					<width>auto</width>
-					<height>64</height>
-					<textoffsetx>34</textoffsetx>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>pneuma_tab</font>
-					<textcolor>pneuma_dim</textcolor>
-					<focusedcolor>pneuma_ink</focusedcolor>
-					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-					<texturenofocus />
-					<alttexturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</alttexturefocus>
-					<alttexturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</alttexturenofocus>
-					<usealttexture>String.IsEqual(Window(Home).Property(Pneuma.Tab),live)</usealttexture>
-					<label>$ADDON[script.pneuma.helper 32012]</label>
-					<altlabel>$ADDON[script.pneuma.helper 32012]</altlabel>
-					<visible>Integer.IsGreater(Window(Home).Property(Pneuma.Count.live),0) + !Skin.HasSetting(pneuma.hide_live)</visible>
-					<onfocus>SetProperty(Pneuma.Tab,live,Home)</onfocus>
-					<onclick>RunScript(script.pneuma.helper,action=guide)</onclick>
-					<ondown>RunScript(script.pneuma.helper,action=guide)</ondown>
+					<onclick condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">SetFocus(3006)</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
+					<ondown condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">SetFocus($VAR[PneumaTabBody])</ondown>
+					<ondown condition="String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)">RunScript(script.pneuma.helper,action=guide)</ondown>
 				</control>
 				<control type="togglebutton" id="9025">
 					<width>auto</width>
