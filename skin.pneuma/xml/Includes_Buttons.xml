@@ -45,17 +45,21 @@
 			</control>
 		</definition>
 	</include>
+	<!-- Kodi's own setting rows, drawn like Pneuma's: a light pill with dark text on focus. -->
 	<include name="DefaultSettingButton">
-		<param name="height">70</param>
-		<param name="textoffsetx">40</param>
+		<param name="height">72</param>
+		<param name="textoffsetx">36</param>
 		<definition>
 			<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
 			<top>0</top>
 			<height>$PARAM[height]</height>
 			<aligny>center</aligny>
+			<font>pneuma_button</font>
+			<textcolor>pneuma_text</textcolor>
+			<focusedcolor>pneuma_ink</focusedcolor>
 			<invalidcolor>invalid</invalidcolor>
 			<selectedcolor>selected</selectedcolor>
-			<texturefocus colordiffuse="button_focus">lists/focus.png</texturefocus>
+			<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
 			<texturenofocus />
 		</definition>
 	</include>

@@ -116,11 +116,26 @@ def _streams(kind):
     return reply.get("result", {})
 
 
+# Channel counts read the way Jellyfin writes them.
+LAYOUTS = {1: "Mono", 2: "Stereo", 3: "2.1", 6: "5.1", 7: "6.1", 8: "7.1"}
+
+
+def _language(code):
+    """The language's name, such as English for eng, or empty when the track has none."""
+    code = (code or "").lower()
+    if code in ("", "und"):
+        return ""
+    return xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or code.upper()
+
+
 def _stream_label(stream):
-    language = (stream.get("language") or "").lower()
-    parts = [stream.get("name") or "", language.upper() if language not in ("", "und") else ""]
-    if stream.get("channels"):
-        parts.append("{}ch".format(stream["channels"]))
+    name = stream.get("name") or ""
+    language = _language(stream.get("language"))
+    parts = [language, name if name.lower() != language.lower() else ""]
+    layout = LAYOUTS.get(stream.get("channels") or 0, "")
+    # Kodi's name often holds the layout already, such as AAC-LC mono.
+    if layout and layout.lower() not in name.lower():
+        parts.append(layout)
     if stream.get("isforced"):
         parts.append(items.text(32322))
     label = "  ·  ".join(p for p in parts if p)

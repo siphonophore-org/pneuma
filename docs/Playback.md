@@ -13,7 +13,7 @@ The title or its logo sits at the top, with a seek bar that marks intros, recaps
 | Play and pause | In the middle. |
 | Forward 30 | Jumps forward 30 seconds. |
 | Subtitles | Picks a subtitle track. **Subtitle settings** at the end opens Kodi's subtitle settings. |
-| Audio | Picks an audio track. **Audio settings** at the end opens Kodi's audio settings. |
+| Audio | Picks an audio track, named by language, codec and channels, such as English · AC3 · 5.1. **Audio settings** at the end opens Kodi's audio settings. |
 | Chapters | Jumps to a chapter. |
 | Video settings | Opens Kodi's video settings. |
 

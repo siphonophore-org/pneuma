@@ -42,7 +42,7 @@
 				<usecontrolcoords>true</usecontrolcoords>
 				<onup>700</onup>
 				<onright>801</onright>
-				<onleft>noop</onleft>
+				<onleft>802</onleft>
 				<include content="PneumaRoundButton">
 					<param name="size" value="80" />
 					<param name="icon_pos" value="22" />
