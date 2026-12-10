@@ -1,23 +1,143 @@
-"""Keeps Pneuma's rows current, and holds Home's backdrop still until focus settles."""
+"""Keeps Pneuma's rows current, and holds Home's hero and backdrop still until focus settles.
+
+The loop on this thread only reads and writes GUI state, every 0.15 s. Anything that talks to the
+server runs on one worker thread, so a slow request never stalls the hero or the backdrop.
+"""
 import hashlib
+import queue
+import threading
 import time
 
 import xbmc
-import xbmcgui
 
 from resources.lib import actions, guide, tabs
 from resources.lib.home_rows import ROWS
-from resources.lib.jellyfin import Jellyfin
+from resources.lib.jellyfin import REFRESH_PROPERTY, Jellyfin
 from resources.lib.player import NowPlaying
-from resources.lib.source import Source
+from resources.lib.source import Source, log
+from resources.lib.ui import HOME, Settle, set_props
 
-HOME = xbmcgui.Window(10000)
-
-
-# Reloading a row empties it and fills it again, which flickers, so rows reload only when what
-# they'd show has changed on the server. After playback, the server is checked a few seconds on,
-# once it has the new progress, and again a little later.
+TICK = 0.15
+SETTLE_TICKS = 2
+STATUS_TICKS = int(10 / TICK)
+PLAYER_TICKS = 4
+# After playback, the server is checked a few seconds on, once it has the new progress, and again later.
 CHECKS_AFTER_PLAYBACK = (3, 12)
+# JellyCon changes this when its server connection hears of new or played titles, from any device.
+JELLYCON_CHANGED = "plugin.video.jellycon-jellycon_widget_reload"
+# Settings → Home writes this when a row is switched on or off.
+HOME_SETTINGS = "Pneuma.Home.Settings"
+
+
+# Work for the worker thread. A job already waiting isn't queued twice.
+
+jobs = queue.Queue()
+waiting = set()
+lock = threading.Lock()
+
+
+def schedule(job):
+    with lock:
+        if job in waiting:
+            return
+        waiting.add(job)
+    jobs.put(job)
+
+
+def work(monitor):
+    while not monitor.abortRequested():
+        try:
+            job = jobs.get(timeout=1)
+        except queue.Empty:
+            continue
+        with lock:
+            waiting.discard(job)
+        try:
+            JOBS[job]()
+        except Exception as error:  # one failed job never stops the worker
+            log("{} failed: {}".format(job, error), xbmc.LOGWARNING)
+
+
+# Home rows
+
+def fingerprint(items):
+    """What a row shows: its titles and each one's watched state."""
+    parts = []
+    for item in items:
+        user = item.get("UserData") or {}
+        parts.append("|".join(str(x) for x in (
+            item.get("Id"), user.get("Played"), user.get("PlaybackPositionTicks"),
+            user.get("IsFavorite"), user.get("UnplayedItemCount"))))
+    return hashlib.md5("\n".join(parts).encode()).hexdigest()
+
+
+shown = {}
+
+
+def sync_rows(fresh=False):
+    """Publishes each row's count, and reloads a row only when its titles changed. A reload empties
+    a row and fills it again, so rows that didn't change are left alone. Fresh skips the cache,
+    to see what the server says now; either way the answer lands in the cache the rows read."""
+    api = Jellyfin()
+    api.fresh = fresh
+    counts = {}
+    changed = False
+    for key, *_ in ROWS:
+        items = api.home_row(key) if api.ready else []
+        counts[key] = len(items)
+        mark = fingerprint(items)
+        if key in shown and shown[key] != mark:
+            HOME.setProperty("Pneuma.Refresh." + key, str(time.time()))
+            changed = True
+        shown[key] = mark
+    counts["live"] = len(api.channels(cache=True)) if api.ready else 0
+    set_props("Pneuma.Count.", counts)
+    publish_first_row()
+    return changed
+
+
+def check_rows():
+    """After playback or a change elsewhere: when the server's rows changed, the library grids and
+    pages are behind too, so everything else reloads with them."""
+    global counted
+    if sync_rows(fresh=True):
+        actions.refresh()
+        counted = HOME.getProperty(REFRESH_PROPERTY)
+
+
+def publish_first_row():
+    """The first Home row shown: where Down from the tab bar lands, and what the hero shows from there."""
+    first = ""
+    for key, control, *_ in ROWS:
+        if xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)):
+            continue
+        if int(HOME.getProperty("Pneuma.Count." + key) or 0) > 0:
+            first = str(control)
+            break
+    set_props("Pneuma.Home.", {"First": first})
+
+
+def update_status():
+    # Lets the skin show the sign-in screen when there's nothing to read, and who is signed in.
+    source = Source()
+    set_props("Pneuma.", {
+        "Ready": "true" if source.ready else "",
+        "User": source.user_name if source.ready else "",
+        "Server": source.server if source.ready else "",
+    })
+
+
+live = guide.Preview()
+JOBS = {
+    "rows": sync_rows,
+    "check": check_rows,
+    "tabs": tabs.publish,
+    "live": live.draw,
+}
+
+
+# Kodi's events
+
 checks = []
 
 
@@ -40,67 +160,11 @@ class Player(xbmc.Player):
         check_soon()
 
 
-def update_status():
-    # Lets the skin show the sign-in screen when there's nothing to read, and who is signed in.
-    source = Source()
-    HOME.setProperty("Pneuma.Ready", "true" if source.ready else "")
-    HOME.setProperty("Pneuma.User", source.user_name if source.ready else "")
-    HOME.setProperty("Pneuma.Server", source.server if source.ready else "")
+# Home's hero and backdrop
 
-
-def row_state(rows):
-    """A fingerprint of what Home's rows show: their titles and each one's watched state."""
-    parts = []
-    for items in rows.values():
-        for item in items:
-            user = item.get("UserData") or {}
-            parts.append("|".join(str(x) for x in (
-                item.get("Id"), user.get("Played"), user.get("PlaybackPositionTicks"),
-                user.get("IsFavorite"), user.get("UnplayedItemCount"))))
-        parts.append("/")
-    return hashlib.md5("\n".join(parts).encode()).hexdigest()
-
-
-def read_rows(api):
-    return {key: api.home_row(key) for key, *_ in ROWS} if api.ready else {}
-
-
-shown_rows = None
-
-
-def update_counts():
-    """How many titles each Home row holds, so the skin shows a row only once it has some.
-    The rows then load these same requests from the cache."""
-    global shown_rows
-    api = Jellyfin()
-    rows = read_rows(api)
-    shown_rows = row_state(rows)
-    counts = {key: len(rows.get(key, [])) for key, *_ in ROWS}
-    counts["live"] = len(api.channels()) if api.ready else 0
-    for name, count in counts.items():
-        value = str(count)
-        if HOME.getProperty("Pneuma.Count." + name) != value:
-            HOME.setProperty("Pneuma.Count." + name, value)
-
-
-def check_rows():
-    """Reloads the rows only when the server's answer differs from what they show."""
-    api = Jellyfin()
-    api.fresh = True
-    if api.ready and row_state(read_rows(api)) != shown_rows:
-        actions.refresh()
-
-
-# Home's backdrop changes only after focus rests on a title, so holding an arrow key
-# doesn't load and crossfade a full-screen image for every card it passes.
-TICK = 0.15
-SETTLE_TICKS = 2
-STATUS_TICKS = int(10 / TICK)
 ROWS_FOCUSED = "ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()"
 # Home's hero stays up from the tab bar and its Play button, with its title's backdrop.
 HERO_SHOWN = "ControlGroup(9000).HasFocus() | ControlGroup(2050).HasFocus()"
-
-
 HERO_FIELDS = {
     "Id": "ListItem.Property(pneuma.id)",
     "Logo": "ListItem.Art(clearlogo)",
@@ -114,15 +178,8 @@ HERO_FIELDS = {
     "Shuffle": "ListItem.Property(pneuma.shuffle)",
     "Trailer": "ListItem.Property(pneuma.trailer)",
 }
-
-def first_home_row():
-    """The first Home row shown, where Down from the tab bar lands."""
-    for key, control, *_ in ROWS:
-        if xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)):
-            continue
-        if xbmc.getCondVisibility("Integer.IsGreater(Window(Home).Property(Pneuma.Count.{}),0)".format(key)):
-            return str(control)
-    return ""
+# A shown title is read again now and then, as a reload can change its progress or state.
+HERO_REREAD_TICKS = int(2 / TICK)
 
 
 def hero_source():
@@ -132,17 +189,17 @@ def hero_source():
         return "ListItem"
     if xbmc.getCondVisibility("ControlGroup(2050).HasFocus()"):
         return None
-    row = first_home_row()
+    row = HOME.getProperty("Pneuma.Home.First")
     return "Container({}).ListItem".format(row) if row else ""
 
 
 class Hero:
-    """Publishes the title Home's hero shows. A new title waits until focus rests on it, as the backdrop
-    does, so the logo and facts change together with it. A change to the same title shows at once."""
+    """Publishes the title Home's hero shows. While focus moves only the title's id is read; the rest
+    is read once it settles, so the logo and facts change together with the backdrop."""
 
     def __init__(self):
-        self.seen = None
-        self.steady = 0
+        self.settle = Settle(SETTLE_TICKS)
+        self.ticks = 0
 
     def tick(self):
         if HOME.getProperty("Pneuma.Tab") != "home":
@@ -150,22 +207,20 @@ class Hero:
         source = hero_source()
         if source is None:
             return
-        values = {}
+        self.ticks += 1
+        title = xbmc.getInfoLabel(source + ".Property(pneuma.id)") if source else ""
+        if title != HOME.getProperty("Pneuma.Hero.Id"):
+            if not self.settle.settled(title):
+                return
+        elif self.ticks % HERO_REREAD_TICKS:
+            return
+        values = {key: "" for key in HERO_FIELDS}
+        values["Name"] = ""
         if source:
             values = {key: xbmc.getInfoLabel(label.replace("ListItem", source, 1)) for key, label in HERO_FIELDS.items()}
-            subtitle = xbmc.getInfoLabel(source + ".Property(pneuma.subtitle)")
-            values["Name"] = subtitle or xbmc.getInfoLabel(source + ".Label")
-        title = values.get("Id", "")
-        if title != HOME.getProperty("Pneuma.Hero.Id"):
-            if title != self.seen:
-                self.seen, self.steady = title, 0
-                return
-            self.steady += 1
-            if self.steady < SETTLE_TICKS:
-                return
-        for key in list(HERO_FIELDS) + ["Name"]:
-            if HOME.getProperty("Pneuma.Hero." + key) != values.get(key, ""):
-                HOME.setProperty("Pneuma.Hero." + key, values.get(key, ""))
+            values["Name"] = (xbmc.getInfoLabel(source + ".Property(pneuma.subtitle)")
+                              or xbmc.getInfoLabel(source + ".Label"))
+        set_props("Pneuma.Hero.", values)
 
 
 def focused_backdrop():
@@ -182,8 +237,7 @@ class Backdrop:
     """Shows a card's backdrop once focus rests on it, and clears it as soon as focus leaves."""
 
     def __init__(self):
-        self.seen = None
-        self.steady = 0
+        self.settle = Settle(SETTLE_TICKS)
         self.hero = Hero()
 
     def tick(self):
@@ -192,16 +246,10 @@ class Backdrop:
         self.hero.tick()
         image = focused_backdrop()
         if not image:
-            self.seen = ""
-            if HOME.getProperty("Pneuma.Backdrop"):
-                HOME.clearProperty("Pneuma.Backdrop")
-            return
-        if image != self.seen:
-            self.seen, self.steady = image, 0
-            return
-        self.steady += 1
-        if self.steady == SETTLE_TICKS and image != HOME.getProperty("Pneuma.Backdrop"):
-            HOME.setProperty("Pneuma.Backdrop", image)
+            self.settle.settled("")
+            set_props("Pneuma.", {"Backdrop": ""})
+        elif self.settle.settled(image):
+            set_props("Pneuma.", {"Backdrop": image})
 
 
 # JellyCon asks for a server and user with its own dialogs when it starts signed out. While
@@ -212,11 +260,13 @@ GUARD_TICKS = int(120 / TICK)
 
 def guard_prompts():
     if HOME.getProperty("Pneuma.SignIn.Open") and xbmc.getCondVisibility(JELLYCON_PROMPTS):
-        xbmc.executebuiltin("Dialog.Close(all,true)")
+        for name in ("selectdialog", "yesnodialog", "progressdialog", "okdialog"):
+            xbmc.executebuiltin("Dialog.Close({},true)".format(name))
 
 
 monitor = Monitor()
 player = Player()
+threading.Thread(target=work, args=(monitor,), daemon=True).start()
 actions.refresh()
 update_status()
 # JellyCon names the signed-in user a moment after Kodi starts. Until then the sign-in can't be
@@ -225,40 +275,48 @@ for _ in range(20):
     if HOME.getProperty("Pneuma.Ready") or monitor.waitForAbort(1):
         break
     update_status()
-update_counts()
-tabs.publish()
-counted = HOME.getProperty(actions.REFRESH_PROPERTY)
+schedule("rows")
+schedule("tabs")
+counted = HOME.getProperty(REFRESH_PROPERTY)
+home_settings = HOME.getProperty(HOME_SETTINGS)
+jellycon_changed = HOME.getProperty(JELLYCON_CHANGED)
 backdrop = Backdrop()
-live = guide.Preview()
 now_playing = NowPlaying()
-PLAYER_TICKS = 4
 if not HOME.getProperty("Pneuma.Ready"):
     xbmc.executebuiltin("RunScript(script.pneuma.helper,action=signin)")
 ticks = 0
 while not monitor.waitForAbort(TICK):
+    ticks += 1
     backdrop.tick()
     if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility("Window.IsActive(home)"):
-        live.tick()
-    else:
-        live.loaded = 0  # drawn afresh each time the tab opens
+        if live.due():
+            schedule("live")
+        else:
+            live.move_now_line()
     if ticks % PLAYER_TICKS == 0:
         now_playing.tick()
     if ticks < GUARD_TICKS:
         guard_prompts()
-    ticks += 1
     if checks and time.time() >= min(checks):
         checks[:] = [c for c in checks if c > time.time()]
-        check_rows()
-    if HOME.getProperty(actions.REFRESH_PROPERTY) != counted:
-        counted = HOME.getProperty(actions.REFRESH_PROPERTY)
-        update_counts()
+        schedule("check")
+    if HOME.getProperty(REFRESH_PROPERTY) != counted:
+        # Changed elsewhere, such as watched marked from a menu: the cache is gone, so this reads fresh.
+        counted = HOME.getProperty(REFRESH_PROPERTY)
+        schedule("rows")
+    if HOME.getProperty(JELLYCON_CHANGED) != jellycon_changed:
+        jellycon_changed = HOME.getProperty(JELLYCON_CHANGED)
+        schedule("check")
+    if HOME.getProperty(HOME_SETTINGS) != home_settings:
+        home_settings = HOME.getProperty(HOME_SETTINGS)
+        publish_first_row()
     if ticks % STATUS_TICKS:
         continue
     was_ready = HOME.getProperty("Pneuma.Ready")
     update_status()
     if HOME.getProperty("Pneuma.Ready") != was_ready:
-        tabs.publish()
         actions.refresh()
+        schedule("tabs")
     elif ticks % (STATUS_TICKS * 60) == 0:
-        tabs.publish()
-        check_rows()
+        schedule("tabs")
+        schedule("check")

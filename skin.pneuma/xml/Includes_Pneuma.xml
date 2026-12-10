@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Pneuma building blocks: backdrop, rows, cards and buttons shared by Home and Details. -->
 <includes>
+	<!-- The context menu key on a Pneuma card opens Pneuma's menu for it (DialogContextMenu.xml). -->
+	<expression name="PneumaOwnMenu">[Window.IsActive(home) | Window.IsActive(1150)] + !String.IsEmpty(ListItem.Property(pneuma.id))</expression>
 	<variable name="PneumaRefresh">
 		<value>&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh)]</value>
 	</variable>
@@ -68,6 +70,8 @@
 		<param name="id" />
 		<param name="header" />
 		<param name="content" />
+		<!-- Home rows reload on their own; other rows reload with everything. -->
+		<param name="refresh" default="$VAR[PneumaRefresh]" />
 		<param name="visible" default="true" />
 		<param name="passed" default="false" />
 		<param name="header_hidden" default="false" />
@@ -118,7 +122,7 @@
 							<param name="focused" value="Control.HasFocus($PARAM[id])" />
 						</include>
 					</focusedlayout>
-					<content>$PARAM[content]$VAR[PneumaRefresh]</content>
+					<content>$PARAM[content]$PARAM[refresh]</content>
 				</control>
 			</control>
 		</definition>
@@ -232,6 +236,8 @@
 		<param name="id" />
 		<param name="header" />
 		<param name="content" />
+		<!-- Home rows reload on their own; other rows reload with everything. -->
+		<param name="refresh" default="$VAR[PneumaRefresh]" />
 		<param name="visible" default="true" />
 		<param name="passed" default="false" />
 		<param name="header_hidden" default="false" />
@@ -282,7 +288,7 @@
 							<param name="focused" value="Control.HasFocus($PARAM[id])" />
 						</include>
 					</focusedlayout>
-					<content>$PARAM[content]$VAR[PneumaRefresh]</content>
+					<content>$PARAM[content]$PARAM[refresh]</content>
 				</control>
 			</control>
 		</definition>
@@ -292,6 +298,8 @@
 		<param name="id" />
 		<param name="header" />
 		<param name="content" />
+		<!-- Home rows reload on their own; other rows reload with everything. -->
+		<param name="refresh" default="$VAR[PneumaRefresh]" />
 		<param name="visible" default="true" />
 		<param name="passed" default="false" />
 		<param name="header_hidden" default="false" />
@@ -342,7 +350,7 @@
 							<param name="focused" value="Control.HasFocus($PARAM[id])" />
 						</include>
 					</focusedlayout>
-					<content>$PARAM[content]$VAR[PneumaRefresh]</content>
+					<content>$PARAM[content]$PARAM[refresh]</content>
 				</control>
 			</control>
 		</definition>
@@ -909,7 +917,7 @@
 		<value>9001</value>
 	</variable>
 	<variable name="PneumaTabBody">
-		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">$VAR[PneumaHomeFirstRow]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">$INFO[Window(Home).Property(Pneuma.Home.First)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1)">3001</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2)">3002</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3)">3003</value>
@@ -1188,7 +1196,8 @@
 		<param name="props" />
 		<param name="play_label" />
 		<param name="play_visible" default="true" />
-		<param name="restart_visible" default="Integer.IsGreater(Window(Home).Property($PARAM[props].Progress),0)" />
+		<!-- Start over shows when the title has a resume point. -->
+		<param name="restart_visible" />
 		<param name="onup" default="noop" />
 		<param name="ondown" default="noop" />
 		<param name="onback" default="noop" />
@@ -1596,7 +1605,8 @@
 				<texturesliderbarfocus colordiffuse="pneuma_text" border="3">pneuma/bar.png</texturesliderbarfocus>
 				<textureslidernib />
 				<textureslidernibfocus />
-				<onleft>3</onleft>
+				<onleft condition="Control.IsVisible(6)">6</onleft>
+				<onleft condition="!Control.IsVisible(6)">3</onleft>
 				<orientation>vertical</orientation>
 				<showonepage>false</showonepage>
 				<visible>[Control.IsVisible(3) + Integer.IsGreater(Container(3).NumPages,1)] | [Control.IsVisible(6) + Integer.IsGreater(Container(6).NumPages,1)]</visible>
@@ -1609,7 +1619,8 @@
 				<orientation>horizontal</orientation>
 				<align>right</align>
 				<itemgap>16</itemgap>
-				<onup>3</onup>
+				<onup condition="Control.IsVisible(6)">6</onup>
+				<onup condition="!Control.IsVisible(6)">3</onup>
 				<include content="PneumaDialogButton">
 					<param name="id" value="5" />
 				</include>

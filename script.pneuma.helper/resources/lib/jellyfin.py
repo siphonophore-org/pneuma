@@ -7,25 +7,25 @@ import time
 import urllib.parse
 import urllib.request
 
+import xbmc
 import xbmcaddon
-import xbmcgui
 import xbmcvfs
 
 from .source import Source, log
 
+# What a card needs. Lists ask for only these, as every field costs time on large libraries.
 FIELDS = ",".join([
     "Overview", "Genres", "PrimaryImageAspectRatio", "ProductionYear",
-    "OfficialRating", "CommunityRating", "CriticRating", "RunTimeTicks",
+    "OfficialRating", "CommunityRating", "RunTimeTicks",
     "UserData", "SeriesId", "SeasonId", "ParentBackdropItemId",
     "ParentBackdropImageTags", "ParentLogoItemId", "ParentLogoImageTag",
     "ParentThumbItemId", "ParentThumbImageTag", "SeriesPrimaryImageTag",
-    "ChildCount", "RecursiveItemCount", "Taglines", "Studios",
-    "PremiereDate", "EndDate", "Status", "Width", "Height",
+    "ChildCount", "PremiereDate", "EndDate", "Status",
     "RemoteTrailers", "LocalTrailerCount",
 ])
 
-# Cast and streams are slow to list across many items, so only one item's page asks for them.
-DETAIL_FIELDS = FIELDS + ",People,MediaStreams"
+# Cast, streams, taglines and studios are slow to list across many items, so only one item's page asks for them.
+DETAIL_FIELDS = FIELDS + ",People,MediaStreams,Taglines,Studios"
 
 CACHE_SECONDS = 300
 REFRESH_PROPERTY = "Pneuma.Refresh"
@@ -52,14 +52,12 @@ class Jellyfin:
     # Requests
 
     def _headers(self):
+        # The same client and device JellyCon signs in as, so the server sees one Kodi, not two.
+        from .signin import device_name, jellycon_version
         auth = (
-            'MediaBrowser Client="Pneuma", Device="Kodi", DeviceId="{}", '
+            'MediaBrowser Client="Kodi JellyCon", Device="{}", DeviceId="{}", '
             'Version="{}", Token="{}"'
-        ).format(
-            self.source.device_id,
-            xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("version"),
-            self.source.token,
-        )
+        ).format(device_name(), self.source.device_id, jellycon_version(), self.source.token)
         return {"Authorization": auth, "Accept": "application/json"}
 
     def _request(self, method, path, query=None):
@@ -78,8 +76,8 @@ class Jellyfin:
             return {}
         key = None
         if cache:
-            refresh = xbmcgui.Window(10000).getProperty(REFRESH_PROPERTY)
-            raw = "|".join([self.source.user_id, refresh, path, json.dumps(query, sort_keys=True)])
+            # A change on the server clears the cache (clear_cache), so the key is just the request.
+            raw = "|".join([self.source.user_id, path, json.dumps(query, sort_keys=True)])
             key = os.path.join(self.cache_dir, hashlib.md5(raw.encode()).hexdigest() + ".json")
             try:
                 if not self.fresh and time.time() - os.path.getmtime(key) < CACHE_SECONDS:
@@ -248,16 +246,29 @@ class Jellyfin:
 
     # Images
 
+    # Settings → Appearance → Image quality: width scale (None is the original size) and JPEG quality.
+    IMAGE_QUALITY = {"low": (0.75, 80), "standard": (1, 90), "high": (1.5, 95), "original": (None, 100)}
+
+    @property
+    def image_quality(self):
+        if not hasattr(self, "_image_quality"):
+            chosen = xbmc.getInfoLabel("Skin.String(pneuma.image_quality)") or "standard"
+            self._image_quality = self.IMAGE_QUALITY.get(chosen, self.IMAGE_QUALITY["standard"])
+        return self._image_quality
+
     def image(self, item_id, kind, tag=None, width=None, index=None):
+        """An image's address. Width is the size Pneuma draws it at on a 1080p screen; Settings →
+        Appearance → Image quality scales it, for sharper art on large screens or faster loading."""
         if not item_id:
             return ""
+        scale, quality = self.image_quality
         url = "{}/Items/{}/Images/{}".format(self.source.server, item_id, kind)
         if index is not None:
             url += "/{}".format(index)
         query = {}
         if tag:
             query["tag"] = tag
-        if width:
-            query["maxWidth"] = width
-        query["quality"] = 90
+        if width and scale:
+            query["maxWidth"] = int(width * scale)
+        query["quality"] = quality
         return url + "?" + urllib.parse.urlencode(query)

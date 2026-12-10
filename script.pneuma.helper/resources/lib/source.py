@@ -6,7 +6,6 @@ Signed out, rows stay empty and the skin shows its welcome screen.
 import hashlib
 import json
 import os
-import time
 
 import xbmc
 import xbmcaddon

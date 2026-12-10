@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-	<!-- On Pneuma's own screens, Pneuma's menu for the focused title takes the place of Kodi's. -->
-	<onload condition="Window.IsActive(home) | Window.IsActive(1150)">Dialog.Close(contextmenu,true)</onload>
-	<onload condition="Window.IsActive(home) | Window.IsActive(1150)">RunScript(script.pneuma.helper,action=menu)</onload>
+	<!-- With a Pneuma card focused, Pneuma's menu for that title takes the place of Kodi's. Any other
+	     menu, such as one an add-on or Kodi opens itself, shows as it is. -->
+	<onload condition="$EXP[PneumaOwnMenu]">Dialog.Close(contextmenu,true)</onload>
+	<onload condition="$EXP[PneumaOwnMenu]">RunScript(script.pneuma.helper,action=menu)</onload>
 	<defaultcontrol>996</defaultcontrol>
 	<include>Animation_DialogPopupOpenClose</include>
 	<coordinates>

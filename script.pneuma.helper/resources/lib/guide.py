@@ -60,10 +60,15 @@ def _parse(stamp):
     return moment.replace(tzinfo=datetime.timezone.utc).timestamp()
 
 
+_SHAPE = ["", 0]
+
+
 def clock(seconds):
-    """A time the way Kodi's region shows it, without seconds."""
-    shape = xbmc.getRegion("time").replace(":%S", "")
-    label = time.strftime(shape, time.localtime(seconds))
+    """A time the way Kodi's region shows it, without seconds. The region is read once a minute,
+    not once per label."""
+    if time.time() - _SHAPE[1] > 60:
+        _SHAPE[:] = [xbmc.getRegion("time").replace(":%S", ""), time.time()]
+    label = time.strftime(_SHAPE[0], time.localtime(seconds))
     return label[1:] if label.startswith("0") else label
 
 
@@ -220,10 +225,12 @@ class Grid:
 
         # Now line
         now = time.time()
+        self.now_line = None
         if self.start <= now < end:
-            x = int(self._x(now))
-            controls.append(xbmcgui.ControlImage(x - 1, GRID_TOP - 12, 3,
-                                                 ROWS * (ROW_HEIGHT + ROW_GAP) + 4, WHITE, colorDiffuse="0xFF" + settings.accent()[2]))
+            self.now_line = xbmcgui.ControlImage(int(self._x(now)) - 1, GRID_TOP - 12, 3,
+                                                 ROWS * (ROW_HEIGHT + ROW_GAP) + 4, WHITE,
+                                                 colorDiffuse="0xFF" + settings.accent()[2])
+            controls.append(self.now_line)
         self._add(controls)
         self.drawn = controls
         if self.focusable:
@@ -357,14 +364,21 @@ class Guide(Grid, xbmcgui.WindowXMLDialog):
 
 class Preview(Grid):
     """The guide drawn on Home under the Live tab, shown while the tab is and the guide isn't open.
-    Its heading describes the program Down lands on."""
+    Its heading describes the program Down lands on. It's drawn once an hour, when the listing is
+    five minutes old, or after Home reloads (Home clears Pneuma.Guide.Drawn as it opens). In
+    between, only the now line moves."""
 
     focusable = False
     SHOWN = "String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + !Window.IsVisible(PneumaGuide.xml)"
+    DRAWN = "Pneuma.Guide.Drawn"
+    STALE = 300
 
     def __init__(self):
         self._setup()
         self.loaded = 0
+        self.hour = 0
+        self.moved = 0
+        self.now_line = None
 
     def _add(self, controls):
         self.window = xbmcgui.Window(10000)
@@ -382,13 +396,27 @@ class Preview(Grid):
         except Exception:  # a skin reload already took them
             pass
 
-    def tick(self):
-        """Redraws each minute while the tab shows, so the time line keeps up."""
-        if time.time() - self.loaded < 60:
-            return
-        self.loaded = time.time()
+    def due(self):
+        """Whether the grid needs drawing again, rather than just its now line moved."""
+        now = time.time()
+        return (not HOME_WINDOW.getProperty(self.DRAWN) or int(now // 3600) != self.hour
+                or now - self.loaded > self.STALE)
+
+    def draw(self):
+        """Loads the listing and draws the grid. Runs on the service's worker, off the GUI loop."""
+        now = time.time()
+        self.loaded, self.hour, self.moved = now, int(now // 3600), now
         self.show_listing(*load())
         self._begin()
+        HOME_WINDOW.setProperty(self.DRAWN, "true")
+
+    def move_now_line(self):
+        now = time.time()
+        if now - self.moved < 60 or not self.now_line:
+            return
+        self.moved = now
+        x, y = self.now_line.getPosition()
+        self.now_line.setPosition(int(self._x(now)) - 1, y)
 
 
 def show(channels=None, programs=None):

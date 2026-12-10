@@ -21,8 +21,8 @@ import xbmcgui
 from .items import art, meta_line, rating, text, PLAYABLE, SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
 from .source import play_path, start
+from .ui import HOME, focus
 
-HOME = xbmcgui.Window(10000)
 DETAILS_WINDOW = 1150
 PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
@@ -33,7 +33,10 @@ YOUTUBE = "plugin.video.youtube"
 
 
 def refresh():
-    HOME.setProperty(REFRESH_PROPERTY, str(int(time.time())))
+    """Something changed on the server: the cache goes, library grids and pages reload, and the
+    service checks Home's rows, reloading only the ones that changed."""
+    Jellyfin().clear_cache()
+    HOME.setProperty(REFRESH_PROPERTY, str(time.time()))
 
 
 def _set(values):
@@ -187,7 +190,6 @@ def toggle(item_id, field):
         api.delete(path)
     else:
         api.post(path)
-    api.clear_cache()
     # The hero holds still while its buttons have focus, so its button changes here.
     if HOME.getProperty("Pneuma.Hero.Id") == item_id:
         HOME.setProperty("Pneuma.Hero." + ("Played" if field == "played" else "Favorite"), "" if on else "true")
@@ -263,16 +265,6 @@ def grid_control(n):
     return 3000 + int(n)
 
 
-def focus_when_shown(control):
-    """Focuses a control once the skin shows it. A grid appears a moment after its tab changes,
-    and focus sent before then is lost."""
-    for _ in range(40):
-        if xbmc.getCondVisibility("Control.IsVisible({})".format(control)):
-            break
-        xbmc.sleep(25)
-    xbmc.executebuiltin("SetFocus({})".format(control))
-
-
 def _show_other(item_id, kind, square):
     HOME.setProperty("Pneuma.Library.{}.Id".format(OTHER), item_id)
     HOME.setProperty("Pneuma.Library.{}.Type".format(OTHER), kind)
@@ -289,7 +281,7 @@ def _switch_grid(tab, control):
     if xbmc.getCondVisibility("Control.IsVisible(3100)"):
         xbmc.executebuiltin("SetFocus(3100)", True)
     HOME.setProperty("Pneuma.Tab", tab)
-    focus_when_shown(control)
+    focus(control)
 
 
 def open_library(view_id, kind):
@@ -339,7 +331,7 @@ def library_back():
         _switch_grid(came_from, grid_control(came_from[3:]))
         return
     HOME.setProperty("Pneuma.Tab", "libraries")
-    focus_when_shown(7001)
+    focus(7001)
 
 
 def run(params):
@@ -381,5 +373,4 @@ def run(params):
     elif action == "letter":
         letter(params.get("grid", "1"), params.get("letter", ""), params.get("init") == "true")
     elif action == "refresh":
-        Jellyfin().clear_cache()
         refresh()

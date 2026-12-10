@@ -70,12 +70,6 @@ def main():
     out.append('\t<expression name="PneumaHomePastFirst">{}</expression>'.format(any_of(past)))
     out.append('\t<expression name="PneumaHomeOnLast">{}</expression>'.format(
         any_of([all_of([focus(c), last_shown(j)]) for j, (_, c, _, _, _) in enumerate(ROWS)])))
-    out.append("\t<!-- Home's first row shown. Down from the tab bar lands here, so Home always opens at its top. -->")
-    out.append('\t<variable name="PneumaHomeFirstRow">')
-    for key, control, _, _, _ in ROWS:
-        out.append('\t\t<value condition="{}">{}</value>'.format(shown(key), control))
-    out.append("\t\t<value>{}</value>".format(ROWS[-1][1]))
-    out.append("\t</variable>")
 
     out.append('\t<include name="PneumaHomeRows">')
     out.append('\t\t<control type="grouplist" id="2001">')
@@ -93,6 +87,8 @@ def main():
         for name, value in (("id", control), ("onup", up), ("ondown", down), ("onback", "SetFocus(9001)"),
                             ("header", "$ADDON[script.pneuma.helper {}]".format(label)),
                             ("content", "plugin://script.pneuma.helper/?row=home&amp;key={}".format(key)),
+                            # Each row reloads only when the service sees its titles change.
+                            ("refresh", "&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.{})]".format(key)),
                             ("visible", shown(key)),
                             ("passed", "$EXP[PneumaHomePassed{}]".format(k)),
                             ("header_hidden", "$EXP[PneumaHomeKept{}]".format(k))):

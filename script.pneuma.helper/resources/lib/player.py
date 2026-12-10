@@ -49,7 +49,9 @@ class NowPlaying:
 
     def tick(self):
         if not self.player.isPlayingVideo():
-            self.clear()
+            # JellyCon shows Up next after the episode stops, and the card reads these until it closes.
+            if not xbmc.getCondVisibility("Window.IsVisible(PlayNextDialog.xml)"):
+                self.clear()
             return
         try:
             play_data = json.loads(HOME.getProperty(NOW_PLAYING) or "{}")
@@ -131,11 +133,15 @@ def choose_subtitles():
     streams = found.get("subtitles") or []
     current = (found.get("currentsubtitle") or {}).get("index")
     enabled = found.get("subtitleenabled")
-    labels = [items.text(32321)] + [_stream_label(s) for s in streams]
+    labels = [items.text(32321)] + [_stream_label(s) for s in streams] + [items.text(32325)]
     preselect = (streams.index(next(s for s in streams if s.get("index") == current)) + 1
                  if enabled and current is not None and any(s.get("index") == current for s in streams) else 0)
     choice = xbmcgui.Dialog().select(items.text(32320), labels, preselect=preselect)
     if choice < 0:
+        return
+    if choice == len(labels) - 1:
+        # Kodi's own: delay, size, downloads.
+        xbmc.executebuiltin("ActivateWindow(osdsubtitlesettings)")
         return
     player = xbmc.Player()
     if choice == 0:
@@ -152,6 +158,10 @@ def choose_audio():
         return
     current = (found.get("currentaudiostream") or {}).get("index")
     preselect = next((i for i, s in enumerate(streams) if s.get("index") == current), 0)
-    choice = xbmcgui.Dialog().select(items.text(32324), [_stream_label(s) for s in streams], preselect=preselect)
-    if choice >= 0:
+    labels = [_stream_label(s) for s in streams] + [items.text(32326)]
+    choice = xbmcgui.Dialog().select(items.text(32324), labels, preselect=preselect)
+    if choice == len(labels) - 1:
+        # Kodi's own: delay, volume boost, passthrough.
+        xbmc.executebuiltin("ActivateWindow(osdaudiosettings)")
+    elif choice >= 0:
         xbmc.Player().setAudioStream(streams[choice]["index"])

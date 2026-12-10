@@ -46,12 +46,14 @@ Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's 
 
 * Name every Pneuma include, variable, expression, font, and color with a `Pneuma` or `pneuma_` prefix.
 * Build a row with `PneumaLandscapeRow`, `PneumaPosterRow`, or `PneumaCastRow`. Never copy a list into a window.
-* Every dynamic list's content ends in `$VAR[PneumaRefresh]`, so the helper can reload it after playback.
+* Every dynamic list's content ends in `$VAR[PneumaRefresh]`, so the helper can reload it after a change. Home rows instead pass `refresh` with their own `Pneuma.Refresh.<key>`, so each reloads alone.
 * Read item data from `ListItem.Property(pneuma.*)`, which the helper sets on every item. Never rebuild a line of facts in XML.
 * Never put `$VAR[...]` inside a condition. Write an `<expression>` instead.
 * Control ids: 9000s the tab bar (9011 to 9016 the movable tabs), 2000s home rows (2101 to 2117, from `home_rows.py`) and the hero (2040, its buttons 2050), 3000s the library grids, 4000s search, 5000s the signed-out welcome, 6000s settings, 7000s Libraries, 90 to 230 the detail page, 600s to 800s the player.
 * Playback starts through `source.start`, which passes `noresume`: Pneuma's own Resume and start-over buttons choose the position, so Kodi never asks too.
-* Home rows reload only when the server's answer changes. `check_rows` in the service compares a fingerprint of the rows, since a reload empties every row and flickers.
+* Home rows reload only when the server's answer changes. `sync_rows` in the service compares a fingerprint per row and bumps only that row's `Pneuma.Refresh.<key>`, since a reload empties a row and flickers.
+* Pneuma's menu replaces Kodi's context menu only on a Pneuma card (`PneumaOwnMenu`). Any other menu, such as one Kodi or an add-on opens, shows as it is.
+* Kodi's Configure skin (`SkinSettings.xml`) opens Pneuma's Settings tab. Pneuma's settings live there, never in Estuary's skin settings.
 * Run `xmllint --noout` on every file you touch.
 
 ## Python
@@ -68,7 +70,9 @@ Kodi runs every plugin path in a fresh Python process, and a skin can open ten o
 ### Plugin Runs
 
 * A row run makes one Jellyfin call. Fetch more only for a click, never for a listing.
-* Cache every listing in the helper's profile for five minutes. The cache key includes `Pneuma.Refresh`, so a refresh misses it.
+* Cache every listing in the helper's profile for five minutes. The key is the request alone; `actions.refresh` clears the cache when something changes.
+* Lists ask for `FIELDS` only. Fields only a detail page shows go in `DETAIL_FIELDS`.
+* Image widths are the size drawn at 1080p. `Jellyfin.image` scales them by Settings → Appearance → Image quality.
 * Always end a listing with `endOfDirectory`, even on failure, or Kodi waits on it.
 
 ### The Service
@@ -77,7 +81,12 @@ Kodi runs every plugin path in a fresh Python process, and a skin can open ten o
 * A texture's `diffuse` mask is cropped with the picture under `aspectratio` scale, which rounds corners unevenly. Cards stretch a picture close to their shape and keep any other whole, from the `pneuma.fit.*` properties.
 * Kodi can't test a `$VAR` with `String.IsEmpty`. Write an expression with the same conditions instead.
 * Python-drawn images ignore a texture's border, and a drawn label keeps its color. The guide builds a cell from two rounded caps and a middle, and lays dark text over the focused cell.
-* The service ticks every 0.15 seconds for the backdrop and reads what's playing every 0.6 seconds. It checks the sign-in every 10 seconds. Network calls wait for a change: row counts on a refresh, segments when the playing item changes.
+* The service's loop only reads and writes GUI state: every 0.15 seconds for the hero and backdrop, every 0.6 seconds for what's playing, every 10 seconds for the sign-in. Anything that calls the server is a job for its worker thread (`schedule`), so a slow request never stalls focus.
+* The hero reads only the focused title's id while focus moves, and its other fields once focus settles.
+* Rows are checked after playback, when JellyCon's `jellycon_widget_reload` changes (its server connection heard of a change), after a change in Pneuma, and every 10 minutes.
+* The Live preview is drawn once an hour, when its listing is five minutes old, or after Home loads. In between only the now line moves.
+* Waiting on the skin goes through `ui.wait_for` and `ui.focus`. Writing properties goes through `ui.set_props`, which writes only what changed.
+* Pneuma's requests sign as JellyCon's client and device, so the server sees one Kodi.
 * Never block in a player callback. Set a property and return.
 
 ### JellyCon

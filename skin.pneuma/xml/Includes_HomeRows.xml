@@ -22,19 +22,6 @@
 	<!-- Focus is on a Home row below the first one shown. -->
 	<expression name="PneumaHomePastFirst">[[Control.HasFocus(2102) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)]]] | [Control.HasFocus(2111) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)]]] | [Control.HasFocus(2112) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)] | [!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)]]] | [Control.HasFocus(2113) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)] | [!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)] | [!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)]]] | [Control.HasFocus(2114) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)] | [!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)] | [!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)] | [!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)]]] | [Control.HasFocus(2115) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)] | [!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)] | [!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)] | [!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)] | [!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)]]] | [Control.HasFocus(2116) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)] | [!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)] | [!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)] | [!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)] | [!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)] | [!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)]]] | [Control.HasFocus(2117) + [[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)] | [!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)] | [!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)] | [!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)] | [!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)] | [!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)] | [!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)] | [!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)]]]]</expression>
 	<expression name="PneumaHomeOnLast">[[Control.HasFocus(2101) + [![!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)] + ![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)] + ![!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)] + ![!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)] + ![!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)] + ![!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)] + ![!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)] + ![!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]]] | [Control.HasFocus(2102) + [![!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)] + ![!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)] + ![!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)] + ![!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)] + ![!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)] + ![!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)] + ![!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]]] | [Control.HasFocus(2111) + [![!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)] + ![!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)] + ![!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)] + ![!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)] + ![!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)] + ![!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]]] | [Control.HasFocus(2112) + [![!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)] + ![!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)] + ![!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)] + ![!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)] + ![!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]]] | [Control.HasFocus(2113) + [![!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)] + ![!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)] + ![!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)] + ![!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]]] | [Control.HasFocus(2114) + [![!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)] + ![!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)] + ![!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]]] | [Control.HasFocus(2115) + [![!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)] + ![!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]]] | [Control.HasFocus(2116) + [![!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]]] | [Control.HasFocus(2117) + true]]</expression>
-	<!-- Home's first row shown. Down from the tab bar lands here, so Home always opens at its top. -->
-	<variable name="PneumaHomeFirstRow">
-		<value condition="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)]">2101</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)]">2102</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)]">2111</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)]">2112</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)]">2113</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)]">2114</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)]">2115</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)]">2116</value>
-		<value condition="[!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]">2117</value>
-		<value>2117</value>
-	</variable>
 	<include name="PneumaHomeRows">
 		<control type="grouplist" id="2001">
 			<animation effect="fade" start="0" end="100" time="250">Visible</animation>
@@ -60,6 +47,7 @@
 				<param name="onback" value="SetFocus(9001)" />
 				<param name="header" value="$ADDON[script.pneuma.helper 32120]" />
 				<param name="content" value="plugin://script.pneuma.helper/?row=home&amp;key=continue" />
+				<param name="refresh" value="&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.continue)]" />
 				<param name="visible" value="[!Skin.HasSetting(pneuma.hide_continue) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.continue),0)]" />
 				<param name="passed" value="$EXP[PneumaHomePassed0]" />
 				<param name="header_hidden" value="$EXP[PneumaHomeKept0]" />
@@ -71,6 +59,7 @@
 				<param name="onback" value="SetFocus(9001)" />
 				<param name="header" value="$ADDON[script.pneuma.helper 32121]" />
 				<param name="content" value="plugin://script.pneuma.helper/?row=home&amp;key=nextup" />
+				<param name="refresh" value="&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.nextup)]" />
 				<param name="visible" value="[!Skin.HasSetting(pneuma.hide_nextup) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.nextup),0)]" />
 				<param name="passed" value="$EXP[PneumaHomePassed1]" />
 				<param name="header_hidden" value="$EXP[PneumaHomeKept1]" />
@@ -82,6 +71,7 @@
 				<param name="onback" value="SetFocus(9001)" />
 				<param name="header" value="$ADDON[script.pneuma.helper 32124]" />
 				<param name="content" value="plugin://script.pneuma.helper/?row=home&amp;key=movies" />
+				<param name="refresh" value="&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.movies)]" />
 				<param name="visible" value="[!Skin.HasSetting(pneuma.hide_movies) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.movies),0)]" />
 				<param name="passed" value="$EXP[PneumaHomePassed2]" />
 				<param name="header_hidden" value="$EXP[PneumaHomeKept2]" />
@@ -93,6 +83,7 @@
 				<param name="onback" value="SetFocus(9001)" />
 				<param name="header" value="$ADDON[script.pneuma.helper 32125]" />
 				<param name="content" value="plugin://script.pneuma.helper/?row=home&amp;key=shows" />
+				<param name="refresh" value="&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.shows)]" />
 				<param name="visible" value="[!Skin.HasSetting(pneuma.hide_shows) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.shows),0)]" />
 				<param name="passed" value="$EXP[PneumaHomePassed3]" />
 				<param name="header_hidden" value="$EXP[PneumaHomeKept3]" />
@@ -104,6 +95,7 @@
 				<param name="onback" value="SetFocus(9001)" />
 				<param name="header" value="$ADDON[script.pneuma.helper 32126]" />
 				<param name="content" value="plugin://script.pneuma.helper/?row=home&amp;key=music" />
+				<param name="refresh" value="&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.music)]" />
 				<param name="visible" value="[!Skin.HasSetting(pneuma.hide_music) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.music),0)]" />
 				<param name="passed" value="$EXP[PneumaHomePassed4]" />
 				<param name="header_hidden" value="$EXP[PneumaHomeKept4]" />
@@ -115,6 +107,7 @@
 				<param name="onback" value="SetFocus(9001)" />
 				<param name="header" value="$ADDON[script.pneuma.helper 32127]" />
 				<param name="content" value="plugin://script.pneuma.helper/?row=home&amp;key=books" />
+				<param name="refresh" value="&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.books)]" />
 				<param name="visible" value="[!Skin.HasSetting(pneuma.hide_books) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.books),0)]" />
 				<param name="passed" value="$EXP[PneumaHomePassed5]" />
 				<param name="header_hidden" value="$EXP[PneumaHomeKept5]" />
@@ -126,6 +119,7 @@
 				<param name="onback" value="SetFocus(9001)" />
 				<param name="header" value="$ADDON[script.pneuma.helper 32128]" />
 				<param name="content" value="plugin://script.pneuma.helper/?row=home&amp;key=collections" />
+				<param name="refresh" value="&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.collections)]" />
 				<param name="visible" value="[!Skin.HasSetting(pneuma.hide_collections) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.collections),0)]" />
 				<param name="passed" value="$EXP[PneumaHomePassed6]" />
 				<param name="header_hidden" value="$EXP[PneumaHomeKept6]" />
@@ -137,6 +131,7 @@
 				<param name="onback" value="SetFocus(9001)" />
 				<param name="header" value="$ADDON[script.pneuma.helper 32129]" />
 				<param name="content" value="plugin://script.pneuma.helper/?row=home&amp;key=musicvideos" />
+				<param name="refresh" value="&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.musicvideos)]" />
 				<param name="visible" value="[!Skin.HasSetting(pneuma.hide_musicvideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.musicvideos),0)]" />
 				<param name="passed" value="$EXP[PneumaHomePassed7]" />
 				<param name="header_hidden" value="$EXP[PneumaHomeKept7]" />
@@ -148,6 +143,7 @@
 				<param name="onback" value="SetFocus(9001)" />
 				<param name="header" value="$ADDON[script.pneuma.helper 32119]" />
 				<param name="content" value="plugin://script.pneuma.helper/?row=home&amp;key=homevideos" />
+				<param name="refresh" value="&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh.homevideos)]" />
 				<param name="visible" value="[!Skin.HasSetting(pneuma.hide_homevideos) + Integer.IsGreater(Window(Home).Property(Pneuma.Count.homevideos),0)]" />
 				<param name="passed" value="$EXP[PneumaHomePassed8]" />
 				<param name="header_hidden" value="$EXP[PneumaHomeKept8]" />

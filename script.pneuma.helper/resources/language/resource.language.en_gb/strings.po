@@ -328,6 +328,26 @@ msgctxt "#32182"
 msgid "Sign out of %s?"
 msgstr ""
 
+msgctxt "#32185"
+msgid "Image quality"
+msgstr ""
+
+msgctxt "#32186"
+msgid "Low"
+msgstr ""
+
+msgctxt "#32187"
+msgid "Standard"
+msgstr ""
+
+msgctxt "#32188"
+msgid "High"
+msgstr ""
+
+msgctxt "#32189"
+msgid "Original"
+msgstr ""
+
 msgctxt "#32190"
 msgid "Accent color"
 msgstr ""
@@ -499,6 +519,14 @@ msgctxt "#32328"
 msgid "Chapters"
 msgstr ""
 
+
+msgctxt "#32325"
+msgid "Subtitle settings"
+msgstr ""
+
+msgctxt "#32326"
+msgid "Audio settings"
+msgstr ""
 
 msgctxt "#32330"
 msgid "Settings"

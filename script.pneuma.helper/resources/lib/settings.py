@@ -10,6 +10,8 @@ how the app looks and plays. Each row is a dict:
 """
 import json
 
+import time
+
 import xbmc
 import xbmcaddon
 import xbmcgui
@@ -25,6 +27,7 @@ REV = "Pneuma.Settings.Rev"
 HOME_ROWS = [(key, label) for key, _, _, label, _ in ROWS] + [("heroplot", 32123)]
 # The marks on posters, each on unless hidden.
 MARKS = [("played", 32136), ("unplayed", 32137), ("favorite", 32138), ("progress", 32139)]
+IMAGE_QUALITIES = [("low", 32186), ("standard", 32187), ("high", 32188), ("original", 32189)]
 SORTS = [("name", 32131), ("added", 32132), ("released", 32133), ("rating", 32134)]
 BITRATES = ["0.5 Mbps", "1 Mbps", "1.5 Mbps", "2 Mbps", "2.5 Mbps", "3 Mbps", "4 Mbps", "5 Mbps", "6 Mbps",
             "7 Mbps", "8 Mbps", "9 Mbps", "10 Mbps", "12 Mbps", "14 Mbps", "16 Mbps", "18 Mbps", "20 Mbps",
@@ -113,14 +116,16 @@ def rows(section):
             dict(_toggle("tab." + view["Id"], 32012, tabs.shown(view)), label=view.get("Name", ""))
             for view in tabs.entries()]
     if section == "appearance":
-        return [_choice("accent", 32190, text(accent()[1]))]
-    if section == "libraries":
-        current = xbmc.getInfoLabel("Skin.String(pneuma.sort)") or "name"
+        quality = xbmc.getInfoLabel("Skin.String(pneuma.image_quality)") or "standard"
         return [
-            _choice("sort", 32130, text(dict(SORTS).get(current, 32131))),
+            _choice("accent", 32190, text(accent()[1])),
+            _choice("quality", 32185, text(dict(IMAGE_QUALITIES).get(quality, 32187))),
             _toggle("titles", 32135, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_titles)")),
         ] + [_toggle(key, label, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)))
              for key, label in MARKS]
+    if section == "libraries":
+        current = xbmc.getInfoLabel("Skin.String(pneuma.sort)") or "name"
+        return [_choice("sort", 32130, text(dict(SORTS).get(current, 32131)))]
     if section == "playback":
         jump = int(_jc_get("jump_back_amount", "15") or 0)
         return [
@@ -168,9 +173,23 @@ def _apply(key):
         tabs.toggle(key[4:])
         tabs.publish()
     elif key.startswith("home."):
-        xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key[5:]))
+        xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key[5:]), True)
+        # The service works out Home's first row again.
+        HOME.setProperty("Pneuma.Home.Settings", str(time.time()))
     elif key == "titles" or key in dict(MARKS):
         xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key))
+    elif key == "quality":
+        current = xbmc.getInfoLabel("Skin.String(pneuma.image_quality)") or "standard"
+        keys = [k for k, _ in IMAGE_QUALITIES]
+        chosen = _pick(text(32185), [text(label) for _, label in IMAGE_QUALITIES],
+                       keys.index(current) if current in keys else 1)
+        if chosen < 0 or keys[chosen] == current:
+            return False
+        xbmc.executebuiltin("Skin.SetString(pneuma.image_quality,{})".format(keys[chosen]), True)
+        # Every image address changes, so every list loads again with the new size.
+        actions.refresh()
+        for key, *_ in ROWS:
+            HOME.setProperty("Pneuma.Refresh." + key, str(time.time()))
     elif key == "sort":
         current = xbmc.getInfoLabel("Skin.String(pneuma.sort)") or "name"
         keys = [k for k, _ in SORTS]

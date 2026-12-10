@@ -4,6 +4,8 @@
 	<defaultcontrol>9001</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
 	<onload condition="String.IsEmpty(Window(Home).Property(Pneuma.Tab))">SetProperty(Pneuma.Tab,home,Home)</onload>
+	<!-- The Live tab's guide is drawn by the service onto Home, so it's drawn again whenever Home loads. -->
+	<onload>ClearProperty(Pneuma.Guide.Drawn,Home)</onload>
 	<controls>
 		<include content="PneumaBackdrop">
 			<param name="image" value="$INFO[Window(Home).Property(Pneuma.Backdrop)]" />
@@ -81,9 +83,10 @@
 			<include content="PneumaTitleButtons">
 				<param name="id" value="2050" />
 				<param name="props" value="Pneuma.Hero" />
+				<param name="restart_visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Progress))" />
 				<param name="play_label" value="$VAR[PneumaHeroPlayLabel]" />
 				<param name="onup" value="SetFocus(9001)" />
-				<param name="ondown" value="SetFocus($VAR[PneumaHomeFirstRow])" />
+				<param name="ondown" value="SetFocus($INFO[Window(Home).Property(Pneuma.Home.First)])" />
 				<param name="onback" value="SetFocus(9001)" />
 			</include>
 		</control>
@@ -128,7 +131,7 @@
 					<altlabel>$LOCALIZE[31913]</altlabel>
 					<visible>true</visible>
 					<onfocus>SetProperty(Pneuma.Tab,home,Home)</onfocus>
-					<onclick>SetFocus($VAR[PneumaHomeFirstRow])</onclick>
+					<onclick>SetFocus($INFO[Window(Home).Property(Pneuma.Home.First)])</onclick>
 					<ondown>SetFocus($VAR[PneumaTabBody])</ondown>
 				</control>
 				<control type="togglebutton" id="9011">

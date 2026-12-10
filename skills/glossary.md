@@ -17,5 +17,5 @@ The agreed name for every concept in Pneuma. The skin, the docs, and the code us
 | Next up | The next episode of each show being watched | `row=nextup` | Up next |
 | Recently added | The newest items in one library | `row=latest` | Latest, New |
 | Library | One Jellyfin library, shown as a tab | `Pneuma.Library.N` | View, collection |
-| Refresh | Reloading every row after playback or a change | `Pneuma.Refresh` | Reload |
+| Refresh | Reloading lists after a change; each Home row has its own | `Pneuma.Refresh`, `Pneuma.Refresh.<key>` | Reload |
 | Dev Kodi | The Kodi in Docker that Pneuma is built against | `dev/` | Test box |

@@ -29,8 +29,13 @@ def _english():
     return _ENGLISH
 
 
+_ADDON = None
+
+
 def text(string_id):
-    return xbmcaddon.Addon("script.pneuma.helper").getLocalizedString(string_id) or _english().get(string_id, "")
+    global _ADDON
+    _ADDON = _ADDON or xbmcaddon.Addon("script.pneuma.helper")
+    return _ADDON.getLocalizedString(string_id) or _english().get(string_id, "")
 
 # Images are fetched near the size they are drawn, with room for the focus zoom: smaller files decode faster.
 POSTER_WIDTH = 360
@@ -121,11 +126,13 @@ def art(api, item):
         result.setdefault("poster", result["tvshow.poster"])
 
     backdrops = item.get("BackdropImageTags") or []
+    backdrop = None
     if backdrops:
-        result["fanart"] = api.image(item_id, "Backdrop", backdrops[0], BACKDROP_WIDTH, 0)
+        backdrop = (item_id, backdrops[0])
     elif item.get("ParentBackdropItemId") and item.get("ParentBackdropImageTags"):
-        result["fanart"] = api.image(item["ParentBackdropItemId"], "Backdrop",
-                                     item["ParentBackdropImageTags"][0], BACKDROP_WIDTH, 0)
+        backdrop = (item["ParentBackdropItemId"], item["ParentBackdropImageTags"][0])
+    if backdrop:
+        result["fanart"] = api.image(backdrop[0], "Backdrop", backdrop[1], BACKDROP_WIDTH, 0)
 
     if tags.get("Logo"):
         result["clearlogo"] = api.image(item_id, "Logo", tags["Logo"], 800)
@@ -139,8 +146,8 @@ def art(api, item):
         result["landscape"] = api.image(item_id, "Primary", tags["Primary"], LANDSCAPE_WIDTH)
     elif item.get("ParentThumbItemId") and item.get("ParentThumbImageTag"):
         result["landscape"] = api.image(item["ParentThumbItemId"], "Thumb", item["ParentThumbImageTag"], LANDSCAPE_WIDTH)
-    elif "fanart" in result:
-        result["landscape"] = result["fanart"].replace("maxWidth={}".format(BACKDROP_WIDTH), "maxWidth={}".format(LANDSCAPE_WIDTH))
+    elif backdrop:
+        result["landscape"] = api.image(backdrop[0], "Backdrop", backdrop[1], LANDSCAPE_WIDTH, 0)
 
     result.setdefault("thumb", result.get("poster") or result.get("landscape", ""))
     return result

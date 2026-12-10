@@ -144,6 +144,8 @@ def save(server, user_name, user_id, token):
     addon.setSetting("server_address", server.address)
     addon.setSetting("save_user_to_settings", "true")
     addon.setSetting("username", user_name)
+    # JellyCon offers a speed test for a server it hasn't seen; this is its own mark for "skipped".
+    addon.setSetting("server_speed_check_data", server.address + "-skipped")
     profile = xbmcvfs.translatePath(addon.getAddonInfo("profile"))
     os.makedirs(profile, exist_ok=True)
     path = os.path.join(profile, "auth.json")
