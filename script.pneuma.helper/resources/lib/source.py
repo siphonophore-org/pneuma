@@ -1,7 +1,7 @@
 """Reads the Jellyfin server and sign-in that JellyCon has saved.
 
-Pneuma never asks for a password. If JellyCon isn't signed in, rows stay empty
-and the skin shows a prompt to open JellyCon.
+Pneuma's sign-in (signin.py) saves into the same place, so both read one session.
+Signed out, rows stay empty and the skin shows its welcome screen.
 """
 import hashlib
 import json

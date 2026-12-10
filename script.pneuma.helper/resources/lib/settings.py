@@ -1,0 +1,196 @@
+"""Pneuma's settings page: one list per section, filled here, and the change behind each row.
+
+Rows set Pneuma's own skin settings or JellyCon's settings directly, so there is one place to change
+how the app looks and plays. Each row is a dict:
+    key      the row's id, passed back on click
+    label    string id
+    kind     toggle, choice or action
+    value    the current value's label, or ""
+    on       for toggles, whether it is on
+"""
+import xbmc
+import xbmcaddon
+import xbmcgui
+
+from .items import text
+
+HOME = xbmcgui.Window(10000)
+JELLYCON = "plugin.video.jellycon"
+REV = "Pneuma.Settings.Rev"
+
+# Home rows are on unless hidden, so a fresh install shows everything.
+HOME_ROWS = [("continue", 32120), ("nextup", 32121), ("latest", 32122), ("heroplot", 32123)]
+SORTS = [("name", 32131), ("added", 32132), ("released", 32133), ("rating", 32134)]
+BITRATES = ["0.5 Mbps", "1 Mbps", "1.5 Mbps", "2 Mbps", "2.5 Mbps", "3 Mbps", "4 Mbps", "5 Mbps", "6 Mbps",
+            "7 Mbps", "8 Mbps", "9 Mbps", "10 Mbps", "12 Mbps", "14 Mbps", "16 Mbps", "18 Mbps", "20 Mbps",
+            "25 Mbps", "30 Mbps", "35 Mbps", "40 Mbps", "100 Mbps", "1000 Mbps", None]
+JUMP_BACK = [0, 5, 10, 15, 30]
+SUBTITLE_PROMPT = [32150, 32151, 32152]
+# JellyCon's skip actions, in its own order: ask, skip, do nothing.
+SKIP_ACTIONS = [32165, 32166, 32167]
+SKIPS = [("intro", 32160), ("recap", 32161), ("credit", 32162), ("preview", 32163), ("commercial", 32164)]
+
+
+def _jc():
+    return xbmcaddon.Addon(JELLYCON)
+
+
+def _jc_get(key, default=""):
+    try:
+        return _jc().getSetting(key) or default
+    except RuntimeError:
+        return default
+
+
+def _jc_set(key, value):
+    _jc().setSetting(key, str(value))
+
+
+def _toggle(key, label, on):
+    return {"key": key, "label": text(label), "kind": "toggle", "on": on, "value": text(32180) if on else text(32145)}
+
+
+def _choice(key, label, value):
+    return {"key": key, "label": text(label), "kind": "choice", "value": value, "on": False}
+
+
+def _action(key, label, value=""):
+    return {"key": key, "label": text(label), "kind": "action", "value": value, "on": False}
+
+
+def _bitrate_label(index):
+    names = [b or text(32153) for b in BITRATES]
+    return names[index] if 0 <= index < len(names) else names[-2]
+
+
+def rows(section):
+    if section == "account":
+        return [
+            _action("server", 32110, HOME.getProperty("Pneuma.Server")),
+            _action("user", 32111, HOME.getProperty("Pneuma.User")),
+            _action("devicename", 32114, _jc_get("deviceName", "JellyCon")),
+            _action("refresh", 32115),
+            _action("signout", 32113),
+        ]
+    if section == "home":
+        return [_toggle("home." + key, label, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)))
+                for key, label in HOME_ROWS]
+    if section == "libraries":
+        current = xbmc.getInfoLabel("Skin.String(pneuma.sort)") or "name"
+        return [
+            _choice("sort", 32130, text(dict(SORTS).get(current, 32131))),
+            _toggle("titles", 32135, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_titles)")),
+            _toggle("badges", 32136, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_badges)")),
+        ]
+    if section == "playback":
+        jump = int(_jc_get("jump_back_amount", "15") or 0)
+        return [
+            _choice("bitrate", 32140, _bitrate_label(int(_jc_get("max_stream_bitrate", "23")))),
+            _toggle("directfile", 32141, _jc_get("allow_direct_file_play") == "true"),
+            _toggle("autoresume", 32142, _jc_get("forceAutoResume", "true") == "true"),
+            _choice("jumpback", 32143, text(32144) % jump if jump else text(32145)),
+            _toggle("nextprompt", 32146, _jc_get("promptPlayNextEpisodePercentage_prompt", "true") == "true"),
+            _choice("subprompt", 32149, text(SUBTITLE_PROMPT[min(int(_jc_get("direct_stream_sub_select", "0")), 2)])),
+            _toggle("intros", 32148, _jc_get("play_cinema_intros") == "true"),
+        ]
+    if section == "skips":
+        return [_choice("skip." + key, label, text(SKIP_ACTIONS[min(int(_jc_get(key + "_skipper_action", "0")), 2)]))
+                for key, label in SKIPS]
+    if section == "system":
+        return [_action("kodi", 32170), _action("jellycon", 32171), _action("sysinfo", 32172), _action("power", 32173)]
+    return []
+
+
+def _pick(heading, options, current):
+    return xbmcgui.Dialog().select(heading, options, preselect=current)
+
+
+def change(key):
+    """Runs the row's change, then reloads the list with focus where it was."""
+    position = int(xbmc.getInfoLabel("Container(6002).CurrentItem") or 1) - 1
+    if not _apply(key):
+        return
+    HOME.setProperty(REV, str(int(HOME.getProperty(REV) or 0) + 1))
+    for _ in range(40):
+        xbmc.sleep(50)
+        if not xbmc.getCondVisibility("Container(6002).IsUpdating"):
+            break
+    xbmc.executebuiltin("SetFocus(6002,{},absolute)".format(position))
+
+
+def _apply(key):
+    """Makes the change. Returns False when nothing changed, so the list isn't reloaded."""
+    from . import actions, signin
+    if key.startswith("home."):
+        xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key[5:]))
+    elif key in ("titles", "badges"):
+        xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key))
+    elif key == "sort":
+        current = xbmc.getInfoLabel("Skin.String(pneuma.sort)") or "name"
+        keys = [k for k, _ in SORTS]
+        chosen = _pick(text(32130), [text(label) for _, label in SORTS], keys.index(current) if current in keys else 0)
+        if chosen < 0:
+            return False
+        xbmc.executebuiltin("Skin.SetString(pneuma.sort,{})".format(keys[chosen]))
+        for n in range(1, 8):
+            HOME.clearProperty("Pneuma.Grid.{}".format(n))
+    elif key == "bitrate":
+        names = [b or text(32153) for b in BITRATES]
+        chosen = _pick(text(32140), names, int(_jc_get("max_stream_bitrate", "23")))
+        if chosen < 0:
+            return False
+        _jc_set("max_stream_bitrate", chosen)
+    elif key in ("directfile", "autoresume", "nextprompt", "intros"):
+        setting = {"directfile": "allow_direct_file_play", "autoresume": "forceAutoResume",
+                   "nextprompt": "promptPlayNextEpisodePercentage_prompt", "intros": "play_cinema_intros"}[key]
+        default = "true" if key in ("autoresume", "nextprompt") else "false"
+        _jc_set(setting, "false" if _jc_get(setting, default) == "true" else "true")
+    elif key == "jumpback":
+        current = int(_jc_get("jump_back_amount", "15") or 0)
+        options = [text(32144) % s if s else text(32145) for s in JUMP_BACK]
+        chosen = _pick(text(32143), options, JUMP_BACK.index(current) if current in JUMP_BACK else 3)
+        if chosen < 0:
+            return False
+        _jc_set("jump_back_amount", JUMP_BACK[chosen])
+    elif key == "subprompt":
+        chosen = _pick(text(32149), [text(s) for s in SUBTITLE_PROMPT], int(_jc_get("direct_stream_sub_select", "0")))
+        if chosen < 0:
+            return False
+        _jc_set("direct_stream_sub_select", chosen)
+    elif key.startswith("skip."):
+        setting = key[5:] + "_skipper_action"
+        label = dict(SKIPS)[key[5:]]
+        chosen = _pick(text(label), [text(s) for s in SKIP_ACTIONS], int(_jc_get(setting, "0")))
+        if chosen < 0:
+            return False
+        _jc_set(setting, chosen)
+    elif key == "devicename":
+        name = xbmcgui.Dialog().input(text(32114), _jc_get("deviceName", "JellyCon"))
+        if not name:
+            return False
+        _jc_set("deviceName", name)
+    elif key == "refresh":
+        actions.refresh()
+        return False
+    elif key in ("server", "user"):
+        signin.start(change_server=(key == "server"))
+        return False
+    elif key == "signout":
+        if xbmcgui.Dialog().yesno(text(32113), text(32182) % HOME.getProperty("Pneuma.Server")):
+            signin.sign_out()
+        return False
+    elif key == "kodi":
+        xbmc.executebuiltin("ActivateWindow(Settings)")
+        return False
+    elif key == "jellycon":
+        xbmc.executebuiltin("Addon.OpenSettings({})".format(JELLYCON))
+        return True
+    elif key == "sysinfo":
+        xbmc.executebuiltin("ActivateWindow(SystemInfo)")
+        return False
+    elif key == "power":
+        xbmc.executebuiltin("ActivateWindow(ShutdownMenu)")
+        return False
+    else:
+        return False
+    return True

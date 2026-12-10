@@ -5,6 +5,29 @@
 		<value>&amp;r=$INFO[Window(Home).Property(Pneuma.Refresh)]</value>
 	</variable>
 
+	<!-- A library grid's listing, empty until its tab first opens, so hidden grids load nothing. -->
+	<variable name="PneumaGrid1">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.1))">$INFO[Window(Home).Property(Pneuma.Grid.1)]$VAR[PneumaRefresh]</value>
+	</variable>
+	<variable name="PneumaGrid2">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.2))">$INFO[Window(Home).Property(Pneuma.Grid.2)]$VAR[PneumaRefresh]</value>
+	</variable>
+	<variable name="PneumaGrid3">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.3))">$INFO[Window(Home).Property(Pneuma.Grid.3)]$VAR[PneumaRefresh]</value>
+	</variable>
+	<variable name="PneumaGrid4">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.4))">$INFO[Window(Home).Property(Pneuma.Grid.4)]$VAR[PneumaRefresh]</value>
+	</variable>
+	<variable name="PneumaGrid5">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.5))">$INFO[Window(Home).Property(Pneuma.Grid.5)]$VAR[PneumaRefresh]</value>
+	</variable>
+	<variable name="PneumaGrid6">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.6))">$INFO[Window(Home).Property(Pneuma.Grid.6)]$VAR[PneumaRefresh]</value>
+	</variable>
+	<variable name="PneumaGrid7">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Grid.7))">$INFO[Window(Home).Property(Pneuma.Grid.7)]$VAR[PneumaRefresh]</value>
+	</variable>
+
 	<!-- Full-bleed backdrop with the shade that keeps text readable on the left and bottom. -->
 	<include name="PneumaBackdrop">
 		<param name="image" />
@@ -664,73 +687,6 @@
 	<variable name="PneumaHeroPlot">
 		<value condition="ControlGroup(2000).HasFocus() | ControlGroup(3000).HasFocus() | ControlGroup(4000).HasFocus()">$INFO[ListItem.Plot]</value>
 	</variable>
-	<variable name="PneumaToggle_continue">
-		<value condition="Skin.HasSetting(pneuma.hide_continue)">$LOCALIZE[31946]</value>
-		<value>$LOCALIZE[31945]</value>
-	</variable>
-	<variable name="PneumaToggle_nextup">
-		<value condition="Skin.HasSetting(pneuma.hide_nextup)">$LOCALIZE[31946]</value>
-		<value>$LOCALIZE[31945]</value>
-	</variable>
-	<variable name="PneumaToggle_latest">
-		<value condition="Skin.HasSetting(pneuma.hide_latest)">$LOCALIZE[31946]</value>
-		<value>$LOCALIZE[31945]</value>
-	</variable>
-	<variable name="PneumaToggle_heroplot">
-		<value condition="Skin.HasSetting(pneuma.hide_heroplot)">$LOCALIZE[31946]</value>
-		<value>$LOCALIZE[31945]</value>
-	</variable>
-	<variable name="PneumaToggle_titles">
-		<value condition="Skin.HasSetting(pneuma.hide_titles)">$LOCALIZE[31946]</value>
-		<value>$LOCALIZE[31945]</value>
-	</variable>
-	<variable name="PneumaToggle_badges">
-		<value condition="Skin.HasSetting(pneuma.hide_badges)">$LOCALIZE[31946]</value>
-		<value>$LOCALIZE[31945]</value>
-	</variable>
-	<variable name="PneumaSortLabel">
-		<value condition="String.IsEqual(Skin.String(pneuma.sort),added)">$LOCALIZE[31942]</value>
-		<value condition="String.IsEqual(Skin.String(pneuma.sort),released)">$LOCALIZE[31943]</value>
-		<value condition="String.IsEqual(Skin.String(pneuma.sort),rating)">$LOCALIZE[31944]</value>
-		<value>$LOCALIZE[31941]</value>
-	</variable>
-	<!-- One row on the Settings page: a name on the left and its value on the right. -->
-	<include name="PneumaSettingButton">
-		<param name="label2" default="" />
-		<definition>
-			<control type="button" id="$PARAM[id]">
-				<width>1100</width>
-				<height>84</height>
-				<textoffsetx>40</textoffsetx>
-				<aligny>center</aligny>
-				<font>pneuma_button</font>
-				<textcolor>pneuma_text</textcolor>
-				<focusedcolor>pneuma_ink</focusedcolor>
-				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-				<texturenofocus colordiffuse="00FFFFFF" border="30">pneuma/pill.png</texturenofocus>
-				<animation effect="zoom" start="102" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
-				<label>$PARAM[label]</label>
-				<label2>$PARAM[label2]</label2>
-				<onclick>$PARAM[onclick]</onclick>
-				<onup>$PARAM[onup]</onup>
-				<ondown>$PARAM[ondown]</ondown>
-				<onback>SetFocus(9000)</onback>
-			</control>
-		</definition>
-	</include>
-	<include name="PneumaSettingHeader">
-		<definition>
-			<control type="label">
-				<width>1100</width>
-				<height>64</height>
-				<textoffsetx>40</textoffsetx>
-				<aligny>center</aligny>
-				<font>pneuma_meta</font>
-				<textcolor>pneuma_faint</textcolor>
-				<label>$PARAM[label]</label>
-			</control>
-		</definition>
-	</include>
 	<!-- Home's first row shown. Down from the tab bar lands here, so Home always opens at its top. -->
 	<variable name="PneumaHomeFirstRow">
 		<value condition="!Skin.HasSetting(pneuma.hide_continue) + [Integer.IsGreater(Container(2101).NumItems,0) | Container(2101).IsUpdating]">2101</value>
@@ -777,5 +733,159 @@
 	<variable name="PneumaDetailsSeason">
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode)">$INFO[Window(Home).Property(Pneuma.Details.SeasonId)]</value>
 		<value>$INFO[Container(210).ListItem.Property(pneuma.id)]</value>
+	</variable>
+	<!-- A settings row: label on the left, and on the right a switch or the current value. -->
+	<include name="PneumaSettingRow">
+		<param name="focused" />
+		<definition>
+			<control type="image">
+				<left>16</left>
+				<width>1144</width>
+				<height>84</height>
+				<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+				<visible>$PARAM[focused]</visible>
+			</control>
+			<control type="label">
+				<left>52</left>
+				<width>760</width>
+				<height>84</height>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+				<visible>!$PARAM[focused]</visible>
+			</control>
+			<control type="label">
+				<left>52</left>
+				<width>760</width>
+				<height>84</height>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_ink</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+				<visible>$PARAM[focused]</visible>
+			</control>
+			<!-- Choices and actions show their value -->
+			<control type="label">
+				<right>52</right>
+				<width>560</width>
+				<height>84</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>pneuma_meta</font>
+				<textcolor>pneuma_dim</textcolor>
+				<label>$INFO[ListItem.Label2]</label>
+				<visible>!String.IsEqual(ListItem.Property(pneuma.kind),toggle) + !$PARAM[focused]</visible>
+			</control>
+			<control type="label">
+				<right>52</right>
+				<width>560</width>
+				<height>84</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>pneuma_meta</font>
+				<textcolor>CC111114</textcolor>
+				<label>$INFO[ListItem.Label2]</label>
+				<visible>!String.IsEqual(ListItem.Property(pneuma.kind),toggle) + $PARAM[focused]</visible>
+			</control>
+			<!-- Toggles show a switch -->
+			<control type="group">
+				<right>52</right>
+				<top>22</top>
+				<width>72</width>
+				<height>40</height>
+				<visible>String.IsEqual(ListItem.Property(pneuma.kind),toggle)</visible>
+				<control type="image">
+					<width>72</width>
+					<height>40</height>
+					<texture colordiffuse="pneuma_accent" border="20">pneuma/pill.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.on))</visible>
+				</control>
+				<control type="image">
+					<width>72</width>
+					<height>40</height>
+					<texture colordiffuse="66808088" border="20">pneuma/pill.png</texture>
+					<visible>String.IsEmpty(ListItem.Property(pneuma.on))</visible>
+				</control>
+				<control type="image">
+					<left>36</left>
+					<top>4</top>
+					<width>32</width>
+					<height>32</height>
+					<texture colordiffuse="FFFFFFFF">pneuma/circle.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(pneuma.on))</visible>
+				</control>
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<width>32</width>
+					<height>32</height>
+					<texture colordiffuse="FFFFFFFF">pneuma/circle.png</texture>
+					<visible>String.IsEmpty(ListItem.Property(pneuma.on))</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- A person on the sign-in screen (script.pneuma.helper's PneumaSignIn.xml): their picture, or an icon for Someone else and Quick Connect. -->
+	<include name="PneumaSignInPerson">
+		<param name="focused" />
+		<definition>
+			<control type="group">
+				<left>40</left>
+				<top>20</top>
+				<control type="image">
+					<left>-8</left>
+					<top>-8</top>
+					<width>216</width>
+					<height>216</height>
+					<texture colordiffuse="pneuma_text">pneuma/circle.png</texture>
+					<visible>$PARAM[focused]</visible>
+				</control>
+				<control type="image">
+					<width>200</width>
+					<height>200</height>
+					<texture colordiffuse="pneuma_card">pneuma/circle.png</texture>
+				</control>
+				<control type="image">
+					<left>50</left>
+					<top>50</top>
+					<width>100</width>
+					<height>100</height>
+					<texture colordiffuse="pneuma_dim">$VAR[PneumaSignInIcon]</texture>
+				</control>
+				<control type="image">
+					<width>200</width>
+					<height>200</height>
+					<texture diffuse="pneuma/circle.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+				</control>
+				<control type="label">
+					<left>-40</left>
+					<top>230</top>
+					<width>280</width>
+					<height>40</height>
+					<align>center</align>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!$PARAM[focused]</visible>
+				</control>
+				<control type="label">
+					<left>-40</left>
+					<top>230</top>
+					<width>280</width>
+					<height>40</height>
+					<align>center</align>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>$PARAM[focused]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<variable name="PneumaSignInIcon">
+		<value condition="String.IsEqual(ListItem.Property(kind),other)">pneuma/plus.png</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),quick)">pneuma/link.png</value>
+		<value>pneuma/person.png</value>
 	</variable>
 </includes>

@@ -35,3 +35,275 @@ msgstr ""
 msgctxt "#32007"
 msgid "Books open in the Jellyfin app"
 msgstr ""
+
+msgctxt "#32100"
+msgid "Account"
+msgstr ""
+
+msgctxt "#32101"
+msgid "Home"
+msgstr ""
+
+msgctxt "#32102"
+msgid "Libraries"
+msgstr ""
+
+msgctxt "#32103"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#32104"
+msgid "Skip segments"
+msgstr ""
+
+msgctxt "#32105"
+msgid "System"
+msgstr ""
+
+msgctxt "#32110"
+msgid "Server"
+msgstr ""
+
+msgctxt "#32111"
+msgid "Signed in as"
+msgstr ""
+
+msgctxt "#32112"
+msgid "Switch user"
+msgstr ""
+
+msgctxt "#32113"
+msgid "Sign out"
+msgstr ""
+
+msgctxt "#32114"
+msgid "Device name"
+msgstr ""
+
+msgctxt "#32115"
+msgid "Refresh from server"
+msgstr ""
+
+msgctxt "#32120"
+msgid "Continue watching"
+msgstr ""
+
+msgctxt "#32121"
+msgid "Next up"
+msgstr ""
+
+msgctxt "#32122"
+msgid "Recently added"
+msgstr ""
+
+msgctxt "#32123"
+msgid "Plot on Home"
+msgstr ""
+
+msgctxt "#32130"
+msgid "Sort libraries by"
+msgstr ""
+
+msgctxt "#32131"
+msgid "Name"
+msgstr ""
+
+msgctxt "#32132"
+msgid "Date added"
+msgstr ""
+
+msgctxt "#32133"
+msgid "Release date"
+msgstr ""
+
+msgctxt "#32134"
+msgid "Rating"
+msgstr ""
+
+msgctxt "#32135"
+msgid "Titles under posters"
+msgstr ""
+
+msgctxt "#32136"
+msgid "Watched and unwatched badges"
+msgstr ""
+
+msgctxt "#32140"
+msgid "Max streaming quality"
+msgstr ""
+
+msgctxt "#32141"
+msgid "Play files from their path"
+msgstr ""
+
+msgctxt "#32142"
+msgid "Resume without asking"
+msgstr ""
+
+msgctxt "#32143"
+msgid "Jump back when resuming"
+msgstr ""
+
+msgctxt "#32144"
+msgid "%s seconds"
+msgstr ""
+
+msgctxt "#32145"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32146"
+msgid "Ask before the next episode"
+msgstr ""
+
+msgctxt "#32148"
+msgid "Cinema intros"
+msgstr ""
+
+msgctxt "#32149"
+msgid "Pick external subtitles"
+msgstr ""
+
+msgctxt "#32150"
+msgid "Never"
+msgstr ""
+
+msgctxt "#32151"
+msgid "When there are several"
+msgstr ""
+
+msgctxt "#32152"
+msgid "Always"
+msgstr ""
+
+msgctxt "#32160"
+msgid "Intros"
+msgstr ""
+
+msgctxt "#32161"
+msgid "Recaps"
+msgstr ""
+
+msgctxt "#32162"
+msgid "Credits"
+msgstr ""
+
+msgctxt "#32163"
+msgid "Previews"
+msgstr ""
+
+msgctxt "#32164"
+msgid "Commercials"
+msgstr ""
+
+msgctxt "#32165"
+msgid "Ask"
+msgstr ""
+
+msgctxt "#32166"
+msgid "Skip automatically"
+msgstr ""
+
+msgctxt "#32167"
+msgid "Don't skip"
+msgstr ""
+
+msgctxt "#32170"
+msgid "Kodi settings"
+msgstr ""
+
+msgctxt "#32171"
+msgid "More JellyCon settings"
+msgstr ""
+
+msgctxt "#32172"
+msgid "System info"
+msgstr ""
+
+msgctxt "#32173"
+msgid "Power"
+msgstr ""
+
+msgctxt "#32180"
+msgid "On"
+msgstr ""
+
+msgctxt "#32182"
+msgid "Sign out of %s?"
+msgstr ""
+
+msgctxt "#32153"
+msgid "No limit"
+msgstr ""
+
+msgctxt "#32200"
+msgid "Connect to your server"
+msgstr ""
+
+msgctxt "#32201"
+msgid "Enter the address of your Jellyfin server."
+msgstr ""
+
+msgctxt "#32202"
+msgid "Connect"
+msgstr ""
+
+msgctxt "#32203"
+msgid "Couldn't reach that server. Check the address and try again."
+msgstr ""
+
+msgctxt "#32204"
+msgid "That username or password didn't work."
+msgstr ""
+
+msgctxt "#32205"
+msgid "Password"
+msgstr ""
+
+msgctxt "#32206"
+msgid "Someone else"
+msgstr ""
+
+msgctxt "#32207"
+msgid "Quick Connect"
+msgstr ""
+
+msgctxt "#32208"
+msgid "Quick Connect is off on this server."
+msgstr ""
+
+msgctxt "#32209"
+msgid "Who's watching?"
+msgstr ""
+
+msgctxt "#32210"
+msgid "Sign in"
+msgstr ""
+
+msgctxt "#32211"
+msgid "Username"
+msgstr ""
+
+msgctxt "#32212"
+msgid "Enter this code in Jellyfin, under Quick Connect."
+msgstr ""
+
+msgctxt "#32213"
+msgid "Servers on your network"
+msgstr ""
+
+msgctxt "#32214"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#32215"
+msgid "Choose someone else"
+msgstr ""
+
+msgctxt "#32216"
+msgid "jellyfin.example.com"
+msgstr ""
+
+msgctxt "#32217"
+msgid "Waiting for approval"
+msgstr ""

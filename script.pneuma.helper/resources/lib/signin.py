@@ -1,0 +1,389 @@
+"""Pneuma's sign-in: the server's address, then who's watching, then a password or Quick Connect.
+
+The session is saved the way JellyCon saves its own (its settings, auth.json and device id), so
+JellyCon plays with the same sign-in and the server sees one device.
+"""
+import hashlib
+import json
+import os
+import socket
+import threading
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+
+import xbmc
+import xbmcaddon
+import xbmcgui
+import xbmcvfs
+
+from .items import text
+
+HOME = xbmcgui.Window(10000)
+JELLYCON = "plugin.video.jellycon"
+ADDON_PATH = xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("path")
+TIMEOUT = 8
+
+# Window controls, matching PneumaSignIn.xml.
+SERVER_EDIT, SERVER_CONNECT, SERVER_FOUND = 101, 102, 103
+USERS = 201
+PASSWORD_EDIT, PASSWORD_SIGNIN, PASSWORD_OTHER = 302, 303, 304
+NAME_EDIT = 305
+QUICK_CANCEL = 402
+ACTION_BACK = (9, 10, 92)
+
+
+class Server:
+    """One Jellyfin server, spoken to with JellyCon's client name and this device's id."""
+
+    def __init__(self, address, device_id):
+        self.address = normalize(address)
+        self.device_id = device_id
+        self.token = ""
+
+    def _headers(self):
+        auth = 'MediaBrowser Client="Kodi JellyCon", Device="{}", DeviceId="{}", Version="{}"'.format(
+            device_name(), self.device_id, jellycon_version())
+        if self.token:
+            auth += ', Token="{}"'.format(self.token)
+        return {"Authorization": auth, "Content-Type": "application/json", "Accept": "application/json"}
+
+    def call(self, path, body=None):
+        data = json.dumps(body).encode() if body is not None else None
+        request = urllib.request.Request(self.address + path, data=data, headers=self._headers(),
+                                         method="POST" if data is not None else "GET")
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            raw = response.read()
+        return json.loads(raw) if raw else {}
+
+    def info(self):
+        return self.call("/System/Info/Public")
+
+    def users(self):
+        try:
+            return self.call("/Users/Public")
+        except (urllib.error.URLError, ValueError, OSError):
+            return []
+
+    def avatar(self, user):
+        tag = user.get("PrimaryImageTag")
+        if not tag:
+            return ""
+        return "{}/Users/{}/Images/Primary?tag={}&maxWidth=300".format(self.address, user["Id"], tag)
+
+
+def normalize(address):
+    """A bare host gets https, and the address loses trailing slashes and paths like /web."""
+    address = address.strip().rstrip("/")
+    if address and "://" not in address:
+        address = "https://" + address
+    for tail in ("/web/index.html", "/web"):
+        if address.endswith(tail):
+            address = address[:-len(tail)]
+    return address
+
+
+def device_name():
+    try:
+        return xbmcaddon.Addon(JELLYCON).getSetting("deviceName") or "JellyCon"
+    except RuntimeError:
+        return "Pneuma"
+
+
+def jellycon_version():
+    try:
+        return xbmcaddon.Addon(JELLYCON).getAddonInfo("version")
+    except RuntimeError:
+        return "0"
+
+
+def client_id():
+    """JellyCon's install id, created the way JellyCon creates it when missing."""
+    path = xbmcvfs.translatePath("special://temp/jellycon_guid")
+    handle = xbmcvfs.File(path)
+    value = handle.read()
+    handle.close()
+    if not value:
+        value = uuid.uuid4().hex
+        handle = xbmcvfs.File(path, "w")
+        handle.write(value)
+        handle.close()
+    return value
+
+
+def device_id(user_name=""):
+    """The id JellyCon sends for a user. Quick Connect starts before the user is known, as in JellyCon."""
+    suffix = hashlib.md5(user_name.encode()).hexdigest() if user_name else uuid.uuid4().hex
+    return "{}-{}".format(client_id(), suffix)
+
+
+def discover(wait=1.5):
+    """Servers that answer Jellyfin's local network broadcast."""
+    found = []
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        sock.settimeout(wait)
+        sock.sendto(b"who is JellyfinServer?", ("255.255.255.255", 7359))
+        while True:
+            data, _ = sock.recvfrom(4096)
+            server = json.loads(data.decode())
+            if server.get("Address") and server["Address"] not in [s["Address"] for s in found]:
+                found.append(server)
+    except (OSError, ValueError):
+        pass
+    finally:
+        sock.close()
+    return found
+
+
+def save(server, user_name, user_id, token):
+    """Saves the session as JellyCon's own, then tells Pneuma it's signed in."""
+    addon = xbmcaddon.Addon(JELLYCON)
+    addon.setSetting("server_address", server.address)
+    addon.setSetting("save_user_to_settings", "true")
+    addon.setSetting("username", user_name)
+    profile = xbmcvfs.translatePath(addon.getAddonInfo("profile"))
+    os.makedirs(profile, exist_ok=True)
+    path = os.path.join(profile, "auth.json")
+    try:
+        with open(path, "rb") as handle:
+            users = json.load(handle)
+    except (OSError, ValueError):
+        users = {}
+    users[user_name] = {"user_id": user_id, "token": token}
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(users, handle, sort_keys=True, indent=4, ensure_ascii=False)
+    HOME.setProperty(JELLYCON + "-user_name", user_name)
+    from . import actions
+    actions.refresh()
+    for n in range(1, 8):
+        HOME.clearProperty("Pneuma.Grid.{}".format(n))
+    HOME.setProperty("Pneuma.Tab", "home")
+    xbmc.executebuiltin("NotifyAll(script.pneuma.helper,signedin)")
+
+
+def sign_out():
+    """Forgets this user's token, here and in JellyCon, and opens sign-in."""
+    try:
+        addon = xbmcaddon.Addon(JELLYCON)
+    except RuntimeError:
+        return
+    user_name = HOME.getProperty(JELLYCON + "-user_name") or addon.getSetting("username")
+    path = os.path.join(xbmcvfs.translatePath(addon.getAddonInfo("profile")), "auth.json")
+    try:
+        with open(path, "rb") as handle:
+            users = json.load(handle)
+        users.pop(user_name, None)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(users, handle, sort_keys=True, indent=4, ensure_ascii=False)
+    except (OSError, ValueError):
+        pass
+    addon.setSetting("username", "")
+    HOME.clearProperty(JELLYCON + "-user_name")
+    from . import actions
+    actions.refresh()
+    start()
+
+
+class SignIn(xbmcgui.WindowXMLDialog):
+    """The sign-in screen. Its step property picks which part of PneumaSignIn.xml shows."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.change_server = False
+        self.server = None
+        self.found = []
+        self.people = []
+        self.user = None
+        self.quick = None
+        self.done = False
+
+    # Steps
+
+    def step(self, name, focus):
+        self.setProperty("step", name)
+        self.setProperty("error", "")
+        xbmc.sleep(50)
+        self.setFocusId(focus)
+
+    def onInit(self):
+        address = ""
+        try:
+            address = xbmcaddon.Addon(JELLYCON).getSetting("server_address")
+        except RuntimeError:
+            pass
+        self.getControl(SERVER_EDIT).setText(address)
+        self.getControl(PASSWORD_EDIT).setType(xbmcgui.INPUT_TYPE_PASSWORD, text(32205))
+        if address and not self.change_server:
+            self.connect(address)
+        else:
+            self.step("server", SERVER_EDIT)
+        threading.Thread(target=self._discover, daemon=True).start()
+
+    def _discover(self):
+        self.found = discover()
+        found = self.getControl(SERVER_FOUND)
+        found.reset()
+        for server in self.found:
+            item = xbmcgui.ListItem(server.get("Name", ""), server["Address"])
+            found.addItem(item)
+        self.setProperty("found", "true" if self.found else "")
+
+    def connect(self, address):
+        address = normalize(address)
+        if not address:
+            return
+        self.setProperty("busy", "true")
+        try:
+            server = Server(address, device_id())
+            info = server.info()
+        except (urllib.error.URLError, ValueError, OSError):
+            self.setProperty("busy", "")
+            self.step("server", SERVER_EDIT)
+            self.setProperty("error", text(32203))
+            return
+        self.server = server
+        self.setProperty("servername", info.get("ServerName", ""))
+        self.setProperty("serveraddress", server.address)
+        self.show_users()
+        self.setProperty("busy", "")
+
+    def show_users(self):
+        self.people = self.server.users()
+        users = self.getControl(USERS)
+        users.reset()
+        for person in self.people:
+            item = xbmcgui.ListItem(person.get("Name", ""))
+            item.setArt({"thumb": self.server.avatar(person)})
+            item.setProperty("kind", "user")
+            users.addItem(item)
+        other = xbmcgui.ListItem(text(32206))
+        other.setProperty("kind", "other")
+        users.addItem(other)
+        quick = xbmcgui.ListItem(text(32207))
+        quick.setProperty("kind", "quick")
+        users.addItem(quick)
+        self.setProperty("count", str(len(self.people) + 2))
+        self.step("users", USERS)
+
+    def ask_password(self, person):
+        self.user = person
+        self.getControl(PASSWORD_EDIT).setText("")
+        self.getControl(NAME_EDIT).setText(person.get("Name", "") if person else "")
+        self.setProperty("username", person.get("Name", "") if person else "")
+        self.setProperty("avatar", self.server.avatar(person) if person else "")
+        self.step("password", PASSWORD_EDIT if person else NAME_EDIT)
+
+    def sign_in(self):
+        name = self.user.get("Name", "") if self.user else self.getControl(NAME_EDIT).getText().strip()
+        if not name:
+            self.setFocusId(NAME_EDIT)
+            return
+        self.setProperty("busy", "true")
+        self.server.device_id = device_id(name)
+        try:
+            auth = self.server.call("/Users/AuthenticateByName",
+                                    {"Username": name, "Pw": self.getControl(PASSWORD_EDIT).getText()})
+        except urllib.error.HTTPError:
+            self.setProperty("busy", "")
+            self.setProperty("error", text(32204))
+            self.setFocusId(PASSWORD_EDIT)
+            return
+        except (urllib.error.URLError, ValueError, OSError):
+            self.setProperty("busy", "")
+            self.setProperty("error", text(32203))
+            return
+        self.finish(auth)
+
+    def start_quick_connect(self):
+        try:
+            self.server.device_id = device_id()
+            self.quick = self.server.call("/QuickConnect/Initiate", {})
+        except (urllib.error.URLError, ValueError, OSError):
+            self.setProperty("error", text(32208))
+            return
+        self.setProperty("code", " ".join(self.quick.get("Code", "")))
+        self.step("quick", QUICK_CANCEL)
+        threading.Thread(target=self._wait_quick, args=(self.quick.get("Secret", ""),), daemon=True).start()
+
+    def _wait_quick(self, secret):
+        monitor = xbmc.Monitor()
+        for _ in range(300):
+            if monitor.waitForAbort(2) or self.done or self.getProperty("step") != "quick":
+                return
+            try:
+                state = self.server.call("/QuickConnect/Connect?secret=" + urllib.parse.quote(secret))
+            except (urllib.error.URLError, ValueError, OSError):
+                continue
+            if state.get("Authenticated"):
+                try:
+                    auth = self.server.call("/Users/AuthenticateWithQuickConnect", {"Secret": secret})
+                except (urllib.error.URLError, ValueError, OSError):
+                    self.setProperty("error", text(32208))
+                    return
+                self.finish(auth)
+                return
+
+    def finish(self, auth):
+        user = auth.get("User") or {}
+        token = auth.get("AccessToken", "")
+        if not token or not user.get("Id"):
+            self.setProperty("busy", "")
+            self.setProperty("error", text(32204))
+            return
+        save(self.server, user.get("Name", ""), user["Id"], token)
+        self.done = True
+        self.close()
+
+    # Input
+
+    def onClick(self, control_id):
+        if control_id in (SERVER_CONNECT, SERVER_EDIT):
+            self.connect(self.getControl(SERVER_EDIT).getText())
+        elif control_id == SERVER_FOUND:
+            position = self.getControl(SERVER_FOUND).getSelectedPosition()
+            if 0 <= position < len(self.found):
+                self.getControl(SERVER_EDIT).setText(self.found[position]["Address"])
+                self.connect(self.found[position]["Address"])
+        elif control_id == USERS:
+            item = self.getControl(USERS).getSelectedItem()
+            kind = item.getProperty("kind")
+            if kind == "quick":
+                self.start_quick_connect()
+            elif kind == "other":
+                self.ask_password(None)
+            else:
+                self.ask_password(self.people[self.getControl(USERS).getSelectedPosition()])
+        elif control_id in (PASSWORD_SIGNIN, PASSWORD_EDIT):
+            self.sign_in()
+        elif control_id == PASSWORD_OTHER:
+            self.step("users", USERS)
+        elif control_id == QUICK_CANCEL:
+            self.step("users", USERS)
+
+    def onAction(self, action):
+        if action.getId() not in ACTION_BACK:
+            return
+        step = self.getProperty("step")
+        if step in ("password", "quick"):
+            self.step("users", USERS)
+        elif step == "users":
+            self.step("server", SERVER_EDIT)
+        elif HOME.getProperty("Pneuma.Ready"):
+            self.close()
+
+
+def start(change_server=False):
+    """Opens sign-in, unless it's already open."""
+    if HOME.getProperty("Pneuma.SignIn.Open"):
+        return
+    HOME.setProperty("Pneuma.SignIn.Open", "true")
+    try:
+        window = SignIn("PneumaSignIn.xml", ADDON_PATH, "default", "1080i")
+        window.change_server = change_server
+        window.doModal()
+        del window
+    finally:
+        HOME.clearProperty("Pneuma.SignIn.Open")

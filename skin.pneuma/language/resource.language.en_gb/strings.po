@@ -981,15 +981,15 @@ msgid "Home"
 msgstr ""
 
 msgctxt "#31915"
-msgid "Sign in to Jellyfin"
+msgid "Welcome to Pneuma"
 msgstr ""
 
 msgctxt "#31916"
-msgid "Pneuma shows what JellyCon is signed in to. Open JellyCon to connect to your server."
+msgid "Sign in to your Jellyfin server to start watching."
 msgstr ""
 
 msgctxt "#31917"
-msgid "Open JellyCon"
+msgid "Sign in"
 msgstr ""
 
 msgctxt "#31920"

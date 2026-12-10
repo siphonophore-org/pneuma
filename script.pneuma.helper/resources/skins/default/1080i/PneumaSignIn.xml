@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pneuma's sign-in. signin.py sets the step property: server, users, password or quick. -->
+<window>
+	<defaultcontrol always="true">101</defaultcontrol>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="FF0B0B0E">pneuma/white.png</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="40AA5CC3">pneuma/gradient_top.png</texture>
+		</control>
+
+		<!-- Working: a spinner in the corner -->
+		<control type="image">
+			<right>80</right>
+			<top>60</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
+			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+			<visible>!String.IsEmpty(Window.Property(busy))</visible>
+		</control>
+
+		<!-- Server -->
+		<control type="group">
+			<visible>String.IsEqual(Window.Property(step),server)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="image">
+				<left>890</left>
+				<top>130</top>
+				<width>140</width>
+				<height>140</height>
+				<texture>special://skin/resources/icon.png</texture>
+			</control>
+			<control type="label">
+				<top>300</top>
+				<width>1920</width>
+				<height>70</height>
+				<align>center</align>
+				<font>pneuma_hero</font>
+				<textcolor>pneuma_text</textcolor>
+				<label>$ADDON[script.pneuma.helper 32200]</label>
+			</control>
+			<control type="label">
+				<top>376</top>
+				<width>1920</width>
+				<height>40</height>
+				<align>center</align>
+				<font>pneuma_plot</font>
+				<textcolor>pneuma_dim</textcolor>
+				<label>$ADDON[script.pneuma.helper 32201]</label>
+			</control>
+			<control type="image">
+				<left>460</left>
+				<top>450</top>
+				<width>1000</width>
+				<height>90</height>
+				<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
+				<visible>!Control.HasFocus(101)</visible>
+			</control>
+			<control type="image">
+				<left>460</left>
+				<top>450</top>
+				<width>1000</width>
+				<height>90</height>
+				<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+				<visible>Control.HasFocus(101)</visible>
+			</control>
+			<control type="edit" id="101">
+				<left>500</left>
+				<top>450</top>
+				<width>920</width>
+				<height>90</height>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<hinttext>$ADDON[script.pneuma.helper 32216]</hinttext>
+				<texturefocus />
+				<texturenofocus />
+				<ondown>102</ondown>
+			</control>
+			<control type="button" id="102">
+				<left>790</left>
+				<top>570</top>
+				<width>340</width>
+				<height>84</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+				<label>$ADDON[script.pneuma.helper 32202]</label>
+				<onup>101</onup>
+				<ondown>103</ondown>
+			</control>
+			<control type="label">
+				<top>680</top>
+				<width>1920</width>
+				<height>40</height>
+				<align>center</align>
+				<font>pneuma_meta</font>
+				<textcolor>FFFF8A80</textcolor>
+				<label>$INFO[Window.Property(error)]</label>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window.Property(found))</visible>
+				<control type="label">
+					<left>460</left>
+					<top>760</top>
+					<width>1000</width>
+					<height>40</height>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$ADDON[script.pneuma.helper 32213]</label>
+				</control>
+				<control type="list" id="103">
+					<left>460</left>
+					<top>810</top>
+					<width>1000</width>
+					<height>240</height>
+					<onup>102</onup>
+					<orientation>vertical</orientation>
+					<itemlayout width="1000" height="80">
+						<control type="label">
+							<left>36</left>
+							<width>460</width>
+							<height>80</height>
+							<aligny>center</aligny>
+							<font>pneuma_card_bold</font>
+							<textcolor>pneuma_text</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<right>36</right>
+							<width>500</width>
+							<height>80</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>pneuma_card</font>
+							<textcolor>pneuma_dim</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+					</itemlayout>
+					<focusedlayout width="1000" height="80">
+						<control type="image">
+							<width>1000</width>
+							<height>72</height>
+							<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+							<visible>Control.HasFocus(103)</visible>
+						</control>
+						<control type="label">
+							<left>36</left>
+							<width>460</width>
+							<height>72</height>
+							<aligny>center</aligny>
+							<font>pneuma_card_bold</font>
+							<textcolor>pneuma_text</textcolor>
+							<focusedcolor>pneuma_ink</focusedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<right>36</right>
+							<width>500</width>
+							<height>72</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>pneuma_card</font>
+							<textcolor>pneuma_dim</textcolor>
+							<focusedcolor>pneuma_ink</focusedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+					</focusedlayout>
+				</control>
+			</control>
+		</control>
+
+		<!-- Who's watching -->
+		<control type="group">
+			<visible>String.IsEqual(Window.Property(step),users)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="label">
+				<top>200</top>
+				<width>1920</width>
+				<height>70</height>
+				<align>center</align>
+				<font>pneuma_hero</font>
+				<textcolor>pneuma_text</textcolor>
+				<label>$ADDON[script.pneuma.helper 32209]</label>
+			</control>
+			<control type="label">
+				<top>276</top>
+				<width>1920</width>
+				<height>40</height>
+				<align>center</align>
+				<font>pneuma_plot</font>
+				<textcolor>pneuma_dim</textcolor>
+				<label>$INFO[Window.Property(servername)]$INFO[Window.Property(serveraddress),  ·  ,]</label>
+			</control>
+			<control type="list" id="201">
+				<left>120</left>
+				<top>400</top>
+				<width>1680</width>
+				<height>380</height>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="cubic" easing="out">250</scrolltime>
+				<!-- Fewer people than fit are centered. -->
+				<animation effect="slide" end="700,0" time="0" condition="String.IsEqual(Window.Property(count),1)">Conditional</animation>
+				<animation effect="slide" end="560,0" time="0" condition="String.IsEqual(Window.Property(count),2)">Conditional</animation>
+				<animation effect="slide" end="420,0" time="0" condition="String.IsEqual(Window.Property(count),3)">Conditional</animation>
+				<animation effect="slide" end="280,0" time="0" condition="String.IsEqual(Window.Property(count),4)">Conditional</animation>
+				<animation effect="slide" end="140,0" time="0" condition="String.IsEqual(Window.Property(count),5)">Conditional</animation>
+				<itemlayout width="280" height="380">
+					<include content="PneumaSignInPerson">
+						<param name="focused" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="280" height="380">
+					<include content="PneumaSignInPerson">
+						<param name="focused" value="Control.HasFocus(201)" />
+					</include>
+				</focusedlayout>
+			</control>
+			<control type="label">
+				<top>820</top>
+				<width>1920</width>
+				<height>40</height>
+				<align>center</align>
+				<font>pneuma_meta</font>
+				<textcolor>FFFF8A80</textcolor>
+				<label>$INFO[Window.Property(error)]</label>
+			</control>
+		</control>
+
+		<!-- Password -->
+		<control type="group">
+			<visible>String.IsEqual(Window.Property(step),password)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="image">
+				<left>860</left>
+				<top>120</top>
+				<width>200</width>
+				<height>200</height>
+				<texture colordiffuse="pneuma_card">pneuma/circle.png</texture>
+			</control>
+			<control type="image">
+				<left>900</left>
+				<top>160</top>
+				<width>120</width>
+				<height>120</height>
+				<texture colordiffuse="pneuma_dim">pneuma/person.png</texture>
+				<visible>String.IsEmpty(Window.Property(avatar))</visible>
+			</control>
+			<control type="image">
+				<left>860</left>
+				<top>120</top>
+				<width>200</width>
+				<height>200</height>
+				<texture diffuse="pneuma/circle.png" background="true">$INFO[Window.Property(avatar)]</texture>
+			</control>
+			<control type="label">
+				<top>350</top>
+				<width>1920</width>
+				<height>70</height>
+				<align>center</align>
+				<font>pneuma_hero</font>
+				<textcolor>pneuma_text</textcolor>
+				<label>$INFO[Window.Property(username)]</label>
+				<visible>!String.IsEmpty(Window.Property(username))</visible>
+			</control>
+			<control type="label">
+				<top>350</top>
+				<width>1920</width>
+				<height>70</height>
+				<align>center</align>
+				<font>pneuma_hero</font>
+				<textcolor>pneuma_text</textcolor>
+				<label>$ADDON[script.pneuma.helper 32210]</label>
+				<visible>String.IsEmpty(Window.Property(username))</visible>
+			</control>
+			<!-- Someone else: a username field above the password -->
+			<control type="group">
+				<visible>String.IsEmpty(Window.Property(username))</visible>
+				<control type="image">
+					<left>560</left>
+					<top>450</top>
+					<width>800</width>
+					<height>90</height>
+					<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
+					<visible>!Control.HasFocus(305)</visible>
+				</control>
+				<control type="image">
+					<left>560</left>
+					<top>450</top>
+					<width>800</width>
+					<height>90</height>
+					<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+					<visible>Control.HasFocus(305)</visible>
+				</control>
+			</control>
+			<control type="edit" id="305">
+				<left>600</left>
+				<top>450</top>
+				<width>720</width>
+				<height>90</height>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<hinttext>$ADDON[script.pneuma.helper 32211]</hinttext>
+				<texturefocus />
+				<texturenofocus />
+				<ondown>302</ondown>
+				<visible>String.IsEmpty(Window.Property(username))</visible>
+			</control>
+			<!-- The password and buttons sit lower when a username field is above them. -->
+			<control type="group">
+				<animation effect="slide" end="0,110" time="0" condition="String.IsEmpty(Window.Property(username))">Conditional</animation>
+				<control type="image">
+					<left>560</left>
+					<top>450</top>
+					<width>800</width>
+					<height>90</height>
+					<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
+					<visible>!Control.HasFocus(302)</visible>
+				</control>
+				<control type="image">
+					<left>560</left>
+					<top>450</top>
+					<width>800</width>
+					<height>90</height>
+					<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+					<visible>Control.HasFocus(302)</visible>
+				</control>
+				<control type="edit" id="302">
+					<left>600</left>
+					<top>450</top>
+					<width>720</width>
+					<height>90</height>
+					<aligny>center</aligny>
+					<font>pneuma_button</font>
+					<textcolor>pneuma_text</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<hinttext>$ADDON[script.pneuma.helper 32205]</hinttext>
+					<texturefocus />
+					<texturenofocus />
+					<onup condition="String.IsEmpty(Window.Property(username))">305</onup>
+					<ondown>303</ondown>
+				</control>
+				<control type="button" id="303">
+					<left>790</left>
+					<top>580</top>
+					<width>340</width>
+					<height>84</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>pneuma_button</font>
+					<textcolor>pneuma_text</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+					<label>$ADDON[script.pneuma.helper 32210]</label>
+					<onup>302</onup>
+					<ondown>304</ondown>
+				</control>
+				<control type="button" id="304">
+					<left>710</left>
+					<top>680</top>
+					<width>500</width>
+					<height>70</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>pneuma_card_bold</font>
+					<textcolor>pneuma_dim</textcolor>
+					<focusedcolor>pneuma_ink</focusedcolor>
+					<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+					<texturenofocus />
+					<label>$ADDON[script.pneuma.helper 32215]</label>
+					<onup>303</onup>
+				</control>
+				<control type="label">
+					<top>780</top>
+					<width>1920</width>
+					<height>40</height>
+					<align>center</align>
+					<font>pneuma_meta</font>
+					<textcolor>FFFF8A80</textcolor>
+					<label>$INFO[Window.Property(error)]</label>
+				</control>
+			</control>
+		</control>
+
+		<!-- Quick Connect -->
+		<control type="group">
+			<visible>String.IsEqual(Window.Property(step),quick)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="label">
+				<top>220</top>
+				<width>1920</width>
+				<height>70</height>
+				<align>center</align>
+				<font>pneuma_hero</font>
+				<textcolor>pneuma_text</textcolor>
+				<label>$ADDON[script.pneuma.helper 32207]</label>
+			</control>
+			<control type="label">
+				<top>300</top>
+				<width>1920</width>
+				<height>40</height>
+				<align>center</align>
+				<font>pneuma_plot</font>
+				<textcolor>pneuma_dim</textcolor>
+				<label>$ADDON[script.pneuma.helper 32212]</label>
+			</control>
+			<control type="image">
+				<left>560</left>
+				<top>390</top>
+				<width>800</width>
+				<height>220</height>
+				<texture colordiffuse="pneuma_card" border="30">pneuma/rounded.png</texture>
+			</control>
+			<control type="label">
+				<top>390</top>
+				<width>1920</width>
+				<height>220</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>pneuma_code</font>
+				<textcolor>pneuma_text</textcolor>
+				<label>$INFO[Window.Property(code)]</label>
+			</control>
+			<control type="group">
+				<left>760</left>
+				<top>650</top>
+				<control type="image">
+					<width>36</width>
+					<height>36</height>
+					<texture colordiffuse="pneuma_dim">pneuma/spinner.png</texture>
+					<animation effect="rotate" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+				</control>
+				<control type="label">
+					<left>52</left>
+					<width>400</width>
+					<height>36</height>
+					<aligny>center</aligny>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$ADDON[script.pneuma.helper 32217]</label>
+				</control>
+			</control>
+			<control type="button" id="402">
+				<left>790</left>
+				<top>740</top>
+				<width>340</width>
+				<height>84</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
+				<focusedcolor>pneuma_ink</focusedcolor>
+				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
+				<label>$ADDON[script.pneuma.helper 32214]</label>
+			</control>
+			<control type="label">
+				<top>860</top>
+				<width>1920</width>
+				<height>40</height>
+				<align>center</align>
+				<font>pneuma_meta</font>
+				<textcolor>FFFF8A80</textcolor>
+				<label>$INFO[Window.Property(error)]</label>
+			</control>
+		</control>
+	</controls>
+</window>

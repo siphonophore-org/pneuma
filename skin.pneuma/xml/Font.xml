@@ -216,6 +216,11 @@
 			<filename>NotoSans-Bold.ttf</filename>
 			<size>56</size>
 		</font>
+		<font>
+			<name>pneuma_code</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>120</size>
+		</font>
 	</fontset>
 	<fontset id="Arial" idloc="31053">
 		<!-- Arial Font better for non English -->
@@ -422,6 +427,11 @@
 			<name>pneuma_hero</name>
 			<filename>NotoSans-Bold.ttf</filename>
 			<size>56</size>
+		</font>
+		<font>
+			<name>pneuma_code</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>120</size>
 		</font>
 	</fontset>
 </fonts>

@@ -87,15 +87,30 @@ class Backdrop:
             HOME.setProperty("Pneuma.Backdrop", image)
 
 
+# JellyCon asks for a server and user with its own dialogs when it starts signed out. While
+# Pneuma's sign-in is open, those are closed so there is one sign-in, not two.
+JELLYCON_PROMPTS = "Window.IsVisible(DialogSelect) | Window.IsVisible(DialogConfirm) | Window.IsVisible(DialogProgress) | Window.IsVisible(DialogOK)"
+GUARD_TICKS = int(120 / TICK)
+
+
+def guard_prompts():
+    if HOME.getProperty("Pneuma.SignIn.Open") and xbmc.getCondVisibility(JELLYCON_PROMPTS):
+        xbmc.executebuiltin("Dialog.Close(all,true)")
+
+
 monitor = Monitor()
 player = Player()
 actions.refresh()
 update_status()
 update_libraries()
 backdrop = Backdrop()
+if not HOME.getProperty("Pneuma.Ready"):
+    xbmc.executebuiltin("RunScript(script.pneuma.helper,action=signin)")
 ticks = 0
 while not monitor.waitForAbort(TICK):
     backdrop.tick()
+    if ticks < GUARD_TICKS:
+        guard_prompts()
     ticks += 1
     if ticks % STATUS_TICKS:
         continue

@@ -4,6 +4,7 @@
     ?row=nextup[&id=series]       Next Up
     ?row=libraries                the user's libraries, for the tab bar
     ?row=views                    every library, for the Libraries tab
+    ?row=settings&section=home    one section of the Settings page
     ?row=latest&id=library        Recently Added in one library
     ?row=library&id=library&sort= every item in one library
     ?row=seasons&id=series
@@ -65,6 +66,18 @@ def run(argv):
     row = params.get("row", "")
     item_id = params.get("id", "")
     entries = []
+
+    if row == "settings":
+        # Settings don't need the server, so they list even when signed out.
+        from . import settings
+        for setting in settings.rows(params.get("section", "")):
+            li = xbmcgui.ListItem(setting["label"], setting["value"], offscreen=True)
+            li.setProperties({"pneuma.key": setting["key"], "pneuma.kind": setting["kind"],
+                              "pneuma.on": "true" if setting["on"] else ""})
+            entries.append(("", li, False))
+        xbmcplugin.addDirectoryItems(handle, entries)
+        xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+        return
 
     if not api.ready:
         xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)

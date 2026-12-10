@@ -256,6 +256,12 @@ def run(params):
         toggle(item_id, action)
     elif action == "library":
         open_library(item_id, params.get("type", ""))
+    elif action == "setting":
+        from . import settings
+        settings.change(params.get("key", ""))
+    elif action == "signin":
+        from . import signin
+        signin.start(change_server=params.get("server") == "true")
     elif action == "libback":
         library_back()
     elif action == "letter":

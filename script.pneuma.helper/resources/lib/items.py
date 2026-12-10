@@ -5,6 +5,9 @@ Properties every item carries:
     pneuma.meta (one line: year, rating, runtime), pneuma.playpath, pneuma.resumepath
 Art: poster, fanart, landscape, clearlogo, thumb.
 """
+import os
+import re
+
 import xbmcaddon
 import xbmcgui
 
@@ -12,15 +15,22 @@ from .source import play_path
 
 
 # English for each string id, used when Kodi hasn't loaded the language file.
-FALLBACK = {
-    32000: "Play", 32001: "Resume", 32002: "%sm left", 32003: "%sh %sm left",
-    32004: "%s season", 32005: "%s seasons", 32006: "%s to present",
-    32007: "Books open in the Jellyfin app",
-}
+_ENGLISH = {}
+
+
+def _english():
+    """The helper's English strings, read from its strings.po for when Kodi has none loaded."""
+    if not _ENGLISH:
+        path = os.path.join(xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("path"),
+                            "resources", "language", "resource.language.en_gb", "strings.po")
+        with open(path, encoding="utf-8") as po:
+            for string_id, english in re.findall(r'msgctxt "#(\d+)"\nmsgid "((?:[^"\\]|\\.)*)"', po.read()):
+                _ENGLISH[int(string_id)] = english.replace('\\"', '"')
+    return _ENGLISH
 
 
 def text(string_id):
-    return xbmcaddon.Addon("script.pneuma.helper").getLocalizedString(string_id) or FALLBACK[string_id]
+    return xbmcaddon.Addon("script.pneuma.helper").getLocalizedString(string_id) or _english().get(string_id, "")
 
 # Images are fetched near the size they are drawn, with room for the focus zoom: smaller files decode faster.
 POSTER_WIDTH = 360
