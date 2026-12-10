@@ -6,6 +6,7 @@
 	<controls>
 		<include content="PneumaBackdrop">
 			<param name="image" value="$INFO[Window(Home).Property(Pneuma.Details.Fanart)]" />
+			<param name="dim" value="ControlGroup(200).HasFocus()" />
 		</include>
 		<control type="group">
 			<animation effect="slide" end="0,-560" time="400" tween="cubic" easing="out" condition="ControlGroup(200).HasFocus()">Conditional</animation>
@@ -162,7 +163,7 @@
 						<onup>90</onup>
 						<ondown>211</ondown>
 						<left>96</left>
-						<width>1760</width>
+						<width>1824</width>
 						<height>80</height>
 						<orientation>horizontal</orientation>
 						<visible>String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)</visible>

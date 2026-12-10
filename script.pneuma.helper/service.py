@@ -13,6 +13,7 @@ import xbmc
 
 from resources.lib import actions, guide, tabs
 from resources.lib.home_rows import ROWS
+from resources.lib.items import PLOT_HERO, clip
 from resources.lib.jellyfin import REFRESH_PROPERTY, Jellyfin
 from resources.lib.player import NowPlaying
 from resources.lib.source import Source, log
@@ -245,6 +246,7 @@ class Hero:
         values["Name"] = ""
         if source:
             values = {key: xbmc.getInfoLabel(label.replace("ListItem", source, 1)) for key, label in HERO_FIELDS.items()}
+            values["Plot"] = clip(values["Plot"], PLOT_HERO)
             values["Name"] = (xbmc.getInfoLabel(source + ".Property(pneuma.subtitle)")
                               or xbmc.getInfoLabel(source + ".Label"))
         set_props("Pneuma.Hero.", values)

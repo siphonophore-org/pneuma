@@ -32,8 +32,10 @@
 	</variable>
 
 	<!-- Full-bleed backdrop with the shade that keeps text readable on the left and bottom. -->
+	<!-- dim darkens the whole backdrop while it holds, so rows read over a busy image. -->
 	<include name="PneumaBackdrop">
 		<param name="image" />
+		<param name="dim" default="false" />
 		<definition>
 			<control type="image">
 				<width>1920</width>
@@ -62,6 +64,13 @@
 				<width>1920</width>
 				<height>220</height>
 				<texture>pneuma/gradient_top.png</texture>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="pneuma_scrim">pneuma/white.png</texture>
+				<animation effect="fade" time="300">VisibleChange</animation>
+				<visible>$PARAM[dim]</visible>
 			</control>
 		</definition>
 	</include>
@@ -254,7 +263,7 @@
 		<value>$INFO[ListItem.Year]</value>
 	</variable>
 	<variable name="PneumaCardSubtitle">
-		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode) + Window.IsActive(1150)">$INFO[ListItem.Property(pneuma.code)]$INFO[ListItem.Duration,  ·  ,]</value>
+		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode) + Window.IsActive(1150)">$INFO[ListItem.Property(pneuma.code)]$INFO[ListItem.Property(pneuma.runtime),  ·  ,]</value>
 		<value condition="String.IsEqual(ListItem.Property(pneuma.type),Episode)">$INFO[ListItem.Property(pneuma.code),, · ]$INFO[ListItem.Label]</value>
 		<value>$INFO[ListItem.Property(pneuma.meta)]</value>
 	</variable>
@@ -1052,6 +1061,23 @@
 				<label>$INFO[ListItem.Label2]</label>
 				<visible>!String.IsEqual(ListItem.Property(pneuma.kind),toggle) + $PARAM[focused]</visible>
 			</control>
+			<!-- Actions with no value show a chevron, so a row that opens something looks like one. -->
+			<control type="image">
+				<right>48</right>
+				<top>26</top>
+				<width>32</width>
+				<height>32</height>
+				<texture colordiffuse="pneuma_dim">pneuma/chevron.png</texture>
+				<visible>String.IsEqual(ListItem.Property(pneuma.kind),action) + String.IsEmpty(ListItem.Label2) + !$PARAM[focused]</visible>
+			</control>
+			<control type="image">
+				<right>48</right>
+				<top>26</top>
+				<width>32</width>
+				<height>32</height>
+				<texture colordiffuse="pneuma_ink_dim">pneuma/chevron.png</texture>
+				<visible>String.IsEqual(ListItem.Property(pneuma.kind),action) + String.IsEmpty(ListItem.Label2) + $PARAM[focused]</visible>
+			</control>
 			<!-- Toggles show a switch -->
 			<control type="group">
 				<right>52</right>
@@ -1497,6 +1523,7 @@
 		</definition>
 	</include>
 	<!-- Pneuma's choice list: one dark card, rows that light up white, Cancel at the bottom. -->
+	<expression name="PneumaSelectShort">[[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,1)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,1)]] | [[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)]] | [[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)]] | [[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)]] | [[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)]]</expression>
 	<include name="PneumaDialogSelectLayout">
 		<control type="image">
 			<width>1920</width>
@@ -1506,10 +1533,47 @@
 		<control type="group">
 			<left>580</left>
 			<top>170</top>
+			<animation effect="slide" end="0,200" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,1)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,1)]">Conditional</animation>
+			<animation effect="slide" end="0,160" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)]">Conditional</animation>
+			<animation effect="slide" end="0,120" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)]">Conditional</animation>
+			<animation effect="slide" end="0,80" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)]">Conditional</animation>
+			<animation effect="slide" end="0,40" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)]">Conditional</animation>
+			<!-- Fewer than six choices: the panel ends under the last one, and the dialog stays centered. -->
+			<control type="image">
+				<width>760</width>
+				<height>340</height>
+				<texture colordiffuse="dialog_tint" border="30">pneuma/rounded.png</texture>
+				<visible>[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,1)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,1)]</visible>
+			</control>
+			<control type="image">
+				<width>760</width>
+				<height>420</height>
+				<texture colordiffuse="dialog_tint" border="30">pneuma/rounded.png</texture>
+				<visible>[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)]</visible>
+			</control>
+			<control type="image">
+				<width>760</width>
+				<height>500</height>
+				<texture colordiffuse="dialog_tint" border="30">pneuma/rounded.png</texture>
+				<visible>[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)]</visible>
+			</control>
+			<control type="image">
+				<width>760</width>
+				<height>580</height>
+				<texture colordiffuse="dialog_tint" border="30">pneuma/rounded.png</texture>
+				<visible>[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)]</visible>
+			</control>
+			<control type="image">
+				<width>760</width>
+				<height>660</height>
+				<texture colordiffuse="dialog_tint" border="30">pneuma/rounded.png</texture>
+				<visible>[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)]</visible>
+			</control>
 			<control type="image">
 				<width>760</width>
 				<height>740</height>
 				<texture colordiffuse="dialog_tint" border="30">pneuma/rounded.png</texture>
+				<visible>!$EXP[PneumaSelectShort]</visible>
 			</control>
 			<control type="label" id="1">
 				<left>48</left>
@@ -1550,6 +1614,11 @@
 				<height>76</height>
 				<orientation>horizontal</orientation>
 				<align>right</align>
+				<animation effect="slide" end="0,-400" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,1)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,1)]">Conditional</animation>
+				<animation effect="slide" end="0,-320" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)]">Conditional</animation>
+				<animation effect="slide" end="0,-240" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)]">Conditional</animation>
+				<animation effect="slide" end="0,-160" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)]">Conditional</animation>
+				<animation effect="slide" end="0,-80" time="0" condition="[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)]">Conditional</animation>
 				<itemgap>16</itemgap>
 				<onup condition="Control.IsVisible(6)">6</onup>
 				<onup condition="!Control.IsVisible(6)">3</onup>

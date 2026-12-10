@@ -1,7 +1,7 @@
 """Turns Jellyfin items into Kodi list items with the art and properties the skin reads.
 
 Properties every item carries:
-    pneuma.id, pneuma.type, pneuma.progress (0-100), pneuma.subtitle, pneuma.code,
+    pneuma.id, pneuma.type, pneuma.progress (0-100), pneuma.subtitle, pneuma.code, pneuma.runtime,
     pneuma.meta (one line: year, rating, runtime), and the marks: played, unplayed, new, favorite
 Art: poster, fanart, landscape, clearlogo, thumb.
 """
@@ -58,8 +58,27 @@ def runtime(ticks):
     return "{}h {}m".format(hours, minutes) if hours else "{}m".format(minutes)
 
 
+def clip(words, limit):
+    """Shortens text to about limit characters, so a box that can't add "…" itself never cuts a line
+    mid-sentence. Ends at the last whole sentence when one fits, else at a word with "…"."""
+    words = (words or "").strip()
+    if len(words) <= limit:
+        return words
+    cut = words[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if end > limit // 2:
+        return cut[:end + 1]
+    return cut.rsplit(" ", 1)[0].rstrip(",;:-") + "…"
+
+
+# How much plot fits a three-line box at pneuma_plot: the detail page's is 960 wide, Home's hero 880.
+PLOT_DETAILS, PLOT_HERO, PLOT_LINE = 190, 175, 64
+
+
 def episode_code(item):
     season, episode = item.get("ParentIndexNumber"), item.get("IndexNumber")
+    if season == 0:
+        return text(32019)
     if season is None or episode is None:
         return ""
     return "S{}:E{}".format(season, episode)
@@ -205,6 +224,7 @@ def list_item(api, item):
         "pneuma.unplayed": str(user.get("UnplayedItemCount") or ""),
         "pneuma.subtitle": subtitle,
         "pneuma.code": episode_code(item),
+        "pneuma.runtime": runtime(item.get("RunTimeTicks")),
         "pneuma.meta": meta_line(item),
     })
     return li

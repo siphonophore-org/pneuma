@@ -18,7 +18,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from .ui import HOME, wait_for
+from .ui import HOME, focus, wait_for
 from .items import text
 
 JELLYCON = "plugin.video.jellycon"
@@ -85,10 +85,17 @@ def normalize(address):
 
 
 def device_name():
+    """The name Jellyfin's dashboard shows for this device. JellyCon names every device "JellyCon", so
+    that default becomes Kodi's own device name, set under Kodi's Services settings, and is saved."""
     try:
-        return xbmcaddon.Addon(JELLYCON).getSetting("deviceName") or "JellyCon"
+        addon = xbmcaddon.Addon(JELLYCON)
     except RuntimeError:
         return "Pneuma"
+    name = addon.getSetting("deviceName")
+    if name in ("", "JellyCon"):
+        name = xbmc.getInfoLabel("System.FriendlyName") or "Kodi"
+        addon.setSetting("deviceName", name)
+    return name
 
 
 def jellycon_version():
@@ -184,6 +191,8 @@ def sign_out():
         pass
     addon.setSetting("username", "")
     HOME.clearProperty(JELLYCON + "-user_name")
+    # Signed out at once, so Home shows its welcome screen without waiting for the service.
+    HOME.clearProperty("Pneuma.Ready")
     from . import actions
     actions.refresh()
     start()
@@ -382,6 +391,7 @@ def start(change_server=False):
     """Opens sign-in, unless it's already open."""
     if HOME.getProperty("Pneuma.SignIn.Open"):
         return
+    before = (HOME.getProperty("Pneuma.Ready"), HOME.getProperty(JELLYCON + "-user_name"))
     HOME.setProperty("Pneuma.SignIn.Open", "true")
     try:
         window = SignIn("PneumaSignIn.xml", ADDON_PATH, "default", "1080i")
@@ -390,3 +400,13 @@ def start(change_server=False):
         del window
     finally:
         HOME.clearProperty("Pneuma.SignIn.Open")
+    # When who's signed in changed, the control that had focus may hide: the welcome screen's buttons
+    # once signed in, Settings once signed out. Focus goes to the Home tab, or to Sign in.
+    if before == (HOME.getProperty("Pneuma.Ready"), HOME.getProperty(JELLYCON + "-user_name")) and before[0]:
+        return
+    if not xbmc.getCondVisibility("Window.IsActive(home)"):
+        return
+    if HOME.getProperty("Pneuma.Ready") or wait_for("!String.IsEmpty(Window(Home).Property(Pneuma.Ready))", 5):
+        focus(9001, 5)
+    else:
+        focus(5001, 2)

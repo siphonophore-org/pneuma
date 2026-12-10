@@ -30,6 +30,6 @@ Open **Settings → Account**.
 | :--- | :--- |
 | **Server** | Opens sign-in at the server step, to sign in to another server. |
 | **Signed in as** | Opens sign-in at **Who's watching**, to switch user on this server. |
-| **Device name** | The name this Kodi shows under in Jellyfin's dashboard. |
+| **Device name** | The name this Kodi shows under in Jellyfin's dashboard. Starts as Kodi's own device name. |
 | **Refresh from server** | Reads every row and page again from the server. |
 | **Sign out** | Asks first, then signs out and returns to the signed-out screen. |

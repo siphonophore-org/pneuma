@@ -18,7 +18,7 @@ import urllib.parse
 import xbmc
 import xbmcgui
 
-from .items import art, episode_code, meta_line, rating, text, PLAYABLE, SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE
+from .items import art, clip, episode_code, PLOT_DETAILS, PLOT_LINE, meta_line, rating, text, PLAYABLE, SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
 from .source import play_path, start
 from .ui import HOME, focus, set_props, wait_for
@@ -93,7 +93,8 @@ def open_details(item_id):
         "Type": kind,
         "Title": item.get("Name", ""),
         "Subtitle": item.get("SeriesName", "") if kind == "Episode" else "",
-        "Plot": item.get("Overview", ""),
+        # A tagline takes the plot box's first line.
+        "Plot": clip(item.get("Overview", ""), PLOT_DETAILS - (PLOT_LINE if item.get("Taglines") else 0)),
         "Tagline": (item.get("Taglines") or [""])[0],
         "Meta": meta_line(item),
         "Rating": rating(item),
@@ -116,6 +117,32 @@ def open_details(item_id):
     })
     if xbmcgui.getCurrentWindowId() != 10000 + DETAILS_WINDOW:
         xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
+        if kind == "Series" and target is not None and target is not item:
+            if _select(SEASONS_LIST, target.get("SeasonId")):
+                # The episodes row loads again for the season it moved to.
+                wait_for("Container({}).IsUpdating".format(EPISODES_LIST), 0.5)
+            _select(EPISODES_LIST, target.get("Id"))
+
+
+SEASONS_LIST, EPISODES_LIST = 210, 211
+
+
+def _select(control, item_id, timeout=3.0):
+    """Moves a list on the detail page to the item with this id once it loads, without taking focus,
+    so a show opens on the season and episode Play starts. Returns whether the list moved."""
+    if not item_id:
+        return False
+    loaded = "Integer.IsGreater(Container({0}).NumItems,0) + !Container({0}).IsUpdating".format(control)
+    if not wait_for(loaded, timeout):
+        return False
+    for n in range(int(xbmc.getInfoLabel("Container({}).NumItems".format(control)) or 0)):
+        if xbmc.getInfoLabel("Container({}).ListItemAbsolute({}).Property(pneuma.id)".format(control, n)) == item_id:
+            current = int(xbmc.getInfoLabel("Container({}).CurrentItem".format(control)) or 1) - 1
+            if n == current:
+                return False
+            xbmc.executebuiltin("Control.Move({},{})".format(control, n - current))
+            return True
+    return False
 
 
 def play(item_id, resume):

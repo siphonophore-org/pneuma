@@ -106,10 +106,11 @@ def _bitrate_label(index):
 
 def rows(section):
     if section == "account":
+        from . import signin
         return [
             _action("server", 32110, HOME.getProperty("Pneuma.Server")),
             _action("user", 32111, HOME.getProperty("Pneuma.User")),
-            _action("devicename", 32114, _jc_get("deviceName", "JellyCon")),
+            _action("devicename", 32114, signin.device_name()),
             _action("refresh", 32115),
             _action("signout", 32113),
         ]
@@ -260,7 +261,7 @@ def _apply(key):
             return False
         _jc_set(setting, chosen)
     elif key == "devicename":
-        name = xbmcgui.Dialog().input(text(32114), _jc_get("deviceName", "JellyCon"))
+        name = xbmcgui.Dialog().input(text(32114), signin.device_name())
         if not name:
             return False
         _jc_set("deviceName", name)

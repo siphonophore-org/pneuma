@@ -76,12 +76,21 @@ def _views(api, params):
 
 def _cast(api, params):
     item = api.item(params.get("id", ""))
-    for person in (item.get("People") or [])[:24]:
-        li = xbmcgui.ListItem(person.get("Name", ""), person.get("Role", ""), offscreen=True)
+    # One card per person, with every role they play, in the server's order.
+    people, roles = [], {}
+    for person in item.get("People") or []:
+        role = person.get("Role") or person.get("Type", "")
+        if person["Id"] not in roles:
+            people.append(person)
+            roles[person["Id"]] = []
+        if role and role not in roles[person["Id"]]:
+            roles[person["Id"]].append(role)
+    for person in people[:24]:
+        role = ", ".join(roles[person["Id"]])
+        li = xbmcgui.ListItem(person.get("Name", ""), role, offscreen=True)
         if person.get("PrimaryImageTag"):
             li.setArt({"thumb": api.image(person["Id"], "Primary", person["PrimaryImageTag"], 320)})
-        li.setProperties({"pneuma.id": person["Id"], "pneuma.type": "Person",
-                          "pneuma.subtitle": person.get("Role") or person.get("Type", "")})
+        li.setProperties({"pneuma.id": person["Id"], "pneuma.type": "Person", "pneuma.subtitle": role})
         yield "", li, False
 
 

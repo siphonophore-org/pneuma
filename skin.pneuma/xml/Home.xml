@@ -431,7 +431,7 @@
 			<!-- One row per kind. Lists only load while shown, so every row stays shown during a search.
 			     An empty row fades and the rows after it close the gap. -->
 			<control type="grouplist" id="4100">
-				<top>226</top>
+				<top>262</top>
 				<width>1920</width>
 				<height>4000</height>
 				<itemgap>0</itemgap>
@@ -676,7 +676,7 @@
 				<left>664</left>
 				<top>250</top>
 				<width>1176</width>
-				<height>800</height>
+				<height>768</height>
 				<orientation>vertical</orientation>
 				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onleft>6001</onleft>
