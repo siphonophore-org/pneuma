@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Pneuma Home: a tab bar across the top, a full-bleed backdrop, and rows of Jellyfin items. -->
 <window>
-	<defaultcontrol always="true">9001</defaultcontrol>
+	<defaultcontrol>9001</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
 	<onload condition="String.IsEmpty(Window(Home).Property(Pneuma.Tab))">SetProperty(Pneuma.Tab,home,Home)</onload>
 	<controls>
@@ -925,7 +925,7 @@
 			</control>
 		</control>
 
-		<!-- Libraries: every library on the server. Movies and Shows open their tabs, the rest open in JellyCon. -->
+		<!-- Libraries: every library on the server. Each opens in grid 7, and Back returns here. -->
 		<control type="group" id="7000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<control type="panel" id="7001">

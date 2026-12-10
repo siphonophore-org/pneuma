@@ -169,7 +169,7 @@ def letter(n, chosen, init=False):
         xbmc.executebuiltin("SetFocus({})".format(grid_control(n)))
 
 
-# Libraries without a tab open in grid 7, inside the Libraries tab. Collections, playlists and
+# Libraries open in grid 7, inside the Libraries tab. Collections, playlists and
 # albums open in the same grid, and Back walks out one level at a time.
 OTHER = 7
 FOLDERS = ("BoxSet", "Playlist", "MusicAlbum", "Folder", "CollectionFolder")
@@ -200,13 +200,7 @@ def _show_other(item_id, kind, square):
 
 
 def open_library(view_id, kind):
-    # A library with its own tab opens there.
-    for n in range(1, 7):
-        if HOME.getProperty("Pneuma.Library.{}.Id".format(n)) == view_id:
-            xbmc.executebuiltin("SetFocus({})".format(9010 + n))
-            xbmc.sleep(300)
-            xbmc.executebuiltin("SetFocus({})".format(3000 + n))
-            return
+    """Every library opens in grid 7 inside the Libraries tab, so Back returns there."""
     HOME.setProperty(STACK, "")
     _show_other(view_id, kind, kind in SQUARE_LIBRARIES)
 
