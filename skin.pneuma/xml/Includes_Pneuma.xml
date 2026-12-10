@@ -64,7 +64,9 @@
 					<textcolor>pneuma_text</textcolor>
 					<label>$PARAM[header]</label>
 				</control>
-				<control type="list" id="$PARAM[id]">
+				<!-- Focus stays on the first visible card and the row scrolls under it, both ways. -->
+				<control type="fixedlist" id="$PARAM[id]">
+					<focusposition>0</focusposition>
 					<top>40</top>
 					<left>60</left>
 					<width>1860</width>
@@ -97,15 +99,6 @@
 			<control type="group">
 				<left>36</left>
 				<top>24</top>
-				<animation effect="zoom" start="100" end="106" center="228,150" time="160" tween="quadratic" easing="out" condition="$PARAM[focused]">Conditional</animation>
-				<control type="image">
-					<left>-34</left>
-					<top>-24</top>
-					<width>488</width>
-					<height>318</height>
-					<texture border="40">pneuma/shadow.png</texture>
-					<visible>$PARAM[focused]</visible>
-				</control>
 				<control type="image">
 					<width>420</width>
 					<height>236</height>
@@ -116,6 +109,15 @@
 					<height>236</height>
 					<aspectratio>scale</aspectratio>
 					<texture diffuse="pneuma/landscape.png" background="true">$INFO[ListItem.Art(landscape)]</texture>
+				</control>
+				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
+				<control type="image">
+					<left>-6</left>
+					<top>-6</top>
+					<width>432</width>
+					<height>248</height>
+					<texture border="20">pneuma/ring.png</texture>
+					<visible>$PARAM[focused]</visible>
 				</control>
 				<control type="label">
 					<left>20</left>
@@ -205,7 +207,9 @@
 					<textcolor>pneuma_text</textcolor>
 					<label>$PARAM[header]</label>
 				</control>
-				<control type="list" id="$PARAM[id]">
+				<!-- Focus stays on the first visible card and the row scrolls under it, both ways. -->
+				<control type="fixedlist" id="$PARAM[id]">
+					<focusposition>0</focusposition>
 					<top>40</top>
 					<left>60</left>
 					<width>1860</width>
@@ -236,17 +240,8 @@
 		<param name="focused" />
 		<definition>
 			<control type="group">
-				<left>36</left>
+				<left>34</left>
 				<top>22</top>
-				<animation effect="zoom" start="100" end="106" center="114,170" time="160" tween="quadratic" easing="out" condition="$PARAM[focused]">Conditional</animation>
-				<control type="image">
-					<left>-34</left>
-					<top>-24</top>
-					<width>296</width>
-					<height>390</height>
-					<texture border="40">pneuma/shadow.png</texture>
-					<visible>$PARAM[focused]</visible>
-				</control>
 				<control type="image">
 					<width>228</width>
 					<height>342</height>
@@ -268,6 +263,15 @@
 					<height>342</height>
 					<aspectratio>scale</aspectratio>
 					<texture diffuse="pneuma/poster.png" background="true">$VAR[PneumaPosterArt]</texture>
+				</control>
+				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
+				<control type="image">
+					<left>-6</left>
+					<top>-6</top>
+					<width>240</width>
+					<height>354</height>
+					<texture border="20">pneuma/ring.png</texture>
+					<visible>$PARAM[focused]</visible>
 				</control>
 				<!-- Unwatched episode count, or a check once watched, in a tab flush with the card's top-right corner. The tab is as wide as the count needs. -->
 				<control type="group">
@@ -328,18 +332,18 @@
 					</control>
 				</control>
 				<control type="group">
-					<left>184</left>
+					<left>170</left>
 					<visible>String.IsEmpty(ListItem.Property(pneuma.unplayed)) + String.IsEqual(ListItem.Property(pneuma.played),true) + !Skin.HasSetting(pneuma.hide_badges)</visible>
 					<control type="image">
-						<width>44</width>
+						<width>58</width>
 						<height>40</height>
-						<texture colordiffuse="pneuma_accent">pneuma/tab_44.png</texture>
+						<texture colordiffuse="pneuma_accent">pneuma/tab_58.png</texture>
 					</control>
 					<control type="image">
-						<left>11</left>
-						<top>8</top>
-						<width>24</width>
-						<height>24</height>
+						<left>9</left>
+						<top>-1</top>
+						<width>42</width>
+						<height>42</height>
 						<aspectratio>keep</aspectratio>
 						<texture colordiffuse="pneuma_text">pneuma/check.png</texture>
 					</control>
@@ -391,7 +395,9 @@
 					<textcolor>pneuma_text</textcolor>
 					<label>$PARAM[header]</label>
 				</control>
-				<control type="list" id="$PARAM[id]">
+				<!-- Focus stays on the first visible card and the row scrolls under it, both ways. -->
+				<control type="fixedlist" id="$PARAM[id]">
+					<focusposition>0</focusposition>
 					<top>40</top>
 					<left>60</left>
 					<width>1860</width>
@@ -422,7 +428,6 @@
 			<control type="group">
 				<left>36</left>
 				<top>20</top>
-				<animation effect="zoom" start="100" end="106" center="76,114" time="160" tween="quadratic" easing="out" condition="$PARAM[focused]">Conditional</animation>
 				<control type="image">
 					<width>152</width>
 					<height>228</height>
@@ -445,6 +450,15 @@
 					<height>228</height>
 					<aspectratio>scale</aspectratio>
 					<texture diffuse="pneuma/poster.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+				</control>
+				<!-- Focus: a white ring that follows the card's corners. Nothing grows or moves. -->
+				<control type="image">
+					<left>-6</left>
+					<top>-6</top>
+					<width>164</width>
+					<height>240</height>
+					<texture border="20">pneuma/ring.png</texture>
+					<visible>$PARAM[focused]</visible>
 				</control>
 				<control type="label">
 					<top>240</top>
@@ -485,8 +499,6 @@
 				<focusedcolor>pneuma_ink</focusedcolor>
 				<texturenofocus colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texturenofocus>
 				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
-				<animation effect="zoom" start="100" end="105" center="auto" time="160" tween="quadratic" easing="out">Focus</animation>
-				<animation effect="zoom" start="105" end="100" center="auto" time="140" tween="quadratic" easing="out">Unfocus</animation>
 				<label>$PARAM[label]</label>
 				<onclick>$PARAM[onclick]</onclick>
 				<visible>$PARAM[visible]</visible>
@@ -562,7 +574,6 @@
 				<focusedcolor>pneuma_ink</focusedcolor>
 				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
 				<texturenofocus colordiffuse="00FFFFFF" border="30">pneuma/pill.png</texturenofocus>
-				<animation effect="zoom" start="100" end="102" center="auto" time="160" tween="quadratic" easing="out">Focus</animation>
 				<animation effect="zoom" start="102" end="100" center="auto" time="200" tween="cubic" easing="out">Unfocus</animation>
 				<label>$PARAM[label]</label>
 				<label2>$PARAM[label2]</label2>
