@@ -238,6 +238,25 @@ class Jellyfin:
             query["Years"] = only["year"]
         return self.get("/Items", query).get("Items", [])
 
+    def artist_albums(self, artist_id):
+        """An artist's albums, newest first."""
+        return self.get("/Items", {
+            "userId": self.user, "AlbumArtistIds": artist_id, "IncludeItemTypes": "MusicAlbum",
+            "Recursive": "true", "SortBy": "ProductionYear,SortName", "SortOrder": "Descending",
+            **GRID, "EnableTotalRecordCount": "false",
+        }).get("Items", [])
+
+    def playlist_items(self, playlist_id):
+        """A playlist's entries in its own order. Each carries the id that names its place in the list."""
+        return self.get("/Playlists/{}/Items".format(playlist_id), {"userId": self.user, **GRID},
+                        cache=False).get("Items", [])
+
+    def playlists(self):
+        return self.get("/Items", {
+            "userId": self.user, "IncludeItemTypes": "Playlist", "Recursive": "true", "SortBy": "SortName",
+            "EnableImages": "false", "EnableTotalRecordCount": "false",
+        }, cache=False).get("Items", [])
+
     def genres(self, parent_id):
         return [g.get("Name", "") for g in self.get("/Genres", {
             "userId": self.user, "ParentId": parent_id, "SortBy": "SortName", "EnableImages": "false",

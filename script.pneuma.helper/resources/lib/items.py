@@ -203,7 +203,7 @@ def meta_line(item):
 
 # What a kind is called in a sentence, such as "Mark show as watched". Anything else is a title.
 KIND_NAMES = {"Movie": 32022, "Series": 32023, "Season": 32024, "Episode": 32025, "Video": 32026, "MusicVideo": 32027,
-              "MusicAlbum": 32032, "Playlist": 32033, "Person": 32048}
+              "MusicAlbum": 32032, "Playlist": 32033, "Person": 32048, "Audio": 32075}
 
 
 def played_label(kind, played):
@@ -308,6 +308,10 @@ def list_item(api, item):
     subtitle = ""
     if kind in ("Episode", "Season"):
         subtitle = item.get("SeriesName", "")
+    # Music names who it's by. A track's own artists come before its album's.
+    artists = (item.get("ArtistItems") or []) + (item.get("AlbumArtists") or [])
+    if kind in ("Audio", "MusicAlbum", "MusicVideo") and artists:
+        subtitle = ", ".join(a.get("Name", "") for a in (item.get("ArtistItems") or item.get("AlbumArtists"))[:3])
     li = xbmcgui.ListItem(title, offscreen=True)
     li.setLabel2(subtitle)
     li.setArt(art(api, item))
@@ -357,5 +361,10 @@ def list_item(api, item):
         "pneuma.code": episode_code(item),
         "pneuma.runtime": runtime(item.get("RunTimeTicks")),
         "pneuma.meta": meta_line(item),
+        "pneuma.number": str(item["IndexNumber"]) if kind == "Audio" and item.get("IndexNumber") else "",
+        "pneuma.artist": artists[0].get("Id", "") if artists and kind in ("Audio", "MusicAlbum") else "",
+        "pneuma.artistname": artists[0].get("Name", "") if artists and kind in ("Audio", "MusicAlbum") else "",
+        # Its place in the playlist it's listed from, which is what taking it out of the playlist names.
+        "pneuma.entry": item.get("PlaylistItemId", ""),
     })
     return li

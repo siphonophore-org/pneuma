@@ -176,6 +176,10 @@ def _items(api, params):
         return api.home_row(params.get("key", ""))
     if row in NEED_ID and not item_id or row == "episodes" and not params.get("season"):
         return []
+    if row == "library" and params.get("type") == "artist":
+        return api.artist_albums(item_id)
+    if row == "library" and params.get("type") == "playlist":
+        return api.playlist_items(item_id)
     if row == "library":
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
         return api.items(item_id, sort, order, types=LIBRARY_TYPES.get(params.get("type", "")),

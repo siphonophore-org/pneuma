@@ -445,6 +445,18 @@ def menu():
         choices.append((text(32017), lambda: trailer(item_id)))
     if kind in SHUFFLE_TYPES:
         choices.append((shuffle_label(kind), lambda: shuffle(item_id)))
+    if kind in PLAYABLE + ("Audio",):
+        choices.append((text(32067), lambda: queue(item_id)))
+    if kind in PLAYABLE + ("Audio", "MusicAlbum", "Series", "Season"):
+        choices.append((text(32069), lambda: add_to_playlist(item_id)))
+    entry = xbmc.getInfoLabel("ListItem.Property(pneuma.entry)")
+    listing = HOME.getProperty("Pneuma.Library.7.Id")
+    if entry and HOME.getProperty("Pneuma.Tab") == "lib7" and HOME.getProperty("Pneuma.Library.7.Type") == "playlist":
+        choices.append((text(32070), lambda: remove_from_playlist(listing, entry)))
+    artist = xbmc.getInfoLabel("ListItem.Property(pneuma.artist)")
+    artist_name = xbmc.getInfoLabel("ListItem.Property(pneuma.artistname)")
+    if artist and HOME.getProperty("Pneuma.Library.7.Id") != artist:
+        choices.append((text(32068) % artist_name, lambda: open_artist(artist, artist_name)))
     pick = xbmcgui.Dialog().select(xbmc.getInfoLabel("ListItem.Label"), [label for label, _ in choices])
     if pick >= 0:
         choices[pick][1]()
@@ -476,7 +488,7 @@ def library_path(n, letter=""):
     then by the Sort setting, and filtered to a letter."""
     library_id = HOME.getProperty("Pneuma.Library.{}.Id".format(n))
     kind = HOME.getProperty("Pneuma.Library.{}.Type".format(n))
-    options = view_options(library_id) if kind != "folder" else {}
+    options = view_options(library_id) if kind not in INSIDE else {}
     path = "plugin://script.pneuma.helper/?row=library&id={}&type={}&sort={}".format(
         library_id, kind, options.get("sort") or xbmc.getInfoLabel("Skin.String(pneuma.sort)"))
     filtered = False
@@ -611,6 +623,7 @@ LIBRARY_TABS = ["lib{}".format(n) for n in range(1, OTHER + 1)]
 
 SQUARE_LIBRARIES = ("music", "playlists", "livetv")
 SQUARE_FOLDERS = ("MusicAlbum", "Playlist")
+ROW_FOLDERS = ("MusicAlbum", "Playlist")
 
 
 def grid_control(n):
@@ -622,7 +635,15 @@ def _focused_name():
     return xbmc.getInfoLabel("ListItem.Label").replace("|", " ").replace(":", " ")
 
 
-def _show_other(item_id, kind, square, name=""):
+# What grid 7 lists besides a library: a folder's own children, a playlist's entries, or an
+# artist's albums. None of them has a letter bar or view options.
+INSIDE = ("folder", "playlist", "artist")
+# An album or a playlist lists as rows, one title to a line, in its own order.
+ROWS_PROPERTY = "Pneuma.Library.7.Rows"
+
+
+def _show_other(item_id, kind, square, name="", rows=False):
+    HOME.setProperty(ROWS_PROPERTY, "true" if rows else "")
     HOME.setProperty("Pneuma.Library.{}.Name".format(OTHER), name)
     HOME.setProperty("Pneuma.Library.{}.Id".format(OTHER), item_id)
     HOME.setProperty("Pneuma.Library.{}.Type".format(OTHER), kind)
@@ -668,6 +689,7 @@ def open_item(item_id, kind=""):
         if tab == "lib{}".format(OTHER):
             # Where Back returns to: the grid as it is, and the card that was opened.
             here = ":".join([HOME.getProperty("Pneuma.Library.7." + key) for key in ("Id", "Type", "Square")]
+                            + ["true" if HOME.getProperty(ROWS_PROPERTY) else ""]
                             + [xbmc.getInfoLabel("Container(3007).CurrentItem") or "1",
                                HOME.getProperty("Pneuma.Library.7.Name")])
             HOME.setProperty(STACK, "|".join(x for x in (HOME.getProperty(STACK), here) if x))
@@ -676,7 +698,8 @@ def open_item(item_id, kind=""):
             HOME.setProperty(STACK, "")
             HOME.setProperty(CAME_FROM, tab)
             HOME.setProperty(CAME_FROM_FOCUS, xbmc.getInfoLabel("System.CurrentControlId"))
-        _show_other(item_id, "folder", kind in SQUARE_FOLDERS, _focused_name())
+        _show_other(item_id, "playlist" if kind == "Playlist" else "folder", kind in SQUARE_FOLDERS,
+                    _focused_name(), rows=kind in ROW_FOLDERS)
     elif kind in DIRECT:
         start(play_path(item_id))
     elif kind == "Book":
@@ -685,13 +708,71 @@ def open_item(item_id, kind=""):
         open_details(item_id, kind=kind)
 
 
+def open_artist(artist_id, name):
+    """An artist's albums, in grid 7 under the artist's name. Back returns to where it was opened from."""
+    if not artist_id:
+        return
+    tab = HOME.getProperty("Pneuma.Tab")
+    if tab == "lib{}".format(OTHER):
+        here = ":".join([HOME.getProperty("Pneuma.Library.7." + key) for key in ("Id", "Type", "Square")]
+                        + ["true" if HOME.getProperty(ROWS_PROPERTY) else ""]
+                        + [xbmc.getInfoLabel("Container(3007).CurrentItem") or "1",
+                           HOME.getProperty("Pneuma.Library.7.Name")])
+        HOME.setProperty(STACK, "|".join(x for x in (HOME.getProperty(STACK), here) if x))
+    else:
+        HOME.setProperty(STACK, "")
+        HOME.setProperty(CAME_FROM, tab)
+        HOME.setProperty(CAME_FROM_FOCUS, xbmc.getInfoLabel("System.CurrentControlId"))
+    _show_other(artist_id, "artist", True, name.replace("|", " ").replace(":", " "))
+
+
+def add_to_playlist(item_id):
+    """Adds a title to one of the user's playlists, or to one made here and now."""
+    api = Jellyfin()
+    lists = api.playlists()
+    pick = xbmcgui.Dialog().select(text(32069), [text(32071)] + [p.get("Name", "") for p in lists])
+    if pick < 0:
+        return
+    ids = urllib.parse.quote(item_id)
+    if pick == 0:
+        name = xbmcgui.Dialog().input(text(32072)).strip()
+        if not name:
+            return
+        done = api.post("/Playlists?name={}&ids={}&userId={}".format(urllib.parse.quote(name), ids, api.user))
+    else:
+        name = lists[pick - 1].get("Name", "")
+        done = api.post("/Playlists/{}/Items?ids={}&userId={}".format(lists[pick - 1]["Id"], ids, api.user))
+    if done:
+        xbmcgui.Dialog().notification(text(32069), text(32073) % name, time=3000)
+        mark_stale()
+    else:
+        say(32038)
+
+
+def remove_from_playlist(playlist_id, entry):
+    """Takes one entry out of the playlist that grid 7 is listing, and lists it again."""
+    if not (playlist_id and entry):
+        return
+    if Jellyfin().delete("/Playlists/{}/Items?entryIds={}".format(playlist_id, urllib.parse.quote(entry))):
+        say(32074)
+        reload_grid(OTHER)
+    else:
+        say(32038)
+
+
+def queue(item_id):
+    """Adds a title to the end of what's playing, through JellyCon's own queue."""
+    xbmc.executebuiltin("RunPlugin({}&action=add_to_playlist)".format(play_path(item_id)))
+    say(32066)
+
+
 def library_back():
     """Back in grid 7: up one folder, or out to the tab it was opened from."""
     stack = [x for x in HOME.getProperty(STACK).split("|") if x]
     if stack:
-        item_id, kind, square, position, name = (stack.pop().split(":", 4) + ["", ""])[:5]
+        item_id, kind, square, rows, position, name = (stack.pop().split(":", 5) + ["", "", ""])[:6]
         HOME.setProperty(STACK, "|".join(stack))
-        _show_other(item_id, kind, square, name)
+        _show_other(item_id, kind, square, name, rows=bool(rows))
         # The grid lists again, and focus goes back to the card the folder was opened from.
         if position.isdigit() and int(position) > 1:
             wait_for("Container(3007).IsUpdating", 0.3)

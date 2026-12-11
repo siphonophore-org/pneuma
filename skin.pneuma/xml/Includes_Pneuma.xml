@@ -895,6 +895,115 @@
 	<expression name="PneumaHeroHasLogo">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))</expression>
 	<expression name="PneumaHeroHasPlot">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Plot))</expression>
 	<!-- Library grid n (1 to 6 for the tab slots, 7 for a folder). Music and playlists get square cards. -->
+	<!-- One title to a line, for an album's tracks and a playlist's entries: its number, picture,
+	     name, who it's by or when it's from, and how long it runs. -->
+	<variable name="PneumaTrackSecond">
+		<value condition="!String.IsEmpty(ListItem.Property(pneuma.subtitle))">$INFO[ListItem.Property(pneuma.subtitle)]</value>
+		<value>$INFO[ListItem.Year]</value>
+	</variable>
+	<include name="PneumaTrackRow">
+		<param name="focused" />
+		<definition>
+			<control type="image">
+				<left>20</left>
+				<width>1750</width>
+				<height>72</height>
+				<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+				<visible>$PARAM[focused]</visible>
+			</control>
+			<control type="image">
+				<left>108</left>
+				<top>8</top>
+				<width>56</width>
+				<height>56</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true" fallback="pneuma/white.png">$INFO[ListItem.Art(thumb)]</texture>
+				<visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+			</control>
+			<control type="group">
+				<visible>!$PARAM[focused]</visible>
+				<control type="label">
+					<left>36</left>
+					<width>56</width>
+					<height>72</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[ListItem.Property(pneuma.number)]</label>
+				</control>
+				<control type="label">
+					<left>184</left>
+					<width>820</width>
+					<height>72</height>
+					<aligny>center</aligny>
+					<font>pneuma_button</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="label">
+					<left>1030</left>
+					<width>520</width>
+					<height>72</height>
+					<aligny>center</aligny>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$VAR[PneumaTrackSecond]</label>
+				</control>
+				<control type="label">
+					<right>40</right>
+					<width>160</width>
+					<height>72</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<font>pneuma_meta</font>
+					<textcolor>pneuma_dim</textcolor>
+					<label>$INFO[ListItem.Property(pneuma.runtime)]</label>
+				</control>
+			</control>
+			<control type="group">
+				<visible>$PARAM[focused]</visible>
+			<control type="label">
+				<left>36</left>
+				<width>56</width>
+				<height>72</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>pneuma_meta</font>
+				<textcolor>pneuma_ink_dim</textcolor>
+				<label>$INFO[ListItem.Property(pneuma.number)]</label>
+			</control>
+			<control type="label">
+				<left>184</left>
+				<width>820</width>
+				<height>72</height>
+				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_ink</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>1030</left>
+				<width>520</width>
+				<height>72</height>
+				<aligny>center</aligny>
+				<font>pneuma_meta</font>
+				<textcolor>pneuma_ink_dim</textcolor>
+				<label>$VAR[PneumaTrackSecond]</label>
+			</control>
+			<control type="label">
+				<right>40</right>
+				<width>160</width>
+				<height>72</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>pneuma_meta</font>
+				<textcolor>pneuma_ink_dim</textcolor>
+				<label>$INFO[ListItem.Property(pneuma.runtime)]</label>
+			</control>
+			</control>
+		</definition>
+	</include>
 	<!-- Grid 7 shows a library or a folder under its name. A folder lists a handful of titles in its
 	     own order, so the letter bar stays out of it. -->
 	<expression name="PneumaTabIsLive">[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),livetv)]</expression>
@@ -907,7 +1016,7 @@
 		<value condition="$EXP[PneumaTabFiltered]">pneuma_text</value>
 		<value>pneuma_faint</value>
 	</variable>
-	<expression name="PneumaInFolder">String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),folder)</expression>
+	<expression name="PneumaInFolder">String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + [String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),folder) | String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),playlist) | String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),artist)]</expression>
 	<include name="PneumaLibraryGrid">
 		<param name="n" />
 		<param name="onback" default="SetFocus($VAR[PneumaTabButton])" />
@@ -931,6 +1040,16 @@
 				<onclick>SetProperty(Pneuma.Opening,$INFO[ListItem.Property(pneuma.id)],home)</onclick>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n])</visible>
+				<itemlayout width="1790" height="80" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Rows))">
+					<include content="PneumaTrackRow">
+						<param name="focused" value="false" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="1790" height="80" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Rows))">
+					<include content="PneumaTrackRow">
+						<param name="focused" value="Control.HasFocus(300$PARAM[n])" />
+					</include>
+				</focusedlayout>
 				<itemlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Square))">
 					<include content="PneumaSquareCard">
 						<param name="focused" value="false" />

@@ -236,6 +236,46 @@ msgctxt "#32065"
 msgid "Favorites"
 msgstr ""
 
+msgctxt "#32066"
+msgid "Added to the queue"
+msgstr ""
+
+msgctxt "#32067"
+msgid "Add to queue"
+msgstr ""
+
+msgctxt "#32068"
+msgid "Go to %s"
+msgstr ""
+
+msgctxt "#32069"
+msgid "Add to playlist"
+msgstr ""
+
+msgctxt "#32070"
+msgid "Remove from playlist"
+msgstr ""
+
+msgctxt "#32071"
+msgid "New playlist"
+msgstr ""
+
+msgctxt "#32072"
+msgid "Playlist name"
+msgstr ""
+
+msgctxt "#32073"
+msgid "Added to %s"
+msgstr ""
+
+msgctxt "#32074"
+msgid "Removed from the playlist"
+msgstr ""
+
+msgctxt "#32075"
+msgid "track"
+msgstr ""
+
 msgctxt "#32100"
 msgid "Account"
 msgstr ""
