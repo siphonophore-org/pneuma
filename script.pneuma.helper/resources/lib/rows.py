@@ -16,6 +16,7 @@
     ?row=media&id=item&version=   a title's versions and streams, as cards of text
     ?row=library&id=view&type=movies&sort=name&letter=M
     ?row=search&q=text&type=movies|shows|episodes
+    ?row=suggestions              titles to try, for the Search tab before a search and after an empty one
     ?action=open&id=item          opens the item (items' own path)
 
 A row that names no id, such as a page's rows before the page has a title, lists nothing.
@@ -191,6 +192,8 @@ def _items(api, params):
         return api.episodes(item_id, params.get("season", ""))
     if row == "similar":
         return api.similar(item_id)
+    if row == "suggestions":
+        return api.suggestions()
     if row == "extras":
         return api.extras(item_id)
     if row == "collection":

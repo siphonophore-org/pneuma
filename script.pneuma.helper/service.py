@@ -171,6 +171,7 @@ JOBS = {
     "tabs": tabs.publish,
     "live": live.draw,
     "player": now_playing.load,
+    "thumb": now_playing.thumbnails.draw,
 }
 
 
@@ -628,6 +629,8 @@ while not monitor.waitForAbort(TICK):
             live.move_now_line()
     if ticks % PLAYER_TICKS == 0 and now_playing.tick():
         schedule("player")
+    if now_playing.thumbnail_due():
+        schedule("thumb")
     if HOME.getProperty(UNAUTHORIZED):
         # The server turned the token away. Sign-in checks, and asks again when it's dead.
         HOME.clearProperty(UNAUTHORIZED)

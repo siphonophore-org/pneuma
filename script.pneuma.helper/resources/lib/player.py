@@ -4,10 +4,14 @@ for the seek bar and the skip button, and the next episode for Up next.
 JellyCon plays the item and publishes it as now_playing. This reads that and fills
 Window(Home) properties named Pneuma.Player.*.
 """
+import io
 import json
+import os
+import shutil
 
 import xbmc
 import xbmcgui
+import xbmcvfs
 
 from resources.lib import items
 from resources.lib.items import TICKS_PER_SECOND
@@ -33,6 +37,72 @@ def _subtitle(item):
     return items.meta_line(item)
 
 
+class Thumbnails:
+    """A picture of where the scrub bar is, from the thumbnails Jellyfin makes for a title (its
+    trickplay images). The server sends them as sheets of many small pictures, and Kodi can't show
+    part of a picture, so the one wanted is cut out and saved. That needs Kodi's Pillow module:
+    without it, or on a server that makes no thumbnails, the scrub bar simply has no picture."""
+    WIDTH = 320
+
+    def __init__(self):
+        self.folder = os.path.join(xbmcvfs.translatePath("special://temp/"), "pneuma-scrub")
+        self.clear()
+
+    def clear(self):
+        self.item_id, self.source, self.info, self.sheets, self.shown, self.wanted = None, "", None, {}, None, None
+        HOME.clearProperty(PREFIX + "Thumb")
+
+    def load(self, api, item_id, source_id):
+        """Finds the title's thumbnails. Runs on the worker thread, as a title starts."""
+        self.clear()
+        try:
+            from PIL import Image  # noqa: F401
+        except ImportError:
+            return
+        every = api.trickplay(item_id)
+        widths = every.get(source_id) or next(iter(every.values()), None)
+        if not widths:
+            return
+        width = min(widths, key=lambda w: abs(int(w) - self.WIDTH))
+        self.item_id, self.source, self.info = item_id, source_id if source_id in every else "", dict(widths[width], Key=width)
+        shutil.rmtree(self.folder, ignore_errors=True)
+        os.makedirs(self.folder, exist_ok=True)
+
+    def due(self, seconds):
+        """Whether the picture for this moment is another one than the one showing. Runs every tick."""
+        if not self.info or not self.info.get("Interval"):
+            return False
+        index = min(int(seconds * 1000 / self.info["Interval"]), max(self.info.get("ThumbnailCount", 1) - 1, 0))
+        if index == self.shown:
+            return False
+        self.wanted = index
+        return True
+
+    def draw(self):
+        """Cuts the wanted picture out of its sheet and shows it. Runs on the worker thread."""
+        index, info = self.wanted, self.info
+        if index is None or not info:
+            return
+        from PIL import Image
+        across, down = info.get("TileWidth", 10), info.get("TileHeight", 10)
+        sheet, place = divmod(index, across * down)
+        if sheet not in self.sheets:
+            query = {"mediaSourceId": self.source} if self.source else None
+            data = Jellyfin().raw("/Videos/{}/Trickplay/{}/{}.jpg".format(self.item_id, info["Key"], sheet), query)
+            if not data:
+                self.shown = index
+                return
+            self.sheets = {sheet: Image.open(io.BytesIO(data))}  # one sheet at a time is plenty
+        row, column = divmod(place, across)
+        width, height = info.get("Width", self.WIDTH), info.get("Height", 180)
+        path = os.path.join(self.folder, "{}.jpg".format(index))
+        if not os.path.exists(path):
+            box = (column * width, row * height, (column + 1) * width, (row + 1) * height)
+            self.sheets[sheet].crop(box).convert("RGB").save(path, "JPEG", quality=85)
+        self.shown = index
+        _set("Thumb", path)
+
+
 class NowPlaying:
     """The service's loop calls tick. A title's details come from the server, so tick only notes
     which title started, and the worker thread loads it."""
@@ -43,9 +113,11 @@ class NowPlaying:
         self.segments = []
         self.duration = 0
         self.player = xbmc.Player()
+        self.thumbnails = Thumbnails()
 
     def clear(self):
         self.item_id, self.wanted, self.segments, self.duration = None, None, [], 0
+        self.thumbnails.clear()
         for name in PROPERTIES:
             HOME.clearProperty(PREFIX + name)
 
@@ -88,6 +160,7 @@ class NowPlaying:
             _set("Logo", art.get("clearlogo", ""))
             _set("Title", item.get("SeriesName") if item.get("Type") == "Episode" else item.get("Name", ""))
             _set("Subtitle", _subtitle(item))
+        self.thumbnails.load(api, item_id, play_data.get("source_id") or play_data.get("media_source_id") or item_id)
         found = api.get("/MediaSegments/{}".format(item_id), cache=False).get("Items") or []
         self.segments = [(s.get("Type"), s.get("StartTicks", 0) / TICKS_PER_SECOND, s.get("EndTicks", 0) / TICKS_PER_SECOND)
                          for s in found if s.get("Type") in SKIP_TEXT]
@@ -98,6 +171,15 @@ class NowPlaying:
             _set("Next.Image", art.get("landscape") or art.get("fanart", ""))
             _set("Next.Title", nxt.get("SeriesName", ""))
             _set("Next.Subtitle", _subtitle(nxt))
+
+    def thumbnail_due(self):
+        """Whether the scrub bar has focus and its picture is out of date. Runs every tick."""
+        if not self.item_id or not HOME.getProperty(PREFIX + "Scrub"):
+            return False
+        try:
+            return self.thumbnails.due(self.player.getTime())
+        except RuntimeError:
+            return False
 
     def update_segments(self):
         if not self.segments:

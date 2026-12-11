@@ -79,6 +79,26 @@
 			<!-- Progress: thicker while the bar has focus for scrubbing -->
 			<control type="group">
 				<top>950</top>
+				<!-- Where the bar is, in a picture, when the server has made thumbnails for this title. -->
+				<control type="group">
+					<left>1504</left>
+					<top>-212</top>
+					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Scrub)) + !String.IsEmpty(Window(Home).Property(Pneuma.Player.Thumb))</visible>
+					<animation effect="fade" time="150">VisibleChange</animation>
+					<control type="image">
+						<left>-4</left>
+						<top>-4</top>
+						<width>328</width>
+						<height>188</height>
+						<texture colordiffuse="pneuma_text" border="18">pneuma/ring.png</texture>
+					</control>
+					<control type="image">
+						<width>320</width>
+						<height>180</height>
+						<aspectratio>scale</aspectratio>
+						<texture>$INFO[Window(Home).Property(Pneuma.Player.Thumb)]</texture>
+					</control>
+				</control>
 				<control type="group">
 					<visible>String.IsEmpty(Window(Home).Property(Pneuma.Player.Scrub))</visible>
 					<include content="PneumaPlayerBar">

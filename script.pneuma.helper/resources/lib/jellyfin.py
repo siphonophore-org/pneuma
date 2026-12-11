@@ -90,6 +90,22 @@ class Jellyfin:
             body = resp.read()
         return json.loads(body) if body else {}
 
+    def raw(self, path, query=None):
+        """A file from the server as it is, such as a sheet of scrub thumbnails. None when it can't be had."""
+        url = self.source.server + path + ("?" + urllib.parse.urlencode(query) if query else "")
+        try:
+            req = urllib.request.Request(url, headers=self._headers())
+            with urllib.request.urlopen(req, timeout=self.timeout, context=self.context) as resp:
+                return resp.read()
+        except Exception as error:
+            log("GET {} failed: {}".format(path, error))
+            return None
+
+    def trickplay(self, item_id):
+        """The scrub thumbnails the server has made for a title, by version and then by width."""
+        return self.get("/Items/{}".format(item_id), {"userId": self.user, "Fields": "Trickplay"},
+                        seconds=ITEM_SECONDS).get("Trickplay") or {}
+
     def get(self, path, query=None, cache=True, seconds=CACHE_SECONDS):
         if not self.ready:
             return {}
@@ -344,6 +360,13 @@ class Jellyfin:
             "userId": self.user, "PersonIds": person_id, "IncludeItemTypes": kind, "Recursive": "true",
             "SortBy": "PremiereDate,ProductionYear,SortName", "SortOrder": "Descending", "Limit": limit,
             **LIST, "EnableTotalRecordCount": "false",
+        }).get("Items", [])
+
+    def suggestions(self, limit=24):
+        """Titles to try from the Search tab: favorites first, then a random pick."""
+        return self.get("/Items", {
+            "userId": self.user, "IncludeItemTypes": "Movie,Series", "Recursive": "true",
+            "SortBy": "IsFavoriteOrLiked,Random", "Limit": limit, **LIST, "EnableTotalRecordCount": "false",
         }).get("Items", [])
 
     def search(self, term, kind, limit=40):

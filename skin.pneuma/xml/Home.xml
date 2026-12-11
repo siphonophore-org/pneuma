@@ -542,7 +542,8 @@
 					<top>140</top>
 					<hinttext>$LOCALIZE[31911]</hinttext>
 					<onup>SetFocus($VAR[PneumaTabButton])</onup>
-					<ondown>4101</ondown>
+					<ondown condition="!$EXP[PneumaSearchSuggests]">4101</ondown>
+					<ondown condition="$EXP[PneumaSearchSuggests]">4104</ondown>
 				</include>
 			</control>
 			<!-- One row per kind. The service names the search in Pneuma.Search.Query once typing pauses,
@@ -558,7 +559,23 @@
 				<textcolor>pneuma_dim</textcolor>
 				<label>$LOCALIZE[31961]</label>
 				<animation effect="fade" time="200">VisibleChange</animation>
-				<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + !Container(4101).IsUpdating + !Container(4102).IsUpdating + !Container(4103).IsUpdating + !Integer.IsGreater(Container(4101).NumItems,0) + !Integer.IsGreater(Container(4102).NumItems,0) + !Integer.IsGreater(Container(4103).NumItems,0)</visible>
+				<visible>$EXP[PneumaSearchNothing]</visible>
+			</control>
+			<!-- Suggestions: titles to try, under the search field while nothing is typed and under
+			     "No results" when a search finds nothing. -->
+			<control type="group">
+				<top>262</top>
+				<visible>$EXP[PneumaSearchSuggests]</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<animation effect="slide" end="0,58" time="0" condition="$EXP[PneumaSearchNothing]">Conditional</animation>
+				<include content="PneumaPosterRow">
+					<param name="id" value="4104" />
+					<param name="onup" value="4010" />
+					<param name="ondown" value="4104" />
+					<param name="onback" value="SetFocus(4010)" />
+					<param name="header" value="$LOCALIZE[31971]" />
+					<param name="content" value="plugin://script.pneuma.helper/?row=suggestions" />
+				</include>
 			</control>
 			<control type="grouplist" id="4100">
 				<top>262</top>
