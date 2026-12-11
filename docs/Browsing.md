@@ -48,6 +48,7 @@ The button at the top of the letter column sets how one library sorts and which 
 | :--- | :--- |
 | **Sort by** | **Name**, **Date added**, **Release date**, **Rating** or **Random**. **Default** follows [Settings → Libraries](Settings.md#libraries). |
 | **Filter** | **Watched** shows everything, unwatched titles or watched ones. **Favorites only**, **Genre** and **Year** narrow it further. |
+| **List** | In a music library, **Albums** or **Artists**. Enter on an artist lists their albums. |
 | **Reset** | Puts the library back as it opens: the Settings sort, every title and no letter. |
 
 The button lights in the accent color while a filter is on. When the filters or the letter leave nothing to show, the grid says so and offers **Reset**.
@@ -68,13 +69,13 @@ When the server has Live TV, a **Live** tab can join the tab bar under [Settings
 
 ![Search results](screenshots/pneuma/search.jpg)
 
-A full-width field. Before anything is typed, **Suggestions** lists titles to try: favorites first, then a random pick of movies, shows and artists. The same list shows under **No results** when a search finds nothing. Results fill when typing pauses, in one row each for movies, shows and episodes. Down in the last row, the rows move up and the field fades, so the row clears the bottom of the screen.
+A full-width field. Before anything is typed, **Suggestions** lists titles to try: favorites first, then a random pick of movies, shows and artists. The same list shows under **No results** when a search finds nothing. Results fill when typing pauses, in one row for each kind that has any: movies, shows, episodes, collections, people, albums, artists, tracks and channels. Down in the last row, the rows move up and the field fades, so the row clears the bottom of the screen.
 
 ## Detail Pages
 
 ![A movie's page](screenshots/pneuma/movie.jpg)
 
-Enter on a title dims its card under a spinner and opens its page at once, with what the card already shows. The buttons follow a moment later. The page has the logo, facts and plot, then **Play**, or **Resume** with how far in and the time left. Round buttons follow for start over, watched, favorite, shuffle for shows, and the trailer, each named under the row as you focus it. Seasons, episodes, cast and similar titles sit below. A show opens on the season and episode **Play** starts, and each person in the cast shows once with every role they play. Moving down into the rows fades the title block, darkens the backdrop and keeps the buttons at the top.
+Enter on a title dims its card under a spinner and opens its page at once, with what the card already shows. The buttons follow a moment later. The page has the logo, facts (with the viewers' score and the critics' when the server has one) and plot, then **Play**, or **Resume** with how far in and the time left. Round buttons follow for start over, watched, favorite, shuffle for shows, and the trailer, each named under the row as you focus it. Seasons, episodes, cast and similar titles sit below. A show opens on the season and episode **Play** starts, and each person in the cast shows once with every role they play. Moving down into the rows fades the title block, darkens the backdrop and keeps the buttons at the top.
 
 YouTube trailers need Kodi's YouTube add-on, which Kodi offers to install the first time.
 
@@ -84,9 +85,12 @@ Under the buttons, a page shows the rows it has something for:
 | :--- | :--- |
 | **Chapters** | Each chapter with its picture and where it starts. Enter plays from there. |
 | **Extras** | Special features, such as deleted scenes and interviews. Enter plays one. |
+| **Movies** | On a collection's page, the movies in it. A collection opens as a page, with what it's about and its artwork. |
 | **Cast and crew** | Enter on a person opens their page. |
+| **Guest stars** | On an episode, the people in just that episode. |
 | **More from** a collection | The other movies in the collection a movie belongs to. This goes by TMDb, so it shows for collections made from TMDb. |
 | **More like this** | Similar titles. |
+| **Genres, studios and directors** | Enter on a genre or a studio lists every movie and show with it. Enter on a director opens their page. |
 | **Media details** | The video, audio and subtitle streams and the file. When a title has several versions, each has a card, and Enter on one makes **Play** start that version. |
 
 ### People

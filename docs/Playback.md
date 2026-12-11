@@ -27,9 +27,22 @@ Up from the buttons moves to the seek bar, which grows thicker. Left and Right s
 
 Back closes the buttons, and Back again leaves the player. Leaving the player stops the video, so nothing plays on behind Home.
 
+### Options
+
+The options button at the right of the controls opens:
+
+| Option | Does |
+| :--- | :--- |
+| **Playback speed** | 0.75x to 2x. Kodi changes speed only for streams it plays in sync with the display, and says so when it can't. |
+| **Quality** | **As it is**, or a bitrate the server converts the title to fit. The title starts again from the same moment. This is JellyCon's own setting. |
+| **Queue** | What's queued, with the title playing marked. Enter on another plays it. |
+| **Picture settings** | Kodi's own video settings. |
+
+The previous and next buttons move by chapter when the title has chapters, and otherwise through the queue.
+
 ## Skipping Segments
 
-When the server knows a title's segments, such as from the Intro Skipper plugin, a skip button shows at the top right while one plays, named for what it skips: **Skip intro**, **Skip recap**, **Skip credits**, **Skip preview** or **Skip ad**. Whether Pneuma asks, skips on its own or does nothing is set per segment under [Settings → Skip segments](Settings.md#skip-segments).
+When the server knows a title's segments, such as from the Intro Skipper plugin, a skip button shows at the bottom right while one plays, rising above the player's controls when they show, named for what it skips: **Skip intro**, **Skip recap**, **Skip credits**, **Skip preview** or **Skip ad**. Whether Pneuma asks, skips on its own or does nothing is set per segment under [Settings → Skip segments](Settings.md#skip-segments).
 
 ## Up Next
 

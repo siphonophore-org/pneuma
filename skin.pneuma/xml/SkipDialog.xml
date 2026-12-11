@@ -5,9 +5,9 @@
 	<zorder>2</zorder>
 	<controls>
 		<control type="group">
-			<!-- Top right, where a glance at the corner finds it. It moves under the clock when the player's bar shows. -->
+			<!-- Bottom right, the trailing corner. When the player's controls show, it rises to sit above them. -->
 			<right>96</right>
-			<top>50</top>
+			<top>944</top>
 			<width>276</width>
 			<height>76</height>
 			<!-- JellyCon opens this as soon as Kodi starts loading, so it waits for the first frame. It asks
@@ -15,7 +15,7 @@
 			     which fades once, and not on the window. -->
 			<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Started)) + String.IsEmpty(Window(Home).Property(Pneuma.Player.Loading)) + !Player.Caching + Window.IsActive(fullscreenvideo)</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
-			<animation effect="slide" end="0,72" time="200" tween="cubic" easing="out" condition="Window.IsVisible(videoosd) | Window.IsVisible(seekbar)">Conditional</animation>
+			<animation effect="slide" end="0,-330" time="240" tween="cubic" easing="out" condition="Window.IsVisible(videoosd) | Window.IsVisible(seekbar)">Conditional</animation>
 			<include content="PneumaButton">
 				<param name="id" value="9000" />
 				<param name="width" value="276" />
