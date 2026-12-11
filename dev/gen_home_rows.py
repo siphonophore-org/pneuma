@@ -68,7 +68,6 @@ def main():
     out.append('\t<expression name="PneumaHomeOnLast">{}</expression>'.format(is_row("Last")))
     out.append('\t<include name="PneumaHomeRows">')
     out.append('\t\t<control type="grouplist" id="2001">')
-    out.append('\t\t\t<animation effect="fade" start="0" end="100" time="250">Visible</animation>')
     out.append("\t\t\t<top>560</top>\n\t\t\t<width>1920</width>\n\t\t\t<height>8000</height>\n\t\t\t<itemgap>0</itemgap>\n\t\t\t<onup>100</onup>")
     slide = '\t\t\t<animation effect="slide" end="0,-{}" time="300" tween="cubic" easing="out" condition="{}">Conditional</animation>'
     out.append(slide.format(HERO_SPACE, "$EXP[PneumaHomePastFirst]"))

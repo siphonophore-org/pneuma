@@ -99,11 +99,12 @@
 			<top>508</top>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<!-- While a grid loads. Home's rows stay hidden until they have titles, so they need none. -->
-			<visible>[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + Container(3001).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + Container(3002).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + Container(3003).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + Container(3004).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + Container(3005).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + Container(3006).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Container(3007).IsUpdating] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + Container(7001).IsUpdating]</visible>
+			<visible>[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + [Container(3001).IsUpdating | String.IsEmpty(Window(Home).Property(Pneuma.Grid.1))] + !Integer.IsGreater(Container(3001).NumItems,0)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + [Container(3002).IsUpdating | String.IsEmpty(Window(Home).Property(Pneuma.Grid.2))] + !Integer.IsGreater(Container(3002).NumItems,0)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + [Container(3003).IsUpdating | String.IsEmpty(Window(Home).Property(Pneuma.Grid.3))] + !Integer.IsGreater(Container(3003).NumItems,0)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + [Container(3004).IsUpdating | String.IsEmpty(Window(Home).Property(Pneuma.Grid.4))] + !Integer.IsGreater(Container(3004).NumItems,0)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + [Container(3005).IsUpdating | String.IsEmpty(Window(Home).Property(Pneuma.Grid.5))] + !Integer.IsGreater(Container(3005).NumItems,0)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + [Container(3006).IsUpdating | String.IsEmpty(Window(Home).Property(Pneuma.Grid.6))] + !Integer.IsGreater(Container(3006).NumItems,0)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + [Container(3007).IsUpdating | String.IsEmpty(Window(Home).Property(Pneuma.Grid.7))] + !Integer.IsGreater(Container(3007).NumItems,0)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + Container(7001).IsUpdating]</visible>
 		</include>
 
-		<!-- Tab bar. Focus on a tab names it in Pneuma.TabNext, and the service shows it once focus rests
-		     there, so moving across the bar draws and loads nothing on the way. Down and Select show it at once. -->
+		<!-- Tab bar. A tab whose content is in memory shows in the same frame as focus reaches it. A library tab
+		     that hasn't loaded is named in Pneuma.TabNext, and the service shows it once focus rests there, so
+		     passing over it loads nothing. Down and Select show any tab at once. -->
 		<control type="grouplist" id="9000">
 			<top>40</top>
 			<width>1920</width>
@@ -118,6 +119,7 @@
 					<param name="label" value="$LOCALIZE[31913]" />
 					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)" />
 					<onfocus>SetProperty(Pneuma.TabNext,home,Home)</onfocus>
+					<onfocus>SetProperty(Pneuma.Tab,home,Home)</onfocus>
 					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),home)">SetFocus($VAR[PneumaTabBody])</onclick>
 					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),home)]">SetProperty(Pneuma.TabEnter,home,Home)</onclick>
 					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),home)]">SetProperty(Pneuma.Tab,home,Home)</onclick>
@@ -148,6 +150,7 @@
 					<param name="label" value="$LOCALIZE[31955]" />
 					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEmpty(Window(Home).Property(Pneuma.Library.7.From))]" />
 					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.TabNext,libraries,Home)</onfocus>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.Tab,libraries,Home)</onfocus>
 					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetFocus($VAR[PneumaTabBody])</onclick>
 					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)]">SetProperty(Pneuma.TabEnter,libraries,Home)</onclick>
 					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) | String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)]">SetProperty(Pneuma.Tab,libraries,Home)</onclick>
@@ -160,6 +163,7 @@
 					<param name="label" value="$LOCALIZE[137]" />
 					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)" />
 					<onfocus>SetProperty(Pneuma.TabNext,search,Home)</onfocus>
+					<onfocus>SetProperty(Pneuma.Tab,search,Home)</onfocus>
 					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">SetFocus($VAR[PneumaTabBody])</onclick>
 					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),search)]">SetProperty(Pneuma.TabEnter,search,Home)</onclick>
 					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),search)]">SetProperty(Pneuma.Tab,search,Home)</onclick>
@@ -172,6 +176,7 @@
 					<param name="label" value="$LOCALIZE[5]" />
 					<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)" />
 					<onfocus>SetProperty(Pneuma.TabNext,settings,Home)</onfocus>
+					<onfocus>SetProperty(Pneuma.Tab,settings,Home)</onfocus>
 					<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)">SetFocus($VAR[PneumaTabBody])</onclick>
 					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)]">SetProperty(Pneuma.TabEnter,settings,Home)</onclick>
 					<onclick condition="![String.IsEqual(Window(Home).Property(Pneuma.Tab),settings)]">SetProperty(Pneuma.Tab,settings,Home)</onclick>
@@ -194,6 +199,7 @@
 		<!-- Home rows -->
 		<control type="group" id="2000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
 			<!-- Rows, their order and how they slide come from Includes_HomeRows.xml. -->
 			<include>PneumaHomeRows</include>
 		</control>
@@ -201,6 +207,7 @@
 		<!-- One poster grid per library, so each keeps its own items and place -->
 		<control type="group" id="3000">
 			<visible>[String.StartsWith(Window(Home).Property(Pneuma.Tab),lib) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)] + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
 			<include content="PneumaLibraryGrid">
 				<param name="n" value="1" />
 			</include>
@@ -436,6 +443,7 @@
 		<!-- Search: type straight into the field, or press select for the keyboard. Results fill once typing pauses. -->
 		<control type="group" id="4000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),search) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
 			<!-- The field fades while Episodes holds focus with a row above it, as the rows move up over it. -->
 			<control type="group">
 				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(4103) + [Integer.IsGreater(Container(4101).NumItems,0) | Integer.IsGreater(Container(4102).NumItems,0)]">Conditional</animation>
@@ -512,8 +520,8 @@
 		<!-- Libraries: every library on the server. Each opens in grid 7, and Back returns here. -->
 		<control type="group" id="7000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
 			<control type="panel" id="7001">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>60</left>
 				<top>140</top>
@@ -523,6 +531,7 @@
 				<onleft>noop</onleft>
 				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<onclick>SetProperty(Pneuma.Opening,$INFO[ListItem.Property(pneuma.id)],home)</onclick>
 				<onclick>RunScript(script.pneuma.helper,action=library,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])</onclick>
 				<itemlayout width="456" height="370">
 					<include content="PneumaLandscapeCard">
@@ -542,6 +551,7 @@
 		<!-- Live: the guide's heading. The service draws the grid itself, and Down opens it with focus. -->
 		<control type="group" id="8000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + !Window.IsVisible(PneumaGuide.xml)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
 			<!-- The program Down lands on. The service fills these as it draws the guide below. -->
 			<include content="PneumaGuideHeading">
 				<param name="prop" value="Window(Home).Property(Pneuma.Guide." />

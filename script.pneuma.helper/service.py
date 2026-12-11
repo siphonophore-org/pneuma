@@ -18,7 +18,7 @@ from resources.lib.items import PLOT_HERO, clip
 from resources.lib.jellyfin import REFRESH_PROPERTY, UNAUTHORIZED, Jellyfin
 from resources.lib.player import NowPlaying
 from resources.lib.source import LOADING, Source, log
-from resources.lib.ui import HOME, Settle, set_props, wait_for
+from resources.lib.ui import HOME, Settle, set_props
 
 TICK = 0.15
 SETTLE_TICKS = 2
@@ -88,6 +88,9 @@ def sync_rows(fresh=False):
     for key, *_ in ROWS:
         items = api.home_row(key) if api.ready else []
         counts[key] = len(items)
+        # Each row shows as soon as it's counted, so Home fills from the top and doesn't wait for the last row.
+        set_props("Pneuma.Count.", {key: counts[key]})
+        publish_row_order()
         mark = fingerprint(items)
         if key in shown and shown[key] != mark:
             HOME.setProperty("Pneuma.Refresh." + key, str(time.time()))
@@ -219,9 +222,10 @@ class Loading:
 
     def tick(self):
         # A pressed card's spinner clears when the helper finishes. If the helper never ran, it clears here.
-        opening = HOME.getProperty("Pneuma.Opening")
+        opening = HOME.getProperty("Pneuma.Opening") + HOME.getProperty("Pneuma.Player.Pending")
         if self.pressed.settled(opening) and opening:
             HOME.clearProperty("Pneuma.Opening")
+            HOME.clearProperty("Pneuma.Player.Pending")
         since = HOME.getProperty(LOADING)
         if not since:
             return
@@ -349,7 +353,8 @@ class Backdrop:
         if not image:
             self.settle.settled("")
             set_props("Pneuma.", {"Backdrop": ""})
-        elif self.settle.settled(image):
+        elif image == HOME.getProperty("Pneuma.Hero.Fanart") or self.settle.settled(image):
+            # The hero's own backdrop comes back with the hero. A card's waits for focus to rest.
             set_props("Pneuma.", {"Backdrop": image})
 
 
@@ -378,40 +383,62 @@ def tab_body(tab):
 
 
 def prepare_tab(tab):
-    """What a tab needs before it shows: a library grid loads the first time, then keeps its items."""
+    """What a tab needs as it shows: a library grid lists the first time, and lists again under what
+    it shows when something changed while it was out of sight."""
     if tab.startswith("lib") and tab[3:].isdigit():
         n = tab[3:]
         if not HOME.getProperty("Pneuma.Grid." + n):
-            xbmc.executebuiltin("RunScript(script.pneuma.helper,action=letter,grid={},letter=,init=true)".format(n))
+            actions.letter(n, "", init=True)
+        elif HOME.getProperty("Pneuma.Grid.{}.Stale".format(n)):
+            actions.reload_grid(n)
         HOME.setProperty("Pneuma.Letter.Current", HOME.getProperty("Pneuma.Letter." + n))
 
 
-class TabSwitch:
-    """Shows the tab focus rests on. The tab bar names the focused tab in Pneuma.TabNext, and the tab
-    changes once that name has held for a tick, so moving across the bar shows nothing on the way.
+# Search's body is its text field, which has no items to wait for.
+BODY_READY = "Control.IsVisible({0}) + Integer.IsGreater(Container({0}).NumItems,0)"
+ENTER_SECONDS = 4
 
-    Down and Select show the tab at once from the skin. When it wasn't on screen, the skin names it
-    in Pneuma.TabEnter, and focus goes into it here once it can take focus."""
+
+class TabSwitch:
+    """Keeps the tab on screen ready, and shows the tabs the skin leaves to it.
+
+    The skin shows a tab in the same frame as focus reaches it when the tab's content is in memory.
+    A library tab that hasn't loaded is named in Pneuma.TabNext and shows once focus has rested on
+    it for a tick, so passing over it loads nothing.
+
+    Down and Select show any tab at once from the skin. When it wasn't on screen, the skin names it
+    in Pneuma.TabEnter, and focus goes into it from here once it can take focus. Nothing here
+    waits: each tick looks once and moves on."""
 
     def __init__(self):
         self.seen = None
         self.pending = False
+        self.shown = None
+        self.entering = None
 
     def enter(self):
         tab = HOME.getProperty("Pneuma.TabEnter")
-        if not tab:
+        if tab:
+            HOME.clearProperty("Pneuma.TabEnter")
+            body = tab_body(tab)
+            self.entering = (body, time.time() + ENTER_SECONDS) if body else None
+        if not self.entering:
             return
-        HOME.clearProperty("Pneuma.TabEnter")
-        prepare_tab(tab)
-        body = tab_body(tab)
-        if not body:
+        body, deadline = self.entering
+        if time.time() > deadline or not xbmc.getCondVisibility("ControlGroup(9000).HasFocus()"):
+            self.entering = None
             return
-        # A grid takes focus once it has items, which on its first visit means once it loads.
-        if wait_for("Control.IsVisible({0}) + Integer.IsGreater(Container({0}).NumItems,0)".format(body), 3) and \
-                xbmc.getCondVisibility("ControlGroup(9000).HasFocus()"):
+        ready = "Control.IsVisible({})".format(body) if tab_body("search") == body else BODY_READY.format(body)
+        if xbmc.getCondVisibility(ready):
             xbmc.executebuiltin("SetFocus({})".format(body))
+            self.entering = None
 
     def tick(self):
+        tab = HOME.getProperty("Pneuma.Tab")
+        if tab != self.shown:
+            # However the tab came to show, from the skin or from here, it is made ready once.
+            self.shown = tab
+            prepare_tab(tab)
         self.enter()
         wanted = HOME.getProperty("Pneuma.TabNext")
         if wanted != self.seen:
@@ -420,11 +447,10 @@ class TabSwitch:
         if not self.pending:
             return
         self.pending = False
-        if not wanted or wanted == HOME.getProperty("Pneuma.Tab"):
+        if not wanted or wanted == tab:
             return
         if not xbmc.getCondVisibility("Window.IsActive(home) + ControlGroup(9000).HasFocus()"):
             return
-        prepare_tab(wanted)
         HOME.setProperty("Pneuma.Tab", wanted)
 
 

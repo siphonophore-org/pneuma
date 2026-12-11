@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The screen between pressing Play and the first frame: black, with a spinner in the middle.
-     The helper sets Pneuma.Player.Loading as it starts a title and clears it once the picture shows,
-     or when nothing started. Kodi shows and hides this window with that property. -->
+     A Play button sets Pneuma.Player.Pending as it's pressed, the helper sets Pneuma.Player.Loading as it
+     starts the title, and both clear once the picture shows or when nothing started. Kodi shows and hides this window with that property. -->
 <window type="dialog" id="1151">
-	<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Loading))</visible>
+	<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Loading)) | !String.IsEmpty(Window(Home).Property(Pneuma.Player.Pending))</visible>
 	<zorder>1</zorder>
 	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>

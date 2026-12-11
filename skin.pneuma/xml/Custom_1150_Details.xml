@@ -4,6 +4,7 @@
 <window id="1150">
 	<defaultcontrol always="true">100</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
+	<animation effect="fade" time="200">WindowOpen</animation>
 	<!-- A title with nothing to play has no Play button, so focus starts on Favorite. -->
 	<onload condition="String.IsEmpty(Window(Home).Property(Pneuma.Details.PlayPath))">SetFocus(103)</onload>
 	<controls>
@@ -178,6 +179,7 @@
 					<control type="list" id="210">
 						<onup>90</onup>
 						<ondown>211</ondown>
+						<onclick>SetProperty(Pneuma.Opening,$INFO[ListItem.Property(pneuma.id)],home)</onclick>
 						<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=Season)</onclick>
 						<onback condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))">RunScript(script.pneuma.helper,action=pageback)</onback>
 						<left>96</left>

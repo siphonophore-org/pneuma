@@ -41,20 +41,28 @@ FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres"
 YOUTUBE = "plugin.video.youtube"
 
 
+def reload_grid(n):
+    """Lists a grid again. It keeps showing what it has until the fresh listing arrives, so the
+    screen never empties."""
+    path = HOME.getProperty("Pneuma.Grid.{}".format(n))
+    if path:
+        HOME.setProperty("Pneuma.Grid.{}".format(n), path.split("&r=")[0] + "&r={}".format(time.time()))
+    HOME.clearProperty("Pneuma.Grid.{}.Stale".format(n))
+
+
 def refresh():
-    """Something changed on the server. The cache goes and the grid on screen reloads. Grids that
-    aren't showing empty, and load again when their tab opens. Pages reload their rows, and the
-    service checks Home's rows, reloading only the ones that changed."""
+    """Something changed on the server. The cache goes and the grid on screen lists again. Grids
+    that aren't showing keep their titles and are marked stale, to list again when their tab opens.
+    Pages reload their rows, and the service checks Home's rows, reloading only the ones that changed."""
     Jellyfin().clear_cache()
     shown = HOME.getProperty("Pneuma.Tab")
     for n in range(1, OTHER + 1):
-        path = HOME.getProperty("Pneuma.Grid.{}".format(n))
-        if not path:
+        if not HOME.getProperty("Pneuma.Grid.{}".format(n)):
             continue
         if shown == "lib{}".format(n):
-            HOME.setProperty("Pneuma.Grid.{}".format(n), path.split("&r=")[0] + "&r={}".format(time.time()))
+            reload_grid(n)
         else:
-            HOME.clearProperty("Pneuma.Grid.{}".format(n))
+            HOME.setProperty("Pneuma.Grid.{}.Stale".format(n), "true")
     HOME.setProperty(REFRESH_PROPERTY, str(time.time()))
 
 
@@ -397,8 +405,9 @@ def _switch_grid(tab, control):
         xbmc.executebuiltin("SetFocus(3100)", True)
     n = tab[3:]
     if tab in LIBRARY_TABS and not HOME.getProperty("Pneuma.Grid." + n):
-        # A grid that emptied while it was out of sight loads again.
         letter(n, "", init=True)
+    elif tab in LIBRARY_TABS and HOME.getProperty("Pneuma.Grid.{}.Stale".format(n)):
+        reload_grid(n)
     HOME.setProperty("Pneuma.Tab", tab)
     focus(control)
 
@@ -464,6 +473,7 @@ def run(params):
     finally:
         # The card that was pressed stops showing its spinner.
         HOME.clearProperty("Pneuma.Opening")
+        HOME.clearProperty("Pneuma.Player.Pending")
 
 
 def _run(params):

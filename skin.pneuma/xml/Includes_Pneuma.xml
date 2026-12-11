@@ -773,6 +773,7 @@
 		<param name="id" />
 		<param name="label" />
 		<param name="onclick" default="" />
+		<param name="press" default="noop" />
 		<param name="width" default="auto" />
 		<param name="height" default="76" />
 		<param name="visible" default="true" />
@@ -794,6 +795,7 @@
 				<texturenofocus colordiffuse="$PARAM[idle]" border="30">pneuma/pill.png</texturenofocus>
 				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
 				<label>$PARAM[label]</label>
+				<onclick>$PARAM[press]</onclick>
 				<onclick>$PARAM[onclick]</onclick>
 				<visible>$PARAM[visible]</visible>
 				<nested />
@@ -827,7 +829,7 @@
 		<param name="onback_condition" default="true" />
 		<definition>
 			<control type="panel" id="300$PARAM[n]">
-				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+				<animation effect="fade" time="200">VisibleChange</animation>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>
@@ -971,6 +973,8 @@
 				<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n]) | [String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib$PARAM[n])]" />
 				<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Id))" />
 				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetProperty(Pneuma.TabNext,lib$PARAM[n],Home)</onfocus>
+				<!-- A grid that holds its titles shows as focus reaches its tab. -->
+				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + Integer.IsGreater(Container(300$PARAM[n]).NumItems,0)">SetProperty(Pneuma.Tab,lib$PARAM[n],Home)</onfocus>
 				<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetProperty(Pneuma.TabNext,live,Home)</onfocus>
 				<!-- Down and Select show the grid at once. When it isn't on screen yet, the service focuses it once it can. -->
 				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
@@ -1273,6 +1277,7 @@
 		<param name="icon_on" default="" />
 		<param name="selected" default="false" />
 		<param name="onclick" />
+		<param name="press" default="noop" />
 		<param name="visible" default="true" />
 		<param name="size" default="76" />
 		<!-- The icon is a little under half the button, centered. -->
@@ -1299,6 +1304,7 @@
 				<radioposx>$PARAM[icon_pos]</radioposx>
 				<radioposy>$PARAM[icon_pos]</radioposy>
 				<selected>$PARAM[selected]</selected>
+				<onclick>$PARAM[press]</onclick>
 				<onclick>$PARAM[onclick]</onclick>
 				<visible>$PARAM[visible]</visible>
 			</control>
@@ -1332,12 +1338,14 @@
 				<include content="PneumaButton">
 					<param name="id" value="100" />
 					<param name="label" value="$PARAM[play_label]" />
+					<param name="press" value="SetProperty(Pneuma.Player.Pending,true,home)" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=play,id=$INFO[Window(Home).Property($PARAM[props].Id)],resume=true)" />
 					<param name="visible" value="$PARAM[play_visible]" />
 				</include>
 				<include content="PneumaRoundButton">
 					<param name="id" value="101" />
 					<param name="icon" value="pneuma/details/restart.png" />
+					<param name="press" value="SetProperty(Pneuma.Player.Pending,true,home)" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=restart,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="$PARAM[restart_visible]" />
 					<param name="on_color" value="$VAR[PneumaAccent]" />
@@ -1367,6 +1375,7 @@
 				<include content="PneumaRoundButton">
 					<param name="id" value="104" />
 					<param name="icon" value="pneuma/details/shuffle.png" />
+					<param name="press" value="SetProperty(Pneuma.Player.Pending,true,home)" />
 					<param name="onclick" value="RunScript(script.pneuma.helper,action=shuffle,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
 					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Shuffle))" />
 					<param name="on_color" value="$VAR[PneumaAccent]" />
