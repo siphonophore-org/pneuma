@@ -171,12 +171,19 @@
 					<animation effect="slide" end="17.38,0" time="120" condition="Integer.IsGreater(Player.Progress,90)">Conditional</animation>
 					<visible>$EXP[PneumaScrubPicture]</visible>
 					<animation effect="fade" time="150">VisibleChange</animation>
+					<!-- One rounded container: a white card in the picture's own shape, a little larger, with
+					     the picture on it. The two share their corners, so the edge is even all the way round. -->
 					<control type="image">
 						<left>-4</left>
 						<top>-4</top>
 						<width>328</width>
 						<height>188</height>
-						<texture colordiffuse="pneuma_text" border="18">pneuma/ring.png</texture>
+						<texture colordiffuse="pneuma_text">pneuma/landscape.png</texture>
+					</control>
+					<control type="image">
+						<width>320</width>
+						<height>180</height>
+						<texture colordiffuse="FF000000">pneuma/landscape.png</texture>
 					</control>
 					<control type="image">
 						<width>320</width>
