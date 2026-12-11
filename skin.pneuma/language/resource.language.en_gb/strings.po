@@ -552,10 +552,6 @@ msgctxt "#31920"
 msgid "Kodi settings"
 msgstr ""
 
-msgctxt "#31921"
-msgid "Shuffle"
-msgstr ""
-
 msgctxt "#31923"
 msgid "Trailer"
 msgstr ""

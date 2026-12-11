@@ -25,7 +25,7 @@ import time
 import xbmc
 import xbmcgui
 
-from .items import (art, clip, episode_code, favorite_label, has_trailer, meta_line, played_label, rating, text, youtube_trailers,
+from .items import (art, clip, episode_code, favorite_label, has_trailer, meta_line, played_label, rating, shuffle_label, text, youtube_trailers,
                     CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE,
                     SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE)
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
@@ -37,7 +37,7 @@ PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
           "Fanart", "Logo", "SeriesId", "SeasonId", "Progress", "Remaining", "PlayPath",
           "ResumePath", "PlayLabel", "Rating", "Played", "Markable", "Favorite", "Director",
-          "Shuffle", "Trailer", "PlayedLabel", "FavoriteLabel")
+          "Shuffle", "Trailer", "PlayedLabel", "FavoriteLabel", "ShuffleLabel")
 YOUTUBE = "plugin.video.youtube"
 
 
@@ -147,6 +147,7 @@ def open_details(item_id, came_back=False):
         "Favorite": "true" if user.get("IsFavorite") else "",
         "FavoriteLabel": favorite_label(kind, user.get("IsFavorite")),
         "Shuffle": "true" if kind in SHUFFLE_TYPES else "",
+        "ShuffleLabel": shuffle_label(kind),
         "Trailer": "true" if has_trailer(item) else "",
     })
     if on_page:
@@ -283,7 +284,7 @@ def menu():
     if xbmc.getInfoLabel("ListItem.Property(pneuma.trailer)") == "true":
         choices.append((text(32017), lambda: trailer(item_id)))
     if kind in SHUFFLE_TYPES:
-        choices.append((text(32018), lambda: shuffle(item_id)))
+        choices.append((shuffle_label(kind), lambda: shuffle(item_id)))
     pick = xbmcgui.Dialog().select(xbmc.getInfoLabel("ListItem.Label"), [label for label, _ in choices])
     if pick >= 0:
         choices[pick][1]()

@@ -64,10 +64,6 @@ msgctxt "#32019"
 msgid "Special"
 msgstr ""
 
-msgctxt "#32018"
-msgid "Shuffle"
-msgstr ""
-
 msgctxt "#32020"
 msgid "Mark %s as watched"
 msgstr ""
@@ -110,6 +106,18 @@ msgstr ""
 
 msgctxt "#32030"
 msgid "Remove %s from favorites"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Shuffle %s"
+msgstr ""
+
+msgctxt "#32032"
+msgid "album"
+msgstr ""
+
+msgctxt "#32033"
+msgid "playlist"
 msgstr ""
 
 msgctxt "#32100"

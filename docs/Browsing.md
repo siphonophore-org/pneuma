@@ -73,7 +73,7 @@ The context menu key on any Pneuma title opens:
 * **Mark show as watched** or **Mark show as unwatched**, naming the kind of title: movie, show, season or episode
 * **Mark show as favorite** or **Remove show from favorites**, named the same way
 * **Play trailer**
-* **Shuffle**, for shows, seasons, albums and playlists
+* **Shuffle show**, named the same way, for shows, seasons, albums and playlists
 
 Everywhere else, the key opens Kodi's own context menu.
 

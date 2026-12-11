@@ -1349,7 +1349,7 @@
 		<value condition="Control.HasFocus(101)">$LOCALIZE[31903]</value>
 		<value condition="Control.HasFocus(102)">$INFO[Window(Home).Property(Pneuma.Details.PlayedLabel)]</value>
 		<value condition="Control.HasFocus(103)">$INFO[Window(Home).Property(Pneuma.Details.FavoriteLabel)]</value>
-		<value condition="Control.HasFocus(104)">$LOCALIZE[31921]</value>
+		<value condition="Control.HasFocus(104)">$INFO[Window(Home).Property(Pneuma.Details.ShuffleLabel)]</value>
 		<value condition="Control.HasFocus(105)">$LOCALIZE[31923]</value>
 	</variable>
 	<variable name="PneumaSkipLabel">
