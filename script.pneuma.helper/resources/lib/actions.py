@@ -254,7 +254,7 @@ def toggle(item_id, field):
         api.delete(path)
     else:
         api.post(path)
-    # The hero holds still while its buttons have focus, so its button changes here.
+    # The hero follows its row once the row reloads. Its button changes here, at once.
     if HOME.getProperty("Pneuma.Hero.Id") == item_id:
         HOME.setProperty("Pneuma.Hero." + ("Played" if field == "played" else "Favorite"), "" if on else "true")
     refresh()

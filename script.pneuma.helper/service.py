@@ -237,13 +237,14 @@ HERO_FIELDS = {
 HERO_REREAD_TICKS = int(2 / TICK)
 
 
+HERO_BUTTONS = "ControlGroup(2050).HasFocus()"
+
+
 def hero_source():
-    """Where Home's hero reads from: the focused card, the card Down from the tab bar lands on,
-    or nothing new while the hero's own buttons have focus."""
+    """Where Home's hero reads from: the focused card, or the first row's card, which is the one
+    Down lands on from the tab bar and from the hero's own buttons."""
     if xbmc.getCondVisibility("ControlGroup(2001).HasFocus()"):
         return "ListItem"
-    if xbmc.getCondVisibility("ControlGroup(2050).HasFocus()"):
-        return None
     row = HOME.getProperty("Pneuma.Home.First")
     return "Container({}).ListItem".format(row) if row else ""
 
@@ -260,10 +261,12 @@ class Hero:
         if HOME.getProperty("Pneuma.Tab") != "home":
             return
         source = hero_source()
-        if source is None:
-            return
         self.ticks += 1
         title = xbmc.getInfoLabel(source + ".Property(pneuma.id)") if source else ""
+        if not title and xbmc.getCondVisibility(HERO_BUTTONS):
+            # The row under the hero is reloading, after its title was played or marked. The hero
+            # holds what it shows until the row is back, or its buttons would hide from under focus.
+            return
         if title != HOME.getProperty("Pneuma.Hero.Id"):
             if not self.settle.settled(title):
                 return

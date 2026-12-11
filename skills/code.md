@@ -90,6 +90,7 @@ Kodi runs every plugin path in a fresh Python process, and a skin can open ten o
 * Python-drawn images ignore a texture's border, and a drawn label keeps its color. The guide builds a cell from two rounded caps and a middle, and lays dark text over the focused cell.
 * The service's loop only reads and writes GUI state: every 0.15 seconds for the hero and backdrop, every 0.6 seconds for what's playing, every 10 seconds for the sign-in. The Search tab's rows follow `Pneuma.Search.Query`, which the loop sets once typing pauses. Anything that calls the server is a job for its worker thread (`schedule`), so a slow request never stalls focus.
 * The hero reads only the focused title's id while focus moves, and its other fields once focus settles.
+* From its own buttons the hero reads the first row's card, so it follows the row when the row reloads. While that row is empty mid-reload the hero holds what it shows, or its buttons would hide from under focus.
 * `actions.refresh` is what follows any change on the server. It clears the cache, reloads the grid on screen by changing its address, and empties the hidden grids, which load again when their tab opens. Pages and the Libraries list reload through `$VAR[PneumaRefresh]`. Library grids never use that variable, or every one of them would reload at once.
 * A card's `onclick` passes its kind (`type=`), so opening it needs no request to learn what it is.
 * A focused list item is a second copy of the card. Its picture takes `fade` 0, or the placeholder flashes under it on every move.

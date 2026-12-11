@@ -24,7 +24,7 @@ Home is rows, in this order:
 
 Each row has a switch under [Settings → Home](Settings.md#home). A row shows only once it has titles, so the first row with titles is the top of Home.
 
-Above the rows, the **hero** shows the focused title's backdrop, logo, facts and plot once focus rests on it. Its buttons match a title's page: **Play** or **Resume**, then start over, watched, favorite, shuffle and trailer. From the tab bar, the hero shows the title Down lands on.
+Above the rows, the **hero** shows the focused title's backdrop, logo, facts and plot once focus rests on it. Its buttons match a title's page: **Play** or **Resume**, then start over, watched, favorite, shuffle and trailer. From the tab bar, the hero shows the title Down lands on. When that title is played or marked from the hero and its row moves on, such as **Next up** to the following episode, the hero and its buttons move on with it.
 
 Past the first row, the focused row moves up under the tabs. Near a row's end, the row stops scrolling and focus moves right. Right from the last title loops back to the first.
 
