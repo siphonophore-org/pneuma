@@ -46,7 +46,7 @@ The button at the top of the letter column sets how one library sorts and which 
 
 | Option | Does |
 | :--- | :--- |
-| **Sort by** | **Name**, **Date added**, **Release date**, **Rating** or **Random**. **As in Settings** follows [Settings → Libraries](Settings.md#libraries). |
+| **Sort by** | **Name**, **Date added**, **Release date**, **Rating** or **Random**. **Default** follows [Settings → Libraries](Settings.md#libraries). |
 | **Filter** | **Watched** shows everything, unwatched titles or watched ones. **Favorites only**, **Genre** and **Year** narrow it further. |
 | **Reset** | Puts the library back as it opens: the Settings sort, every title and no letter. |
 

@@ -177,7 +177,7 @@ msgid "View options"
 msgstr ""
 
 msgctxt "#32051"
-msgid "As in Settings"
+msgid "Default"
 msgstr ""
 
 msgctxt "#32052"
