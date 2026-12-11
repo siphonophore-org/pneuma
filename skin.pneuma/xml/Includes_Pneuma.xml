@@ -1729,6 +1729,8 @@
 		<value condition="Control.HasFocus(621)">$ADDON[script.pneuma.helper 32337]</value>
 	</variable>
 	<!-- The seek bar: played, buffered, skippable segments and chapter marks. -->
+	<!-- The scrub bar has focus and the server has a picture for where it is. -->
+	<expression name="PneumaScrubPicture">!String.IsEmpty(Window(Home).Property(Pneuma.Player.Scrub)) + !String.IsEmpty(Window(Home).Property(Pneuma.Player.Thumb))</expression>
 	<include name="PneumaPlayerBar">
 		<param name="height" />
 		<param name="top" />

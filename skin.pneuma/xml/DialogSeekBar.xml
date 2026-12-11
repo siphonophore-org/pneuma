@@ -47,6 +47,8 @@
 			<control type="group">
 				<visible>$EXP[PneumaPlayerFull]</visible>
 				<animation effect="fade" time="200">VisibleChange</animation>
+				<!-- The title gives way to the scrub picture, which travels across where it sits. -->
+				<animation effect="fade" start="100" end="0" time="150" condition="$EXP[PneumaScrubPicture]">Conditional</animation>
 				<control type="image">
 					<top>706</top>
 					<width>620</width>
@@ -149,7 +151,7 @@
 					<animation effect="slide" end="22.00,0" time="120" condition="Integer.IsGreater(Player.Progress,95)">Conditional</animation>
 					<animation effect="slide" end="22.00,0" time="120" condition="Integer.IsGreater(Player.Progress,97)">Conditional</animation>
 					<animation effect="slide" end="22.00,0" time="120" condition="Integer.IsGreater(Player.Progress,98)">Conditional</animation>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Scrub)) + !String.IsEmpty(Window(Home).Property(Pneuma.Player.Thumb))</visible>
+					<visible>$EXP[PneumaScrubPicture]</visible>
 					<animation effect="fade" time="150">VisibleChange</animation>
 					<control type="image">
 						<left>-4</left>
@@ -162,7 +164,7 @@
 						<width>320</width>
 						<height>180</height>
 						<aspectratio>scale</aspectratio>
-						<texture>$INFO[Window(Home).Property(Pneuma.Player.Thumb)]</texture>
+						<texture diffuse="pneuma/landscape.png">$INFO[Window(Home).Property(Pneuma.Player.Thumb)]</texture>
 					</control>
 				</control>
 				<control type="group">
