@@ -502,14 +502,16 @@ def keep_welcome_focus():
         xbmc.executebuiltin("SetFocus(5001)")
 
 
-# Signed in, focus always belongs to the tab bar, the hero or a tab's body. A control that held it
-# can hide from under it, such as when the user changes or a row empties, and Kodi then leaves focus
-# on nothing, so no key does anything. When that has held for a moment, focus returns to the tab bar.
-FOCUS_HOMES = (9000, 2000, 2050, 3000, 4000, 6000, 7000, 8000)
-FOCUS_LOST = ("Window.IsActive(home) + !System.HasActiveModalDialog"
+# Signed in, focus always belongs to the tab bar or to the body of the tab that shows. Kodi leaves
+# focus on a control that hides from under it, so no key does anything: a row that emptied, or the
+# Settings list when sign-in was opened from it and Home came back on another tab. A hidden group
+# still counts as focused, so only the shown tab's own group is accepted. When focus has been
+# elsewhere for a moment, it returns to the tab bar.
+FOCUS_BASE = ("Window.IsActive(home) + !System.HasActiveModalDialog"
               " + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))"
               " + String.IsEmpty(Window(Home).Property(Pneuma.SignIn.Open))"
-              " + " + " + ".join("!ControlGroup({}).HasFocus()".format(group) for group in FOCUS_HOMES))
+              " + !ControlGroup(9000).HasFocus()")
+TAB_GROUPS = {"home": (2000, 2050), "search": (4000,), "libraries": (7000,), "live": (8000,), "settings": (6000,)}
 TAB_BUTTONS = {"home": 9001, "libraries": 9025, "lib7": 9025, "search": 9020, "settings": 9030}
 
 
@@ -517,10 +519,14 @@ class KeepFocus:
     def __init__(self):
         self.settle = Settle(4)
 
+    def lost(self, tab):
+        groups = TAB_GROUPS.get(tab) or (3000,)
+        return xbmc.getCondVisibility(FOCUS_BASE + "".join(" + !ControlGroup({}).HasFocus()".format(group) for group in groups))
+
     def tick(self):
-        if self.settle.settled(xbmc.getCondVisibility(FOCUS_LOST)) and self.settle.seen:
+        tab = HOME.getProperty("Pneuma.Tab") or "home"
+        if self.settle.settled(self.lost(tab)) and self.settle.seen:
             self.settle.steady = 0
-            tab = HOME.getProperty("Pneuma.Tab")
             button = TAB_BUTTONS.get(tab) or ("901" + tab[3:] if tab.startswith("lib") and tab[3:].isdigit() else 9001)
             if not xbmc.getCondVisibility("Control.IsVisible({})".format(button)):
                 button = 9001
