@@ -8,7 +8,7 @@ Pressing Play fades the screen to black with a spinner until the first frame sho
 
 A title starts with the audio and subtitles your Jellyfin user prefers, with no questions first. Change either from the player's **Audio** and **Subtitles** buttons. When the server is transcoding, picking another track starts the title again from the same moment with that track.
 
-The title or its logo sits at the top, with a seek bar that marks intros, recaps and credits, the time left and when it ends. With the seek bar focused, a picture shows where it is, when the server has made scrub thumbnails for the title (Jellyfin calls them trickplay images) and Kodi has its Pillow module.
+The title or its logo sits at the top, with a seek bar that marks intros, recaps and credits, the time left and when it ends. With the seek bar focused, a picture travels along the bar to show where it is, when the server has made scrub thumbnails for the title (Jellyfin calls them trickplay images) and Kodi has its Pillow module.
 
 | Button | Does |
 | :--- | :--- |

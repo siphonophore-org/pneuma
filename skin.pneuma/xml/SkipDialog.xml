@@ -13,8 +13,9 @@
 			<height>76</height>
 			<!-- JellyCon opens this as soon as Kodi starts loading, so it waits for the first frame. It asks
 			     for the window again every second while the segment plays, so the fade is on the button,
-			     which fades once, and not on the window. -->
-			<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Started)) + String.IsEmpty(Window(Home).Property(Pneuma.Player.Loading)) + !Player.Caching + Window.IsActive(fullscreenvideo)</visible>
+			     which fades once, and not on the window. It steps aside while the scrub bar shows its picture,
+			     which travels the same strip of screen. -->
+			<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Started)) + String.IsEmpty(Window(Home).Property(Pneuma.Player.Loading)) + !Player.Caching + Window.IsActive(fullscreenvideo) + ![!String.IsEmpty(Window(Home).Property(Pneuma.Player.Scrub)) + !String.IsEmpty(Window(Home).Property(Pneuma.Player.Thumb))]</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<animation effect="slide" end="0,-224" time="240" tween="cubic" easing="out" condition="Window.IsVisible(videoosd)">Conditional</animation>
 			<animation effect="slide" end="0,-100" time="240" tween="cubic" easing="out" condition="Window.IsVisible(seekbar) + !Window.IsVisible(videoosd)">Conditional</animation>
