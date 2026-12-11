@@ -8,7 +8,7 @@
 cd dev && docker compose up -d --build
 ```
 
-Then open http://localhost:8080/pneuma.html. Arrows move, Enter selects and Backspace goes back, like a remote.
+Then open http://localhost:8080/pneuma.html. Arrows move, Enter selects, holding Enter opens the menu and Backspace goes back, like a remote.
 
 `dev/kodi.py` drives Kodi from inside the container:
 

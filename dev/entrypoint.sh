@@ -21,7 +21,8 @@ fi
 rm -f /tmp/.X0-lock /tmp/.X11-unix/X0
 Xvfb :0 -screen 0 1920x1080x24 -nolisten tcp &
 sleep 1
-x11vnc -display :0 -forever -shared -nopw -quiet -rfbport 5900 &
+# -repeat keeps key repeat on, so a held Enter reaches Kodi as a long press, which opens the context menu.
+x11vnc -display :0 -forever -shared -nopw -quiet -repeat -rfbport 5900 &
 websockify --web /usr/share/novnc 8080 localhost:5900 >/dev/null 2>&1 &
 
 # Kodi restarts itself if it quits, so a skin crash or an Exit doesn't stop the container.

@@ -52,7 +52,7 @@ Pneuma installs from the Siphonophore repository, which brings JellyCon along an
 cd dev && docker compose up -d --build
 ```
 
-Then open http://localhost:8080/pneuma.html. Arrows move, Enter selects and Backspace goes back, like a remote.
+Then open http://localhost:8080/pneuma.html. Arrows move, Enter selects, holding Enter opens the menu and Backspace goes back, like a remote.
 
 The guides in [skills/](skills/) cover code, style, testing and release.
 
