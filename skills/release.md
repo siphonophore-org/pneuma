@@ -4,13 +4,19 @@ How to cut a release of Pneuma.
 
 ## Versions
 
-Both add-ons share one `MAJOR.MINOR.PATCH` version, starting at `0.1.0`.
+Both add-ons share one version.
 
-| Part | Raise it when |
+The beta runs on `0.MINOR.PATCH`, starting at `0.1.0`. `MINOR` rises with something a user will notice, `PATCH` with bug fixes only.
+
+The stable release and everything after it are numbered `KODI.JELLYFIN.PATCH`.
+
+| Part | Is |
 | :--- | :--- |
-| `MAJOR` | Pneuma moves to a new Kodi major version |
-| `MINOR` | The release adds or changes something a user will notice |
-| `PATCH` | The release only fixes bugs |
+| `KODI` | The Kodi major version Pneuma is built for, such as `21` |
+| `JELLYFIN` | The Jellyfin major version Pneuma is tested against, such as `12` |
+| `PATCH` | Counts up with every release for that pair, starting at `0` |
+
+The stable release for Kodi 21 and Jellyfin 12 is `21.12.0`, then `21.12.1`. `PATCH` goes back to `0` when either of the first two parts rises. Kodi installs the highest version it finds, so a higher part always wins: `21.13.0` over any `21.12.x`, and `22.12.0` over any `21.x`.
 
 ## Before the Release
 
@@ -32,7 +38,7 @@ Kodi installs an update when `addons.xml` lists a higher version than the one in
 1. Raise the versions on `unstable` and let **Test Skin** pass.
 2. Run **Sync Branches** with **promote** from the Actions tab. `main` moves to `unstable`, and **Publish Docs** publishes the docs and the repository.
 3. Check `https://pneuma.siphonophore.org/repo/addons.xml` lists the new version.
-4. Tag the commit `vMAJOR.MINOR.PATCH`, push the tag, and create the GitHub release from it with `skin.pneuma`'s zip, `script.pneuma.helper`'s zip and `repository.siphonophore.zip` from `dist/repo` attached. The notes say how to install, what the release does or changes, and what to know. A release before `1.0.0` is marked as a pre-release.
+4. Tag the commit `v` plus the version, such as `v0.1.0`, push the tag, and create the GitHub release from it with `skin.pneuma`'s zip, `script.pneuma.helper`'s zip and `repository.siphonophore.zip` from `dist/repo` attached. The notes say how to install, what the release does or changes, and what to know. A release before `1.0.0` is marked as a pre-release.
 
 A published version is built again only when nobody has installed it, such as a first release that changed before it was announced: run **Publish Docs** by hand with **rebuild** ticked. A Kodi that has that version never sees the change.
 
