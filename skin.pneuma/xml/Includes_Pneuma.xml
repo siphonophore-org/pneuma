@@ -626,6 +626,9 @@
 	<variable name="PneumaDetailsTitle">
 		<value condition="!String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Person)">$INFO[Window(Home).Property(Pneuma.Details.Id)]</value>
 	</variable>
+	<variable name="PneumaDetailsBoxSet">
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),BoxSet)">$INFO[Window(Home).Property(Pneuma.Details.Id)]</value>
+	</variable>
 	<variable name="PneumaDetailsMedia">
 		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Media))">$INFO[Window(Home).Property(Pneuma.Details.Id)]</value>
 	</variable>
@@ -699,6 +702,81 @@
 				<param name="list_height" value="226" />
 				<param name="item_width" value="456" />
 				<param name="movement" value="3" />
+				<param name="id" value="$PARAM[id]" />
+				<param name="header" value="$PARAM[header]" />
+				<param name="content" value="$PARAM[content]" />
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="passed" value="$PARAM[passed]" />
+				<param name="onup" value="$PARAM[onup]" />
+				<param name="ondown" value="$PARAM[ondown]" />
+				<param name="onback" value="$PARAM[onback]" />
+				<param name="onback_condition" value="$PARAM[onback_condition]" />
+				<param name="onclick" value="$PARAM[onclick]" />
+			</include>
+		</definition>
+	</include>
+	<!-- A card with a name on it, and what kind of thing it names above. -->
+	<include name="PneumaTagCard">
+		<param name="focused" />
+		<param name="fade" default="160" />
+		<definition>
+			<control type="group">
+				<left>36</left>
+				<top>24</top>
+				<control type="image">
+					<width>300</width>
+					<height>92</height>
+					<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
+				</control>
+				<control type="image">
+					<left>-4</left>
+					<top>-4</top>
+					<width>308</width>
+					<height>100</height>
+					<texture colordiffuse="pneuma_text" border="18">pneuma/ring.png</texture>
+					<visible>$PARAM[focused]</visible>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<top>10</top>
+					<width>260</width>
+					<height>30</height>
+					<font>pneuma_small</font>
+					<textcolor>pneuma_faint</textcolor>
+					<label>$INFO[ListItem.Label2]</label>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<top>40</top>
+					<width>260</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>pneuma_button</font>
+					<textcolor>pneuma_text</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- A row of name cards: a title's genres, studios and directors. -->
+	<include name="PneumaTagRow">
+		<param name="id" />
+		<param name="header" />
+		<param name="content" />
+		<param name="visible" default="true" />
+		<param name="passed" default="false" />
+		<param name="onup" />
+		<param name="ondown" />
+		<param name="onback" />
+		<param name="onback_condition" default="true" />
+		<param name="onclick" default="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
+		<definition>
+			<include content="PneumaCardRow">
+				<param name="card" value="PneumaTagCard" />
+				<param name="height" value="176" />
+				<param name="list_height" value="136" />
+				<param name="item_width" value="336" />
+				<param name="movement" value="4" />
 				<param name="id" value="$PARAM[id]" />
 				<param name="header" value="$PARAM[header]" />
 				<param name="content" value="$PARAM[content]" />
@@ -1017,7 +1095,7 @@
 		<value condition="$EXP[PneumaTabFiltered]">pneuma_text</value>
 		<value>pneuma_faint</value>
 	</variable>
-	<expression name="PneumaInFolder">String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + [String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),folder) | String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),playlist) | String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),artist)]</expression>
+	<expression name="PneumaInFolder">String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Inside))</expression>
 	<include name="PneumaLibraryGrid">
 		<param name="n" />
 		<param name="onback" default="SetFocus($VAR[PneumaTabButton])" />

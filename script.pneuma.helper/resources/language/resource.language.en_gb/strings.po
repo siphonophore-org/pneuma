@@ -280,6 +280,14 @@ msgctxt "#32076"
 msgid "List"
 msgstr ""
 
+msgctxt "#32077"
+msgid "Studio"
+msgstr ""
+
+msgctxt "#32078"
+msgid "Director"
+msgstr ""
+
 msgctxt "#32100"
 msgid "Account"
 msgstr ""

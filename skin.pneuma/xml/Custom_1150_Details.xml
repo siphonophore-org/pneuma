@@ -82,6 +82,14 @@
 						<textcolor>pneuma_text</textcolor>
 						<label>$INFO[Window(Home).Property(Pneuma.Details.Rating),  ,]</label>
 					</control>
+					<!-- What critics made of it, beside what viewers did. -->
+					<control type="label">
+						<width>auto</width>
+						<height>38</height>
+						<font>pneuma_meta</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[Window(Home).Property(Pneuma.Details.Critic),    $LOCALIZE[31979] ,]</label>
+					</control>
 				</control>
 				<control type="label">
 					<top>322</top>

@@ -34,7 +34,7 @@ GRID_FIELDS = ",".join(f for f in FIELDS.split(",") if f not in ("Overview", "Ge
 GRID = dict(LIST, Fields=GRID_FIELDS)
 
 # Cast, streams, taglines and studios are slow to list across many items, so only one item's page asks for them.
-DETAIL_FIELDS = FIELDS + ",People,MediaStreams,MediaSources,Taglines,Studios,Chapters,ProviderIds"
+DETAIL_FIELDS = FIELDS + ",People,MediaStreams,MediaSources,Taglines,Studios,Chapters,ProviderIds,GenreItems"
 
 CACHE_SECONDS = 300
 # One item's page reads it a few times in a row: the page, its cast row, its Play button.
@@ -253,6 +253,14 @@ class Jellyfin:
         if only.get("year"):
             query["Years"] = only["year"]
         return self.get("/Items", query).get("Items", [])
+
+    def tagged(self, kind, tag_id):
+        """Every movie and show of one genre or from one studio, across the libraries."""
+        return self.get("/Items", {
+            "userId": self.user, "GenreIds" if kind == "genre" else "StudioIds": tag_id,
+            "IncludeItemTypes": "Movie,Series", "Recursive": "true", "SortBy": "SortName", **GRID,
+            "EnableTotalRecordCount": "false",
+        }).get("Items", [])
 
     def artists(self, parent_id, letter=""):
         """The artists with albums in a music library, by name."""

@@ -40,7 +40,7 @@ FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres"
           "Fanart", "Logo", "SeriesId", "SeasonId", "Progress", "Remaining", "PlayPath",
           "ResumePath", "PlayLabel", "Rating", "Played", "Markable", "Favorite", "Director",
           "Shuffle", "Trailer", "PlayedLabel", "FavoriteLabel", "ShuffleLabel", "Loading",
-          "Collection", "CollectionId", "Version", "Media", "Portrait")
+          "Collection", "CollectionId", "Version", "Media", "Portrait", "Critic")
 YOUTUBE = "plugin.video.youtube"
 
 
@@ -194,6 +194,7 @@ def open_details(item_id, came_back=False, kind=""):
     if version not in [s.get("Id") for s in sources]:
         version = ""
     meta = meta_line(item)
+    critic = "{:.0f}%".format(item["CriticRating"]) if item.get("CriticRating") else ""
     portrait = ""
     if kind == "Person":
         meta = person_line(item)
@@ -211,6 +212,7 @@ def open_details(item_id, came_back=False, kind=""):
         "Version": version,
         "Media": "true" if sources and kind in PLAYABLE else "",
         "Portrait": portrait,
+        "Critic": critic,
         "Id": item["Id"],
         "Type": kind,
         "Title": item.get("Name", ""),
@@ -649,13 +651,14 @@ def _focused_name():
 
 # What grid 7 lists besides a library: a folder's own children, a playlist's entries, or an
 # artist's albums. None of them has a letter bar or view options.
-INSIDE = ("folder", "playlist", "artist")
+INSIDE = ("folder", "playlist", "artist", "genre", "studio")
 # An album or a playlist lists as rows, one title to a line, in its own order.
 ROWS_PROPERTY = "Pneuma.Library.7.Rows"
 
 
 def _show_other(item_id, kind, square, name="", rows=False):
     HOME.setProperty(ROWS_PROPERTY, "true" if rows else "")
+    HOME.setProperty("Pneuma.Library.{}.Inside".format(OTHER), "true" if kind in INSIDE else "")
     HOME.setProperty("Pneuma.Library.{}.Name".format(OTHER), name)
     HOME.setProperty("Pneuma.Library.{}.Id".format(OTHER), item_id)
     HOME.setProperty("Pneuma.Library.{}.Type".format(OTHER), kind)
@@ -667,10 +670,10 @@ def _show_other(item_id, kind, square, name="", rows=False):
 
 
 def _switch_grid(tab, control):
-    """Moves between library grids. The letter bar holds focus while one grid hides, or focus
-    would fall to the tab bar and leave for Home."""
-    if xbmc.getCondVisibility("Control.IsVisible(3100)"):
-        xbmc.executebuiltin("SetFocus(3100)", True)
+    """Moves between library grids. Focus waits on a holder while one grid hides, or it would
+    fall to the tab bar and leave for Home."""
+    # Home's unseen holder keeps focus while one body hides and the next shows.
+    xbmc.executebuiltin("SetFocus(9099)", True)
     n = tab[3:]
     if tab in LIBRARY_TABS and not HOME.getProperty("Pneuma.Grid." + n):
         letter(n, "", init=True)
@@ -697,7 +700,9 @@ def open_item(item_id, kind=""):
         kind = Jellyfin().item(item_id).get("Type", "")
     tab = HOME.getProperty("Pneuma.Tab")
     on_page = xbmcgui.getCurrentWindowId() == 10000 + DETAILS_WINDOW
-    if kind in FOLDERS and not on_page:
+    if kind in ("Genre", "Studio"):
+        open_tag(item_id, kind, xbmc.getInfoLabel("ListItem.Label"))
+    elif kind in FOLDERS and kind != "BoxSet" and not on_page:
         if tab == "lib{}".format(OTHER):
             # Where Back returns to: the grid as it is, and the card that was opened.
             here = ":".join([HOME.getProperty("Pneuma.Library.7." + key) for key in ("Id", "Type", "Square")]
@@ -718,7 +723,8 @@ def open_item(item_id, kind=""):
         start(play_path(item_id))
     elif kind == "Book":
         xbmcgui.Dialog().notification(xbmc.getInfoLabel("ListItem.Label"), text(32007), time=3000)
-    elif kind not in FOLDERS:
+    elif kind == "BoxSet" or kind not in FOLDERS:
+        # A collection has a page of its own: what it's about, then its movies.
         open_details(item_id, kind=kind)
 
 
@@ -772,6 +778,23 @@ def remove_from_playlist(playlist_id, entry):
         reload_grid(OTHER)
     else:
         say(32038)
+
+
+def open_tag(tag_id, kind, name):
+    """Every movie and show of one genre or from one studio, in grid 7 under its name. A page's
+    genre or studio opens it, and the page gives way to it."""
+    tab = HOME.getProperty("Pneuma.Tab")
+    if tab != "lib{}".format(OTHER):
+        HOME.setProperty(CAME_FROM, tab)
+        HOME.setProperty(CAME_FROM_FOCUS, "")
+    HOME.setProperty(STACK, "")
+    if xbmcgui.getCurrentWindowId() == 10000 + DETAILS_WINDOW:
+        HOME.clearProperty(PAGES)
+        # Home comes back in place of the page, and the grid takes focus once it's there.
+        xbmc.executebuiltin("ActivateWindow(home)")
+        wait_for("Window.IsActive(home)", 2)
+        xbmc.sleep(200)
+    _show_other(tag_id, kind.lower(), False, name.replace("|", " ").replace(":", " "))
 
 
 def queue(item_id):

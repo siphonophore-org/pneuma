@@ -93,7 +93,11 @@ def _cast(api, params):
     item = api.item(params.get("id", ""))
     # One card per person, with every role they play, in the server's order.
     people, roles = [], {}
+    # An episode's guest stars get a row of their own, apart from the show's cast.
+    guests = params.get("part") == "guests"
     for person in item.get("People") or []:
+        if (person.get("Type") == "GuestStar") != guests:
+            continue
         role = person.get("Role") or person.get("Type", "")
         if person["Id"] not in roles:
             people.append(person)
@@ -106,6 +110,20 @@ def _cast(api, params):
         if person.get("PrimaryImageTag"):
             li.setArt({"thumb": api.image(person["Id"], "Primary", person["PrimaryImageTag"], 320)})
         li.setProperties({"pneuma.id": person["Id"], "pneuma.type": "Person", "pneuma.subtitle": role})
+        yield "", li, False
+
+
+def _tags(api, params):
+    """A title's genres, studios and directors, each of which opens what else it has."""
+    item = api.item(params.get("id", ""))
+    found = [(g, "Genre", 32059) for g in item.get("GenreItems") or []]
+    found += [(s, "Studio", 32077) for s in item.get("Studios") or []]
+    found += [(p, "Person", 32078) for p in item.get("People") or [] if p.get("Type") == "Director"]
+    for tag, kind, label in found[:20]:
+        if not tag.get("Id"):
+            continue
+        li = xbmcgui.ListItem(tag.get("Name", ""), text(label), offscreen=True)
+        li.setProperties({"pneuma.id": tag["Id"], "pneuma.type": kind, "pneuma.subtitle": text(label)})
         yield "", li, False
 
 
@@ -183,6 +201,8 @@ def _items(api, params):
         return api.artist_albums(item_id)
     if row == "library" and params.get("type") == "playlist":
         return api.playlist_items(item_id)
+    if row == "library" and params.get("type") in ("genre", "studio"):
+        return api.tagged(params["type"], item_id)
     if row == "library" and params.get("by") == "artists":
         return api.artists(item_id, params.get("letter", ""))
     if row == "library":
@@ -240,6 +260,8 @@ def run(argv):
                 entries = list(_views(api, params))
             elif row == "cast":
                 entries = list(_cast(api, params))
+            elif row == "tags":
+                entries = list(_tags(api, params))
             elif row == "chapters":
                 entries = list(_chapters(api, params))
             elif row == "media":

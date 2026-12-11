@@ -197,6 +197,22 @@
 		</control>
 
 		<!-- Home rows -->
+		<!-- Holds focus for the instant one tab's body hides and another's shows, when the helper moves
+		     between them. Left on a hiding control, focus falls to the Home tab, which shows Home. -->
+		<control type="button" id="9099">
+			<left>-10</left>
+			<top>-10</top>
+			<width>1</width>
+			<height>1</height>
+			<texturefocus />
+			<texturenofocus />
+			<onup>SetFocus($VAR[PneumaTabButton])</onup>
+			<ondown>SetFocus($VAR[PneumaTabButton])</ondown>
+			<onleft>SetFocus($VAR[PneumaTabButton])</onleft>
+			<onright>SetFocus($VAR[PneumaTabButton])</onright>
+			<onback>SetFocus($VAR[PneumaTabButton])</onback>
+			<onclick>SetFocus($VAR[PneumaTabButton])</onclick>
+		</control>
 		<control type="group" id="2000">
 			<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),home) + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>

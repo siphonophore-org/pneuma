@@ -6,13 +6,16 @@
 	</variable>
 	<variable name="PneumaRowBelow210">
 		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
 		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
 		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
 		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
 		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
 		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
 		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
 		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
 		<value>210</value>
 	</variable>
@@ -21,17 +24,39 @@
 		<value>90</value>
 	</variable>
 	<variable name="PneumaRowBelow211">
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
 		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
 		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
 		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
 		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
 		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
 		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
 		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
 		<value>211</value>
 	</variable>
+	<variable name="PneumaRowAbove265">
+		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
+		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
+		<value>90</value>
+	</variable>
+	<variable name="PneumaRowBelow265">
+		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
+		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
+		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
+		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
+		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
+		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
+		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
+		<value>265</value>
+	</variable>
 	<variable name="PneumaRowAbove240">
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
 		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
 		<value>90</value>
@@ -39,47 +64,75 @@
 	<variable name="PneumaRowBelow240">
 		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
 		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
 		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
 		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
 		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
 		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
 		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
 		<value>240</value>
 	</variable>
 	<variable name="PneumaRowAbove250">
 		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
 		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
 		<value>90</value>
 	</variable>
 	<variable name="PneumaRowBelow250">
 		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
 		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
 		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
 		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
 		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
 		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
 		<value>250</value>
 	</variable>
 	<variable name="PneumaRowAbove220">
 		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
 		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
 		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
 		<value>90</value>
 	</variable>
 	<variable name="PneumaRowBelow220">
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
 		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
 		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
 		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
 		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
 		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
 		<value>220</value>
 	</variable>
-	<variable name="PneumaRowAbove270">
+	<variable name="PneumaRowAbove225">
 		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
 		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
 		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
+		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
+		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
+		<value>90</value>
+	</variable>
+	<variable name="PneumaRowBelow225">
+		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
+		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
+		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
+		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
+		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
+		<value>225</value>
+	</variable>
+	<variable name="PneumaRowAbove270">
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
+		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
+		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
+		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
 		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
 		<value>90</value>
@@ -88,14 +141,17 @@
 		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
 		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
 		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
 		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
 		<value>270</value>
 	</variable>
 	<variable name="PneumaRowAbove271">
 		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
 		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
 		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
 		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
 		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
 		<value>90</value>
@@ -103,21 +159,25 @@
 	<variable name="PneumaRowBelow271">
 		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
 		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
 		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
 		<value>271</value>
 	</variable>
 	<variable name="PneumaRowAbove260">
 		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
 		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
 		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
 		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
 		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
 		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
 		<value>90</value>
 	</variable>
 	<variable name="PneumaRowBelow260">
 		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
 		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
 		<value>260</value>
 	</variable>
@@ -125,25 +185,49 @@
 		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
 		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
 		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
 		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
 		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
 		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
 		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
 		<value>90</value>
 	</variable>
 	<variable name="PneumaRowBelow230">
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
 		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
 		<value>230</value>
 	</variable>
-	<variable name="PneumaRowAbove280">
+	<variable name="PneumaRowAbove290">
 		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
 		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
 		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
 		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
 		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
 		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
 		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
+		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
+		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
+		<value>90</value>
+	</variable>
+	<variable name="PneumaRowBelow290">
+		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
+		<value>290</value>
+	</variable>
+	<variable name="PneumaRowAbove280">
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
+		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
+		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
+		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
+		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
+		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
+		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
 		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
 		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
 		<value>90</value>
@@ -162,6 +246,18 @@
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
 			<param name="passed" value="!Integer.IsGreater(Container(211).NumItems,0)" />
+			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
+		</include>
+		<include content="PneumaPosterRow">
+			<param name="id" value="265" />
+			<param name="header" value="$LOCALIZE[31964]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=collection&amp;id=$VAR[PneumaDetailsBoxSet]" />
+			<param name="visible" value="[Integer.IsGreater(Container(265).NumItems,0)] | [Container(265).IsUpdating] | !String.IsEmpty(Window(Home).Property(Pneuma.Details.Loading))" />
+			<param name="onup" value="SetFocus($VAR[PneumaRowAbove265])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow265])" />
+			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
+			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
+			<param name="passed" value="!Integer.IsGreater(Container(265).NumItems,0)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		</include>
 		<include content="PneumaLandscapeRow">
@@ -198,6 +294,17 @@
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
 			<param name="passed" value="!Integer.IsGreater(Container(220).NumItems,0)" />
+		</include>
+		<include content="PneumaCastRow">
+			<param name="id" value="225" />
+			<param name="header" value="$LOCALIZE[31980]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=cast&amp;part=guests&amp;id=$INFO[Window(Home).Property(Pneuma.Details.Id)]" />
+			<param name="visible" value="[Integer.IsGreater(Container(225).NumItems,0)] | [Container(225).IsUpdating] | !String.IsEmpty(Window(Home).Property(Pneuma.Details.Loading))" />
+			<param name="onup" value="SetFocus($VAR[PneumaRowAbove225])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow225])" />
+			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
+			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
+			<param name="passed" value="!Integer.IsGreater(Container(225).NumItems,0)" />
 		</include>
 		<include content="PneumaPosterRow">
 			<param name="id" value="270" />
@@ -245,6 +352,18 @@
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
 			<param name="passed" value="!Integer.IsGreater(Container(230).NumItems,0)" />
+			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
+		</include>
+		<include content="PneumaTagRow">
+			<param name="id" value="290" />
+			<param name="header" value="$LOCALIZE[31981]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=tags&amp;id=$VAR[PneumaDetailsTitle]" />
+			<param name="visible" value="[Integer.IsGreater(Container(290).NumItems,0)] | [Container(290).IsUpdating] | !String.IsEmpty(Window(Home).Property(Pneuma.Details.Loading))" />
+			<param name="onup" value="SetFocus($VAR[PneumaRowAbove290])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow290])" />
+			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
+			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
+			<param name="passed" value="!Integer.IsGreater(Container(290).NumItems,0)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		</include>
 		<include content="PneumaInfoRow">

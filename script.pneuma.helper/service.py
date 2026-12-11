@@ -511,7 +511,7 @@ def keep_welcome_focus():
 FOCUS_BASE = ("Window.IsActive(home) + !System.HasActiveModalDialog"
               " + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))"
               " + String.IsEmpty(Window(Home).Property(Pneuma.SignIn.Open))"
-              " + !ControlGroup(9000).HasFocus()")
+              " + !ControlGroup(9000).HasFocus() + !Control.HasFocus(9099)")
 TAB_GROUPS = {"home": (2000, 2050), "search": (4000,), "libraries": (7000,), "live": (8000,), "settings": (6000,)}
 TAB_BUTTONS = {"home": 9001, "libraries": 9025, "lib7": 9025, "search": 9020, "settings": 9030}
 
