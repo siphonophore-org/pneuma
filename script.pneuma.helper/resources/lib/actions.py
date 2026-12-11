@@ -27,10 +27,10 @@ import urllib.parse
 import xbmc
 import xbmcgui
 
-from .items import (art, clip, episode_code, runtime, favorite_label, has_trailer, meta_line, played_label, rating, say,
-                    shuffle_label, text, youtube_trailers,
-                    CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE,
-                    SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE)
+from .items import (art, clip, episode_code, favorite_label, has_trailer, meta_line, played_label, rating,
+                    runtime, say, shuffle_label, text, youtube_trailers,
+                    CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE, SHUFFLE_TYPES,
+                    UNMARKABLE)
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
 from .source import LOADING, default_tracks, play_path, start
 from .ui import HOME, focus, set_props, wait_for
