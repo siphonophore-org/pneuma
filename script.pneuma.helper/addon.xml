@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.pneuma.helper" name="Pneuma Helper" version="21.12.1" provider-name="Siphonophore">
+<addon id="script.pneuma.helper" name="Pneuma Helper" version="21.12.2" provider-name="Siphonophore">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="plugin.video.jellycon" version="1.0.0"/>
@@ -16,7 +16,7 @@
         <license>GPL-3.0-or-later</license>
         <source>https://github.com/siphonophore-org/pneuma</source>
         <website>https://pneuma.siphonophore.org</website>
-        <news>21.12.1: the first stable release. People and collection pages, chapters, extras and media details on a title, view options for each library, search across every kind, scrub pictures, and playlists.</news>
+        <news>21.12.2: the cache and change checks use a stronger hash. No change to how Pneuma looks or works.</news>
         <assets>
             <icon>resources/icon.png</icon>
         </assets>
