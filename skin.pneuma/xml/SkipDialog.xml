@@ -5,7 +5,8 @@
 	<zorder>2</zorder>
 	<controls>
 		<control type="group">
-			<!-- Bottom right, the trailing corner. When the player's controls show, it rises to sit above them. -->
+			<!-- Bottom right, the trailing corner. It rises to sit just above the progress bar: a little when the bar shows alone, and more when
+			     the full controls lift the bar. -->
 			<right>96</right>
 			<top>944</top>
 			<width>276</width>
@@ -15,7 +16,8 @@
 			     which fades once, and not on the window. -->
 			<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Started)) + String.IsEmpty(Window(Home).Property(Pneuma.Player.Loading)) + !Player.Caching + Window.IsActive(fullscreenvideo)</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
-			<animation effect="slide" end="0,-330" time="240" tween="cubic" easing="out" condition="Window.IsVisible(videoosd) | Window.IsVisible(seekbar)">Conditional</animation>
+			<animation effect="slide" end="0,-224" time="240" tween="cubic" easing="out" condition="Window.IsVisible(videoosd)">Conditional</animation>
+			<animation effect="slide" end="0,-100" time="240" tween="cubic" easing="out" condition="Window.IsVisible(seekbar) + !Window.IsVisible(videoosd)">Conditional</animation>
 			<include content="PneumaButton">
 				<param name="id" value="9000" />
 				<param name="width" value="276" />

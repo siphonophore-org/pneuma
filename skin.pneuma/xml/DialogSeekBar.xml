@@ -81,7 +81,8 @@
 				<top>950</top>
 				<!-- Where the bar is, in a picture, when the server has made thumbnails for this title. -->
 				<control type="group">
-					<left>1504</left>
+					<!-- In the middle, clear of the skip button, which sits over the bar's right end. -->
+					<left>800</left>
 					<top>-212</top>
 					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Scrub)) + !String.IsEmpty(Window(Home).Property(Pneuma.Player.Thumb))</visible>
 					<animation effect="fade" time="150">VisibleChange</animation>
