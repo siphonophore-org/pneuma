@@ -123,8 +123,7 @@
 				<animation effect="fade" time="200">VisibleChange</animation>
 			</control>
 
-			<!-- Buttons: Play or Resume in words, then icons. The line under them names the focused
-			     icon, or shows how far in a title is and the time left. -->
+			<!-- Buttons: Play or Resume in words, then icons. The line under them names the focused icon. -->
 			<control type="group">
 				<left>96</left>
 				<top>630</top>
@@ -157,31 +156,12 @@
 				<itemgap>16</itemgap>
 				<usecontrolcoords>true</usecontrolcoords>
 				<animation effect="fade" start="100" end="0" time="250" condition="ControlGroup(200).HasFocus()">Conditional</animation>
-				<control type="progress">
-					<top>14</top>
-					<width>160</width>
-					<height>6</height>
-					<info>Window(Home).Property(Pneuma.Details.Progress)</info>
-					<texturebg colordiffuse="pneuma_track">pneuma/white.png</texturebg>
-					<lefttexture />
-					<midtexture colordiffuse="$VAR[PneumaAccent]">pneuma/white.png</midtexture>
-					<righttexture />
-					<visible>!$EXP[PneumaDetailsIconFocused] + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Progress))</visible>
-				</control>
 				<control type="label">
 					<width>auto</width>
 					<height>34</height>
 					<font>pneuma_meta</font>
 					<textcolor>pneuma_dim</textcolor>
 					<label>$VAR[PneumaDetailsHint]</label>
-				</control>
-				<control type="label">
-					<width>auto</width>
-					<height>34</height>
-					<font>pneuma_meta</font>
-					<textcolor>pneuma_dim</textcolor>
-					<label>$INFO[Window(Home).Property(Pneuma.Details.Remaining)]</label>
-					<visible>!$EXP[PneumaDetailsIconFocused]</visible>
 				</control>
 			</control>
 

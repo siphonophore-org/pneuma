@@ -26,7 +26,7 @@ import urllib.parse
 import xbmc
 import xbmcgui
 
-from .items import (art, clip, episode_code, favorite_label, has_trailer, meta_line, played_label, rating, say,
+from .items import (art, clip, episode_code, runtime, favorite_label, has_trailer, meta_line, played_label, rating, say,
                     shuffle_label, text, youtube_trailers,
                     CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE,
                     SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE)
@@ -178,11 +178,13 @@ def open_details(item_id, came_back=False, kind=""):
         if position and target.get("RunTimeTicks"):
             resume = play_path(target["Id"], position)
             progress = str(int(position * 100 / target["RunTimeTicks"]))
-            left = int((target["RunTimeTicks"] - position) / TICKS_PER_SECOND / 60)
-            remaining = text(32002) % left if left < 60 else text(32003) % divmod(left, 60)
+            # The button says how much is left, such as Resume · 18m.
+            remaining = runtime(target["RunTimeTicks"] - position)
             label = text(32001)
         if target is not item and target.get("Type") == "Episode":
             label = " ".join(p for p in (label, episode_code(target)) if p)
+        if remaining:
+            label = "{}  ·  {}".format(label, remaining)
 
     people = item.get("People") or []
     directors = [p["Name"] for p in people if p.get("Type") == "Director"]

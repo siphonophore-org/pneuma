@@ -20,6 +20,10 @@ Rows update on their own as the server changes. To read everything again at once
 
 Skipping needs the server to know each title's segments, such as from the Intro Skipper plugin. Check the segment's row under **Settings → Skip segments** isn't **Don't skip**.
 
+## The Picture Froze While Playing
+
+If the picture stops while the time keeps counting, stop the title and pick **Resume**. This can follow Kodi reloading the skin during playback, which it does after updating Pneuma or after a change under **Settings → Interface → Skin**. On some devices Kodi's video output doesn't recover from that until playback starts again.
+
 ## Trailers Don't Play
 
 YouTube trailers need Kodi's YouTube add-on. Kodi offers to install it the first time you play one.
