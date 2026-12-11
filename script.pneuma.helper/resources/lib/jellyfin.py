@@ -174,7 +174,8 @@ class Jellyfin:
         data = self.get("/Items/Latest", {
             "userId": self.user, "IncludeItemTypes": "Movie", "Limit": limit, **LIST,
         })
-        return data if isinstance(data, list) else []
+        # A server whose libraries are all music answers with albums, whatever kinds were asked for.
+        return [item for item in data if item.get("Type") == "Movie"] if isinstance(data, list) else []
 
     def latest_shows(self, limit=24):
         """Shows by their newest episode, so a show that just got one comes first."""

@@ -75,15 +75,15 @@ Pneuma's helper waits quietly until Pneuma is Kodi's skin, so nothing of Pneuma'
 
 ## 5. Switch to Pneuma
 
-Once the skin installs, Kodi offers to switch. Pick **Yes**.
+Open **Settings → Interface → Skin** and pick **Pneuma**.
+
+Kodi may offer the switch itself once the skin installs. If it does, pick **Yes**.
 
 ![Switch to this skin](screenshots/setup/20-switch-skin-prompt.jpg)
 
 Kodi reloads in Pneuma and asks to keep it. Pick **Yes** within a few seconds, or Kodi goes back to Estuary.
 
 ![Keep skin](screenshots/setup/21-keep-skin.jpg)
-
-To switch later instead, open **Settings → Interface → Skin** and pick **Pneuma**.
 
 Pneuma's sign-in opens next.
 
