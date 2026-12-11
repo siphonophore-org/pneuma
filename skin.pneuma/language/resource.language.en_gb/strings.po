@@ -627,3 +627,7 @@ msgstr ""
 msgctxt "#31971"
 msgid "Suggestions"
 msgstr ""
+
+msgctxt "#31972"
+msgid "Dismiss"
+msgstr ""

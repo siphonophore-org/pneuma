@@ -844,7 +844,12 @@ def _run(params):
     elif action == "version":
         pick_version(item_id, params.get("version", ""))
     elif action == "view":
-        choose_view()
+        # Each choice in these menus applies at once, so their button reads Dismiss.
+        HOME.setProperty("Pneuma.Menu.Applies", "true")
+        try:
+            choose_view()
+        finally:
+            HOME.clearProperty("Pneuma.Menu.Applies")
     elif action == "viewreset":
         reset_view()
     elif action == "pageback":

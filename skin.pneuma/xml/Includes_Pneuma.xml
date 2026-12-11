@@ -1813,6 +1813,11 @@
 	</include>
 	<!-- Pneuma's choice list: one dark card, rows that light up white, Cancel at the bottom. -->
 	<expression name="PneumaSelectShort">[[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,1)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,1)]] | [[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)]] | [[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)]] | [[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)]] | [[Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)] | [Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)]]</expression>
+	<!-- A menu whose choices take effect as they're made has nothing to cancel, so its button reads Dismiss. -->
+	<variable name="PneumaSelectLeave">
+		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Menu.Applies))">$LOCALIZE[31972]</value>
+		<value>$LOCALIZE[222]</value>
+	</variable>
 	<include name="PneumaDialogSelectLayout">
 		<control type="image">
 			<width>1920</width>
@@ -1922,7 +1927,7 @@
 				<include content="PneumaButton">
 					<param name="width" value="220" />
 					<param name="id" value="7" />
-					<param name="label" value="$LOCALIZE[222]" />
+					<param name="label" value="$VAR[PneumaSelectLeave]" />
 				</include>
 			</control>
 		</control>
