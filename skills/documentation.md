@@ -24,7 +24,7 @@ The README follows the other Siphonophore projects: the banner, one paragraph, *
 
 ## Screenshots
 
-Screenshots come from the dev Kodi at 1920 by 1080, with `kodi.py shot`. Retake every screenshot that shows a changed screen before a release. Use the Test Server's library, never a real one.
+Screenshots come from the dev Kodi at 1920 by 1080, with `kodi.py shot`. Retake every screenshot that shows a changed screen before a release. Setup screenshots come from a clean Kodi container that installs from the published repository. Screenshots of Pneuma's own screens go under `docs/screenshots/pneuma/` and need a library with movies and shows. No screenshot shows a server name, a server address or a user name: skip sign-in's user step and the Account section, and paint over the two account lines in Settings' sidebar. Look at every image before it is committed.
 
 ## Every Change
 

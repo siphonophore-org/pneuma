@@ -4,6 +4,8 @@ Open **Settings** on the tab bar. Kodi's **Settings → Interface → Configure 
 
 Rows marked *JellyCon* change JellyCon's own setting, so the change shows in JellyCon's settings too. The rest are Pneuma's.
 
+![Settings](screenshots/pneuma/settings.jpg)
+
 ## Account
 
 | Row | Does |

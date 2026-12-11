@@ -10,6 +10,10 @@ A tab shows once focus rests on it, so moving across the bar skips the tabs in b
 
 ## Home
 
+![Home, with the hero over the first row](screenshots/pneuma/home.jpg)
+
+![Home's rows](screenshots/pneuma/rows.jpg)
+
 Home is rows, in this order:
 
 1. **Continue watching**
@@ -32,6 +36,8 @@ Rows update on their own. When a title is watched, favorited or added, from Pneu
 
 ## Library Tabs
 
+![A movie library](screenshots/pneuma/library.jpg)
+
 A library tab is a grid of posters, or square cards for music and playlists. The letter bar on the right shows only titles starting with that letter, and picking the lit letter again shows everything. Up and Back from the grid always land on the tab. A spinner holds the screen while a tab loads.
 
 Movie and show libraries get a tab by default, so the tab bar starts as **Home**, your movie and show libraries, **Libraries**, **Search** and **Settings**. Any other library, and Live, can join them under [Settings → Libraries](Settings.md#libraries).
@@ -48,15 +54,21 @@ When the server has Live TV, a **Live** tab can join the tab bar under [Settings
 
 ## Search
 
+![Search results](screenshots/pneuma/search.jpg)
+
 A full-width field. Results fill when typing pauses, in one row each for movies, shows and episodes. Down in the last row, the rows move up and the field fades, so the row clears the bottom of the screen.
 
 ## Detail Pages
+
+![A movie's page](screenshots/pneuma/movie.jpg)
 
 Enter on a title dims its card under a spinner and opens its page at once, with what the card already shows. The buttons follow a moment later. The page has the logo, facts and plot, then **Play**, or **Resume** with how far in and the time left. Round buttons follow for start over, watched, favorite, shuffle for shows, and the trailer, each named under the row as you focus it. Seasons, episodes, cast and similar titles sit below. A show opens on the season and episode **Play** starts, and each person in the cast shows once with every role they play. Moving down into the rows fades the title block, darkens the backdrop and keeps the buttons at the top.
 
 YouTube trailers need Kodi's YouTube add-on, which Kodi offers to install the first time.
 
 ### Seasons and Episodes
+
+![A show's seasons and episodes](screenshots/pneuma/show.jpg)
 
 On a show's page, moving across the season pills changes the episodes below.
 
