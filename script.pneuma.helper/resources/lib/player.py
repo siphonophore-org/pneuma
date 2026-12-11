@@ -183,8 +183,32 @@ def _server_tracks(item_id):
             [s for s in streams if s.get("Type") == "Subtitle"], audio, subtitle)
 
 
+# How the server's codec names read in a track list. Anything else shows in capitals.
+CODECS = {"aac": "AAC", "ac3": "Dolby Digital", "eac3": "Dolby Digital Plus", "truehd": "Dolby TrueHD",
+          "dts": "DTS", "flac": "FLAC", "opus": "Opus", "mp3": "MP3", "vorbis": "Vorbis", "pcm_s16le": "PCM",
+          "subrip": "SRT", "srt": "SRT", "pgssub": "PGS", "hdmv_pgs_subtitle": "PGS", "ass": "ASS",
+          "ssa": "SSA", "dvdsub": "VobSub", "dvd_subtitle": "VobSub", "mov_text": "Text", "webvtt": "WebVTT"}
+
+
 def _server_label(stream):
-    return stream.get("DisplayTitle") or items.text(32323) % (stream.get("Index", 0) + 1)
+    """One of the server's tracks, named as Kodi's own are: language, what sets it apart, format, then
+    layout. The server's own title mixes these in an order that changes from track to track."""
+    codec = (stream.get("Codec") or "").lower()
+    # What sets a track apart comes right after its language, where a long name never cuts it off.
+    parts = [_language(stream.get("Language"))]
+    said = " ".join((stream.get("Title") or "", stream.get("DisplayTitle") or "")).lower()
+    if "commentary" in said:
+        parts.append(items.text(32339))
+    if stream.get("IsHearingImpaired") or "sdh" in said:
+        parts.append(items.text(32340))
+    if stream.get("IsForced"):
+        parts.append(items.text(32322))
+    parts.append(CODECS.get(codec, codec.upper()))
+    if stream.get("Type") == "Audio":
+        layout = LAYOUTS.get(stream.get("Channels") or 0, "")
+        parts.append(items.text(layout) if isinstance(layout, int) else layout)
+    label = "  ·  ".join(p for p in parts if p)
+    return label or stream.get("DisplayTitle") or items.text(32323) % (stream.get("Index", 0) + 1)
 
 
 def _restart_with(item_id, audio, subtitle):
