@@ -85,7 +85,8 @@ def play_path(item_id, resume_ticks=None, shuffle=False, tracks=None):
     return path
 
 
-# The audio and subtitle streams the title on screen was started with, as "audio,subtitle".
+# The audio and subtitle streams a title was started with, as "item:audio,subtitle". It names its
+# title, as JellyCon starts the next episode itself and that one has its own streams.
 TRACKS = "Pneuma.Player.Tracks"
 NO_SUBTITLES = -1
 
@@ -157,7 +158,7 @@ def start(path):
     HOME.setProperty(LOADING, str(time.time()))
     query = dict(urllib.parse.parse_qsl(path.partition("?")[2]))
     if "audio_stream_index" in query:
-        HOME.setProperty(TRACKS, "{},{}".format(query["audio_stream_index"], query["subtitle_stream_index"]))
+        HOME.setProperty(TRACKS, "{}:{},{}".format(query.get("item_id", ""), query["audio_stream_index"], query["subtitle_stream_index"]))
     else:
         HOME.clearProperty(TRACKS)
     xbmc.executebuiltin("PlayMedia({},noresume)".format(path))

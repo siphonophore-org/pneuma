@@ -49,7 +49,8 @@ jobs:
 
       - name: Build Repository
         run: |
-          python3 tools/package.py --keep https://kodi.siphonophore.org/repo/
+          # What is published is read from the Pages address, which answers before the custom domain does.
+          python3 tools/package.py --keep "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/repo/"
           cp -r dist/repo site/repo
 
       - name: Upload Site

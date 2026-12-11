@@ -972,9 +972,10 @@
 				<param name="label" value="$INFO[Window(Home).Property(Pneuma.Library.$PARAM[n].Name)]" />
 				<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n]) | [String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib$PARAM[n])]" />
 				<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Id))" />
-				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetProperty(Pneuma.TabNext,lib$PARAM[n],Home)</onfocus>
+				<!-- A folder opened from this tab shows in grid 7. Up from it lands here, and the folder stays. -->
+				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.TabNext,lib$PARAM[n],Home)</onfocus>
 				<!-- A grid that holds its titles shows as focus reaches its tab. -->
-				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + Integer.IsGreater(Container(300$PARAM[n]).NumItems,0)">SetProperty(Pneuma.Tab,lib$PARAM[n],Home)</onfocus>
+				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + Integer.IsGreater(Container(300$PARAM[n]).NumItems,0) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.Tab,lib$PARAM[n],Home)</onfocus>
 				<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetProperty(Pneuma.TabNext,live,Home)</onfocus>
 				<!-- Down and Select show the grid at once. When it isn't on screen yet, the service focuses it once it can. -->
 				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>

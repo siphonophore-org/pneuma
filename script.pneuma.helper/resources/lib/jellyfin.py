@@ -56,6 +56,9 @@ class Jellyfin:
         self.timeout = timeout_setting()
         # Fresh reads skip the cache, to see whether the server changed. They still fill it.
         self.fresh = False
+        # Whether a request went unanswered. An empty answer and no answer both read as nothing,
+        # so callers that would clear the screen on "nothing" look here first.
+        self.failed = False
 
     @property
     def ready(self):
@@ -107,6 +110,7 @@ class Jellyfin:
             if isinstance(error, urllib.error.HTTPError) and error.code == 401:
                 HOME.setProperty(UNAUTHORIZED, "true")
             log("GET {} failed: {}".format(path, error))
+            self.failed = True
             return {}
         if key:
             try:
@@ -134,10 +138,14 @@ class Jellyfin:
             log("DELETE {} failed: {}".format(path, error))
             return False
 
-    def clear_cache(self):
+    def clear_cache(self, older_than=0):
+        """Empties the cache, or with older_than only drops answers that old, which nothing reads again."""
+        now = time.time()
         for name in os.listdir(self.cache_dir):
+            path = os.path.join(self.cache_dir, name)
             try:
-                os.remove(os.path.join(self.cache_dir, name))
+                if not older_than or now - os.path.getmtime(path) > older_than:
+                    os.remove(path)
             except OSError:
                 pass
 

@@ -61,6 +61,10 @@ def work(monitor):
             log("{} failed: {}".format(job, error), xbmc.LOGWARNING)
 
 
+# When to ask the server again: after playback, and after a request that went unanswered.
+checks = []
+
+
 # Home rows
 
 def fingerprint(items):
@@ -86,7 +90,12 @@ def sync_rows(fresh=False):
     counts = {}
     changed = False
     for key, *_ in ROWS:
+        api.failed = False
         items = api.home_row(key) if api.ready else []
+        if api.failed:
+            # No answer isn't an empty row. The row keeps what it shows, and the server is asked again soon.
+            retry_soon()
+            continue
         counts[key] = len(items)
         # Each row shows as soon as it's counted, so Home fills from the top and doesn't wait for the last row.
         set_props("Pneuma.Count.", {key: counts[key]})
@@ -96,19 +105,37 @@ def sync_rows(fresh=False):
             HOME.setProperty("Pneuma.Refresh." + key, str(time.time()))
             changed = True
         shown[key] = mark
-    counts["live"] = len(api.channels(cache=True)) if api.ready else 0
+    api.failed = False
+    channels = api.channels(cache=True) if api.ready else []
+    if not api.failed:
+        counts["live"] = len(channels)
     set_props("Pneuma.Count.", counts)
     publish_row_order()
     return changed
 
 
+RETRY_SECONDS = 20
+
+
+def retry_soon():
+    """Asks the server again shortly, after a request went unanswered."""
+    if not any(abs(c - (time.time() + RETRY_SECONDS)) < RETRY_SECONDS for c in checks):
+        checks.append(time.time() + RETRY_SECONDS)
+
+
 def check_rows():
     """After playback or a change elsewhere: when the server's rows changed, the library grids and
-    pages are behind too, so everything else reloads with them."""
+    pages are behind too, so everything else reloads with them. A page that is open reads its
+    title again either way, so its Play button, progress and watched mark follow what was just played."""
     global counted
     if sync_rows(fresh=True):
         actions.refresh()
         counted = HOME.getProperty(REFRESH_PROPERTY)
+    Jellyfin().clear_cache(older_than=2 * 3600)
+    shown_page = HOME.getProperty("Pneuma.Details.Id")
+    if shown_page and xbmc.getCondVisibility("Window.IsActive(1150)") and not HOME.getProperty("Pneuma.Details.Loading"):
+        Jellyfin().clear_cache(older_than=1)
+        actions.open_details(shown_page, came_back=True)
 
 
 def publish_row_order():
@@ -147,9 +174,6 @@ JOBS = {
 
 # Kodi's events
 
-checks = []
-
-
 def check_soon():
     now = time.time()
     checks.extend(now + delay for delay in CHECKS_AFTER_PLAYBACK)
@@ -160,8 +184,12 @@ class Monitor(xbmc.Monitor):
         if method in ("Player.OnStop", "VideoLibrary.OnUpdate"):
             check_soon()
         elif sender == "script.pneuma.helper" and method.endswith("signedin"):
-            # Sign-in saved a session: Home shows at once, with that user's rows and tabs.
+            # Sign-in saved a session: Home shows at once, with that user's rows and tabs, and nothing
+            # of whoever was here before: their search, their guide and the settings that name them.
             update_status()
+            set_props("Pneuma.Search.", {"Query": ""})
+            HOME.clearProperty("Pneuma.Guide.Drawn")
+            HOME.setProperty("Pneuma.Settings.Rev", str(time.time()))
             schedule("rows")
             schedule("tabs")
 
@@ -212,8 +240,9 @@ class Player(xbmc.Player):
 
 
 # The loading screen ends with the first frame. When nothing comes, such as a choice backed out of
-# or a server that doesn't answer, it ends once Kodi has been idle for a moment, or after a minute.
-LOADING_GRACE, LOADING_LIMIT = 6, 60
+# or a server that doesn't answer, it ends once Kodi has been idle a while, or after a minute. JellyCon asks the server how to play
+# a title before Kodi shows any sign of it, so the idle rule waits out that quiet stretch.
+LOADING_GRACE, LOADING_LIMIT = 20, 60
 LOADING_IDLE = "!Player.HasMedia + !Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !System.HasActiveModalDialog"
 
 
@@ -508,9 +537,9 @@ wait_for_skin(monitor)
 threading.Thread(target=work, args=(monitor,), daemon=True).start()
 actions.refresh()
 update_status()
-# JellyCon names the signed-in user a moment after Kodi starts. Until then the sign-in can't be
-# read, so Pneuma waits for it before deciding to ask for one.
-for _ in range(20):
+# JellyCon names the signed-in user a moment after Kodi starts, though its saved settings usually
+# say who it is at once. A short wait covers the gap before Pneuma decides to ask for a sign-in.
+for _ in range(4):
     if HOME.getProperty("Pneuma.Ready") or monitor.waitForAbort(1):
         break
     update_status()
@@ -527,18 +556,30 @@ loading = Loading()
 if not HOME.getProperty("Pneuma.Ready"):
     xbmc.executebuiltin("RunScript(script.pneuma.helper,action=signin)")
 ticks = 0
+stale_signin = 0
 while not monitor.waitForAbort(TICK):
     if xbmc.getSkinDir() != SKIN:
         wait_for_skin(monitor)
         actions.refresh()
     ticks += 1
-    track_menu_item()
-    keep_welcome_focus()
-    tab_switch.tick()
-    search.tick()
-    left_player.tick()
-    loading.tick()
-    backdrop.tick()
+    try:
+        track_menu_item()
+        keep_welcome_focus()
+        tab_switch.tick()
+        search.tick()
+        left_player.tick()
+        loading.tick()
+        backdrop.tick()
+    except Exception as error:  # one bad tick never ends the loop that everything on screen leans on
+        log("loop: {}".format(error), xbmc.LOGWARNING)
+    # Sign-in marks itself open. If its script died, the mark goes once its window is gone.
+    if ticks % STATUS_TICKS == 1 and HOME.getProperty("Pneuma.SignIn.Open") and not xbmc.getCondVisibility("Window.IsVisible(PneumaSignIn.xml)"):
+        stale_signin += 1
+        if stale_signin > 1:
+            HOME.clearProperty("Pneuma.SignIn.Open")
+            stale_signin = 0
+    elif ticks % STATUS_TICKS == 1:
+        stale_signin = 0
     # The preview under the Live tab, while the guide itself isn't open over it.
     if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility(
             "Window.IsActive(home) + !Window.IsVisible(PneumaGuide.xml)"):

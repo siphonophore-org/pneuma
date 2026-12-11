@@ -45,8 +45,6 @@ class NowPlaying:
         self.player = xbmc.Player()
 
     def clear(self):
-        if self.item_id is None:
-            return
         self.item_id, self.wanted, self.segments, self.duration = None, None, [], 0
         for name in PROPERTIES:
             HOME.clearProperty(PREFIX + name)
@@ -175,7 +173,10 @@ def _server_tracks(item_id):
     source = (item.get("MediaSources") or [{}])[0]
     streams = source.get("MediaStreams") or item.get("MediaStreams") or []
     try:
-        audio, subtitle = (int(n) for n in HOME.getProperty(TRACKS).split(","))
+        started, _, pair = HOME.getProperty(TRACKS).partition(":")
+        if started != item_id:
+            raise ValueError("another title's tracks")
+        audio, subtitle = (int(n) for n in pair.split(","))
     except ValueError:
         audio, subtitle = default_tracks(item) or (None, NO_SUBTITLES)
     return ([s for s in streams if s.get("Type") == "Audio"],

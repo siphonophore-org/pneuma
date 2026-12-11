@@ -138,13 +138,23 @@ def open_details(item_id, came_back=False, kind=""):
         if not on_page:
             xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
     item = api.item(item_id)
+
+    def still_wanted():
+        """Whether the page this answer is for is still the one on screen. Back, or another card,
+        may have come first while the server was thinking."""
+        return not preview or (xbmcgui.getCurrentWindowId() == 10000 + DETAILS_WINDOW
+                               and HOME.getProperty(PREFIX + "Id") == item_id)
+
     if not item:
         # The server didn't answer. A page that opened on its card's word alone closes again.
-        HOME.clearProperty(PREFIX + "Loading")
         say(32034)
-        if preview and not on_page:
-            xbmc.executebuiltin("Action(Back)")
-        return
+        if still_wanted():
+            HOME.clearProperty(PREFIX + "Loading")
+            if preview and not on_page:
+                xbmc.executebuiltin("Action(Back)")
+        return False
+    if not still_wanted():
+        return False
     kind = item.get("Type")
 
     pictures = art(api, item)
@@ -166,6 +176,8 @@ def open_details(item_id, came_back=False, kind=""):
     people = item.get("People") or []
     directors = [p["Name"] for p in people if p.get("Type") == "Director"]
     user = item.get("UserData") or {}
+    if not still_wanted():
+        return False
     _set({
         "Id": item["Id"],
         "Type": kind,
@@ -222,9 +234,13 @@ def page_back():
     pages = [x for x in HOME.getProperty(PAGES).split("|") if x]
     if not pages:
         return
-    before = pages.pop()
-    HOME.setProperty(PAGES, "|".join(pages))
-    open_details(before, came_back=True)
+    before = pages[-1]
+    # The buttons give way to the spinner at once, and the page before is forgotten only once it's back.
+    HOME.setProperty(PREFIX + "Loading", "true")
+    if open_details(before, came_back=True) is not False:
+        HOME.setProperty(PAGES, "|".join(pages[:-1]))
+    else:
+        HOME.clearProperty(PREFIX + "Loading")
 
 
 def _select(control, item_id, timeout=3.0):
@@ -248,6 +264,9 @@ def _select(control, item_id, timeout=3.0):
 def play(item_id, resume, kind=""):
     """Plays a title, a show's next episode, or a season, album or playlist from its start."""
     api = Jellyfin()
+    if HOME.getProperty(LOADING):
+        # A title is already starting. The loading screen takes no keys, so a second press lands here.
+        return
     # The loading screen answers the press, before the server is asked what to play.
     HOME.setProperty(LOADING, str(time.time()))
     item = {} if kind in DIRECT + PLAYS_ALL else api.item(item_id)
@@ -301,7 +320,8 @@ def toggle(item_id, field):
     before the server is told, so the press is answered straight away."""
     api = Jellyfin()
     name = "Played" if field == "played" else "Favorite"
-    on_page = HOME.getProperty(PREFIX + "Id") == item_id
+    # The page's properties outlive the page, so its window has to be the one on screen.
+    on_page = HOME.getProperty(PREFIX + "Id") == item_id and xbmcgui.getCurrentWindowId() == 10000 + DETAILS_WINDOW
     on_hero = HOME.getProperty("Pneuma.Hero.Id") == item_id
     if on_page:
         on = bool(HOME.getProperty(PREFIX + name))

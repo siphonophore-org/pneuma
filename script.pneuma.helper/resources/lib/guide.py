@@ -371,7 +371,8 @@ class Preview(Grid):
     between, only the now line moves."""
 
     focusable = False
-    SHOWN = "String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + !Window.IsVisible(PneumaGuide.xml)"
+    SHOWN = ("String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + !Window.IsVisible(PneumaGuide.xml)"
+             " + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))")
     DRAWN = "Pneuma.Guide.Drawn"
     STALE = 300
 

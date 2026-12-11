@@ -68,8 +68,13 @@ def reorder():
 
 
 def publish():
-    """Fills the six tab slots with the tabs switched on, in order."""
-    views = [v for v in entries() if shown(v)]
+    """Fills the six tab slots with the tabs switched on, in order. When the server didn't answer,
+    the tabs stay as they are."""
+    api = Jellyfin()
+    views = [v for v in entries(api) if shown(v)]
+    if api.failed:
+        return
+    on_screen = HOME.getProperty("Pneuma.Tab")
     for slot in range(1, SLOTS + 1):
         view = views[slot - 1] if slot <= len(views) else {}
         prefix = "Pneuma.Library.{}.".format(slot)
@@ -81,4 +86,9 @@ def publish():
         if changed:
             # A new library in this slot loads its grid afresh.
             HOME.clearProperty("Pneuma.Grid.{}".format(slot))
+            HOME.clearProperty("Pneuma.Grid.{}.Stale".format(slot))
             HOME.clearProperty("Pneuma.Letter.{}".format(slot))
+            if on_screen == "lib{}".format(slot):
+                # The tab on screen became another library, or went. Home is the way out that always exists.
+                HOME.setProperty("Pneuma.Tab", "home")
+                xbmc.executebuiltin("SetFocus(9001)")
