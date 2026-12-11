@@ -75,7 +75,7 @@ def fingerprint(items):
         parts.append("|".join(str(x) for x in (
             item.get("Id"), user.get("Played"), user.get("PlaybackPositionTicks"),
             user.get("IsFavorite"), user.get("UnplayedItemCount"))))
-    return hashlib.md5("\n".join(parts).encode()).hexdigest()
+    return hashlib.sha256("\n".join(parts).encode()).hexdigest()
 
 
 shown = {}

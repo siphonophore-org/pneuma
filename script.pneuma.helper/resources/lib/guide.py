@@ -440,4 +440,3 @@ def show(channels=None, programs=None):
             xbmc.executebuiltin("Dialog.Close(busydialognocancel)")
     window.show_listing(channels, programs or {})
     window.doModal()
-    del window

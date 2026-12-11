@@ -66,9 +66,7 @@ class Source:
         guid = xbmcvfs.File(xbmcvfs.translatePath("special://temp/jellycon_guid"))
         client_id = guid.read()
         guid.close()
-        if not client_id:
-            return "pneuma-" + hashlib.md5(self.user_name.encode()).hexdigest()
-        return "{}-{}".format(client_id, hashlib.md5(self.user_name.encode()).hexdigest())
+        return "{}-{}".format(client_id or "pneuma", device_suffix(self.user_name))
 
 
 def play_path(item_id, resume_ticks=None, shuffle=False, tracks=None, version=""):
@@ -106,6 +104,14 @@ def default_tracks(item):
         return None
     subtitle = source.get("DefaultSubtitleStreamIndex")
     return audio, NO_SUBTITLES if subtitle is None else subtitle
+
+
+def device_suffix(user_name):
+    """The part of the device id that names the user, made as JellyCon makes it: the MD5 of the
+    user name. It has to match JellyCon's exactly, or the server sees two devices and a sign-in
+    saved for one doesn't belong to the other. It labels a device and protects nothing, so MD5's
+    weakness as a security hash doesn't come into it."""
+    return hashlib.md5(user_name.encode(), usedforsecurity=False).hexdigest()
 
 
 def header_value(words):

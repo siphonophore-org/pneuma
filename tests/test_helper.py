@@ -209,6 +209,13 @@ class SignIn(unittest.TestCase):
         self.assertEqual(signin.candidates("   "), [])
 
 
+class DeviceId(unittest.TestCase):
+    def test_the_user_part_is_made_as_jellycon_makes_it(self):
+        # JellyCon: hashlib.md5(username.encode()).hexdigest()
+        from resources.lib.source import device_suffix
+        self.assertEqual(device_suffix("demo"), "fe01ce2a7fbac8fafaed7c982a04e229")
+
+
 if __name__ == "__main__":
     unittest.main()
 

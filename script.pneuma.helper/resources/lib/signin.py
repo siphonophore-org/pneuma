@@ -3,7 +3,6 @@
 The session is saved the way JellyCon saves its own (its settings, auth.json and device id), so
 JellyCon plays with the same sign-in and the server sees one device.
 """
-import hashlib
 import json
 import os
 import socket
@@ -20,7 +19,7 @@ import xbmcvfs
 
 from .ui import HOME, focus, wait_for
 from .items import text
-from .source import header_value, ssl_context, verify_setting
+from .source import device_suffix, header_value, ssl_context, verify_setting
 
 JELLYCON = "plugin.video.jellycon"
 ADDON_PATH = xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("path")
@@ -136,7 +135,7 @@ def client_id():
 
 def device_id(user_name=""):
     """The id JellyCon sends for a user. Quick Connect starts before the user is known, as in JellyCon."""
-    suffix = hashlib.md5(user_name.encode()).hexdigest() if user_name else uuid.uuid4().hex
+    suffix = device_suffix(user_name) if user_name else uuid.uuid4().hex
     return "{}-{}".format(client_id(), suffix)
 
 
@@ -574,7 +573,6 @@ def start(change_server=False):
         window.change_server = change_server
         window.doModal()
         signed_in = window.done
-        del window
     finally:
         HOME.clearProperty("Pneuma.SignIn.Open")
     # When who's signed in changed, the control that had focus may hide: the welcome screen's buttons

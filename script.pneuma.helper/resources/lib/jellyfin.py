@@ -118,7 +118,7 @@ class Jellyfin:
         if cache:
             # A change on the server clears the cache (clear_cache), so the key is just the request.
             raw = "|".join([self.source.user_id, path, json.dumps(query, sort_keys=True)])
-            key = os.path.join(self.cache_dir, hashlib.md5(raw.encode()).hexdigest() + ".json")
+            key = os.path.join(self.cache_dir, hashlib.sha256(raw.encode()).hexdigest() + ".json")
             try:
                 if not self.fresh and time.time() - os.path.getmtime(key) < seconds:
                     with open(key, "rb") as handle:
