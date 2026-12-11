@@ -137,9 +137,9 @@
 		<pulseonselect>no</pulseonselect>
 	</default>
 	<default type="scrollbar">
-		<texturesliderbackground colordiffuse="bg_overlay">colors/white.png</texturesliderbackground>
-		<texturesliderbar colordiffuse="pneuma_faint">colors/white.png</texturesliderbar>
-		<texturesliderbarfocus colordiffuse="pneuma_text">colors/white.png</texturesliderbarfocus>
+		<texturesliderbackground colordiffuse="bg_overlay" border="3">pneuma/bar.png</texturesliderbackground>
+		<texturesliderbar colordiffuse="pneuma_faint" border="3">pneuma/bar.png</texturesliderbar>
+		<texturesliderbarfocus colordiffuse="pneuma_text" border="3">pneuma/bar.png</texturesliderbarfocus>
 		<textureslidernib></textureslidernib>
 		<textureslidernibfocus></textureslidernibfocus>
 		<showonepage>false</showonepage>
@@ -150,11 +150,11 @@
 		<align>left</align>
 	</default>
 	<default type="slider">
-		<texturesliderbar border="10">buttons/slider-back.png</texturesliderbar>
-		<texturesliderbardisabled colordiffuse="disabled">buttons/slider-back.png</texturesliderbardisabled>
-		<textureslidernib>buttons/slider-nib.png</textureslidernib>
-		<textureslidernibfocus colordiffuse="$VAR[PneumaAccent]">buttons/slider-nib.png</textureslidernibfocus>
-		<textureslidernibdisabled colordiffuse="disabled">buttons/slider-nib.png</textureslidernibdisabled>
+		<texturesliderbar colordiffuse="pneuma_faint" border="4,0,4,0">pneuma/bar.png</texturesliderbar>
+		<texturesliderbardisabled colordiffuse="disabled" border="4,0,4,0">pneuma/bar.png</texturesliderbardisabled>
+		<textureslidernib colordiffuse="pneuma_text">pneuma/circle.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="$VAR[PneumaAccent]">pneuma/circle.png</textureslidernibfocus>
+		<textureslidernibdisabled colordiffuse="disabled">pneuma/circle.png</textureslidernibdisabled>
 		<orientation>horizontal</orientation>
 	</default>
 	<default type="sliderex">
@@ -164,11 +164,11 @@
 		<texturenofocus colordiffuse="pneuma_glass" border="14">pneuma/rounded.png</texturenofocus>
 		<sliderwidth>150</sliderwidth>
 		<sliderheight>28</sliderheight>
-		<texturesliderbar>buttons/slider-back.png</texturesliderbar>
-		<texturesliderbardisabled colordiffuse="disabled">buttons/slider-back.png</texturesliderbardisabled>
-		<textureslidernib>buttons/slider-nib.png</textureslidernib>
-		<textureslidernibfocus colordiffuse="$VAR[PneumaAccent]">buttons/slider-nib.png</textureslidernibfocus>
-		<textureslidernibdisabled colordiffuse="disabled">buttons/slider-nib.png</textureslidernibdisabled>
+		<texturesliderbar colordiffuse="pneuma_faint" border="4,0,4,0">pneuma/bar.png</texturesliderbar>
+		<texturesliderbardisabled colordiffuse="disabled" border="4,0,4,0">pneuma/bar.png</texturesliderbardisabled>
+		<textureslidernib colordiffuse="pneuma_text">pneuma/circle.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="$VAR[PneumaAccent]">pneuma/circle.png</textureslidernibfocus>
+		<textureslidernibdisabled colordiffuse="disabled">pneuma/circle.png</textureslidernibdisabled>
 		<font>font13</font>
 		<textcolor>white</textcolor>
 		<focusedcolor>pneuma_ink</focusedcolor>

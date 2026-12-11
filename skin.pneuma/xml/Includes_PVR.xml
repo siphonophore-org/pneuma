@@ -362,7 +362,6 @@
 							<width>830</width>
 							<aligny>center</aligny>
 							<label>$VAR[RecordingDateSizeLabel]$INFO[ListItem.Label]$INFO[ListItem.EpisodeName, (,)]</label>
-							<shadowcolor>text_shadow</shadowcolor>
 						</control>
 					</focusedlayout>
 					<itemlayout height="100" width="780">
@@ -372,7 +371,6 @@
 							<width>830</width>
 							<aligny>center</aligny>
 							<label>$VAR[RecordingDateSizeLabel]$INFO[ListItem.Label]$INFO[ListItem.EpisodeName, (,)]</label>
-							<shadowcolor>text_shadow</shadowcolor>
 						</control>
 					</itemlayout>
 					<content sortby="date" sortorder="$PARAM[folder_sortorder]">$INFO[ListItem.FilenameAndPath]</content>
@@ -410,7 +408,6 @@
 			<width>100%</width>
 			<height>100%</height>
 			<label>$INFO[PVR.ChannelNumberInput]</label>
-			<shadowcolor>black</shadowcolor>
 			<align>center</align>
 			<font>WeatherTemp</font>
 			<aligny>center</aligny>

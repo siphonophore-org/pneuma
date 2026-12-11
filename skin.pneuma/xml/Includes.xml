@@ -139,7 +139,6 @@
 						<width>$PARAM[width]</width>
 						<aligny>center</aligny>
 						<label>$PARAM[item_label]</label>
-						<shadowcolor>text_shadow</shadowcolor>
 						<font>$PARAM[font]</font>
 					</control>
 				</focusedlayout>
@@ -150,7 +149,6 @@
 						<width>$PARAM[width]</width>
 						<aligny>center</aligny>
 						<label>$PARAM[item_label]</label>
-						<shadowcolor>text_shadow</shadowcolor>
 						<font>$PARAM[font]</font>
 					</control>
 				</itemlayout>
@@ -567,7 +565,6 @@
 						<aligny>center</aligny>
 						<scroll>true</scroll>
 						<label>$INFO[ListItem.Label]</label>
-						<shadowcolor>text_shadow</shadowcolor>
 					</control>
 					<control type="label">
 						<left>0</left>
@@ -578,7 +575,6 @@
 						<align>right</align>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label2]</label>
-						<shadowcolor>text_shadow</shadowcolor>
 					</control>
 				</focusedlayout>
 				<itemlayout height="list_item_height">
@@ -597,7 +593,6 @@
 						<right>20</right>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<shadowcolor>text_shadow</shadowcolor>
 					</control>
 					<control type="label">
 						<left>0</left>
@@ -609,7 +604,6 @@
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label2]</label>
 						<textcolor>grey</textcolor>
-						<shadowcolor>text_shadow</shadowcolor>
 					</control>
 				</itemlayout>
 			</control>
@@ -631,7 +625,6 @@
 					<width>1400</width>
 					<label>$PARAM[main_label]</label>
 					<font>font30_title</font>
-					<shadowcolor>text_shadow</shadowcolor>
 					<height>35</height>
 					<scroll>true</scroll>
 					<animation effect="slide" start="0,0" end="0,15" time="0" condition="String.IsEmpty(Control.GetLabel($PARAM[id]))">Conditional</animation>
@@ -640,7 +633,6 @@
 					<label>$PARAM[sub_label]</label>
 					<font>font12</font>
 					<left>85</left>
-					<shadowcolor>text_shadow</shadowcolor>
 					<height>100</height>
 					<width>1400</width>
 				</control>
@@ -664,7 +656,6 @@
 					<width>100%</width>
 					<label>$PARAM[main_label]</label>
 					<font>font52_title</font>
-					<shadowcolor>text_shadow</shadowcolor>
 					<height>65</height>
 					<align>center</align>
 					<scroll>true</scroll>
@@ -673,7 +664,6 @@
 				<control type="label" id="$PARAM[id]">
 					<label>$PARAM[sub_label]</label>
 					<left>85</left>
-					<shadowcolor>text_shadow</shadowcolor>
 					<align>center</align>
 					<height>100</height>
 					<width>100%</width>
@@ -780,7 +770,7 @@
 			<animation effect="fade" time="300">VisibleChange</animation>
 			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
-			<texture colordiffuse="pneuma_dim">colors/black.png</texture>
+			<texture colordiffuse="pneuma_scrim">pneuma/white.png</texture>
 			<visible>$PARAM[darken_bg]</visible>
 		</control>
 		<control type="button">
@@ -838,14 +828,6 @@
 				<animation effect="slide" end="0,-112" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
 				<depth>DepthBars</depth>
 				<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(startup)]">WindowOpen</animation>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>110%</width>
-					<height>130</height>
-					<texture>frame/InfoBar.png</texture>
-					<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(screencalibration)">WindowClose</animation>
-				</control>
 				<control type="grouplist">
 					<width>900</width>
 					<include content="TopBarLabels">
@@ -915,7 +897,6 @@
 							<control type="label">
 								<label>$INFO[Player.Title]</label>
 								<font>font27</font>
-								<shadowcolor>text_shadow</shadowcolor>
 								<height>35</height>
 								<width min="1" max="602">auto</width>
 							</control>
@@ -926,7 +907,6 @@
 							<top>44</top>
 							<font>font12</font>
 							<textcolor>grey</textcolor>
-							<shadowcolor>text_shadow</shadowcolor>
 							<height>25</height>
 							<width>630</width>
 							<align>right</align>
@@ -1120,13 +1100,6 @@
 				<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(visualisation) | Window.Next(screencalibration)">WindowClose</animation>
 				<animation effect="fade" start="0" end="100" time="300" condition="Window.Previous(fullscreenvideo) | Window.Previous(startup) | Window.Previous(visualisation)">WindowOpen</animation>
 				<bottom>0</bottom>
-				<control type="image">
-					<left>0</left>
-					<bottom>0</bottom>
-					<width>110%</width>
-					<height>115</height>
-					<texture flipy="true">frame/InfoBar.png</texture>
-				</control>
 				<control type="group">
 					<visible>$PARAM[info_visible]</visible>
 					<visible>!System.HasActiveModalDialog</visible>
@@ -1161,7 +1134,6 @@
 						<left>64</left>
 						<width>300</width>
 						<height>44</height>
-						<shadowcolor>text_shadow</shadowcolor>
 						<label>$LOCALIZE[33063]</label>
 						<onclick>SetFocus(9000)</onclick>
 						<texturefocus />
@@ -1188,7 +1160,6 @@
 					<height>48</height>
 					<aligny>center</aligny>
 					<align>right</align>
-					<shadowcolor>text_shadow</shadowcolor>
 					<label>$INFO[Container($PARAM[right_container_id]).CurrentItem,, / ]$INFO[Container($PARAM[right_container_id]).NumItems]</label>
 				</control>
 				<control type="image">
@@ -1216,7 +1187,6 @@
 					<height>48</height>
 					<aligny>center</aligny>
 					<align>right</align>
-					<shadowcolor>text_shadow</shadowcolor>
 					<label>$INFO[Container($PARAM[left_container_id]).CurrentItem,, / ]$INFO[Container($PARAM[left_container_id]).NumItems]</label>
 				</control>
 			</control>
@@ -1296,8 +1266,8 @@
 		<param name="flipx">false</param>
 		<definition>
 			<control type="image">
-				<texture flipx="$PARAM[flipx]" colordiffuse="pneuma_text_soft">lists/panel.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+				<!-- Estuary's side panels: a faint tint on the flat page, no frame. -->
+				<texture colordiffuse="bg_overlay">pneuma/white.png</texture>
 				<bordersize>20</bordersize>
 				<width>$PARAM[width]</width>
 				<left>$PARAM[left]</left>

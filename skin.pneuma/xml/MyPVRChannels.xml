@@ -69,7 +69,6 @@
 							<right>90</right>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<shadowcolor>text_shadow</shadowcolor>
 						</control>
 						<control type="label">
 							<left>320</left>
@@ -79,7 +78,6 @@
 							<aligny>center</aligny>
 							<align>right</align>
 							<label>$INFO[ListItem.Title]</label>
-							<shadowcolor>text_shadow</shadowcolor>
 							<textcolor>grey</textcolor>
 						</control>
 						<control type="label">
@@ -92,7 +90,6 @@
 							<font>font32_title</font>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
 							<textcolor>grey</textcolor>
-							<shadowcolor>text_shadow</shadowcolor>
 						</control>
 					</itemlayout>
 					<focusedlayout height="70" infoupdate="5000">
@@ -147,7 +144,6 @@
 							<aligny>center</aligny>
 							<font>font32_title</font>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
-							<shadowcolor>text_shadow</shadowcolor>
 						</control>
 					</focusedlayout>
 				</control>
@@ -188,7 +184,6 @@
 				<width>850</width>
 				<height>60</height>
 				<label>$VAR[PVRNextProgrammeLabel]</label>
-				<shadowcolor>black</shadowcolor>
 				<align>right</align>
 				<aligny>center</aligny>
 				<wrapmultiline>true</wrapmultiline>

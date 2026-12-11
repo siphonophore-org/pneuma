@@ -127,7 +127,6 @@
 					<aligny>center</aligny>
 					<font>font20_title</font>
 					<textcolor>grey</textcolor>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="image" id="9">
 					<description>Feature separator image</description>
@@ -243,7 +242,6 @@
 									<left>20</left>
 									<label>$INFO[ListItem.Label]</label>
 									<font>font37</font>
-									<shadowcolor>text_shadow</shadowcolor>
 									<align>left</align>
 								</control>
 								<control type="label">
@@ -251,7 +249,6 @@
 									<right>132</right>
 									<label>$INFO[ListItem.Label2]</label>
 									<font>font37</font>
-									<shadowcolor>text_shadow</shadowcolor>
 									<align>right</align>
 								</control>
 								<control type="gamecontroller">
@@ -278,7 +275,6 @@
 									<left>20</left>
 									<label>$INFO[ListItem.Label]</label>
 									<font>font37</font>
-									<shadowcolor>text_shadow</shadowcolor>
 									<align>left</align>
 								</control>
 								<control type="label">
@@ -286,7 +282,6 @@
 									<right>132</right>
 									<label>$INFO[ListItem.Label2]</label>
 									<font>font37</font>
-									<shadowcolor>text_shadow</shadowcolor>
 									<align>right</align>
 								</control>
 								<control type="gamecontroller">
@@ -542,7 +537,6 @@
 			<left>20</left>
 			<label>$INFO[ListItem.Label]</label>
 			<font>font37</font>
-			<shadowcolor>text_shadow</shadowcolor>
 			<align>left</align>
 		</control>
 		<control type="gamecontrollerlist">

@@ -17,8 +17,7 @@
 					<width>620</width>
 					<height>620</height>
 					<aspectratio>scale</aspectratio>
-					<texture>dialogs/dialog-bg-nobo.png</texture>
-					<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+					<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
 					<bordersize>20</bordersize>
 				</control>
 				<control type="image">
@@ -93,7 +92,9 @@
 						<width>720</width>
 						<height>430</height>
 						<label></label>
-						<texturenofocus border="21">dialogs/dialog-bg.png</texturenofocus>
+						<texturenofocus colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texturenofocus>
+					<texturefocus colordiffuse="pneuma_glass" border="14">pneuma/rounded.png</texturefocus>
+					<focusedcolor>pneuma_text</focusedcolor>
 						<onclick>SetProperty(TextViewer_Header,$LOCALIZE[21821],home)</onclick>
 						<onclick>SetProperty(TextViewer_Text,$ESCVAR[MusicInfoTextboxVar],home)</onclick>
 						<onclick condition="[String.IsEqual(ListItem.DbType,song) + !String.IsEmpty(ListItem.Comment)] | [String.IsEqual(ListItem.DbType,album) + !String.IsEmpty(ListItem.Property(Album_Description))] | [String.IsEqual(ListItem.DbType,artist) + !String.IsEmpty(ListItem.Property(Artist_Description))]">ActivateWindow(1102)</onclick>
@@ -300,8 +301,6 @@
 					</itemlayout>
 					<focusedlayout height="360" width="236" condition="Container.Content(artists)">
 						<control type="group">
-							<animation effect="zoom" start="100" end="105" time="200" tween="sine" easing="inout" center="160,180">Focus</animation>
-							<animation effect="zoom" start="105" end="100" time="200" tween="sine" easing="inout" center="160,180">UnFocus</animation>
 							<control type="image">
 								<top>-10</top>
 								<width>250</width>

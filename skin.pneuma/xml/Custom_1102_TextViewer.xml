@@ -18,7 +18,6 @@
 				<top>85</top>
 				<width>82%</width>
 				<height>675</height>
-				<shadowcolor>black</shadowcolor>
 				<pagecontrol>3000</pagecontrol>
 				<font>font37</font>
 				<label>$INFO[Window(home).Property(TextViewer_Text)]</label>

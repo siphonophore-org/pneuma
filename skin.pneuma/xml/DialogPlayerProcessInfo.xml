@@ -15,7 +15,7 @@
 				<top>-220</top>
 				<right>30</right>
 				<height>330</height>
-				<texture border="40">dialogs/dialog-bg-nobo.png</texture>
+				<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
 			</control>
 			<control type="grouplist">
 				<left>50</left>
@@ -27,7 +27,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamServiceName,[COLOR pneuma_dim]$LOCALIZE[19099]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>1200</width>
@@ -35,7 +34,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamProviderName,[COLOR pneuma_dim]$LOCALIZE[19101]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>1200</width>
@@ -43,7 +41,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamClient,[COLOR pneuma_dim]$LOCALIZE[19012]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>1200</width>
@@ -51,7 +48,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamDevice,[COLOR pneuma_dim]$LOCALIZE[19006]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>1200</width>
@@ -59,7 +55,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamStatus,[COLOR pneuma_dim]$LOCALIZE[19007]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>1200</width>
@@ -67,7 +62,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamEncryptionName,[COLOR pneuma_dim]$LOCALIZE[19015]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 			</control>
 			<control type="grouplist">
@@ -81,7 +75,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamBer,[COLOR pneuma_dim]$LOCALIZE[19010]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>600</width>
@@ -89,7 +82,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamUnc,[COLOR pneuma_dim]$LOCALIZE[19011]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>600</width>
@@ -97,7 +89,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamMux,[COLOR pneuma_dim]$LOCALIZE[19100]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>600</width>
@@ -105,7 +96,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamSignal,[COLOR pneuma_dim]$LOCALIZE[19008]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="progress">
 					<top>5</top>
@@ -120,7 +110,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[PVR.ActStreamSNR,[COLOR pneuma_dim]$LOCALIZE[19009]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="progress">
 					<top>0</top>
@@ -139,7 +128,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[VideoPlayer.VideoCodec,[COLOR pneuma_dim]$LOCALIZE[31600]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 				<control type="label">
@@ -148,7 +136,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[VideoPlayer.VideoResolution,[COLOR pneuma_dim]$LOCALIZE[31601]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 				<control type="label">
@@ -157,7 +144,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[VideoPlayer.VideoAspect,[COLOR pneuma_dim]$LOCALIZE[31602]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 				<control type="label">
@@ -166,7 +152,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[VideoPlayer.VideoBitrate,[COLOR pneuma_dim]$LOCALIZE[31603]:[/COLOR] , kb/s]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 			</control>
@@ -180,7 +165,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[VideoPlayer.AudioCodec,[COLOR pneuma_dim]$LOCALIZE[31604]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 				<control type="label">
@@ -189,7 +173,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[VideoPlayer.AudioChannels,[COLOR pneuma_dim]$LOCALIZE[31605]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 				<control type="label">
@@ -198,7 +181,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[VideoPlayer.AudioBitrate,[COLOR pneuma_dim]$LOCALIZE[31606]:[/COLOR] , kb/s]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 			</control>
@@ -212,7 +194,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[Player.Process(videodecoder),[COLOR pneuma_dim]$LOCALIZE[31139]:[/COLOR] ]$VAR[VideoHWDecoder, (,)]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 				<control type="label">
@@ -221,7 +202,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[Player.Process(pixformat),[COLOR pneuma_dim]$LOCALIZE[31140]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 				<control type="label">
@@ -230,7 +210,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[Player.Process(deintmethod),[COLOR pneuma_dim]$LOCALIZE[16038]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 				<control type="label">
@@ -239,7 +218,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[Player.Process(videowidth),[COLOR pneuma_dim]$LOCALIZE[38031]:[/COLOR] ,x]$INFO[Player.Process(videoheight)]$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videodar),$COMMA , AR]$INFO[Player.Process(videofps),$COMMA , FPS]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
 				</control>
 				<control type="label">
@@ -248,7 +226,6 @@
 					<aligny>bottom</aligny>
 					<label>[COLOR $VAR[PneumaAccent]]$LOCALIZE[460]:[/COLOR] $INFO[Player.Process(audiochannels),,$COMMA ]$INFO[Player.Process(audiodecoder)]$INFO[Player.Process(audiobitspersample),$COMMA , bits]$INFO[Player.Process(audiosamplerate),$COMMA , Hz]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 			</control>
 			<control type="grouplist">
@@ -261,7 +238,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[System.ScreenResolution,[COLOR pneuma_dim]$LOCALIZE[31607]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>1600</width>
@@ -269,7 +245,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[System.FPS,[COLOR pneuma_dim]$LOCALIZE[31608]:[/COLOR] , fps]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="label">
 					<width>1600</width>
@@ -277,7 +252,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[System.Memory(used.percent),[COLOR pneuma_dim]$LOCALIZE[31030]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>System.SupportsCPUUsage</visible>
 				</control>
 				<control type="label">
@@ -286,7 +260,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[System.CpuUsage,[COLOR pneuma_dim]$LOCALIZE[31609]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>System.SupportsCPUUsage</visible>
 				</control>
 				<control type="label">
@@ -295,7 +268,6 @@
 					<aligny>bottom</aligny>
 					<label>$INFO[System.Memory(used.percent),[COLOR pneuma_dim]$LOCALIZE[31030]:[/COLOR] ]</label>
 					<font>font14</font>
-					<shadowcolor>black</shadowcolor>
 					<visible>!System.SupportsCPUUsage</visible>
 				</control>
 			</control>

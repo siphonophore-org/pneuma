@@ -81,7 +81,6 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textcolor>grey</textcolor>
-					<shadowcolor>black</shadowcolor>
 					<scroll>true</scroll>
 				</control>
 				<control type="list" id="120">
@@ -238,7 +237,6 @@
 					<font>font30_title</font>
 					<aligny>top</aligny>
 					<textcolor>$VAR[PneumaAccent]</textcolor>
-					<shadowcolor>black</shadowcolor>
 					<wrapmultiline>true</wrapmultiline>
 				</control>
 				<control type="image" id="110">

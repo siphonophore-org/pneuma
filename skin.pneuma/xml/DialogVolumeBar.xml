@@ -10,40 +10,30 @@
 			<animation effect="fade" start="100" end="0" time="200" delay="1000" condition="Player.Muted">Conditional</animation>
 			<animation effect="fade" start="0" end="100" time="150">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+			<!-- A small glass pill under the tab bar: the speaker, then a bar in the accent. -->
+			<control type="image">
+				<left>-104</left>
+				<top>118</top>
+				<width>320</width>
+				<height>64</height>
+				<texture colordiffuse="dialog_tint" border="30">pneuma/pill.png</texture>
+			</control>
+			<control type="image">
+				<left>-80</left>
+				<top>134</top>
+				<width>32</width>
+				<height>32</height>
+				<texture colordiffuse="pneuma_text">$VAR[VolumeIconVar]</texture>
+			</control>
 			<control type="progress" id="29999">
-				<include>HiddenObject</include>
+				<left>-32</left>
+				<top>146</top>
+				<width>220</width>
+				<height>8</height>
 				<info>Player.Volume</info>
-			</control>
-			<control type="image">
-				<left>12</left>
-				<top>5</top>
-				<width>88</width>
-				<height>88</height>
-				<texture>osd/buffer-bg.png</texture>
-				<visible>Window.IsActive(fullscreenvideo) | Window.IsActive(FullscreenGame) | Window.IsActive(slideshow)</visible>
-			</control>
-			<control type="image">
-				<left>22</left>
-				<top>15</top>
-				<width>68</width>
-				<height>68</height>
-				<texture>dialogs/extendedprogress/loading-back.png</texture>
-				<animation effect="fade" start="100" end="0" delay="300" time="500" tween="sine" condition="Player.Muted">Conditional</animation>
-			</control>
-			<control type="image">
-				<left>22</left>
-				<top>15</top>
-				<width>68</width>
-				<height>68</height>
-				<texture>$INFO[Control.GetLabel(29999),dialogs/volume/progress/p,.png]</texture>
-				<animation effect="fade" start="100" end="0" delay="300" time="500" tween="sine" condition="Player.Muted">Conditional</animation>
-			</control>
-			<control type="image">
-				<left>36</left>
-				<top>29</top>
-				<width>40</width>
-				<height>40</height>
-				<texture colordiffuse="white">$VAR[VolumeIconVar]</texture>
+				<texturebg colordiffuse="pneuma_track" border="4,0,4,0">pneuma/bar.png</texturebg>
+				<midtexture colordiffuse="$VAR[PneumaAccent]" border="4,0,4,0">pneuma/bar.png</midtexture>
+				<animation effect="fade" start="100" end="30" time="200" condition="Player.Muted">Conditional</animation>
 			</control>
 		</control>
 	</controls>

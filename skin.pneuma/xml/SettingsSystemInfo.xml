@@ -238,7 +238,6 @@
 					<label>$LOCALIZE[31030]: $INFO[system.memory(used)] [B]/[/B] $INFO[system.memory(total)] [B]-[/B] $INFO[system.memory(used.percent)]</label>
 					<aligny>top</aligny>
 					<textoffsety>40</textoffsety>
-					<shadowcolor>black</shadowcolor>
 					<font>font12</font>
 				</control>
 				<control type="progress">
@@ -253,7 +252,6 @@
 					<height>40</height>
 					<label>$LOCALIZE[13271] $INFO[System.CPUUsage]</label>
 					<aligny>center</aligny>
-					<shadowcolor>black</shadowcolor>
 					<font>font12</font>
 					<visible>System.SupportsCPUUsage</visible>
 				</control>
@@ -275,7 +273,6 @@
 					<aligny>bottom</aligny>
 					<textoffsety>10</textoffsety>
 					<label>$LOCALIZE[31031]:</label>
-					<shadowcolor>black</shadowcolor>
 					<font>font25_title</font>
 				</control>
 				<control type="grouplist">
@@ -291,7 +288,6 @@
 						<height>40</height>
 						<font>font12</font>
 						<label>$LOCALIZE[144]</label>
-						<shadowcolor>black</shadowcolor>
 					</control>
 					<control type="label">
 						<description>Kodi Build Version</description>
@@ -300,7 +296,6 @@
 						<font>font12</font>
 						<label>$INFO[System.BuildVersionShort]$INFO[System.BuildVersionCode, (,)]</label>
 						<textcolor>$VAR[PneumaAccent]</textcolor>
-						<shadowcolor>black</shadowcolor>
 					</control>
 				</control>
 				<control type="grouplist">
@@ -316,7 +311,6 @@
 						<height>40</height>
 						<font>font12</font>
 						<label>Git:</label>
-						<shadowcolor>black</shadowcolor>
 					</control>
 					<control type="label">
 						<description>Git version</description>
@@ -325,7 +319,6 @@
 						<font>font12</font>
 						<label>$INFO[System.BuildVersionGit]</label>
 						<textcolor>$VAR[PneumaAccent]</textcolor>
-						<shadowcolor>black</shadowcolor>
 					</control>
 				</control>
 				<control type="grouplist">
@@ -341,7 +334,6 @@
 						<height>40</height>
 						<font>font12</font>
 						<label>$LOCALIZE[174]</label>
-						<shadowcolor>black</shadowcolor>
 					</control>
 					<control type="label" id="53">
 						<description>Kodi Build Date</description>
@@ -349,7 +341,6 @@
 						<height>40</height>
 						<font>font12</font>
 						<textcolor>$VAR[PneumaAccent]</textcolor>
-						<shadowcolor>black</shadowcolor>
 					</control>
 				</control>
 			</control>

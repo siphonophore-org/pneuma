@@ -14,7 +14,7 @@ import xbmc
 
 from resources.lib import actions, guide, tabs
 from resources.lib.home_rows import ROWS
-from resources.lib.items import PLOT_HERO, clip
+from resources.lib.items import PLOT_HERO, clip, say
 from resources.lib.jellyfin import REFRESH_PROPERTY, UNAUTHORIZED, Jellyfin
 from resources.lib.player import NowPlaying
 from resources.lib.source import LOADING, Source, log
@@ -206,6 +206,8 @@ class Player(xbmc.Player):
 
     def onPlayBackError(self):
         HOME.clearProperty(STARTED)
+        if HOME.getProperty(LOADING):
+            say(32036)
         HOME.clearProperty(LOADING)
 
 
@@ -233,6 +235,7 @@ class Loading:
         idle = self.settle.settled(xbmc.getCondVisibility(LOADING_IDLE)) and self.settle.seen
         if waited > LOADING_LIMIT or (waited > LOADING_GRACE and idle):
             HOME.clearProperty(LOADING)
+            say(32036)
 
 
 # Leaving the player stops the video, so nothing plays on behind Home. Kodi keeps playing when Back

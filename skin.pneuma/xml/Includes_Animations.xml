@@ -4,26 +4,15 @@
 		<animation effect="fade" start="0" end="100" time="200" tween="sine">Focus</animation>
 		<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
 	</include>
+	<!-- Kodi's dialogs open and close as Pneuma's own do: a short fade, nothing grows. -->
 	<include name="Animation_DialogPopupOpenClose">
-		<animation type="WindowOpen" reversible="false">
-			<effect type="zoom" start="80" end="100" center="50%,50%" delay="160" tween="back" time="240" />
-			<effect type="fade" delay="160" end="100" time="240" />
-		</animation>
-		<animation type="WindowClose" reversible="false">
-			<effect type="zoom" start="100" end="80" center="50%,50%" easing="in" tween="back" time="240" />
-			<effect type="fade" start="100" end="0" time="240" />
-		</animation>
+		<animation effect="fade" start="0" end="100" time="150">WindowOpen</animation>
+		<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
 		<depth>DepthDialog</depth>
 	</include>
 	<include name="Animation_DialogPopupVisible">
-		<animation type="Visible" reversible="false">
-			<effect type="zoom" start="80" end="100" center="50%,50%" delay="160" tween="back" time="240" />
-			<effect type="fade" delay="160" end="100" time="240" />
-		</animation>
-		<animation type="Hidden" reversible="false">
-			<effect type="zoom" start="100" end="80" center="50%,50%" easing="in" tween="back" time="240" />
-			<effect type="fade" start="100" end="0" time="240" />
-		</animation>
+		<animation effect="fade" start="0" end="100" time="150">Visible</animation>
+		<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
 	</include>
 	<include name="Visible_Fade">
 		<animation effect="fade" end="100" time="200">Visible</animation>

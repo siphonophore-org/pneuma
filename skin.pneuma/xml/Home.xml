@@ -461,6 +461,18 @@
 			<!-- One row per kind. The service names the search in Pneuma.Search.Query once typing pauses,
 			     so the rows load once per search and not once per letter. Lists only load while shown,
 			     so every row stays shown during a search. An empty row fades and the rows after it close the gap. -->
+			<!-- A search that found nothing says so. -->
+			<control type="label">
+				<left>96</left>
+				<top>270</top>
+				<width>1728</width>
+				<height>40</height>
+				<font>pneuma_meta</font>
+				<textcolor>pneuma_dim</textcolor>
+				<label>$LOCALIZE[31961]</label>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + !Container(4101).IsUpdating + !Container(4102).IsUpdating + !Container(4103).IsUpdating + !Integer.IsGreater(Container(4101).NumItems,0) + !Integer.IsGreater(Container(4102).NumItems,0) + !Integer.IsGreater(Container(4103).NumItems,0)</visible>
+			</control>
 			<control type="grouplist" id="4100">
 				<top>262</top>
 				<width>1920</width>

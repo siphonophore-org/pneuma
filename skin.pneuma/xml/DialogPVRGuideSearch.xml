@@ -20,7 +20,6 @@
 				<width>1460</width>
 				<height>100</height>
 				<textoffsetx>60</textoffsetx>
-				<shadowcolor>black</shadowcolor>
 				<hinttext>$LOCALIZE[137]...</hinttext>
 				<onleft>9000</onleft>
 				<onright>9000</onright>

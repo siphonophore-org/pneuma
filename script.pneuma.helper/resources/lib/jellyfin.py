@@ -116,16 +116,22 @@ class Jellyfin:
         return data
 
     def post(self, path):
+        """Returns whether the server took it."""
         try:
             self._request("POST", path)
+            return True
         except Exception as error:
             log("POST {} failed: {}".format(path, error))
+            return False
 
     def delete(self, path):
+        """Returns whether the server took it."""
         try:
             self._request("DELETE", path)
+            return True
         except Exception as error:
             log("DELETE {} failed: {}".format(path, error))
+            return False
 
     def clear_cache(self):
         for name in os.listdir(self.cache_dir):

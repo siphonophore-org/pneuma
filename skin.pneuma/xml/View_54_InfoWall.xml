@@ -7,8 +7,7 @@
 				<top>-10</top>
 				<width>376</width>
 				<height>380</height>
-				<texture>dialogs/dialog-bg-nobo.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+				<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
 				<bordersize>20</bordersize>
 			</control>
 			<control type="image">
@@ -17,7 +16,6 @@
 				<width>384</width>
 				<height>388</height>
 				<texture colordiffuse="pneuma_faint">colors/grey.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
 				<bordersize>20</bordersize>
 				<visible>$PARAM[focused]</visible>
 				<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
@@ -54,8 +52,7 @@
 				<top>0</top>
 				<width>316</width>
 				<height>386</height>
-				<texture>dialogs/dialog-bg-nobo.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+				<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
 				<bordersize>20</bordersize>
 			</control>
 			<control type="image">
@@ -64,7 +61,6 @@
 				<width>324</width>
 				<height>394</height>
 				<texture colordiffuse="pneuma_faint">colors/grey.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
 				<bordersize>20</bordersize>
 				<visible>$PARAM[focused]</visible>
 				<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
@@ -97,7 +93,6 @@
 					<width>260</width>
 					<label>$PARAM[sub_label]</label>
 					<font>font10</font>
-					<shadowcolor>text_shadow</shadowcolor>
 					<scroll>$PARAM[focused]</scroll>
 					<align>center</align>
 				</control>
@@ -107,7 +102,6 @@
 					<width>260</width>
 					<label>$PARAM[main_label]</label>
 					<font>font12</font>
-					<shadowcolor>text_shadow</shadowcolor>
 					<scroll>$PARAM[focused]</scroll>
 					<align>center</align>
 				</control>
@@ -129,8 +123,7 @@
 				<top>10</top>
 				<width>316</width>
 				<height>288</height>
-				<texture>dialogs/dialog-bg-nobo.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+				<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
 				<bordersize>20</bordersize>
 			</control>
 			<control type="image">
@@ -139,7 +132,6 @@
 				<width>324</width>
 				<height>296</height>
 				<texture colordiffuse="pneuma_faint">colors/grey.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
 				<bordersize>20</bordersize>
 				<visible>$PARAM[focused]</visible>
 				<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
@@ -167,7 +159,6 @@
 				<width>220</width>
 				<label>$PARAM[thumb_label]</label>
 				<font>font20_title</font>
-				<shadowcolor>text_shadow</shadowcolor>
 				<align>left</align>
 			</control>
 			<control type="image">
@@ -197,7 +188,6 @@
 					<width>260</width>
 					<label>$PARAM[sub_label]</label>
 					<font>font12</font>
-					<shadowcolor>text_shadow</shadowcolor>
 					<scroll>$PARAM[focused]</scroll>
 					<align>center</align>
 				</control>
@@ -207,7 +197,6 @@
 					<width>260</width>
 					<label>$PARAM[main_label]</label>
 					<font>font10</font>
-					<shadowcolor>text_shadow</shadowcolor>
 					<scroll>$PARAM[focused]</scroll>
 					<align>center</align>
 				</control>
@@ -238,8 +227,7 @@
 					<top>-10</top>
 					<width>290</width>
 					<height>415</height>
-					<texture>dialogs/dialog-bg-nobo.png</texture>
-					<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+					<texture colordiffuse="pneuma_card" border="14">pneuma/rounded.png</texture>
 					<bordersize>20</bordersize>
 				</control>
 				<control type="image">
@@ -282,7 +270,6 @@
 					<width>298</width>
 					<height>423</height>
 					<texture colordiffuse="pneuma_faint">colors/grey.png</texture>
-					<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
 					<bordersize>20</bordersize>
 					<visible>$PARAM[focused]</visible>
 					<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
@@ -294,7 +281,6 @@
 					<height>415</height>
 					<texture background="true">$INFO[ListItem.Art(poster)]</texture>
 					<aspectratio>scale</aspectratio>
-					<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
 					<bordersize>20</bordersize>
 				</control>
 			</control>
@@ -333,7 +319,6 @@
 					<width>145</width>
 					<label>$VAR[WatchedStatusVar]</label>
 					<font>font20_title</font>
-					<shadowcolor>text_shadow</shadowcolor>
 					<align>right</align>
 					<visible>String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,set) | String.IsEqual(ListItem.DBType,season)</visible>
 				</control>
@@ -394,8 +379,6 @@
 					<control type="group">
 						<depth>DepthContentPopout</depth>
 						<left>30</left>
-						<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="190,300">Focus</animation>
-						<animation effect="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="190,300">UnFocus</animation>
 						<top>120</top>
 						<include content="InfoWallMovieLayout">
 							<param name="focused" value="true" />
@@ -415,8 +398,6 @@
 				<focusedlayout height="301" width="300" condition="Container.Content(episodes) | Container.Content(videos) | Container.Content(musicvideos)">
 					<control type="group">
 						<depth>DepthContentPopout</depth>
-						<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="220,250">Focus</animation>
-						<animation effect="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="220,250">UnFocus</animation>
 						<left>64</left>
 						<top>110</top>
 						<include content="InfoWallEpisodeLayout">
@@ -435,8 +416,6 @@
 				<focusedlayout height="410" width="310" condition="Container.Content(artists) | Container.Content(albums)">
 					<control type="group">
 						<depth>DepthContentPopout</depth>
-						<animation effect="zoom" start="100" end="115" time="200" tween="sine" easing="inout" center="200,350">Focus</animation>
-						<animation effect="zoom" start="115" end="100" time="200" tween="sine" easing="inout" center="200,350">UnFocus</animation>
 						<top>150</top>
 						<left>40</left>
 						<include content="InfoWallMusicLayout">
@@ -456,8 +435,6 @@
 						<depth>DepthContentPopout</depth>
 						<left>0</left>
 						<top>150</top>
-						<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="180,330">Focus</animation>
-						<animation effect="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="180,330">UnFocus</animation>
 						<include content="InfoWallPictureLayout">
 							<param name="focused" value="true" />
 						</include>

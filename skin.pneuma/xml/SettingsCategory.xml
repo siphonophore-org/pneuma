@@ -68,7 +68,6 @@
 			<aligny>center</aligny>
 			<font>font25_title</font>
 			<textcolor>grey</textcolor>
-			<shadowcolor>black</shadowcolor>
 		</control>
 		<control type="colorbutton" id="15">
 			<description>Default ColorButton</description>

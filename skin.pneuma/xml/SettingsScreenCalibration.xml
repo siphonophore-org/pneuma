@@ -77,7 +77,6 @@
 			<align>center</align>
 			<label>$LOCALIZE[214]</label>
 			<font>font40_title</font>
-			<shadowcolor>black</shadowcolor>
 		</control>
 		<control type="label" id="2">
 			<description>resolution info</description>
@@ -87,7 +86,6 @@
 			<align>center</align>
 			<label></label>
 			<font>font27</font>
-			<shadowcolor>black</shadowcolor>
 		</control>
 		<control type="label" id="3">
 			<description>control description and help</description>
@@ -97,7 +95,6 @@
 			<align>center</align>
 			<label></label>
 			<font>font37</font>
-			<shadowcolor>black</shadowcolor>
 		</control>
 		<control type="label" id="4">
 			<description>calibration value</description>
@@ -107,7 +104,6 @@
 			<align>center</align>
 			<label></label>
 			<font>font32</font>
-			<shadowcolor>black</shadowcolor>
 		</control>
 	</controls>
 </window>

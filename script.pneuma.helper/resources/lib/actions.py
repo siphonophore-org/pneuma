@@ -25,7 +25,8 @@ import time
 import xbmc
 import xbmcgui
 
-from .items import (art, clip, episode_code, favorite_label, has_trailer, meta_line, played_label, rating, shuffle_label, text, youtube_trailers,
+from .items import (art, clip, episode_code, favorite_label, has_trailer, meta_line, played_label, rating, say,
+                    shuffle_label, text, youtube_trailers,
                     CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE,
                     SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE)
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
@@ -138,7 +139,11 @@ def open_details(item_id, came_back=False, kind=""):
             xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
     item = api.item(item_id)
     if not item:
+        # The server didn't answer. A page that opened on its card's word alone closes again.
         HOME.clearProperty(PREFIX + "Loading")
+        say(32034)
+        if preview and not on_page:
+            xbmc.executebuiltin("Action(Back)")
         return
     kind = item.get("Type")
 
@@ -253,6 +258,7 @@ def play(item_id, resume, kind=""):
     target = _play_target(api, item) if item else None
     if not target:
         HOME.clearProperty(LOADING)
+        say(32035 if item else 32034)
         return
     position = (target.get("UserData") or {}).get("PlaybackPositionTicks", 0) if resume else 0
     # A list's items carry no streams, so the episode a show or season plays is read once more.
@@ -275,6 +281,7 @@ def trailer(item_id):
     choices += [(name, "plugin://{}/play/?video_id={}".format(YOUTUBE, video))
                 for name, video in youtube_trailers(item)]
     if not choices:
+        say(32037)
         return
     pick = 0
     if len(choices) > 1:
@@ -310,10 +317,16 @@ def toggle(item_id, field):
     if on_hero:
         HOME.setProperty("Pneuma.Hero." + name, "" if on else "true")
     path = "/{}/{}?userId={}".format("UserPlayedItems" if field == "played" else "UserFavoriteItems", item_id, api.user)
-    if on:
-        api.delete(path)
-    else:
-        api.post(path)
+    if not (api.delete(path) if on else api.post(path)):
+        # The server didn't take it, so the button goes back to what is true.
+        if on_page:
+            kind = HOME.getProperty(PREFIX + "Type")
+            HOME.setProperty(PREFIX + name, "true" if on else "")
+            HOME.setProperty(PREFIX + name + "Label", (played_label if field == "played" else favorite_label)(kind, on))
+        if on_hero:
+            HOME.setProperty("Pneuma.Hero." + name, "true" if on else "")
+        say(32038)
+        return
     refresh()
     if on_page:
         # The rest of the page follows: a show's Play moves to its next episode.

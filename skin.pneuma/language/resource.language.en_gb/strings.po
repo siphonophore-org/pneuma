@@ -583,3 +583,7 @@ msgstr ""
 msgctxt "#31960"
 msgid "Ends at"
 msgstr ""
+
+msgctxt "#31961"
+msgid "No results"
+msgstr ""

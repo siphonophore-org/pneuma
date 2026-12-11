@@ -70,7 +70,6 @@
 				<width>850</width>
 				<height>60</height>
 				<label>$INFO[PVR.NextTimer]</label>
-				<shadowcolor>black</shadowcolor>
 				<align>right</align>
 				<aligny>center</aligny>
 				<wrapmultiline>true</wrapmultiline>

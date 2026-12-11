@@ -36,6 +36,11 @@ def text(string_id):
     _ADDON = _ADDON or xbmcaddon.Addon("script.pneuma.helper")
     return _ADDON.getLocalizedString(string_id) or _english().get(string_id, "")
 
+def say(string_id):
+    """Tells the viewer in a toast when something they asked for couldn't be done."""
+    xbmcgui.Dialog().notification("Pneuma", text(string_id), xbmcgui.NOTIFICATION_INFO, 4000, False)
+
+
 # Images are fetched near the size they are drawn: smaller files decode faster.
 POSTER_WIDTH = 360
 LANDSCAPE_WIDTH = 480

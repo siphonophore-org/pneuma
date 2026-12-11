@@ -120,6 +120,26 @@ msgctxt "#32033"
 msgid "playlist"
 msgstr ""
 
+msgctxt "#32034"
+msgid "Couldn't load this title. Check your server."
+msgstr ""
+
+msgctxt "#32035"
+msgid "There's nothing here to play yet."
+msgstr ""
+
+msgctxt "#32036"
+msgid "Couldn't start playback."
+msgstr ""
+
+msgctxt "#32037"
+msgid "This trailer isn't available."
+msgstr ""
+
+msgctxt "#32038"
+msgid "Couldn't save that. Check your server."
+msgstr ""
+
 msgctxt "#32100"
 msgid "Account"
 msgstr ""

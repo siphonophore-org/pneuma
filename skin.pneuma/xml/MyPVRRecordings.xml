@@ -75,7 +75,6 @@
 					<width>610</width>
 					<height>20</height>
 					<label>$INFO[PVR.backenddiskspace]</label>
-					<shadowcolor>black</shadowcolor>
 					<align>right</align>
 					<font>font27</font>
 					<visible>!Integer.IsGreater(PVR.backenddiskspaceprogr,100)</visible>

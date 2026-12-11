@@ -147,7 +147,6 @@
 						<scroll>true</scroll>
 						<font>font27</font>
 						<label>$VAR[ListLabelVar]</label>
-						<shadowcolor>text_shadow</shadowcolor>
 					</control>
 					<control type="label">
 						<top>0</top>
@@ -159,7 +158,6 @@
 						<font>font12</font>
 						<label>$VAR[ListLabel2Var]</label>
 						<animation effect="fade" start="70" end="100" time="300" reversible="false">Focus</animation>
-						<shadowcolor>text_shadow</shadowcolor>
 					</control>
 					<control type="image">
 						<left>21</left>
@@ -189,7 +187,6 @@
 						<aligny>center</aligny>
 						<font>font27</font>
 						<label>$VAR[ListLabelVar]</label>
-						<shadowcolor>text_shadow</shadowcolor>
 					</control>
 					<control type="label">
 						<left>20</left>
@@ -201,7 +198,6 @@
 						<font>font12</font>
 						<label>$VAR[ListLabel2Var]</label>
 						<textcolor>grey</textcolor>
-						<shadowcolor>text_shadow</shadowcolor>
 					</control>
 					<control type="image">
 						<left>21</left>
