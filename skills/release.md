@@ -33,6 +33,8 @@ Kodi installs an update when `addons.xml` lists a higher version than the one in
 2. Run **Sync Branches** with **promote** from the Actions tab. `main` moves to `unstable`, and **Publish Docs** publishes the docs and the repository.
 3. Check `https://pneuma.siphonophore.org/repo/addons.xml` lists the new version.
 
+A published version is built again only when nobody has installed it, such as a first release that changed before it was announced: run **Publish Docs** by hand with **rebuild** ticked. A Kodi that has that version never sees the change.
+
 ## Checklist
 
 * [ ] Both versions match, and the skin imports that helper version.

@@ -20,6 +20,11 @@ on:
       - 'repository.siphonophore/**'
       - 'tools/package.py'
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: 'Build every add-on again, over the versions already published. Only for a version nobody has installed.'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -49,9 +54,15 @@ jobs:
           mkdocs build --strict
 
       - name: Build Repository
+        env:
+          REBUILD: ${{ inputs.rebuild }}
         run: |
           # What is published is read from the Pages address, which answers before the custom domain does.
-          python3 tools/package.py --keep "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/repo/"
+          if [ "$REBUILD" = "true" ]; then
+            python3 tools/package.py
+          else
+            python3 tools/package.py --keep "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/repo/"
+          fi
           cp -r dist/repo site/repo
 
       - name: Upload Site

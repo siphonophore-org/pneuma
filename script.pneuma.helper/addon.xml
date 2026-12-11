@@ -16,7 +16,7 @@
         <license>GPL-3.0-or-later</license>
         <source>https://github.com/siphonophore-org/pneuma</source>
         <website>https://pneuma.siphonophore.org</website>
-        <news>0.1.0: the first release.</news>
+        <news>0.1.0: the first beta release.</news>
         <assets>
             <icon>resources/icon.png</icon>
         </assets>
