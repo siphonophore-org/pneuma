@@ -456,6 +456,14 @@ msgctxt "#32154"
 msgid "%s Mbps"
 msgstr ""
 
+msgctxt "#32155"
+msgid "Play AV1 directly"
+msgstr ""
+
+msgctxt "#32156"
+msgid "Play H.265 directly"
+msgstr ""
+
 msgctxt "#32200"
 msgid "Connect to your server"
 msgstr ""

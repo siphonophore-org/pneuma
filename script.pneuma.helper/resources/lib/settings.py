@@ -9,11 +9,13 @@ how the app looks and plays. Each row is a dict:
     on       for toggles, whether it is on
 """
 
+import os
 import time
 
 import xbmc
 import xbmcaddon
 import xbmcgui
+import xbmcvfs
 
 from .ui import HOME, wait_for
 from .home_rows import ROWS
@@ -56,6 +58,27 @@ def _jc_get(key, default=""):
 
 def _jc_set(key, value):
     _jc().setSetting(key, str(value))
+
+
+# What a fresh install starts with, so the first thing played plays on any device. AV1 needs a
+# decoder many Kodi devices lack, and a file's own path only works where Kodi can reach it. Both can
+# be switched back under Settings → Playback.
+SAFE_START = {"force_transcode_av1": "true", "allow_direct_file_play": "false"}
+
+
+def safe_start():
+    """Sets JellyCon's playback options to the safe start, once per install."""
+    profile = xbmcvfs.translatePath(xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("profile"))
+    marker = os.path.join(profile, "started")
+    if os.path.exists(marker):
+        return
+    try:
+        for key, value in SAFE_START.items():
+            _jc_set(key, value)
+        os.makedirs(profile, exist_ok=True)
+        open(marker, "w").close()
+    except (RuntimeError, OSError):
+        pass  # JellyCon isn't installed yet: the next start tries again
 
 
 def _toggle(key, label, on):
@@ -137,6 +160,8 @@ def rows(section):
         return [
             _choice("bitrate", 32140, _bitrate_label(int(_jc_get("max_stream_bitrate", "23")))),
             _toggle("directfile", 32141, _jc_get("allow_direct_file_play") == "true"),
+            _toggle("direct.av1", 32155, _jc_get("force_transcode_av1") != "true"),
+            _toggle("direct.h265", 32156, _jc_get("force_transcode_h265") != "true"),
             _choice("jumpback", 32143, _seconds(jump)),
             _choice("upnext", 32147, _seconds(int(_jc_get("play_next_trigger_time", "0") or 0))),
             _toggle("nextprompt", 32146, _jc_get("promptPlayNextEpisodePercentage_prompt", "true") == "true"),
@@ -185,6 +210,9 @@ def _apply(key):
         xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key), True)
     elif key == "newaccounts":
         xbmc.executebuiltin("Skin.ToggleSetting(pneuma.lock_accounts)", True)
+    elif key.startswith("direct."):
+        setting = "force_transcode_" + key[7:]
+        _jc_set(setting, "false" if _jc_get(setting) == "true" else "true")
     elif key == "quality":
         current = xbmc.getInfoLabel("Skin.String(pneuma.image_quality)") or "standard"
         keys = [k for k, _ in IMAGE_QUALITIES]

@@ -45,3 +45,7 @@ The **Up next** card shows the next episode's still, with **Play now** and **Hid
 ## Music and Audiobooks
 
 The cover sits beside the title, artist and album, with a seek bar, times and what plays next. Buttons for previous, back 10 seconds, play and pause, forward 30 seconds, next, shuffle, repeat, chapters and stop.
+
+## First Start
+
+A fresh install starts with the safest playback options: the server converts AV1 video, and files play through the server and not from their path. Once playback works, turn on what the device handles under **Settings → Playback**.

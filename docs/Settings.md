@@ -50,6 +50,8 @@ Every Playback row is *JellyCon*.
 | :--- | :--- |
 | **Max streaming quality** | The highest bitrate before the server transcodes. |
 | **Play files from their path** | Plays a file straight from its path, such as a network share Kodi can reach, instead of streaming it from the server. |
+| **Play AV1 directly** | Off, the server converts AV1 video to a format every device plays. Turn it on when this device decodes AV1. Off on a fresh install. |
+| **Play H.265 directly** | Off, the server converts H.265 video. Turn it off when H.265 stutters or shows a black picture on this device. |
 | **Jump back when resuming** | How far before the resume point playback starts. |
 | **Up next before the end** | How long before an episode ends the Up next card shows. Off shows it once the episode ends. |
 | **Ask before the next episode** | On, the Up next card asks. Off, the next episode plays on its own. |

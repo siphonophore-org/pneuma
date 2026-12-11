@@ -12,7 +12,7 @@ import urllib.parse
 
 import xbmc
 
-from resources.lib import actions, guide, tabs
+from resources.lib import actions, guide, settings, tabs
 from resources.lib.home_rows import ROWS
 from resources.lib.items import PLOT_HERO, clip, say
 from resources.lib.jellyfin import REFRESH_PROPERTY, UNAUTHORIZED, Jellyfin
@@ -502,6 +502,31 @@ def keep_welcome_focus():
         xbmc.executebuiltin("SetFocus(5001)")
 
 
+# Signed in, focus always belongs to the tab bar, the hero or a tab's body. A control that held it
+# can hide from under it, such as when the user changes or a row empties, and Kodi then leaves focus
+# on nothing, so no key does anything. When that has held for a moment, focus returns to the tab bar.
+FOCUS_HOMES = (9000, 2000, 2050, 3000, 4000, 6000, 7000, 8000)
+FOCUS_LOST = ("Window.IsActive(home) + !System.HasActiveModalDialog"
+              " + !String.IsEmpty(Window(Home).Property(Pneuma.Ready))"
+              " + String.IsEmpty(Window(Home).Property(Pneuma.SignIn.Open))"
+              " + " + " + ".join("!ControlGroup({}).HasFocus()".format(group) for group in FOCUS_HOMES))
+TAB_BUTTONS = {"home": 9001, "libraries": 9025, "lib7": 9025, "search": 9020, "settings": 9030}
+
+
+class KeepFocus:
+    def __init__(self):
+        self.settle = Settle(4)
+
+    def tick(self):
+        if self.settle.settled(xbmc.getCondVisibility(FOCUS_LOST)) and self.settle.seen:
+            self.settle.steady = 0
+            tab = HOME.getProperty("Pneuma.Tab")
+            button = TAB_BUTTONS.get(tab) or ("901" + tab[3:] if tab.startswith("lib") and tab[3:].isdigit() else 9001)
+            if not xbmc.getCondVisibility("Control.IsVisible({})".format(button)):
+                button = 9001
+            xbmc.executebuiltin("SetFocus({})".format(button))
+
+
 # The Search tab's rows list what Pneuma.Search.Query names. It follows the search field once
 # typing pauses, so a search runs once and not once per letter.
 SEARCH_FIELD = "Control.GetLabel(4010).index(1)"
@@ -538,6 +563,7 @@ def wait_for_skin(monitor):
 monitor = Monitor()
 player = Player()
 wait_for_skin(monitor)
+settings.safe_start()
 threading.Thread(target=work, args=(monitor,), daemon=True).start()
 actions.refresh()
 update_status()
@@ -556,6 +582,7 @@ backdrop = Backdrop()
 tab_switch = TabSwitch()
 search = Search()
 left_player = LeftPlayer()
+keep_focus = KeepFocus()
 loading = Loading()
 if not HOME.getProperty("Pneuma.Ready"):
     xbmc.executebuiltin("RunScript(script.pneuma.helper,action=signin)")
@@ -569,6 +596,7 @@ while not monitor.waitForAbort(TICK):
     try:
         track_menu_item()
         keep_welcome_focus()
+        keep_focus.tick()
         tab_switch.tick()
         search.tick()
         left_player.tick()

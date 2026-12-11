@@ -583,6 +583,9 @@ def start(change_server=False):
         return
     if not xbmc.getCondVisibility("Window.IsActive(home)"):
         return
+    # Sign-in is still fading out when its script gets here, and while it is, Kodi sends SetFocus
+    # to it and not to Home. Focus is set once it has gone.
+    wait_for("!Window.IsVisible(PneumaSignIn.xml)", 2)
     # The service marks Home ready a moment after a sign-in. Backed out of, there's nothing to wait for.
     if HOME.getProperty("Pneuma.Ready") or (signed_in and wait_for("!String.IsEmpty(Window(Home).Property(Pneuma.Ready))", 5)):
         focus(9001, 5)
