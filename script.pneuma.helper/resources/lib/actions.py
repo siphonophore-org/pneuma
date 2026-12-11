@@ -1,6 +1,7 @@
 """Actions the skin runs with RunScript(script.pneuma.helper,action=...,id=...).
 
     open       open a card: its page, its contents, or play it, by its kind (type=)
+    pageback   Back on a page opened from another page
     play       play through JellyCon, resuming when resume=true
     restart    play from the beginning
     shuffle    play a show's episodes in random order
@@ -62,9 +63,14 @@ def _set(values):
 
 
 def _play_target(api, item):
-    """What the big Play button plays: the item itself, or a series' next episode."""
+    """What the big Play button plays: the item itself, a series' next episode, or a season's first
+    unwatched episode, falling back to its first."""
     if item.get("Type") in PLAYABLE:
         return item
+    if item.get("Type") == "Season" and item.get("SeriesId"):
+        episodes = api.episodes(item["SeriesId"], item["Id"])
+        unwatched = [e for e in episodes if not (e.get("UserData") or {}).get("Played")]
+        return (unwatched or episodes or [None])[0]
     if item.get("Type") == "Series":
         upcoming = api.next_up(limit=1, series_id=item["Id"])
         if upcoming:
@@ -77,15 +83,23 @@ def _play_target(api, item):
     return None
 
 
-def open_details(item_id):
+# The pages opened one from another, such as a show, then a season, then an episode: the ids Back
+# walks through before it leaves the detail page.
+PAGES = "Pneuma.Details.Stack"
+
+
+def open_details(item_id, came_back=False):
     api = Jellyfin()
     item = api.item(item_id)
     if not item:
         return
     kind = item.get("Type")
-    # Seasons open their series, so the page always has a backdrop and episode rows.
-    if kind == "Season" and item.get("SeriesId"):
-        return open_details(item["SeriesId"])
+    on_page = xbmcgui.getCurrentWindowId() == 10000 + DETAILS_WINDOW
+    shown = HOME.getProperty(PREFIX + "Id")
+    if not on_page:
+        HOME.clearProperty(PAGES)
+    elif shown and shown != item_id and not came_back:
+        HOME.setProperty(PAGES, "|".join(x for x in (HOME.getProperty(PAGES), shown) if x))
 
     pictures = art(api, item)
     target = _play_target(api, item)
@@ -110,7 +124,7 @@ def open_details(item_id):
         "Id": item["Id"],
         "Type": kind,
         "Title": item.get("Name", ""),
-        "Subtitle": item.get("SeriesName", "") if kind == "Episode" else "",
+        "Subtitle": item.get("SeriesName", "") if kind in ("Episode", "Season") else "",
         # A tagline takes the plot box's first line.
         "Plot": clip(item.get("Overview", ""), PLOT_DETAILS - (PLOT_LINE if item.get("Taglines") else 0)),
         "Tagline": (item.get("Taglines") or [""])[0],
@@ -121,7 +135,7 @@ def open_details(item_id):
         "Fanart": pictures.get("fanart", ""),
         "Logo": pictures.get("clearlogo", ""),
         "SeriesId": item.get("SeriesId") or (item["Id"] if kind == "Series" else ""),
-        "SeasonId": item.get("SeasonId", ""),
+        "SeasonId": item["Id"] if kind == "Season" else item.get("SeasonId", ""),
         "Progress": progress,
         "Remaining": remaining,
         "PlayPath": play,
@@ -133,7 +147,11 @@ def open_details(item_id):
         "Shuffle": "true" if kind in SHUFFLE_TYPES else "",
         "Trailer": "true" if has_trailer(item) else "",
     })
-    if xbmcgui.getCurrentWindowId() != 10000 + DETAILS_WINDOW:
+    if on_page:
+        if shown != item_id:
+            # Another page in the same window: focus starts on its first button, as a fresh page's does.
+            focus(100 if play else 103)
+    else:
         xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
         if kind == "Series" and target is not None and target is not item:
             if _select(SEASONS_LIST, target.get("SeasonId")):
@@ -143,6 +161,16 @@ def open_details(item_id):
 
 
 SEASONS_LIST, EPISODES_LIST = 210, 211
+
+
+def page_back():
+    """Back on a page opened from another page returns to that page."""
+    pages = [x for x in HOME.getProperty(PAGES).split("|") if x]
+    if not pages:
+        return
+    before = pages.pop()
+    HOME.setProperty(PAGES, "|".join(pages))
+    open_details(before, came_back=True)
 
 
 def _select(control, item_id, timeout=3.0):
@@ -228,7 +256,7 @@ def toggle(item_id, field):
         HOME.setProperty("Pneuma.Hero." + ("Played" if field == "played" else "Favorite"), "" if on else "true")
     refresh()
     if HOME.getProperty(PREFIX + "Id") == item_id:
-        open_details(item_id)
+        open_details(item_id, came_back=True)
 
 
 def menu():
@@ -414,6 +442,8 @@ def run(params):
     elif action == "audio":
         from . import player
         player.choose_audio()
+    elif action == "pageback":
+        page_back()
     elif action == "libback":
         library_back()
     elif action == "letter":

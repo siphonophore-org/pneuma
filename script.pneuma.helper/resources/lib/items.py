@@ -50,10 +50,10 @@ KODI_TYPES = {
 PLAYABLE = ("Movie", "Episode", "MusicVideo", "Video")
 # Kinds with no page of their own: Select plays them.
 DIRECT = ("Audio", "AudioBook", "TvChannel")
-# Kinds JellyCon plays whole, one episode or track after another.
-PLAYS_ALL = ("Season", "MusicAlbum", "Playlist")
-# Everything Play can start. A show plays its next episode.
-CAN_PLAY = PLAYABLE + DIRECT + PLAYS_ALL + ("Series",)
+# Kinds JellyCon plays whole, one track after another.
+PLAYS_ALL = ("MusicAlbum", "Playlist")
+# Everything Play can start. A show plays its next episode, and a season its first unwatched one.
+CAN_PLAY = PLAYABLE + DIRECT + PLAYS_ALL + ("Series", "Season")
 # Kinds that hold other titles: Select opens their contents.
 FOLDERS = ("BoxSet", "Playlist", "MusicAlbum", "Folder", "CollectionFolder")
 

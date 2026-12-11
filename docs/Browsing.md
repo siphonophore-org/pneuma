@@ -56,6 +56,15 @@ Enter on a title opens its page: logo, facts and plot, then **Play**, or **Resum
 
 YouTube trailers need Kodi's YouTube add-on, which Kodi offers to install the first time.
 
+### Seasons and Episodes
+
+On a show's page, moving across the season pills changes the episodes below.
+
+* Enter on a season opens the season's page. **Play** there starts the season's first unwatched episode, or its first episode once all are watched.
+* Enter on an episode opens the episode's page.
+* On either page, watched and favorite mark just that season or episode.
+* Back returns to the page before, then to where the show was opened from.
+
 ## Title Menu
 
 The context menu key on any Pneuma title opens:

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Pneuma detail page. The helper fills Window(Home).Property(Pneuma.Details.*) before opening it. -->
+<!-- Pneuma detail page. The helper fills Window(Home).Property(Pneuma.Details.*) before opening it.
+     A season or episode opened from a show's page shows here too, and Back returns to the page before it. -->
 <window id="1150">
 	<defaultcontrol always="true">100</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
@@ -32,7 +33,7 @@
 					<aspectratio aligny="bottom" align="left">keep</aspectratio>
 					<texture background="true">$INFO[Window(Home).Property(Pneuma.Details.Logo)]</texture>
 					<!-- An episode shows its own title here, and its show's name above. -->
-					<visible>!String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode)</visible>
+					<visible>!$EXP[PneumaDetailsInSeason]</visible>
 				</control>
 				<control type="textbox">
 					<top>40</top>
@@ -42,7 +43,7 @@
 					<font>pneuma_title</font>
 					<textcolor>pneuma_text</textcolor>
 					<label>$INFO[Window(Home).Property(Pneuma.Details.Title)]</label>
-					<visible>String.IsEmpty(Window(Home).Property(Pneuma.Details.Logo)) | String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode)</visible>
+					<visible>String.IsEmpty(Window(Home).Property(Pneuma.Details.Logo)) | $EXP[PneumaDetailsInSeason]</visible>
 				</control>
 				<control type="grouplist">
 					<top>282</top>
@@ -105,6 +106,8 @@
 					<param name="play_visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.PlayPath))" />
 					<param name="restart_visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.ResumePath))" />
 					<param name="ondown" value="200" />
+					<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
+					<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
 				</include>
 			</control>
 			<control type="grouplist">
@@ -157,7 +160,7 @@
 				<!-- The list never scrolls itself. Rows above the focused one slide away, except that the last
 				     row keeps the row above it, so the page never scrolls past its end. -->
 				<animation effect="slide" end="0,-90" time="300" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [Control.HasFocus(220) | Control.HasFocus(230)]">Conditional</animation>
-				<animation effect="slide" end="0,-420" time="300" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [[Control.HasFocus(220) + !String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode) + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]] | Control.HasFocus(230)]">Conditional</animation>
+				<animation effect="slide" end="0,-420" time="300" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [[Control.HasFocus(220) + !$EXP[PneumaDetailsInSeason] + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]] | Control.HasFocus(230)]">Conditional</animation>
 
 				<!-- Seasons. Wrapped in a group, as the rows are, so Down reaches the episodes. -->
 				<control type="group">
@@ -166,6 +169,8 @@
 					<control type="list" id="210">
 						<onup>90</onup>
 						<ondown>211</ondown>
+						<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=Season)</onclick>
+						<onback condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))">RunScript(script.pneuma.helper,action=pageback)</onback>
 						<left>96</left>
 						<width>1824</width>
 						<height>80</height>
@@ -226,16 +231,19 @@
 					<param name="onup" value="210" />
 					<param name="ondown" value="220" />
 					<param name="header" value="$LOCALIZE[31908]" />
+					<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
+					<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
 					<param name="content" value="plugin://script.pneuma.helper/?row=episodes&amp;id=$INFO[Window(Home).Property(Pneuma.Details.SeriesId)]&amp;season=$VAR[PneumaDetailsSeason]" />
-					<param name="visible" value="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode)" />
-					<param name="passed" value="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [[Control.HasFocus(220) + !String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode) + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]] | Control.HasFocus(230)]" />
-					<param name="onclick" value="RunScript(script.pneuma.helper,action=play,id=$INFO[ListItem.Property(pneuma.id)],resume=true)" />
+					<param name="visible" value="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]" />
+					<param name="passed" value="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [[Control.HasFocus(220) + !$EXP[PneumaDetailsInSeason] + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]] | Control.HasFocus(230)]" />
 				</include>
 				<include content="PneumaCastRow">
 					<param name="id" value="220" />
 					<param name="onup" value="211" />
 					<param name="ondown" value="230" />
 					<param name="header" value="$LOCALIZE[31909]" />
+					<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
+					<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
 					<param name="content" value="plugin://script.pneuma.helper/?row=cast&amp;id=$INFO[Window(Home).Property(Pneuma.Details.Id)]$VAR[PneumaRefresh]" />
 					<param name="visible" value="Integer.IsGreater(Container(220).NumItems,0) | Container(220).IsUpdating" />
 				</include>
@@ -244,8 +252,10 @@
 					<param name="onup" value="220" />
 					<param name="ondown" value="230" />
 					<param name="header" value="$LOCALIZE[31910]" />
+					<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
+					<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
 					<param name="content" value="plugin://script.pneuma.helper/?row=similar&amp;id=$INFO[Window(Home).Property(Pneuma.Details.Id)]" />
-					<param name="visible" value="!String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode) + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]" />
+					<param name="visible" value="!$EXP[PneumaDetailsInSeason] + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]" />
 				</include>
 			</control>
 		</control>
