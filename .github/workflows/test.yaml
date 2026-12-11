@@ -1,0 +1,79 @@
+name: '🧪 Test Skin'
+
+# Checks the skin and the helper on every change to main and unstable, and on pull requests to them: every XML
+# file parses, every Python file compiles, Home's generated rows match their source, the strings files are
+# well formed, the Kodi repository builds, and the docs build with no warnings.
+
+on:
+  push:
+    branches:
+      - main
+      - unstable
+  pull_request:
+    branches:
+      - main
+      - unstable
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.15'
+
+      - name: Install Tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils gettext
+
+      - name: Check XML
+        run: |
+          set -euo pipefail
+          find skin.pneuma script.pneuma.helper repository.siphonophore -name '*.xml' -print0 | xargs -0 xmllint --noout
+
+      - name: Check Python
+        run: |
+          set -euo pipefail
+          python3 -m compileall -q script.pneuma.helper tools dev
+
+      - name: Check Home Rows
+        run: |
+          set -euo pipefail
+          python3 dev/gen_home_rows.py
+          git diff --exit-code -- skin.pneuma/xml/Includes_HomeRows.xml || { echo "::error::Includes_HomeRows.xml is stale. Run dev/gen_home_rows.py."; exit 1; }
+
+      - name: Check Strings
+        run: |
+          set -euo pipefail
+          for FILE in skin.pneuma/language/*/strings.po script.pneuma.helper/resources/language/*/strings.po; do
+            msgfmt --check-format -o /dev/null "$FILE"
+          done
+
+      - name: Check Versions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, sys
+          def attr(path, pattern):
+              return re.search(pattern, open(path, encoding="utf-8").read()).group(1)
+          skin = attr("skin.pneuma/addon.xml", r'<addon id="skin\.pneuma" version="([^"]+)"')
+          helper = attr("script.pneuma.helper/addon.xml", r'<addon id="script\.pneuma\.helper"[^>]*version="([^"]+)"')
+          wanted = attr("skin.pneuma/addon.xml", r'<import addon="script\.pneuma\.helper" version="([^"]+)"')
+          if not skin == helper == wanted:
+              sys.exit("::error::Versions differ: skin %s, helper %s, the skin imports helper %s." % (skin, helper, wanted))
+          PY
+
+      - name: Build Repository
+        run: python3 tools/package.py
+
+      - name: Build Docs
+        run: |
+          pip install -r .github/docs/requirements.txt
+          mkdocs build --strict

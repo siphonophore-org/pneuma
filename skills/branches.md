@@ -20,6 +20,20 @@ No other branch lives on the remote. Work on `unstable` directly. A short branch
 
 `skin.pneuma` and `script.pneuma.helper` share one version. A change to either raises both, and the skin's `<import>` of the helper names that version, so Kodi never pairs a skin with a helper it was not tested with.
 
-## Sync
+## Sync and Promote
 
-Merge `main` into `unstable` after every patch release, so a fix is never lost in the next feature release.
+The **Sync Branches** workflow keeps the two in step, as it does in the other Siphonophore projects.
+
+* **Sync** runs on every push to `main` and merges it into `unstable`, so a fix is never lost in the next feature release. A merge that conflicts opens a pull request from `sync/main-into-unstable` to resolve by hand.
+* **Promote** is started by hand from the Actions tab for a release. It fast-forwards `main` to `unstable`, then starts the test, scan and publish runs on `main`.
+
+## Workflows
+
+| Workflow | Runs on | Does |
+| :--- | :--- | :--- |
+| **Test Skin** | every push and pull request to either branch | XML parses, Python compiles, Home's generated rows are current, strings are well formed, versions agree, the repository and the docs build. |
+| **Run CodeQL** | every push and pull request, and weekly | Scans the helper's Python. |
+| **Publish Docs** | pushes to `main` | Builds the docs and the Kodi repository and publishes both to `kodi.siphonophore.org`. |
+| **Sync Branches** | pushes to `main`, and by hand | Sync and promote, above. |
+
+Renovate opens one pull request against `unstable` for dependency updates.

@@ -27,6 +27,12 @@ Kodi installs an update when `addons.xml` lists a higher version than the one in
 
 `repository.siphonophore` has its own version. Raise it only when its `addon.xml` changes, such as a moved address. It reads Jellyfin's Kodi repository too, so JellyCon installs with Pneuma. When Jellyfin moves that repository, update its three addresses to match `repository.jellyfin.kodi`.
 
+## Release
+
+1. Raise the versions on `unstable` and let **Test Skin** pass.
+2. Run **Sync Branches** with **promote** from the Actions tab. `main` moves to `unstable`, and **Publish Docs** publishes the docs and the repository.
+3. Check `https://kodi.siphonophore.org/repo/addons.xml` lists the new version.
+
 ## Checklist
 
 * [ ] Both versions match, and the skin imports that helper version.

@@ -1,0 +1,18 @@
+{
+    "baseBranches": ["unstable"],
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "github>jellyfin/.github//renovate-presets/default",
+        ":dependencyDashboard"
+    ],
+    "prHourlyLimit": 0,
+    "prConcurrentLimit": 0,
+    "packageRules": [
+        {
+            "description": "Bring every update in one pull request",
+            "matchPackageNames": ["*"],
+            "groupName": "dependencies",
+            "groupSlug": "all"
+        }
+    ]
+}
