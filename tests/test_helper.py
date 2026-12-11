@@ -211,3 +211,39 @@ class SignIn(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Versions(unittest.TestCase):
+    """Play starts the version picked on a title's page, with that version's own tracks."""
+
+    ITEM = {"Id": "movie", "Type": "Movie", "UserData": {}, "MediaSources": [
+        {"Id": "a", "DefaultAudioStreamIndex": 1, "MediaStreams": [{"Type": "Audio", "Index": 1}]},
+        {"Id": "b", "DefaultAudioStreamIndex": 2, "DefaultSubtitleStreamIndex": 5,
+         "MediaStreams": [{"Type": "Audio", "Index": 2}, {"Type": "Subtitle", "Index": 5}]}]}
+
+    def play(self, version, shown="movie"):
+        started = []
+        HOME.clearProperty(actions.LOADING)
+        HOME.setProperty("Pneuma.Details.Id", shown)
+        HOME.setProperty("Pneuma.Details.Version", version)
+        api, start = actions.Jellyfin, actions.start
+        actions.Jellyfin = lambda: Api(self.ITEM)
+        actions.start = started.append
+        try:
+            actions.play("movie", False)
+        finally:
+            actions.Jellyfin, actions.start = api, start
+        return started[0]
+
+    def test_no_pick_plays_the_first_version(self):
+        path = self.play("")
+        self.assertNotIn("media_source_id", path)
+        self.assertIn("audio_stream_index=1&subtitle_stream_index=-1", path)
+
+    def test_the_picked_version_and_its_tracks(self):
+        path = self.play("b")
+        self.assertIn("media_source_id=b", path)
+        self.assertIn("audio_stream_index=2&subtitle_stream_index=5", path)
+
+    def test_a_pick_on_another_titles_page_is_ignored(self):
+        self.assertNotIn("media_source_id", self.play("b", shown="other"))

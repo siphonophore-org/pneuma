@@ -261,7 +261,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow211])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(211).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(211).NumItems,0) | Control.HasFocus(265) | Control.HasFocus(240) | Control.HasFocus(250) | Control.HasFocus(220) | Control.HasFocus(225) | Control.HasFocus(270) | Control.HasFocus(271) | Control.HasFocus(260) | Control.HasFocus(230) | Control.HasFocus(290) | Control.HasFocus(280)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		</include>
 		<include content="PneumaPosterRow">
@@ -273,7 +273,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow265])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(265).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(265).NumItems,0) | Control.HasFocus(240) | Control.HasFocus(250) | Control.HasFocus(220) | Control.HasFocus(225) | Control.HasFocus(270) | Control.HasFocus(271) | Control.HasFocus(260) | Control.HasFocus(230) | Control.HasFocus(290) | Control.HasFocus(280)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		</include>
 		<include content="PneumaLandscapeRow">
@@ -285,7 +285,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow240])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(240).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(240).NumItems,0) | Control.HasFocus(250) | Control.HasFocus(220) | Control.HasFocus(225) | Control.HasFocus(270) | Control.HasFocus(271) | Control.HasFocus(260) | Control.HasFocus(230) | Control.HasFocus(290) | Control.HasFocus(280)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=chapter,id=$INFO[ListItem.Property(pneuma.id)],ticks=$INFO[ListItem.Property(pneuma.ticks)])" />
 		</include>
 		<include content="PneumaLandscapeRow">
@@ -297,7 +297,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow250])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(250).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(250).NumItems,0) | Control.HasFocus(220) | Control.HasFocus(225) | Control.HasFocus(270) | Control.HasFocus(271) | Control.HasFocus(260) | Control.HasFocus(230) | Control.HasFocus(290) | Control.HasFocus(280)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=play,id=$INFO[ListItem.Property(pneuma.id)],resume=true)" />
 		</include>
 		<include content="PneumaCastRow">
@@ -309,7 +309,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow220])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(220).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(220).NumItems,0) | Control.HasFocus(225) | Control.HasFocus(270) | Control.HasFocus(271) | Control.HasFocus(260) | Control.HasFocus(230) | Control.HasFocus(290) | Control.HasFocus(280)" />
 		</include>
 		<include content="PneumaCastRow">
 			<param name="id" value="225" />
@@ -320,7 +320,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow225])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(225).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(225).NumItems,0) | Control.HasFocus(270) | Control.HasFocus(271) | Control.HasFocus(260) | Control.HasFocus(230) | Control.HasFocus(290) | Control.HasFocus(280)" />
 		</include>
 		<include content="PneumaPosterRow">
 			<param name="id" value="270" />
@@ -331,7 +331,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow270])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(270).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(270).NumItems,0) | Control.HasFocus(271) | Control.HasFocus(260) | Control.HasFocus(230) | Control.HasFocus(290) | Control.HasFocus(280)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		</include>
 		<include content="PneumaPosterRow">
@@ -343,7 +343,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow271])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(271).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(271).NumItems,0) | Control.HasFocus(260) | Control.HasFocus(230) | Control.HasFocus(290) | Control.HasFocus(280)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		</include>
 		<include content="PneumaPosterRow">
@@ -355,7 +355,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow260])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(260).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(260).NumItems,0) | Control.HasFocus(230) | Control.HasFocus(290) | Control.HasFocus(280)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		</include>
 		<include content="PneumaPosterRow">
@@ -367,7 +367,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow230])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(230).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(230).NumItems,0) | Control.HasFocus(290) | Control.HasFocus(280)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		</include>
 		<include content="PneumaTagRow">
@@ -379,7 +379,7 @@
 			<param name="ondown" value="SetFocus($VAR[PneumaRowBelow290])" />
 			<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 			<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-			<param name="passed" value="!Integer.IsGreater(Container(290).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(290).NumItems,0) | Control.HasFocus(280)" />
 			<param name="onclick" value="RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])" />
 		</include>
 		<include content="PneumaInfoRow">

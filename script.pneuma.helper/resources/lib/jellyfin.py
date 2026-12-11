@@ -36,6 +36,11 @@ GRID = dict(LIST, Fields=GRID_FIELDS)
 # Cast, streams, taglines and studios are slow to list across many items, so only one item's page asks for them.
 DETAIL_FIELDS = FIELDS + ",People,MediaStreams,MediaSources,Taglines,Studios,Chapters,ProviderIds,GenreItems"
 
+# The longest any request may take, in seconds, or None for JellyCon's own timeout. The service sets
+# it: Kodi gives a service five seconds to stop, such as when the add-on updates, and stops it by
+# force after that, so nothing the service asks the server may outlast that.
+MAX_TIMEOUT = None
+
 CACHE_SECONDS = 300
 # One item's page reads it a few times in a row: the page, its cast row, its Play button.
 ITEM_SECONDS = 20
@@ -53,7 +58,7 @@ class Jellyfin:
         self.cache_dir = os.path.join(profile, "cache")
         os.makedirs(self.cache_dir, exist_ok=True)
         self.context = ssl_context(self.source.verify)
-        self.timeout = timeout_setting()
+        self.timeout = min(timeout_setting(), MAX_TIMEOUT) if MAX_TIMEOUT else timeout_setting()
         # Fresh reads skip the cache, to see whether the server changed. They still fill it.
         self.fresh = False
         # Whether a request went unanswered. An empty answer and no answer both read as nothing,
@@ -282,8 +287,9 @@ class Jellyfin:
 
     def playlist_items(self, playlist_id):
         """A playlist's entries in its own order. Each carries the id that names its place in the list."""
-        return self.get("/Playlists/{}/Items".format(playlist_id), {"userId": self.user, **GRID},
-                        cache=False).get("Items", [])
+        # Each entry carries its streams, so playing the playlist can name every entry's tracks.
+        query = dict(GRID, userId=self.user, Fields=GRID_FIELDS + ",MediaSources")
+        return self.get("/Playlists/{}/Items".format(playlist_id), query, cache=False).get("Items", [])
 
     def playlists(self):
         return self.get("/Items", {

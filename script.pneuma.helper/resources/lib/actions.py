@@ -20,6 +20,7 @@
     expired    the server turned the saved sign-in away
     refresh    reload what the server changed
 """
+import random
 import time
 import urllib.parse
 
@@ -341,6 +342,9 @@ def play(item_id, resume, kind=""):
     HOME.setProperty(LOADING, str(time.time()))
     item = {} if kind in DIRECT + PLAYS_ALL else api.item(item_id)
     kind = kind or item.get("Type", "")
+    if kind == "Playlist":
+        _play_playlist(api, item_id)
+        return
     if kind in DIRECT + PLAYS_ALL:
         start(play_path(item_id))
         return
@@ -358,7 +362,38 @@ def play(item_id, resume, kind=""):
     start(play_path(target["Id"], position, tracks=tracks, version=version if chosen else ""))
 
 
+# How many of a playlist's entries are queued behind the first.
+QUEUE_LIMIT = 100
+
+
+def _play_playlist(api, playlist_id, shuffled=False):
+    """Plays a playlist from its first entry, with the rest queued behind it in order. JellyCon
+    queues only the episodes and tracks of a playlist, so one with movies in it would play nothing."""
+    entries = api.playlist_items(playlist_id)
+    if shuffled:
+        random.shuffle(entries)
+    if not entries:
+        HOME.clearProperty(LOADING)
+        say(32035)
+        return
+
+    def path(entry, resume_ticks=None):
+        # Each entry names its own tracks, so JellyCon never stops to ask.
+        return play_path(entry["Id"], resume_ticks, tracks=default_tracks(entry))
+
+    start(path(entries[0], 0))
+    # The rest join once the first is playing, as starting a title clears the queue.
+    if len(entries) > 1 and wait_for("Player.HasMedia + !String.IsEmpty(Window(Home).Property(Pneuma.Player.Started))", 60):
+        for entry in entries[1:QUEUE_LIMIT]:
+            xbmc.executebuiltin("RunPlugin({}&action=add_to_playlist)".format(path(entry)), True)
+
+
 def shuffle(item_id):
+    api = Jellyfin()
+    if api.item(item_id).get("Type") == "Playlist":
+        HOME.setProperty(LOADING, str(time.time()))
+        _play_playlist(api, item_id, shuffled=True)
+        return
     start(play_path(item_id, shuffle=True))
 
 
@@ -449,7 +484,9 @@ def menu():
         choices.append((text(32017), lambda: trailer(item_id)))
     if kind in SHUFFLE_TYPES:
         choices.append((shuffle_label(kind), lambda: shuffle(item_id)))
-    if kind in PLAYABLE + ("Audio",):
+    # A queue only exists while something plays, which for Pneuma means music: leaving the video
+    # player stops it.
+    if kind in PLAYABLE + ("Audio",) and xbmc.getCondVisibility("Player.HasMedia"):
         choices.append((text(32067), lambda: queue(item_id)))
     if kind in PLAYABLE + ("Audio", "MusicAlbum", "Series", "Season"):
         choices.append((text(32069), lambda: add_to_playlist(item_id)))
@@ -506,6 +543,8 @@ def library_path(n, letter=""):
             filtered = True
     if options.get("by") and kind == "music":
         path += "&by=" + options["by"]
+        # Listing by artist is a view of its own: the button lights, and an empty list offers Reset.
+        filtered = True
     # The view button lights while a library shows only some of its titles.
     HOME.setProperty("Pneuma.Library.{}.Filtered".format(n), "true" if filtered else "")
     return path + ("&letter=" + letter if letter else "")

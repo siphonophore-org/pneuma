@@ -292,6 +292,22 @@ msgctxt "#32079"
 msgid "collection"
 msgstr ""
 
+msgctxt "#32080"
+msgid "Guest star"
+msgstr ""
+
+msgctxt "#32081"
+msgid "Actor"
+msgstr ""
+
+msgctxt "#32082"
+msgid "Writer"
+msgstr ""
+
+msgctxt "#32083"
+msgid "Producer"
+msgstr ""
+
 msgctxt "#32100"
 msgid "Account"
 msgstr ""

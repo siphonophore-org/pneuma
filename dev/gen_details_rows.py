@@ -116,7 +116,9 @@ def search():
         out.append('\t\t<include content="{}">'.format(include))
         for name, value in [("id", control), ("header", header),
                             ("content", PLUGIN + "search&amp;type={}&amp;q=$INFO[{}]".format(kind, QUERY)),
-                            ("visible", visible), ("passed", "!" + has(control)),
+                            ("visible", visible),
+                            ("passed", " | ".join(["!" + has(control)] + ["Control.HasFocus({})".format(other)
+                                                                         for other in ids[ids.index(control) + 1:]])),
                             ("onup", "SetFocus($VAR[PneumaSearchAbove{}])".format(control)),
                             ("ondown", "SetFocus($VAR[PneumaSearchBelow{}])".format(control)),
                             ("onback", "SetFocus({})".format(SEARCH_FIELD))]:
@@ -144,6 +146,11 @@ def main():
         visible = "[{}] | [Container({}).IsUpdating{}] | {}".format(
             listed(control), control, " + " + extra if extra else "", LOADING)
         unseen = "!Integer.IsGreater(Container({}).NumItems,0)".format(control)
+        # The list scrolls only as far as it must, which leaves the row above the focused one cut
+        # off at the top. A row fades once focus is on a row below it.
+        below = [row[0] for row in ROWS[[row[0] for row in ROWS].index(control) + 1:]]
+        if below:
+            unseen += " | " + " | ".join("Control.HasFocus({})".format(other) for other in below)
         out.append('\t\t<include content="{}">'.format(include))
         params = [("id", control), ("header", header), ("content", content), ("visible", visible),
                   ("onup", "SetFocus($VAR[PneumaRowAbove{}])".format(control)),

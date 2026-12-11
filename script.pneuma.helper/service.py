@@ -12,7 +12,7 @@ import urllib.parse
 
 import xbmc
 
-from resources.lib import actions, guide, settings, tabs
+from resources.lib import actions, guide, jellyfin, settings, tabs
 from resources.lib.home_rows import ROWS
 from resources.lib.items import PLOT_HERO, clip, say
 from resources.lib.jellyfin import REFRESH_PROPERTY, UNAUTHORIZED, Jellyfin
@@ -579,6 +579,9 @@ def wait_for_skin(monitor):
             sys.exit()
 
 
+# Kodi stops a service by force five seconds after asking it to stop. No request of the service's
+# outlasts that, and one that runs out of time is asked again later.
+jellyfin.MAX_TIMEOUT = 4
 monitor = Monitor()
 player = Player()
 wait_for_skin(monitor)

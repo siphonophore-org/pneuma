@@ -89,6 +89,10 @@ def _views(api, params):
 NEED_ID = ("library", "seasons", "episodes", "similar", "extras", "collection", "person")
 
 
+# What a person did, for a card with no role of its own. The server names these in English, run together.
+PERSON_KINDS = {"GuestStar": 32080, "Director": 32078, "Actor": 32081, "Writer": 32082, "Producer": 32083}
+
+
 def _cast(api, params):
     item = api.item(params.get("id", ""))
     # One card per person, with every role they play, in the server's order.
@@ -98,7 +102,8 @@ def _cast(api, params):
     for person in item.get("People") or []:
         if (person.get("Type") == "GuestStar") != guests:
             continue
-        role = person.get("Role") or person.get("Type", "")
+        role = person.get("Role") or PERSON_KINDS.get(person.get("Type", ""), person.get("Type", ""))
+        role = text(role) if isinstance(role, int) else role
         if person["Id"] not in roles:
             people.append(person)
             roles[person["Id"]] = []

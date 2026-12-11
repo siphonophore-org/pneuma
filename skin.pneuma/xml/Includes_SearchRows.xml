@@ -146,7 +146,7 @@
 			<param name="header" value="$LOCALIZE[31964]" />
 			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=movies&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
 			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4101).NumItems,0) | Container(4101).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
-			<param name="passed" value="!Integer.IsGreater(Container(4101).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(4101).NumItems,0) | Control.HasFocus(4102) | Control.HasFocus(4103) | Control.HasFocus(4105) | Control.HasFocus(4106) | Control.HasFocus(4107) | Control.HasFocus(4108) | Control.HasFocus(4109) | Control.HasFocus(4110)" />
 			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4101])" />
 			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4101])" />
 			<param name="onback" value="SetFocus(4010)" />
@@ -156,7 +156,7 @@
 			<param name="header" value="$LOCALIZE[31965]" />
 			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=shows&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
 			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4102).NumItems,0) | Container(4102).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
-			<param name="passed" value="!Integer.IsGreater(Container(4102).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(4102).NumItems,0) | Control.HasFocus(4103) | Control.HasFocus(4105) | Control.HasFocus(4106) | Control.HasFocus(4107) | Control.HasFocus(4108) | Control.HasFocus(4109) | Control.HasFocus(4110)" />
 			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4102])" />
 			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4102])" />
 			<param name="onback" value="SetFocus(4010)" />
@@ -166,7 +166,7 @@
 			<param name="header" value="$LOCALIZE[31908]" />
 			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=episodes&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
 			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4103).NumItems,0) | Container(4103).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
-			<param name="passed" value="!Integer.IsGreater(Container(4103).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(4103).NumItems,0) | Control.HasFocus(4105) | Control.HasFocus(4106) | Control.HasFocus(4107) | Control.HasFocus(4108) | Control.HasFocus(4109) | Control.HasFocus(4110)" />
 			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4103])" />
 			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4103])" />
 			<param name="onback" value="SetFocus(4010)" />
@@ -176,7 +176,7 @@
 			<param name="header" value="$LOCALIZE[31973]" />
 			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=collections&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
 			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4105).NumItems,0) | Container(4105).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
-			<param name="passed" value="!Integer.IsGreater(Container(4105).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(4105).NumItems,0) | Control.HasFocus(4106) | Control.HasFocus(4107) | Control.HasFocus(4108) | Control.HasFocus(4109) | Control.HasFocus(4110)" />
 			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4105])" />
 			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4105])" />
 			<param name="onback" value="SetFocus(4010)" />
@@ -186,7 +186,7 @@
 			<param name="header" value="$LOCALIZE[31974]" />
 			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=people&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
 			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4106).NumItems,0) | Container(4106).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
-			<param name="passed" value="!Integer.IsGreater(Container(4106).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(4106).NumItems,0) | Control.HasFocus(4107) | Control.HasFocus(4108) | Control.HasFocus(4109) | Control.HasFocus(4110)" />
 			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4106])" />
 			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4106])" />
 			<param name="onback" value="SetFocus(4010)" />
@@ -196,7 +196,7 @@
 			<param name="header" value="$LOCALIZE[31975]" />
 			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=albums&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
 			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4107).NumItems,0) | Container(4107).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
-			<param name="passed" value="!Integer.IsGreater(Container(4107).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(4107).NumItems,0) | Control.HasFocus(4108) | Control.HasFocus(4109) | Control.HasFocus(4110)" />
 			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4107])" />
 			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4107])" />
 			<param name="onback" value="SetFocus(4010)" />
@@ -206,7 +206,7 @@
 			<param name="header" value="$LOCALIZE[31976]" />
 			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=artists&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
 			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4108).NumItems,0) | Container(4108).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
-			<param name="passed" value="!Integer.IsGreater(Container(4108).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(4108).NumItems,0) | Control.HasFocus(4109) | Control.HasFocus(4110)" />
 			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4108])" />
 			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4108])" />
 			<param name="onback" value="SetFocus(4010)" />
@@ -216,7 +216,7 @@
 			<param name="header" value="$LOCALIZE[31977]" />
 			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=tracks&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
 			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4109).NumItems,0) | Container(4109).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
-			<param name="passed" value="!Integer.IsGreater(Container(4109).NumItems,0)" />
+			<param name="passed" value="!Integer.IsGreater(Container(4109).NumItems,0) | Control.HasFocus(4110)" />
 			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4109])" />
 			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4109])" />
 			<param name="onback" value="SetFocus(4010)" />

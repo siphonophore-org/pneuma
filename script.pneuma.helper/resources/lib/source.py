@@ -155,9 +155,16 @@ def log(message, level=xbmc.LOGDEBUG):
 LOADING = "Pneuma.Player.Loading"
 
 
+STARTING = "Window.IsActive(busydialog) | Window.IsActive(busydialognocancel)"
+
+
 def start(path):
     """Plays a path. Pneuma's own buttons choose Resume or start over, and JellyCon seeks to match,
     so Kodi's own resume question is skipped."""
+    # Kodi exits if a second title starts while it is still opening the first: its busy dialog can't
+    # show twice. A title that is opening is left to finish.
+    if xbmc.getCondVisibility(STARTING):
+        return
     HOME.setProperty(LOADING, str(time.time()))
     query = dict(urllib.parse.parse_qsl(path.partition("?")[2]))
     if "audio_stream_index" in query:
