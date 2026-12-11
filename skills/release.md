@@ -32,6 +32,7 @@ Kodi installs an update when `addons.xml` lists a higher version than the one in
 1. Raise the versions on `unstable` and let **Test Skin** pass.
 2. Run **Sync Branches** with **promote** from the Actions tab. `main` moves to `unstable`, and **Publish Docs** publishes the docs and the repository.
 3. Check `https://pneuma.siphonophore.org/repo/addons.xml` lists the new version.
+4. Tag the commit `vMAJOR.MINOR.PATCH`, push the tag, and create the GitHub release from it with `skin.pneuma`'s zip, `script.pneuma.helper`'s zip and `repository.siphonophore.zip` from `dist/repo` attached. The notes say how to install, what the release does or changes, and what to know. A release before `1.0.0` is marked as a pre-release.
 
 A published version is built again only when nobody has installed it, such as a first release that changed before it was announced: run **Publish Docs** by hand with **rebuild** ticked. A Kodi that has that version never sees the change.
 
