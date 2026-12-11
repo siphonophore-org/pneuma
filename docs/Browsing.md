@@ -71,7 +71,7 @@ The context menu key on any Pneuma title opens:
 
 * **Play** or **Resume**
 * **Mark show as watched** or **Mark show as unwatched**, naming the kind of title: movie, show, season or episode
-* **Add to favorites** or **Remove from favorites**
+* **Mark show as favorite** or **Remove show from favorites**, named the same way
 * **Play trailer**
 * **Shuffle**, for shows, seasons, albums and playlists
 

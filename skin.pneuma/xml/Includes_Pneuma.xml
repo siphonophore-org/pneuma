@@ -1008,11 +1008,6 @@
 		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Favorite))">pneuma_favorite</value>
 		<value>pneuma_glass</value>
 	</variable>
-	<variable name="PneumaFavoriteLabel">
-		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Favorite))">$LOCALIZE[31906]</value>
-		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Favorite))">$LOCALIZE[31906]</value>
-		<value>$LOCALIZE[31907]</value>
-	</variable>
 	<!-- A season's page and an episode's page list one season's episodes, with no season pills. -->
 	<expression name="PneumaDetailsInSeason">String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Episode) | String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Season)</expression>
 	<variable name="PneumaDetailsSeason">
@@ -1353,7 +1348,7 @@
 	<variable name="PneumaDetailsHint">
 		<value condition="Control.HasFocus(101)">$LOCALIZE[31903]</value>
 		<value condition="Control.HasFocus(102)">$INFO[Window(Home).Property(Pneuma.Details.PlayedLabel)]</value>
-		<value condition="Control.HasFocus(103)">$VAR[PneumaFavoriteLabel]</value>
+		<value condition="Control.HasFocus(103)">$INFO[Window(Home).Property(Pneuma.Details.FavoriteLabel)]</value>
 		<value condition="Control.HasFocus(104)">$LOCALIZE[31921]</value>
 		<value condition="Control.HasFocus(105)">$LOCALIZE[31923]</value>
 	</variable>

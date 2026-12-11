@@ -125,6 +125,11 @@ def played_label(kind, played):
     return text(32021 if played else 32020) % text(KIND_NAMES.get(kind, 32028))
 
 
+def favorite_label(kind, favorite):
+    """The favorite button's label, naming what it marks."""
+    return text(32030 if favorite else 32029) % text(KIND_NAMES.get(kind, 32028))
+
+
 def rating(item):
     return "{:.1f}".format(item["CommunityRating"]) if item.get("CommunityRating") else ""
 

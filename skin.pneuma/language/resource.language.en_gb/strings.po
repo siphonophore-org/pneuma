@@ -512,14 +512,6 @@ msgctxt "#31903"
 msgid "Start over"
 msgstr ""
 
-msgctxt "#31906"
-msgid "Favorite"
-msgstr ""
-
-msgctxt "#31907"
-msgid "Add to favorites"
-msgstr ""
-
 msgctxt "#31908"
 msgid "Episodes"
 msgstr ""

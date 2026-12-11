@@ -25,7 +25,7 @@ import time
 import xbmc
 import xbmcgui
 
-from .items import (art, clip, episode_code, has_trailer, meta_line, played_label, rating, text, youtube_trailers,
+from .items import (art, clip, episode_code, favorite_label, has_trailer, meta_line, played_label, rating, text, youtube_trailers,
                     CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE,
                     SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE)
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
@@ -37,7 +37,7 @@ PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
           "Fanart", "Logo", "SeriesId", "SeasonId", "Progress", "Remaining", "PlayPath",
           "ResumePath", "PlayLabel", "Rating", "Played", "Markable", "Favorite", "Director",
-          "Shuffle", "Trailer", "PlayedLabel")
+          "Shuffle", "Trailer", "PlayedLabel", "FavoriteLabel")
 YOUTUBE = "plugin.video.youtube"
 
 
@@ -145,6 +145,7 @@ def open_details(item_id, came_back=False):
         "PlayedLabel": played_label(kind, user.get("Played")),
         "Markable": "" if kind in UNMARKABLE else "true",
         "Favorite": "true" if user.get("IsFavorite") else "",
+        "FavoriteLabel": favorite_label(kind, user.get("IsFavorite")),
         "Shuffle": "true" if kind in SHUFFLE_TYPES else "",
         "Trailer": "true" if has_trailer(item) else "",
     })
@@ -278,7 +279,7 @@ def menu():
         choices.append((text(32001) if resumes else text(32000), lambda: play(item_id, resumes, kind)))
     if kind not in UNMARKABLE:
         choices.append((played_label(kind, played), lambda: toggle(item_id, "played")))
-    choices.append((text(32016) if favorite else text(32015), lambda: toggle(item_id, "favorite")))
+    choices.append((favorite_label(kind, favorite), lambda: toggle(item_id, "favorite")))
     if xbmc.getInfoLabel("ListItem.Property(pneuma.trailer)") == "true":
         choices.append((text(32017), lambda: trailer(item_id)))
     if kind in SHUFFLE_TYPES:
