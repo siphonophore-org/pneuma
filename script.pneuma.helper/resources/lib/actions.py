@@ -25,7 +25,7 @@ import time
 import xbmc
 import xbmcgui
 
-from .items import (art, clip, episode_code, has_trailer, meta_line, rating, text, youtube_trailers,
+from .items import (art, clip, episode_code, has_trailer, meta_line, played_label, rating, text, youtube_trailers,
                     CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE,
                     SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE)
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
@@ -37,7 +37,7 @@ PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
           "Fanart", "Logo", "SeriesId", "SeasonId", "Progress", "Remaining", "PlayPath",
           "ResumePath", "PlayLabel", "Rating", "Played", "Markable", "Favorite", "Director",
-          "Shuffle", "Trailer")
+          "Shuffle", "Trailer", "PlayedLabel")
 YOUTUBE = "plugin.video.youtube"
 
 
@@ -142,6 +142,7 @@ def open_details(item_id, came_back=False):
         "ResumePath": resume,
         "PlayLabel": label,
         "Played": "true" if user.get("Played") else "",
+        "PlayedLabel": played_label(kind, user.get("Played")),
         "Markable": "" if kind in UNMARKABLE else "true",
         "Favorite": "true" if user.get("IsFavorite") else "",
         "Shuffle": "true" if kind in SHUFFLE_TYPES else "",
@@ -276,7 +277,7 @@ def menu():
     if kind in CAN_PLAY:
         choices.append((text(32001) if resumes else text(32000), lambda: play(item_id, resumes, kind)))
     if kind not in UNMARKABLE:
-        choices.append((text(32014) if played else text(32013), lambda: toggle(item_id, "played")))
+        choices.append((played_label(kind, played), lambda: toggle(item_id, "played")))
     choices.append((text(32016) if favorite else text(32015), lambda: toggle(item_id, "favorite")))
     if xbmc.getInfoLabel("ListItem.Property(pneuma.trailer)") == "true":
         choices.append((text(32017), lambda: trailer(item_id)))

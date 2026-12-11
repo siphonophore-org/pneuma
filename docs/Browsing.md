@@ -70,7 +70,7 @@ On a show's page, moving across the season pills changes the episodes below.
 The context menu key on any Pneuma title opens:
 
 * **Play** or **Resume**
-* **Mark watched** or **Mark unwatched**
+* **Mark show as watched** or **Mark show as unwatched**, naming the kind of title: movie, show, season or episode
 * **Add to favorites** or **Remove from favorites**
 * **Play trailer**
 * **Shuffle**, for shows, seasons, albums and playlists

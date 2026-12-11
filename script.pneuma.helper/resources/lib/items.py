@@ -116,6 +116,15 @@ def meta_line(item):
     return "  ·  ".join(parts)
 
 
+# What a kind is called in a sentence, such as "Mark show as watched". Anything else is a title.
+KIND_NAMES = {"Movie": 32022, "Series": 32023, "Season": 32024, "Episode": 32025, "Video": 32026, "MusicVideo": 32027}
+
+
+def played_label(kind, played):
+    """The watched button's label, naming what it marks."""
+    return text(32021 if played else 32020) % text(KIND_NAMES.get(kind, 32028))
+
+
 def rating(item):
     return "{:.1f}".format(item["CommunityRating"]) if item.get("CommunityRating") else ""
 

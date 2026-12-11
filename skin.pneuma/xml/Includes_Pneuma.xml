@@ -998,11 +998,6 @@
 		<value>9000</value>
 	</variable>
 	<!-- The tab bar button for the tab on screen. Up and Back from a tab's body land on it, never on another tab. -->
-	<variable name="PneumaPlayedLabel">
-		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$LOCALIZE[31904]</value>
-		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Played))">$LOCALIZE[31904]</value>
-		<value>$LOCALIZE[31905]</value>
-	</variable>
 	<variable name="PneumaPlayedCircle">
 		<value condition="Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Details.Played))">$VAR[PneumaAccent]</value>
 		<value condition="!Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(Pneuma.Hero.Played))">$VAR[PneumaAccent]</value>
@@ -1357,7 +1352,7 @@
 	<expression name="PneumaDetailsIconFocused">Control.HasFocus(101) | Control.HasFocus(102) | Control.HasFocus(103) | Control.HasFocus(104) | Control.HasFocus(105)</expression>
 	<variable name="PneumaDetailsHint">
 		<value condition="Control.HasFocus(101)">$LOCALIZE[31903]</value>
-		<value condition="Control.HasFocus(102)">$VAR[PneumaPlayedLabel]</value>
+		<value condition="Control.HasFocus(102)">$INFO[Window(Home).Property(Pneuma.Details.PlayedLabel)]</value>
 		<value condition="Control.HasFocus(103)">$VAR[PneumaFavoriteLabel]</value>
 		<value condition="Control.HasFocus(104)">$LOCALIZE[31921]</value>
 		<value condition="Control.HasFocus(105)">$LOCALIZE[31923]</value>

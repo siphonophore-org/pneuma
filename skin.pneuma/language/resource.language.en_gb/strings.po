@@ -512,14 +512,6 @@ msgctxt "#31903"
 msgid "Start over"
 msgstr ""
 
-msgctxt "#31904"
-msgid "Watched"
-msgstr ""
-
-msgctxt "#31905"
-msgid "Mark watched"
-msgstr ""
-
 msgctxt "#31906"
 msgid "Favorite"
 msgstr ""

@@ -56,14 +56,6 @@ msgctxt "#32012"
 msgid "Live"
 msgstr ""
 
-msgctxt "#32013"
-msgid "Mark watched"
-msgstr ""
-
-msgctxt "#32014"
-msgid "Mark unwatched"
-msgstr ""
-
 msgctxt "#32015"
 msgid "Add to favorites"
 msgstr ""
@@ -82,6 +74,42 @@ msgstr ""
 
 msgctxt "#32018"
 msgid "Shuffle"
+msgstr ""
+
+msgctxt "#32020"
+msgid "Mark %s as watched"
+msgstr ""
+
+msgctxt "#32021"
+msgid "Mark %s as unwatched"
+msgstr ""
+
+msgctxt "#32022"
+msgid "movie"
+msgstr ""
+
+msgctxt "#32023"
+msgid "show"
+msgstr ""
+
+msgctxt "#32024"
+msgid "season"
+msgstr ""
+
+msgctxt "#32025"
+msgid "episode"
+msgstr ""
+
+msgctxt "#32026"
+msgid "video"
+msgstr ""
+
+msgctxt "#32027"
+msgid "music video"
+msgstr ""
+
+msgctxt "#32028"
+msgid "title"
 msgstr ""
 
 msgctxt "#32100"
