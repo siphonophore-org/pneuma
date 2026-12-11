@@ -116,11 +116,30 @@ def ssl_context(verify):
     return None if verify else ssl._create_unverified_context()
 
 
-def verify_setting():
+def jellycon_setting(key, default=""):
+    """One of JellyCon's own settings. Where JellyCon has a setting for something, Pneuma reads
+    JellyCon's and keeps none of its own, so the two never disagree."""
     try:
-        return xbmcaddon.Addon(JELLYCON).getSetting("verify_cert") != "false"
+        return xbmcaddon.Addon(JELLYCON).getSetting(key) or default
     except RuntimeError:
-        return True
+        return default
+
+
+def verify_setting():
+    return jellycon_setting("verify_cert", "true") != "false"
+
+
+def timeout_setting():
+    """How long a request may take: JellyCon's "HTTP timeout seconds"."""
+    try:
+        return max(5, int(float(jellycon_setting("http_timeout", "60"))))
+    except ValueError:
+        return 60
+
+
+def quiet_setting():
+    """JellyCon's "Suppress notifications for connection errors"."""
+    return jellycon_setting("suppressErrors", "false") == "true"
 
 
 def log(message, level=xbmc.LOGDEBUG):

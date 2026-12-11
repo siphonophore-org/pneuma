@@ -11,7 +11,7 @@ import xbmc
 import xbmcaddon
 import xbmcvfs
 
-from .source import Source, header_value, log, ssl_context
+from .source import Source, header_value, log, ssl_context, timeout_setting
 from .ui import HOME
 
 # What a card needs. Lists ask for only these, as every field costs time on large libraries.
@@ -53,6 +53,7 @@ class Jellyfin:
         self.cache_dir = os.path.join(profile, "cache")
         os.makedirs(self.cache_dir, exist_ok=True)
         self.context = ssl_context(self.source.verify)
+        self.timeout = timeout_setting()
         # Fresh reads skip the cache, to see whether the server changed. They still fill it.
         self.fresh = False
 
@@ -82,7 +83,7 @@ class Jellyfin:
         req = urllib.request.Request(url, headers=self._headers(), method=method)
         if method == "POST":
             req.data = b""
-        with urllib.request.urlopen(req, timeout=15, context=self.context) as resp:
+        with urllib.request.urlopen(req, timeout=self.timeout, context=self.context) as resp:
             body = resp.read()
         return json.loads(body) if body else {}
 

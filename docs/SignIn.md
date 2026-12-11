@@ -12,7 +12,9 @@ A server with a self-signed certificate needs JellyCon's certificate check switc
 
 ## Who's Watching
 
-Pneuma shows the server's users, the same ones the Jellyfin login page shows. Pick yourself, or **Someone else** to type a username.
+Pneuma shows the server's users, the same ones the Jellyfin login page shows, and anyone who has signed in on this Kodi before. Pick yourself, or **Someone else** to type a username.
+
+Someone who has signed in here before switches back with no password, as JellyCon keeps their sign-in. That is JellyCon's **Persist user details** setting. A server can hide every user from its login page, and the people who have signed in here are then the only cards.
 
 ## Password or Quick Connect
 

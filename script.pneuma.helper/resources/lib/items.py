@@ -36,8 +36,15 @@ def text(string_id):
     _ADDON = _ADDON or xbmcaddon.Addon("script.pneuma.helper")
     return _ADDON.getLocalizedString(string_id) or _english().get(string_id, "")
 
+# Messages about the server not answering, which JellyCon's own setting can silence.
+SERVER_TROUBLE = (32034, 32036, 32038)
+
+
 def say(string_id):
     """Tells the viewer in a toast when something they asked for couldn't be done."""
+    from .source import quiet_setting
+    if string_id in SERVER_TROUBLE and quiet_setting():
+        return
     xbmcgui.Dialog().notification("Pneuma", text(string_id), xbmcgui.NOTIFICATION_INFO, 4000, False)
 
 

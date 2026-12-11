@@ -24,6 +24,7 @@ from .source import header_value, ssl_context, verify_setting
 
 JELLYCON = "plugin.video.jellycon"
 ADDON_PATH = xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("path")
+# Sign-in waits less than JellyCon's request timeout, as someone is watching the screen.
 TIMEOUT = 8
 
 # Window controls, matching PneumaSignIn.xml.
@@ -70,9 +71,10 @@ class Server:
 
     def avatar(self, user):
         tag = user.get("PrimaryImageTag")
-        if not tag:
-            return ""
-        return "{}/Users/{}/Images/Primary?tag={}&maxWidth=300".format(self.address, user["Id"], tag)
+        if tag:
+            return "{}/Users/{}/Images/Primary?tag={}&maxWidth=300".format(self.address, user["Id"], tag)
+        # A saved user the server doesn't list: its picture is asked for by id alone.
+        return "{}/Users/{}/Images/Primary?maxWidth=300".format(self.address, user["Id"]) if user.get("saved") else ""
 
 
 def normalize(address):
@@ -152,6 +154,22 @@ def discover(wait=1.5):
     finally:
         sock.close()
     return found
+
+
+def saved_users():
+    """The users JellyCon has kept a sign-in for, as it lists them when it switches user: name to
+    id and token. Empty when JellyCon's "Persist user details" is off."""
+    try:
+        addon = xbmcaddon.Addon(JELLYCON)
+    except RuntimeError:
+        return {}
+    if addon.getSetting("save_user_to_settings") == "false":
+        return {}
+    try:
+        with open(os.path.join(xbmcvfs.translatePath(addon.getAddonInfo("profile")), "auth.json"), "rb") as handle:
+            return {name: entry for name, entry in json.load(handle).items() if entry.get("token")}
+    except (OSError, ValueError):
+        return {}
 
 
 def save(server, user_name, user_id, token):
@@ -236,6 +254,7 @@ class SignIn(xbmcgui.WindowXMLDialog):
         self.server = None
         self.found = []
         self.people = []
+        self.kept = {}
         self.user = None
         self.quick = None
         self.done = False
@@ -301,7 +320,15 @@ class SignIn(xbmcgui.WindowXMLDialog):
         self.setProperty("busy", "")
 
     def show_users(self):
+        """Lists who can sign in: the users the server shows on its login page, then any others
+        JellyCon has kept a sign-in for, as JellyCon's own Change user does. A server can hide every
+        user from its login page, and the kept ones are then the only cards."""
         self.people = self.server.users()
+        self.kept = saved_users()
+        listed = {person.get("Name") for person in self.people}
+        for name, entry in sorted(self.kept.items()):
+            if name not in listed:
+                self.people.append({"Name": name, "Id": entry.get("user_id", ""), "saved": True})
         users = self.getControl(USERS)
         users.reset()
         for person in self.people:
@@ -317,6 +344,30 @@ class SignIn(xbmcgui.WindowXMLDialog):
         users.addItem(quick)
         self.setProperty("count", str(len(self.people) + 2))
         self.step("users", USERS)
+        # The list opens on whoever is signed in.
+        current = HOME.getProperty(JELLYCON + "-user_name")
+        names = [person.get("Name") for person in self.people]
+        if current in names:
+            users.selectItem(names.index(current))
+
+    def switch_to(self, person):
+        """Signs in a user whose sign-in JellyCon kept, with no password. Returns False when the
+        server no longer takes that sign-in, and the password is asked for."""
+        name = person.get("Name", "")
+        entry = self.kept.get(name) or {}
+        if not entry.get("token"):
+            return False
+        self.setProperty("busy", "true")
+        self.server.device_id = device_id(name)
+        self.server.token = entry["token"]
+        try:
+            me = self.server.call("/Users/Me")
+        except (urllib.error.URLError, ValueError, OSError):
+            self.server.token = ""
+            self.setProperty("busy", "")
+            return False
+        self.finish({"User": me, "AccessToken": entry["token"]})
+        return True
 
     def ask_password(self, person):
         self.user = person
@@ -405,7 +456,9 @@ class SignIn(xbmcgui.WindowXMLDialog):
             elif kind == "other":
                 self.ask_password(None)
             else:
-                self.ask_password(self.people[self.getControl(USERS).getSelectedPosition()])
+                person = self.people[self.getControl(USERS).getSelectedPosition()]
+                if not self.switch_to(person):
+                    self.ask_password(person)
         elif control_id in (PASSWORD_SIGNIN, PASSWORD_EDIT):
             self.sign_in()
         elif control_id == PASSWORD_OTHER:
