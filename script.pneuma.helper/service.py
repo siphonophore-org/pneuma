@@ -131,6 +131,8 @@ def check_rows():
     if sync_rows(fresh=True):
         actions.refresh()
         counted = HOME.getProperty(REFRESH_PROPERTY)
+    else:
+        actions.mark_stale()
     Jellyfin().clear_cache(older_than=2 * 3600)
     shown_page = HOME.getProperty("Pneuma.Details.Id")
     if shown_page and xbmc.getCondVisibility("Window.IsActive(1150)") and not HOME.getProperty("Pneuma.Details.Loading"):
@@ -397,6 +399,8 @@ GUARD_TICKS = int(120 / TICK)
 
 
 def guard_prompts():
+    if HOME.getProperty("Pneuma.SignIn.Asking"):
+        return
     if HOME.getProperty("Pneuma.SignIn.Open") and xbmc.getCondVisibility(JELLYCON_PROMPTS):
         for name in ("selectdialog", "yesnodialog", "progressdialog", "okdialog"):
             xbmc.executebuiltin("Dialog.Close({},true)".format(name))

@@ -26,7 +26,7 @@
 					<label>$LOCALIZE[35050]</label>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textcolor>$VAR[PneumaAccent]</textcolor>
+					<textcolor>pneuma_dim</textcolor>
 				</control>
 				<control type="image">
 					<description>Controller profiles grouplist background</description>
@@ -82,7 +82,7 @@
 					<label>$LOCALIZE[35059]</label>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textcolor>$VAR[PneumaAccent]</textcolor>
+					<textcolor>pneuma_dim</textcolor>
 				</control>
 				<control type="image">
 					<top>20</top>

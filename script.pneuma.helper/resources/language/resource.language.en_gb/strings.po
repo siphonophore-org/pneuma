@@ -200,6 +200,10 @@ msgctxt "#32116"
 msgid "Change tab order"
 msgstr ""
 
+msgctxt "#32117"
+msgid "Allow new accounts on this device"
+msgstr ""
+
 msgctxt "#32120"
 msgid "Continue watching"
 msgstr ""
@@ -522,6 +526,18 @@ msgstr ""
 
 msgctxt "#32217"
 msgid "Waiting for approval"
+msgstr ""
+
+msgctxt "#32218"
+msgid "That code ran out. Pick Quick Connect again for a fresh one."
+msgstr ""
+
+msgctxt "#32219"
+msgid "Remove %s from this device? They can sign in again with their password."
+msgstr ""
+
+msgctxt "#32221"
+msgid "Hold Select on someone to remove them from this device."
 msgstr ""
 
 msgctxt "#32300"

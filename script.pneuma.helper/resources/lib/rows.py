@@ -59,7 +59,9 @@ def _settings(params):
     for setting in settings.rows(params.get("section", "")):
         li = xbmcgui.ListItem(setting["label"], setting["value"], offscreen=True)
         li.setProperties({"pneuma.key": setting["key"], "pneuma.kind": setting["kind"],
-                          "pneuma.on": "true" if setting["on"] else ""})
+                          "pneuma.on": "true" if setting["on"] else "",
+                          # Names this row as listed, so the skin can flip its switch at the press.
+                          "pneuma.flip": "{}|{}".format(setting["key"], params.get("rev", ""))})
         yield "", li, False
 
 

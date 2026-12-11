@@ -34,6 +34,10 @@ PASSWORD_EDIT, PASSWORD_SIGNIN, PASSWORD_OTHER = 302, 303, 304
 NAME_EDIT = 305
 QUICK_CANCEL = 402
 ACTION_BACK = (9, 10, 92)
+# Holding Select, or the menu key.
+ACTION_MENU = (117,)
+# Settings → Account can keep this Kodi to the people already signed in on it.
+LOCKED = "Skin.HasSetting(pneuma.lock_accounts)"
 
 
 class Server:
@@ -200,6 +204,30 @@ def save(server, user_name, user_id, token):
     xbmc.executebuiltin("NotifyAll(script.pneuma.helper,signedin)")
 
 
+def forget(user_name):
+    """Drops one user's kept sign-in. When it's the user signed in, Home goes back to signed out."""
+    try:
+        addon = xbmcaddon.Addon(JELLYCON)
+    except RuntimeError:
+        return
+    path = os.path.join(xbmcvfs.translatePath(addon.getAddonInfo("profile")), "auth.json")
+    try:
+        with open(path, "rb") as handle:
+            users = json.load(handle)
+        users.pop(user_name, None)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(users, handle, sort_keys=True, indent=4, ensure_ascii=False)
+    except (OSError, ValueError):
+        pass
+    current = HOME.getProperty(JELLYCON + "-user_name") or addon.getSetting("username")
+    if current == user_name:
+        addon.setSetting("username", "")
+        HOME.clearProperty(JELLYCON + "-user_name")
+        HOME.clearProperty("Pneuma.Ready")
+        from . import actions
+        actions.refresh()
+
+
 def expired():
     """The server turned the saved sign-in away. One more request makes sure, then the dead token
     is forgotten and sign-in opens."""
@@ -255,6 +283,7 @@ class SignIn(xbmcgui.WindowXMLDialog):
         self.found = []
         self.people = []
         self.kept = {}
+        self.attempt = 0
         self.user = None
         self.quick = None
         self.done = False
@@ -276,10 +305,11 @@ class SignIn(xbmcgui.WindowXMLDialog):
             pass
         self.getControl(SERVER_EDIT).setText(address)
         self.getControl(PASSWORD_EDIT).setType(xbmcgui.INPUT_TYPE_PASSWORD, text(32205))
+        # The window shows its first step at once. Reaching the saved server happens beside it, so a
+        # slow or sleeping server never leaves the window blank or deaf to Back.
+        self.step("server", SERVER_EDIT)
         if address and not self.change_server:
-            self.connect(address)
-        else:
-            self.step("server", SERVER_EDIT)
+            threading.Thread(target=self.connect, args=(address,), daemon=True).start()
         threading.Thread(target=self._discover, daemon=True).start()
 
     def _discover(self):
@@ -329,6 +359,11 @@ class SignIn(xbmcgui.WindowXMLDialog):
         for name, entry in sorted(self.kept.items()):
             if name not in listed:
                 self.people.append({"Name": name, "Id": entry.get("user_id", ""), "saved": True})
+        # With new accounts switched off, only people already signed in here show, and the two ways
+        # to add someone are left out. With no one kept there'd be no way in, so everything shows.
+        locked = bool(self.kept) and xbmc.getCondVisibility(LOCKED)
+        if locked:
+            self.people = [person for person in self.people if person.get("Name") in self.kept]
         users = self.getControl(USERS)
         users.reset()
         for person in self.people:
@@ -336,19 +371,48 @@ class SignIn(xbmcgui.WindowXMLDialog):
             item.setArt({"thumb": self.server.avatar(person)})
             item.setProperty("kind", "user")
             users.addItem(item)
-        other = xbmcgui.ListItem(text(32206))
-        other.setProperty("kind", "other")
-        users.addItem(other)
-        quick = xbmcgui.ListItem(text(32207))
-        quick.setProperty("kind", "quick")
-        users.addItem(quick)
-        self.setProperty("count", str(len(self.people) + 2))
+        if not locked:
+            other = xbmcgui.ListItem(text(32206))
+            other.setProperty("kind", "other")
+            users.addItem(other)
+            quick = xbmcgui.ListItem(text(32207))
+            quick.setProperty("kind", "quick")
+            users.addItem(quick)
+        self.setProperty("count", str(len(self.people) + (0 if locked else 2)))
+        # Someone kept on this device can be removed from it by holding Select on them.
+        self.setProperty("hint", text(32221) if self.kept else "")
         self.step("users", USERS)
         # The list opens on whoever is signed in.
         current = HOME.getProperty(JELLYCON + "-user_name")
         names = [person.get("Name") for person in self.people]
         if current in names:
             users.selectItem(names.index(current))
+
+    def remove(self, person):
+        """Takes someone off this device: asks first, ends their session on the server, and forgets
+        their sign-in. Removing whoever is signed in signs them out."""
+        name = person.get("Name", "")
+        entry = self.kept.get(name)
+        if not entry:
+            return
+        # The service closes JellyCon's own prompts while sign-in is open. This one is Pneuma's.
+        HOME.setProperty("Pneuma.SignIn.Asking", "true")
+        try:
+            sure = xbmcgui.Dialog().yesno(name, text(32219) % name)
+        finally:
+            HOME.clearProperty("Pneuma.SignIn.Asking")
+        if not sure:
+            return
+        self.setProperty("busy", "true")
+        gone = Server(self.server.address, device_id(name))
+        gone.token = entry["token"]
+        try:
+            gone.call("/Sessions/Logout", {})
+        except (urllib.error.URLError, ValueError, OSError):
+            pass  # the sign-in is forgotten here either way
+        forget(name)
+        self.setProperty("busy", "")
+        self.show_users()
 
     def switch_to(self, person):
         """Signs in a user whose sign-in JellyCon kept, with no password. Returns False when the
@@ -399,25 +463,38 @@ class SignIn(xbmcgui.WindowXMLDialog):
         self.finish(auth)
 
     def start_quick_connect(self):
+        self.setProperty("busy", "true")
         try:
             self.server.device_id = device_id()
             self.quick = self.server.call("/QuickConnect/Initiate", {})
         except (urllib.error.URLError, ValueError, OSError):
+            self.setProperty("busy", "")
             self.setProperty("error", text(32208))
             return
+        self.setProperty("busy", "")
         self.setProperty("code", " ".join(self.quick.get("Code", "")))
         self.step("quick", QUICK_CANCEL)
-        threading.Thread(target=self._wait_quick, args=(self.quick.get("Secret", ""),), daemon=True).start()
+        # Each code has its own watcher. One left over from a cancelled code never signs anyone in.
+        self.attempt += 1
+        threading.Thread(target=self._wait_quick, args=(self.quick.get("Secret", ""), self.attempt), daemon=True).start()
 
-    def _wait_quick(self, secret):
+    def _wait_quick(self, secret, attempt):
         monitor = xbmc.Monitor()
         for _ in range(300):
-            if monitor.waitForAbort(2) or self.done or self.getProperty("step") != "quick":
+            if monitor.waitForAbort(2) or self.done or attempt != self.attempt or self.getProperty("step") != "quick":
                 return
             try:
                 state = self.server.call("/QuickConnect/Connect?secret=" + urllib.parse.quote(secret))
+            except urllib.error.HTTPError:
+                # The server no longer knows the code: it ran out, or was turned down.
+                if attempt == self.attempt and self.getProperty("step") == "quick":
+                    self.step("users", USERS)
+                    self.setProperty("error", text(32218))
+                return
             except (urllib.error.URLError, ValueError, OSError):
                 continue
+            if attempt != self.attempt:
+                return
             if state.get("Authenticated"):
                 try:
                     auth = self.server.call("/Users/AuthenticateWithQuickConnect", {"Secret": secret})
@@ -464,13 +541,20 @@ class SignIn(xbmcgui.WindowXMLDialog):
         elif control_id == PASSWORD_OTHER:
             self.step("users", USERS)
         elif control_id == QUICK_CANCEL:
+            self.attempt += 1
             self.step("users", USERS)
 
     def onAction(self, action):
+        if action.getId() in ACTION_MENU and self.getProperty("step") == "users" and self.getFocusId() == USERS:
+            position = self.getControl(USERS).getSelectedPosition()
+            if 0 <= position < len(self.people):
+                self.remove(self.people[position])
+            return
         if action.getId() not in ACTION_BACK:
             return
         step = self.getProperty("step")
         if step in ("password", "quick"):
+            self.attempt += 1
             self.step("users", USERS)
         elif step == "users":
             self.step("server", SERVER_EDIT)

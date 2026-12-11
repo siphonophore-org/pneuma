@@ -26,7 +26,7 @@
 					<label>$LOCALIZE[31089]: [COLOR white]$INFO[Container(13).NumItems][/COLOR]</label>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textcolor>$VAR[PneumaAccent]</textcolor>
+					<textcolor>pneuma_dim</textcolor>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -149,7 +149,7 @@
 				<top>70</top>
 				<width>370</width>
 				<height>715</height>
-				<itemgap>-20</itemgap>
+				<itemgap>8</itemgap>
 				<align>center</align>
 				<orientation>vertical</orientation>
 				<onleft>12</onleft>

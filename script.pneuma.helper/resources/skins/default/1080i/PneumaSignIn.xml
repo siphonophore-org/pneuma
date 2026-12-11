@@ -204,6 +204,16 @@
 				<textcolor>pneuma_error</textcolor>
 				<label>$INFO[Window.Property(error)]</label>
 			</control>
+			<!-- How to take someone off this device, shown once anyone is kept on it. -->
+			<control type="label">
+				<top>900</top>
+				<width>1920</width>
+				<height>36</height>
+				<align>center</align>
+				<font>pneuma_small</font>
+				<textcolor>pneuma_faint</textcolor>
+				<label>$INFO[Window.Property(hint)]</label>
+			</control>
 		</control>
 
 		<!-- Password -->

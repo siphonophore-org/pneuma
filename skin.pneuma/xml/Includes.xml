@@ -168,7 +168,7 @@
 				<height>40</height>
 				<aligny>center</aligny>
 				<label>$PARAM[label]:</label>
-				<textcolor>$VAR[PneumaAccent]</textcolor>
+				<textcolor>pneuma_dim</textcolor>
 			</control>
 			<control type="label">
 				<width>auto</width>
@@ -682,11 +682,8 @@
 				<top>$PARAM[down_posy]</top>
 				<width>48</width>
 				<height>24</height>
-				<texturefocus colordiffuse="$VAR[PneumaAccent]">overlays/arrowdown.png</texturefocus>
-				<texturenofocus colordiffuse="$VAR[PneumaAccent]">overlays/arrowdown.png</texturenofocus>
-				<animation effect="zoom" start="100,0" end="100,100" center="auto" time="200" delay="10">VisibleChange</animation>
-				<animation effect="zoom" start="100,0" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
-				<animation effect="zoom" start="100,100" end="100,0" center="auto" time="200">WindowClose</animation>
+				<texturefocus colordiffuse="pneuma_faint">overlays/arrowdown.png</texturefocus>
+				<texturenofocus colordiffuse="pneuma_faint">overlays/arrowdown.png</texturenofocus>
 				<onclick>SetFocus($PARAM[container_id])</onclick>
 				<onclick>PageDown</onclick>
 				<visible>Container($PARAM[container_id]).HasNext + Control.IsVisible($PARAM[container_id])</visible>
@@ -697,11 +694,8 @@
 				<top>$PARAM[up_posy]</top>
 				<width>48</width>
 				<height>24</height>
-				<texturefocus colordiffuse="$VAR[PneumaAccent]" flipy="true">overlays/arrowdown.png</texturefocus>
-				<texturenofocus colordiffuse="$VAR[PneumaAccent]" flipy="true">overlays/arrowdown.png</texturenofocus>
-				<animation effect="zoom" start="100,0" end="100,100" center="auto" time="200" delay="10">VisibleChange</animation>
-				<animation effect="zoom" start="100,0" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
-				<animation effect="zoom" start="100,100" end="100,0" center="auto" time="200">WindowClose</animation>
+				<texturefocus colordiffuse="pneuma_faint" flipy="true">overlays/arrowdown.png</texturefocus>
+				<texturenofocus colordiffuse="pneuma_faint" flipy="true">overlays/arrowdown.png</texturenofocus>
 				<onclick>SetFocus($PARAM[container_id])</onclick>
 				<onclick>PageUp</onclick>
 				<visible>Container($PARAM[container_id]).HasPrevious + Control.IsVisible($PARAM[container_id])</visible>
@@ -720,10 +714,7 @@
 				<top>$PARAM[posy]</top>
 				<width>28</width>
 				<height>28</height>
-				<texture flipx="true" colordiffuse="$VAR[PneumaAccent]">overlays/arrowright.png</texture>
-				<animation effect="zoom" start="0,100" end="100,100" center="auto" time="200">VisibleChange</animation>
-				<animation effect="zoom" start="0,100" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
-				<animation effect="zoom" start="100,100" end="0,100" center="auto" time="200">WindowClose</animation>
+				<texture flipx="true" colordiffuse="pneuma_faint">overlays/arrowright.png</texture>
 				<visible>Control.IsVisible($PARAM[list_id]) + Container($PARAM[list_id]).HasPrevious</visible>
 				<visible>$PARAM[visible]</visible>
 			</control>
@@ -732,10 +723,7 @@
 				<top>$PARAM[posy]</top>
 				<width>28</width>
 				<height>28</height>
-				<texture colordiffuse="$VAR[PneumaAccent]">overlays/arrowright.png</texture>
-				<animation effect="zoom" start="0,100" end="100,100" center="auto" time="200">VisibleChange</animation>
-				<animation effect="zoom" start="0,100" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
-				<animation effect="zoom" start="100,100" end="0,100" center="auto" time="200">WindowClose</animation>
+				<texture colordiffuse="pneuma_faint">overlays/arrowright.png</texture>
 				<visible>Control.IsVisible($PARAM[list_id]) + Container($PARAM[list_id]).HasNext</visible>
 				<visible>$PARAM[visible]</visible>
 			</control>
@@ -850,6 +838,7 @@
 					<onclick>Action(Back)</onclick>
 					<visible>!Window.IsActive(home)</visible>
 					<texturefocus />
+					<focusedcolor>pneuma_text</focusedcolor>
 					<texturenofocus />
 				</control>
 				<control type="label" id="18900">
@@ -1137,6 +1126,7 @@
 						<label>$LOCALIZE[33063]</label>
 						<onclick>SetFocus(9000)</onclick>
 						<texturefocus />
+						<focusedcolor>pneuma_text</focusedcolor>
 						<texturenofocus />
 					</control>
 				</control>

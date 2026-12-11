@@ -112,13 +112,13 @@
 		<value>$INFO[ListItem.Plot]</value>
 	</variable>
 	<variable name="SelectLabel">
-		<value condition="Control.IsVisible(50)">[COLOR $VAR[PneumaAccent]]$INFO[Container(50).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR $VAR[PneumaAccent]]$INFO[Container(50).CurrentPage]/$INFO[Container(50).NumPages][/COLOR]</value>
-		<value condition="Control.IsVisible(3)">[COLOR $VAR[PneumaAccent]]$INFO[Container(3).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR $VAR[PneumaAccent]]$INFO[Container(3).CurrentPage]/$INFO[Container(3).NumPages][/COLOR]</value>
-		<value>[COLOR $VAR[PneumaAccent]]$INFO[Container(6).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR $VAR[PneumaAccent]]$INFO[Container(6).CurrentPage]/$INFO[Container(6).NumPages][/COLOR]</value>
+		<value condition="Control.IsVisible(50)">[COLOR pneuma_dim]$INFO[Container(50).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR pneuma_dim]$INFO[Container(50).CurrentPage]/$INFO[Container(50).NumPages][/COLOR]</value>
+		<value condition="Control.IsVisible(3)">[COLOR pneuma_dim]$INFO[Container(3).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR pneuma_dim]$INFO[Container(3).CurrentPage]/$INFO[Container(3).NumPages][/COLOR]</value>
+		<value>[COLOR pneuma_dim]$INFO[Container(6).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR pneuma_dim]$INFO[Container(6).CurrentPage]/$INFO[Container(6).NumPages][/COLOR]</value>
 	</variable>
 	<variable name="FileBrowserSelectLabel">
-		<value condition="Control.IsVisible(450)">[COLOR $VAR[PneumaAccent]]$INFO[Container(450).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR $VAR[PneumaAccent]]$INFO[Container(450).CurrentPage]/$INFO[Container(450).NumPages][/COLOR]</value>
-		<value>[COLOR $VAR[PneumaAccent]]$INFO[Container(451).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR $VAR[PneumaAccent]]$INFO[Container(451).CurrentPage]/$INFO[Container(451).NumPages][/COLOR]</value>
+		<value condition="Control.IsVisible(450)">[COLOR pneuma_dim]$INFO[Container(450).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR pneuma_dim]$INFO[Container(450).CurrentPage]/$INFO[Container(450).NumPages][/COLOR]</value>
+		<value>[COLOR pneuma_dim]$INFO[Container(451).NumItems][/COLOR] $LOCALIZE[31036] - [COLOR pneuma_dim]$INFO[Container(451).CurrentPage]/$INFO[Container(451).NumPages][/COLOR]</value>
 	</variable>
 	<variable name="BannerArtVar">
 		<value condition="ListItem.IsParentFolder">DefaultBackBanner.png</value>
@@ -139,7 +139,7 @@
 		<value condition="!String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
 		<value condition="!String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
 		<value condition="String.IsEqual(ListItem.DBType,song) + !Window.IsActive(musicplaylist)">$VAR[MusicTrackInfo,[COLOR pneuma_dim]$LOCALIZE[554]: [/COLOR],[CR]]$INFO[ListItem.Artist,[COLOR pneuma_dim]$LOCALIZE[557]: [/COLOR],[CR]]$INFO[listitem.Album,[COLOR pneuma_dim]$LOCALIZE[558]: [/COLOR],[CR]]$VAR[InfoDiscVar,[COLOR pneuma_dim]$LOCALIZE[427]: [/COLOR],[CR]]$INFO[ListItem.Year,[COLOR pneuma_dim]$LOCALIZE[345]: [/COLOR],[CR]]$INFO[ListItem.Genre,[COLOR pneuma_dim]$LOCALIZE[515]: [/COLOR],[CR]]$INFO[ListItem.Duration,[COLOR pneuma_dim]$LOCALIZE[180]: [/COLOR],[CR]]$INFO[ListItem.Playcount,[COLOR pneuma_dim]$LOCALIZE[567]: [/COLOR],[CR]]$INFO[ListItem.LastPlayed,[COLOR pneuma_dim]$LOCALIZE[568]: [/COLOR],]</value>
-		<value condition="String.IsEqual(ListItem.DBType,song) + Window.IsActive(musicplaylist)">[COLOR $VAR[PneumaAccent]][B]$LOCALIZE[31037]: [/COLOR]$INFO[Container.CurrentItem,,/]$INFO[Container.NumItems][/B][CR]$VAR[MusicTrackInfo,[COLOR pneuma_dim]$LOCALIZE[554]: [/COLOR],[CR]]$INFO[ListItem.Artist,[COLOR pneuma_dim]$LOCALIZE[557]: [/COLOR],[CR]]$INFO[listitem.Album,[COLOR pneuma_dim]$LOCALIZE[558]: [/COLOR],[CR]]$VAR[InfoDiscVar,[COLOR pneuma_dim]$LOCALIZE[427]: [/COLOR],[CR]]$INFO[ListItem.Year,[COLOR pneuma_dim]$LOCALIZE[345]: [/COLOR],[CR]]$INFO[ListItem.Genre,[COLOR pneuma_dim]$LOCALIZE[515]: [/COLOR],[CR]]$INFO[ListItem.Duration,[COLOR pneuma_dim]$LOCALIZE[180]: [/COLOR],[CR]]$INFO[ListItem.Playcount,[COLOR pneuma_dim]$LOCALIZE[567]: [/COLOR]]</value>
+		<value condition="String.IsEqual(ListItem.DBType,song) + Window.IsActive(musicplaylist)">[COLOR pneuma_dim][B]$LOCALIZE[31037]: [/COLOR]$INFO[Container.CurrentItem,,/]$INFO[Container.NumItems][/B][CR]$VAR[MusicTrackInfo,[COLOR pneuma_dim]$LOCALIZE[554]: [/COLOR],[CR]]$INFO[ListItem.Artist,[COLOR pneuma_dim]$LOCALIZE[557]: [/COLOR],[CR]]$INFO[listitem.Album,[COLOR pneuma_dim]$LOCALIZE[558]: [/COLOR],[CR]]$VAR[InfoDiscVar,[COLOR pneuma_dim]$LOCALIZE[427]: [/COLOR],[CR]]$INFO[ListItem.Year,[COLOR pneuma_dim]$LOCALIZE[345]: [/COLOR],[CR]]$INFO[ListItem.Genre,[COLOR pneuma_dim]$LOCALIZE[515]: [/COLOR],[CR]]$INFO[ListItem.Duration,[COLOR pneuma_dim]$LOCALIZE[180]: [/COLOR],[CR]]$INFO[ListItem.Playcount,[COLOR pneuma_dim]$LOCALIZE[567]: [/COLOR]]</value>
 		<value condition="Container.Content(favourites)">$INFO[ListItem.Property(favourite.action),[COLOR pneuma_dim]$LOCALIZE[15217]: [/COLOR],[CR]]$INFO[ListItem.Property(favourite.provider),[COLOR pneuma_dim]$LOCALIZE[15225]: [/COLOR],[CR]]</value>
 		<value>$INFO[ListItem.Genre,[COLOR pneuma_dim]$LOCALIZE[515]: [/COLOR],[CR]]</value>
 	</variable>
@@ -153,8 +153,8 @@
 		<value>$INFO[ListItem.AddonCreator,, - ]$INFO[ListItem.AddonVersion]</value>
 	</variable>
 	<variable name="AddonLifecycleType">
-		<value condition="String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24170])">[COLOR $VAR[PneumaAccent]]$LOCALIZE[24170][/COLOR][CR]$INFO[ListItem.AddonLifecycleDesc]</value> <!-- Deprecated -->
-		<value condition="String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24171])">[COLOR $VAR[PneumaAccent]]$LOCALIZE[24171][/COLOR][CR]$INFO[ListItem.AddonLifecycleDesc]</value> <!-- Broken -->
+		<value condition="String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24170])">[COLOR pneuma_dim]$LOCALIZE[24170][/COLOR][CR]$INFO[ListItem.AddonLifecycleDesc]</value> <!-- Deprecated -->
+		<value condition="String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24171])">[COLOR pneuma_dim]$LOCALIZE[24171][/COLOR][CR]$INFO[ListItem.AddonLifecycleDesc]</value> <!-- Broken -->
 	</variable>
 	<variable name="AddonsListIconVar">
 		<value condition="[String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24170]) | String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24171])] + !ListItem.Property(addon.isenabled)">icons/addonstatus/disable.png</value>
@@ -410,14 +410,14 @@
 		<value>$INFO[ListItem.Premiered,[COLOR grey]$LOCALIZE[20416]:[/COLOR] ,[CR]]</value>
 	</variable>
 	<variable name="FlagDashLabel">
-		<value condition="ListItem.IsPremiere + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR $VAR[PneumaAccent]]$LOCALIZE[838][/COLOR][/B]</value>
-		<value condition="ListItem.IsPremiere">[B][COLOR $VAR[PneumaAccent]]$LOCALIZE[838][/COLOR][/B] - </value>
-		<value condition="ListItem.IsFinale + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR $VAR[PneumaAccent]]$LOCALIZE[849][/COLOR][/B]</value>
-		<value condition="ListItem.IsFinale">[B][COLOR $VAR[PneumaAccent]]$LOCALIZE[849][/COLOR][/B] - </value>
-		<value condition="ListItem.IsLive + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR $VAR[PneumaAccent]]$LOCALIZE[839][/COLOR][/B]</value>
-		<value condition="ListItem.IsLive">[B][COLOR $VAR[PneumaAccent]]$LOCALIZE[839][/COLOR][/B] - </value>
-		<value condition="ListItem.IsNew + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR $VAR[PneumaAccent]]$LOCALIZE[842][/COLOR][/B]</value>
-		<value condition="ListItem.IsNew">[B][COLOR $VAR[PneumaAccent]]$LOCALIZE[842][/COLOR][/B] - </value>
+		<value condition="ListItem.IsPremiere + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR pneuma_dim]$LOCALIZE[838][/COLOR][/B]</value>
+		<value condition="ListItem.IsPremiere">[B][COLOR pneuma_dim]$LOCALIZE[838][/COLOR][/B] - </value>
+		<value condition="ListItem.IsFinale + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR pneuma_dim]$LOCALIZE[849][/COLOR][/B]</value>
+		<value condition="ListItem.IsFinale">[B][COLOR pneuma_dim]$LOCALIZE[849][/COLOR][/B] - </value>
+		<value condition="ListItem.IsLive + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR pneuma_dim]$LOCALIZE[839][/COLOR][/B]</value>
+		<value condition="ListItem.IsLive">[B][COLOR pneuma_dim]$LOCALIZE[839][/COLOR][/B] - </value>
+		<value condition="ListItem.IsNew + String.IsEmpty(ListItem.Season) + String.IsEmpty(ListItem.Episode) + String.IsEmpty(ListItem.EpisodeName)">[B][COLOR pneuma_dim]$LOCALIZE[842][/COLOR][/B]</value>
+		<value condition="ListItem.IsNew">[B][COLOR pneuma_dim]$LOCALIZE[842][/COLOR][/B] - </value>
 	</variable>
 	<variable name="RecordingSizeLabel">
 		<value condition="!String.IsEmpty(ListItem.Size) + !String.IsEqual(ListItem.Size,0.00 B)">$INFO[ListItem.Size,[COLOR grey]$LOCALIZE[22031]:[/COLOR] ,[CR]]</value>

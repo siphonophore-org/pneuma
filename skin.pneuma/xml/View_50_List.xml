@@ -95,7 +95,7 @@
 						<top>600</top>
 						<width>540</width>
 						<bottom>70</bottom>
-						<label>[COLOR $VAR[PneumaAccent]][B]$LOCALIZE[31000]: [/COLOR]$INFO[musicplayer.Playlistposition,]$INFO[musicplayer.Playlistlength,/][/B][CR]$VAR[NowPlayingInfoVar]</label>
+						<label>[COLOR pneuma_dim][B]$LOCALIZE[31000]: [/COLOR]$INFO[musicplayer.Playlistposition,]$INFO[musicplayer.Playlistlength,/][/B][CR]$VAR[NowPlayingInfoVar]</label>
 					</control>
 					<control type="textbox" id="15599">
 						<visible>!Player.HasAudio + Window.IsActive(musicplaylist)</visible>
@@ -103,7 +103,7 @@
 						<top>640</top>
 						<width>540</width>
 						<bottom>70</bottom>
-						<label>[COLOR $VAR[PneumaAccent]][B]$LOCALIZE[31000]: [/COLOR]$LOCALIZE[36623][/B]</label>
+						<label>[COLOR pneuma_dim][B]$LOCALIZE[31000]: [/COLOR]$LOCALIZE[36623][/B]</label>
 					</control>
 				</control>
 			</control>

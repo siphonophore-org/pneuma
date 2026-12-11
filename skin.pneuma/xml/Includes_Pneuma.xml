@@ -1057,6 +1057,11 @@
 		<value>$INFO[Container(210).ListItem.Property(pneuma.id)]</value>
 	</variable>
 	<!-- A settings row: label on the left, and on the right a switch or the current value. -->
+	<!-- A switch flips the moment it's pressed. The press names the row as listed (its key and the
+	     list's revision), and the row draws the opposite of what it was listed with until the helper has
+	     saved the change and the list comes back at its next revision. -->
+	<expression name="PneumaSettingFlipped">!String.IsEmpty(ListItem.Property(pneuma.flip)) + String.IsEqual(Window(Home).Property(Pneuma.Setting.Flip),ListItem.Property(pneuma.flip))</expression>
+	<expression name="PneumaSettingOn">[!String.IsEmpty(ListItem.Property(pneuma.on)) + !$EXP[PneumaSettingFlipped]] | [String.IsEmpty(ListItem.Property(pneuma.on)) + $EXP[PneumaSettingFlipped]]</expression>
 	<include name="PneumaSettingRow">
 		<param name="focused" />
 		<definition>
@@ -1138,13 +1143,13 @@
 					<width>72</width>
 					<height>40</height>
 					<texture colordiffuse="$VAR[PneumaAccent]" >pneuma/switch.png</texture>
-					<visible>!String.IsEmpty(ListItem.Property(pneuma.on))</visible>
+					<visible>$EXP[PneumaSettingOn]</visible>
 				</control>
 				<control type="image">
 					<width>72</width>
 					<height>40</height>
 					<texture colordiffuse="pneuma_switch_off">pneuma/switch.png</texture>
-					<visible>String.IsEmpty(ListItem.Property(pneuma.on))</visible>
+					<visible>!$EXP[PneumaSettingOn]</visible>
 				</control>
 				<control type="image">
 					<left>36</left>
@@ -1152,7 +1157,7 @@
 					<width>32</width>
 					<height>32</height>
 					<texture colordiffuse="pneuma_text">pneuma/circle.png</texture>
-					<visible>!String.IsEmpty(ListItem.Property(pneuma.on))</visible>
+					<visible>$EXP[PneumaSettingOn]</visible>
 				</control>
 				<control type="image">
 					<left>4</left>
@@ -1160,7 +1165,7 @@
 					<width>32</width>
 					<height>32</height>
 					<texture colordiffuse="pneuma_text">pneuma/circle.png</texture>
-					<visible>String.IsEmpty(ListItem.Property(pneuma.on))</visible>
+					<visible>!$EXP[PneumaSettingOn]</visible>
 				</control>
 			</control>
 		</definition>

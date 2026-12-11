@@ -194,7 +194,7 @@
 							<width>30%</width>
 							<height>30</height>
 							<align>right</align>
-							<label>[COLOR $VAR[PneumaAccent]]$INFO[ListItem.StartTime,[COLOR grey]$LOCALIZE[555]:[/COLOR] ][/COLOR]$INFO[ListItem.EndTime,[COLOR pneuma_dim] - ,[/COLOR]]</label>
+							<label>[COLOR pneuma_dim]$INFO[ListItem.StartTime,[COLOR grey]$LOCALIZE[555]:[/COLOR] ][/COLOR]$INFO[ListItem.EndTime,[COLOR pneuma_dim] - ,[/COLOR]]</label>
 						</control>
 						<control type="label">
 							<top>35</top>

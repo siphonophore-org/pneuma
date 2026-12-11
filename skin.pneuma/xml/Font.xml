@@ -59,7 +59,7 @@
 		<font>
 			<name>font45</name>
 			<filename>NotoSans-Regular.ttf</filename>
-			<size>45</size>
+			<size>38</size>
 		</font>
 		<!-- Title Fonts -->
 		<font>
@@ -95,22 +95,22 @@
 		<font>
 			<name>font40_title</name>
 			<filename>NotoSans-Bold.ttf</filename>
-			<size>40</size>
+			<size>36</size>
 		</font>
 		<font>
 			<name>font45_title</name>
 			<filename>NotoSans-Bold.ttf</filename>
-			<size>45</size>
+			<size>38</size>
 		</font>
 		<font>
 			<name>font52_title</name>
 			<filename>NotoSans-Bold.ttf</filename>
-			<size>52</size>
+			<size>42</size>
 		</font>
 		<font>
 			<name>font_MainMenu</name>
 			<filename>NotoSans-Bold.ttf</filename>
-			<size>60</size>
+			<size>44</size>
 		</font>
 		<font>
 			<name>WeatherTemp</name>

@@ -78,7 +78,7 @@
 								<aligny>center</aligny>
 								<font>font12</font>
 								<label>$INFO[ListItem.Label]</label>
-								<textcolor>$VAR[PneumaAccent]</textcolor>
+								<textcolor>pneuma_dim</textcolor>
 							</control>
 							<control type="label">
 								<left>10</left>
@@ -98,7 +98,7 @@
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label>
 								<font>font12</font>
-								<textcolor>$VAR[PneumaAccent]</textcolor>
+								<textcolor>pneuma_dim</textcolor>
 							</control>
 							<control type="label">
 								<left>10</left>

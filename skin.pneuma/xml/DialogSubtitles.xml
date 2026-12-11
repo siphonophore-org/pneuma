@@ -236,7 +236,7 @@
 					<align>center</align>
 					<font>font30_title</font>
 					<aligny>top</aligny>
-					<textcolor>$VAR[PneumaAccent]</textcolor>
+					<textcolor>pneuma_dim</textcolor>
 					<wrapmultiline>true</wrapmultiline>
 				</control>
 				<control type="image" id="110">

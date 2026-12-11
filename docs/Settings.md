@@ -11,6 +11,7 @@ Rows marked *JellyCon* change JellyCon's own setting, so the change shows in Jel
 | **Server** | Opens sign-in at the server step, to sign in to another server. |
 | **Signed in as** | Opens sign-in at **Who's watching?**, to switch user. |
 | **Device name** | The name this Kodi shows under in Jellyfin's dashboard. Starts as Kodi's own device name, set in Kodi under **Settings → Services → General**. *JellyCon* |
+| **Allow new accounts on this device** | On, sign-in offers **Someone else** and **Quick Connect**. Off, only the people already signed in on this Kodi show. With no one signed in here, both show either way. |
 | **Refresh from server** | Reads every row and page again from the server. |
 | **Sign out** | Asks first, then signs out. |
 

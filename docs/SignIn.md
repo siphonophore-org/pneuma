@@ -14,7 +14,9 @@ A server with a self-signed certificate needs JellyCon's certificate check switc
 
 Pneuma shows the server's users, the same ones the Jellyfin login page shows, and anyone who has signed in on this Kodi before. Pick yourself, or **Someone else** to type a username.
 
-Someone who has signed in here before switches back with no password, as JellyCon keeps their sign-in. That is JellyCon's **Persist user details** setting. A server can hide every user from its login page, and the people who have signed in here are then the only cards.
+Someone who has signed in here before switches back with no password, as JellyCon keeps their sign-in. That is JellyCon's **Persist user details** setting.
+
+To take someone off this Kodi, hold Select on their card and confirm. Their session ends on the server, and they can sign in again with their password. A server can hide every user from its login page, and the people who have signed in here are then the only cards.
 
 ## Password or Quick Connect
 
@@ -35,6 +37,7 @@ Open **Settings → Account**.
 | **Server** | Opens sign-in at the server step, to sign in to another server. |
 | **Signed in as** | Opens sign-in at **Who's watching?**, to switch user on this server. |
 | **Device name** | The name this Kodi shows under in Jellyfin's dashboard. Starts as Kodi's own device name. |
+| **Allow new accounts on this device** | On, **Who's watching?** offers **Someone else** and **Quick Connect**. Off, it lists only the people already signed in on this Kodi. |
 | **Refresh from server** | Reads every row and page again from the server. |
 | **Sign out** | Asks first, then ends this Kodi's session on the server and returns to the signed-out screen. |
 

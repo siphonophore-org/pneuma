@@ -27,7 +27,7 @@
 				<top>160</top>
 				<onright>50</onright>
 				<onleft>100</onleft>
-				<itemgap>-20</itemgap>
+				<itemgap>8</itemgap>
 				<control type="button" id="6">
 					<description>Button Network</description>
 					<include content="DefaultSettingButton">
@@ -92,7 +92,7 @@
 			</control>
 		</control>
 		<include content="TopBar">
-			<param name="breadcrumbs_label" value="$LOCALIZE[10503][COLOR $VAR[PneumaAccent]][/COLOR]" />
+			<param name="breadcrumbs_label" value="$LOCALIZE[10503][COLOR pneuma_dim][/COLOR]" />
 		</include>
 		<include>BottomBar</include>
 		<include content="BottomBarTwoListInfo">

@@ -23,7 +23,7 @@
 					<height>40</height>
 					<label>$VAR[PlayerLabel1]</label>
 					<font>font45</font>
-					<textcolor>$VAR[PneumaAccent]</textcolor>
+					<textcolor>pneuma_dim</textcolor>
 					<scroll>true</scroll>
 				</control>
 				<control type="label">
@@ -32,7 +32,7 @@
 					<height>40</height>
 					<label>$VAR[PlayerLabel2]</label>
 					<font>font37</font>
-					<textcolor>$VAR[PneumaAccent]</textcolor>
+					<textcolor>pneuma_dim</textcolor>
 					<scroll>true</scroll>
 				</control>
 				<control type="label">

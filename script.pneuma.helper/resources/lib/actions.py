@@ -51,6 +51,15 @@ def reload_grid(n):
     HOME.clearProperty("Pneuma.Grid.{}.Stale".format(n))
 
 
+def mark_stale():
+    """Something may have changed on the server that Home's rows don't show, such as a mark from
+    another device. Grids out of sight list again when their tab opens. Nothing on screen reloads."""
+    shown = HOME.getProperty("Pneuma.Tab")
+    for n in range(1, OTHER + 1):
+        if HOME.getProperty("Pneuma.Grid.{}".format(n)) and shown != "lib{}".format(n):
+            HOME.setProperty("Pneuma.Grid.{}.Stale".format(n), "true")
+
+
 def refresh():
     """Something changed on the server. The cache goes and the grid on screen lists again. Grids
     that aren't showing keep their titles and are marked stale, to list again when their tab opens.

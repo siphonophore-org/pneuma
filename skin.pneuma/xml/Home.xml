@@ -730,6 +730,7 @@
 				<onleft>6001</onleft>
 				<onback>SetFocus(6001)</onback>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<onclick condition="String.IsEqual(ListItem.Property(pneuma.kind),toggle)">SetProperty(Pneuma.Setting.Flip,$INFO[ListItem.Property(pneuma.flip)],home)</onclick>
 				<onclick>RunScript(script.pneuma.helper,action=setting,key=$INFO[ListItem.Property(pneuma.key)])</onclick>
 				<itemlayout width="1176" height="96">
 					<include content="PneumaSettingRow">

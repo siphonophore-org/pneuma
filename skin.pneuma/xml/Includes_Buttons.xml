@@ -86,7 +86,7 @@
 		<font>font12</font>
 		<textoffsetx>30</textoffsetx>
 		<textoffsety>10</textoffsety>
-		<textcolor>$VAR[PneumaAccent]</textcolor>
+		<textcolor>pneuma_dim</textcolor>
 	</include>
 	<include name="DefaultDialogButton">
 		<param name="width">300</param>

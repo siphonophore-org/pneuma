@@ -267,7 +267,7 @@
 		<radioposx>300</radioposx>
 		<font>font25_title</font>
 		<aligny>top</aligny>
-		<textcolor>$VAR[PneumaAccent]</textcolor>
+		<textcolor>pneuma_dim</textcolor>
 	</include>
 	<include name="MediaMenuCommon">
 		<include>OpenClose_Left</include>
@@ -298,6 +298,7 @@
 			<height>100%</height>
 			<label></label>
 			<texturefocus />
+			<focusedcolor>pneuma_text</focusedcolor>
 			<texturenofocus />
 		</control>
 		<control type="button" id="3">
@@ -425,6 +426,7 @@
 			<bottom>0</bottom>
 			<width>50</width>
 			<texturefocus />
+			<focusedcolor>pneuma_text</focusedcolor>
 			<texturenofocus />
 		</control>
 	</include>
