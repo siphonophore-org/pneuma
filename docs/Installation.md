@@ -93,29 +93,7 @@ Next: [Sign In](SignIn.md).
 
 ## Updates
 
-Pneuma updates itself. Kodi checks the Siphonophore repository about once a day and installs a newer Pneuma, Pneuma Helper or JellyCon when it finds one. When the skin updates while it's on screen, Kodi reloads it and you land back on Home, still signed in.
-
-### Update at Once
-
-1. Open **Settings → System → Kodi settings**, then **Add-ons** on the Home screen that opens.
-2. Open the Add-on browser's side menu with Left and pick **Check for updates**.
-3. Pick **Available updates**, then **Update all**.
-
-Or open **My add-ons → Look and feel → Skin → Pneuma** and pick **Update**.
-
-### See Which Version Is Installed
-
-Open **My add-ons → Look and feel → Skin → Pneuma**. The version sits under the name. **Versions** lists the ones the repository holds.
-
-### Choose How Kodi Updates
-
-**Settings → System → Add-ons → Updates** has Kodi's choice. **Install updates automatically** is its default. **Notify, but don't install updates** leaves each update for you to start.
-
-### When an Update Doesn't Arrive
-
-* Pick **Check for updates**, as above. Kodi may not have looked yet today.
-* Check **My add-ons → Add-on repository** lists **Siphonophore**, enabled. Pneuma installed from a zip file with no repository never updates.
-* Check Pneuma's own page has **Auto-update** on.
+Pneuma updates itself through the Siphonophore repository. [Updating](Updating.md) covers how, and how to update at once.
 
 ## Already Using JellyCon
 

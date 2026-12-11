@@ -45,6 +45,7 @@ nav:
   - Getting Started:
       - Installation: Installation.md
       - Sign In: SignIn.md
+      - Updating: Updating.md
   - Using Pneuma:
       - Browsing: Browsing.md
       - Playback: Playback.md
