@@ -21,6 +21,16 @@ Then open http://localhost:8080/pneuma.html. Arrows move, Enter selects, holding
 | `kodi.py log 60` | Shows the end of `kodi.log`. |
 | `kodi.py enable addon.id` | Enables an add-on Kodi found on disk. |
 
+## Run the Tests
+
+The helper's logic has unit tests that need no Kodi and no server:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+The **Test Skin** workflow runs them on every push, with checks of the XML, the generated row files, the strings and the versions.
+
 ## Build the Repository
 
 ```bash

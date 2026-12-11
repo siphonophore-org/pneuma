@@ -288,6 +288,10 @@ msgctxt "#32078"
 msgid "Director"
 msgstr ""
 
+msgctxt "#32079"
+msgid "collection"
+msgstr ""
+
 msgctxt "#32100"
 msgid "Account"
 msgstr ""
@@ -814,6 +818,42 @@ msgstr ""
 
 msgctxt "#32340"
 msgid "SDH"
+msgstr ""
+
+msgctxt "#32341"
+msgid "Options"
+msgstr ""
+
+msgctxt "#32342"
+msgid "Playback speed"
+msgstr ""
+
+msgctxt "#32343"
+msgid "Normal"
+msgstr ""
+
+msgctxt "#32344"
+msgid "This stream can't change speed."
+msgstr ""
+
+msgctxt "#32345"
+msgid "Quality"
+msgstr ""
+
+msgctxt "#32346"
+msgid "As it is"
+msgstr ""
+
+msgctxt "#32347"
+msgid "Queue"
+msgstr ""
+
+msgctxt "#32348"
+msgid "Nothing else is queued."
+msgstr ""
+
+msgctxt "#32349"
+msgid "Picture settings"
 msgstr ""
 
 msgctxt "#32305"

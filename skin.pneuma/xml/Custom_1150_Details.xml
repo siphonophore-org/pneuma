@@ -143,7 +143,7 @@
 					<param name="play_label" value="$INFO[Window(Home).Property(Pneuma.Details.PlayLabel)]" />
 					<param name="play_visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.PlayPath))" />
 					<param name="restart_visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.ResumePath))" />
-					<param name="ondown" value="200" />
+					<param name="ondown" value="SetFocus($VAR[PneumaRowBelow90])" />
 					<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
 					<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
 				</include>

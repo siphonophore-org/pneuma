@@ -203,7 +203,7 @@ def meta_line(item):
 
 # What a kind is called in a sentence, such as "Mark show as watched". Anything else is a title.
 KIND_NAMES = {"Movie": 32022, "Series": 32023, "Season": 32024, "Episode": 32025, "Video": 32026, "MusicVideo": 32027,
-              "MusicAlbum": 32032, "Playlist": 32033, "Person": 32048, "Audio": 32075}
+              "MusicAlbum": 32032, "Playlist": 32033, "Person": 32048, "Audio": 32075, "BoxSet": 32079}
 
 
 def played_label(kind, played):

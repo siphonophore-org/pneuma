@@ -2,6 +2,16 @@
 
 Pneuma is tested by looking at it in the dev Kodi, a Kodi in Docker with JellyCon signed in to the Test Server.
 
+## Unit Tests
+
+`tests/` holds tests of the helper's own logic: how it names tracks and streams, where the chapter buttons seek, which scrub thumbnail shows, what a page's rows list, and how a library's view options become its listing. `tests/kodi.py` stands in for Kodi's Python modules and reads the real strings files, so a test reads what a viewer would. They need no Kodi and no server.
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Add a test with any change to that kind of logic. What only shows on screen, such as focus and layout, is checked in the dev Kodi as below.
+
 ## Start the Dev Kodi
 
 ```bash

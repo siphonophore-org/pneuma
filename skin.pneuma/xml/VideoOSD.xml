@@ -55,8 +55,8 @@
 					<param name="id" value="604" />
 					<param name="top" value="12" />
 					<param name="icon" value="pneuma/player/previous.png" />
-					<param name="onclick" value="PlayerControl(Previous)" />
-					<param name="visible" value="Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1)" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=playerskip,step=-1)" />
+					<param name="visible" value="Player.ChapterCount | !String.IsEmpty(Window(Home).Property(Pneuma.Player.Chapters)) | Integer.IsGreater(Playlist.Length(video),1)" />
 				</include>
 				<include content="PneumaRoundButton">
 					<param name="size" value="80" />
@@ -93,8 +93,8 @@
 					<param name="id" value="605" />
 					<param name="top" value="12" />
 					<param name="icon" value="pneuma/player/next.png" />
-					<param name="onclick" value="PlayerControl(Next)" />
-					<param name="visible" value="Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1)" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=playerskip,step=1)" />
+					<param name="visible" value="Player.ChapterCount | !String.IsEmpty(Window(Home).Property(Pneuma.Player.Chapters)) | Integer.IsGreater(Playlist.Length(video),1)" />
 				</include>
 			</control>
 
@@ -137,7 +137,7 @@
 					<param name="icon_pos" value="22" />
 					<param name="id" value="613" />
 					<param name="icon" value="pneuma/player/settings.png" />
-					<param name="onclick" value="ActivateWindow(osdvideosettings)" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=playermenu)" />
 				</include>
 			</control>
 

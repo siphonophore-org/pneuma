@@ -874,6 +874,12 @@ def _run(params):
     elif action == "audio":
         from . import player
         player.choose_audio()
+    elif action == "playermenu":
+        from . import player
+        player.menu()
+    elif action == "playerskip":
+        from . import player
+        player.skip(int(params.get("step", "1")))
     elif action == "chapter":
         chapter(item_id, params.get("ticks", "0"))
     elif action == "version":

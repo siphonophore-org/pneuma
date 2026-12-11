@@ -51,6 +51,9 @@ jobs:
           python3 dev/gen_details_rows.py
           git diff --exit-code -- skin.pneuma/xml/Includes_DetailsRows.xml skin.pneuma/xml/Includes_SearchRows.xml || { echo "::error::Includes_DetailsRows.xml is stale. Run dev/gen_details_rows.py."; exit 1; }
 
+      - name: Unit Tests
+        run: python3 -m unittest discover -s tests -v
+
       - name: Check Strings
         run: |
           set -euo pipefail

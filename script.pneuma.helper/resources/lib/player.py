@@ -10,6 +10,7 @@ import os
 import shutil
 
 import xbmc
+import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
@@ -21,7 +22,7 @@ from resources.lib.source import NO_SUBTITLES, TRACKS, default_tracks, log, play
 
 NOW_PLAYING = "plugin.video.jellycon-now_playing"
 PREFIX = "Pneuma.Player."
-PROPERTIES = ("Id", "Logo", "Title", "Subtitle", "Segments", "Skip",
+PROPERTIES = ("Id", "Logo", "Title", "Subtitle", "Segments", "Skip", "Chapters",
               "Next.Image", "Next.Title", "Next.Subtitle")
 # The skip button names the segment it skips.
 SKIP_TEXT = {"Intro": 32300, "Recap": 32301, "Outro": 32302, "Preview": 32303, "Commercial": 32304}
@@ -162,6 +163,9 @@ class NowPlaying:
             _set("Logo", art.get("clearlogo", ""))
             _set("Title", item.get("SeriesName") if item.get("Type") == "Episode" else item.get("Name", ""))
             _set("Subtitle", _subtitle(item))
+            # The server's chapters, for the player's previous and next buttons: a transcoded stream
+            # carries none that Kodi can see.
+            _set("Chapters", "true" if len(item.get("Chapters") or []) > 1 else "")
         self.thumbnails.load(api, item_id, play_data.get("source_id") or play_data.get("media_source_id") or item_id)
         found = api.get("/MediaSegments/{}".format(item_id), cache=False).get("Items") or []
         self.segments = [(s.get("Type"), s.get("StartTicks", 0) / TICKS_PER_SECOND, s.get("EndTicks", 0) / TICKS_PER_SECOND)
@@ -361,3 +365,112 @@ def choose_audio():
         xbmc.executebuiltin("ActivateWindow(osdaudiosettings)")
     elif choice >= 0:
         xbmc.Player().setAudioStream(streams[choice]["index"])
+
+
+def _rpc(method, **params):
+    reply = json.loads(xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})))
+    return reply.get("result"), reply.get("error")
+
+
+def _playing_id():
+    try:
+        return json.loads(HOME.getProperty(NOW_PLAYING) or "{}").get("item_id", "")
+    except ValueError:
+        return ""
+
+
+def chapter_target(starts, position, step):
+    """Where the previous or next chapter button seeks to, in seconds, or None when there's nowhere
+    to go. Previous goes to the start of this chapter, or of the one before when this one has only
+    just begun."""
+    if step > 0:
+        return next((start for start in starts if start > position + 1), None)
+    earlier = [start for start in starts if start < position - 3]
+    return earlier[-1] if earlier else 0.0
+
+
+def skip(step):
+    """The player's previous and next buttons: a chapter when the title has chapters, else the
+    title before or after it in the queue."""
+    player = xbmc.Player()
+    item = Jellyfin().item(_playing_id()) if _playing_id() else {}
+    starts = [c.get("StartPositionTicks", 0) / TICKS_PER_SECOND for c in item.get("Chapters") or []]
+    try:
+        target = chapter_target(starts, player.getTime(), step) if len(starts) > 1 else None
+    except RuntimeError:
+        return
+    if target is not None:
+        player.seekTime(target)
+    elif len(starts) <= 1 or step > 0:
+        xbmc.executebuiltin("PlayerControl({})".format("Next" if step > 0 else "Previous"))
+
+
+SPEEDS = [0.75, 1.0, 1.25, 1.5, 2.0]
+
+
+def choose_speed():
+    current = float(HOME.getProperty(PREFIX + "Tempo") or 1)
+    labels = [items.text(32343) if speed == 1 else "{:g}x".format(speed) for speed in SPEEDS]
+    choice = xbmcgui.Dialog().select(items.text(32342), labels, preselect=SPEEDS.index(current) if current in SPEEDS else 1)
+    if choice < 0:
+        return
+    _, error = _rpc("Player.SetTempo", playerid=1, tempo=SPEEDS[choice])
+    if error:
+        # Kodi changes speed only for streams it plays in sync with the display.
+        items.say(32344)
+        return
+    HOME.setProperty(PREFIX + "Tempo", str(SPEEDS[choice]))
+
+
+def choose_quality():
+    """Quality while playing: the server converts the title to fit a bitrate, or sends it as it is.
+    The choice is JellyCon's own, and the title starts again from where it is."""
+    from .settings import BITRATES
+    from .source import jellycon_setting
+    item_id = _playing_id()
+    if not item_id:
+        return
+    forced = bool(_transcoded())
+    current = int(jellycon_setting("force_max_stream_bitrate", "0") or 0)
+    rates = [rate for rate in BITRATES if rate]
+    labels = [items.text(32346)] + [items.text(32154) % rate for rate in rates]
+    choice = xbmcgui.Dialog().select(items.text(32345), labels, preselect=min(current, len(rates) - 1) + 1 if forced else 0)
+    if choice < 0:
+        return
+    try:
+        position = int(xbmc.Player().getTime() * TICKS_PER_SECOND)
+    except RuntimeError:
+        position = 0
+    path = play_path(item_id, position)
+    if choice:
+        xbmcaddon.Addon("plugin.video.jellycon").setSetting("force_max_stream_bitrate", str(choice - 1))
+        path += "&force_transcode=true"
+    start(path)
+
+
+def show_queue():
+    """What's queued, with the title playing marked. Picking another plays it."""
+    found, _ = _rpc("Playlist.GetItems", playlistid=1, properties=["title", "showtitle"])
+    entries = (found or {}).get("items") or []
+    if len(entries) < 2:
+        items.say(32348)
+        return
+    place, _ = _rpc("Player.GetProperties", playerid=1, properties=["position"])
+    current = (place or {}).get("position", 0)
+    labels = [" · ".join(p for p in (e.get("showtitle"), e.get("title") or e.get("label")) if p) for e in entries]
+    choice = xbmcgui.Dialog().select(items.text(32347), labels, preselect=max(current, 0))
+    if choice >= 0 and choice != current:
+        _rpc("Player.GoTo", playerid=1, to=choice)
+
+
+def menu():
+    """The player's options button: speed, quality, the queue, and Kodi's own picture settings."""
+    choices = [(items.text(32342), choose_speed), (items.text(32345), choose_quality),
+               (items.text(32347), show_queue), (items.text(32349), None)]
+    choice = xbmcgui.Dialog().select(items.text(32341), [label for label, _ in choices])
+    if choice < 0:
+        return
+    if choices[choice][1]:
+        choices[choice][1]()
+    else:
+        xbmc.executebuiltin("ActivateWindow(osdvideosettings)")

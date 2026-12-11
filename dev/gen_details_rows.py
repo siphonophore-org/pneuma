@@ -132,6 +132,8 @@ def main():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            "<!-- Written by dev/gen_details_rows.py. Change that, not this. -->",
            "<includes>"]
+    # Down from the buttons lands on the first row that lists something.
+    out += neighbor("PneumaRowBelow", 90, ORDER, 90)
     for index, control in enumerate(ORDER):
         out += neighbor("PneumaRowAbove", control, reversed(ORDER[:index]), 90)
         out += neighbor("PneumaRowBelow", control, ORDER[index + 1:], control)

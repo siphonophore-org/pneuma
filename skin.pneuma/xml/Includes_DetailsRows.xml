@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by dev/gen_details_rows.py. Change that, not this. -->
 <includes>
+	<variable name="PneumaRowBelow90">
+		<value condition="Integer.IsGreater(Container(210).NumItems,0) + String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)">210</value>
+		<value condition="Integer.IsGreater(Container(211).NumItems,0) + [String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]]">211</value>
+		<value condition="Integer.IsGreater(Container(265).NumItems,0)">265</value>
+		<value condition="Integer.IsGreater(Container(240).NumItems,0)">240</value>
+		<value condition="Integer.IsGreater(Container(250).NumItems,0)">250</value>
+		<value condition="Integer.IsGreater(Container(220).NumItems,0)">220</value>
+		<value condition="Integer.IsGreater(Container(225).NumItems,0)">225</value>
+		<value condition="Integer.IsGreater(Container(270).NumItems,0)">270</value>
+		<value condition="Integer.IsGreater(Container(271).NumItems,0)">271</value>
+		<value condition="Integer.IsGreater(Container(260).NumItems,0)">260</value>
+		<value condition="Integer.IsGreater(Container(230).NumItems,0) + !$EXP[PneumaDetailsInSeason]">230</value>
+		<value condition="Integer.IsGreater(Container(290).NumItems,0)">290</value>
+		<value condition="Integer.IsGreater(Container(280).NumItems,0)">280</value>
+		<value>90</value>
+	</variable>
 	<variable name="PneumaRowAbove210">
 		<value>90</value>
 	</variable>
