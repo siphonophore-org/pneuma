@@ -17,7 +17,7 @@ from resources.lib.home_rows import ROWS
 from resources.lib.items import PLOT_HERO, clip
 from resources.lib.jellyfin import REFRESH_PROPERTY, UNAUTHORIZED, Jellyfin
 from resources.lib.player import NowPlaying
-from resources.lib.source import Source, log
+from resources.lib.source import LOADING, Source, log
 from resources.lib.ui import HOME, Settle, set_props, wait_for
 
 TICK = 0.15
@@ -183,17 +183,47 @@ STARTED = "Pneuma.Player.Started"
 class Player(xbmc.Player):
     def onPlayBackStarted(self):
         HOME.clearProperty(STARTED)
+        # A video started some other way, such as Up next, gets the loading screen too.
+        if not HOME.getProperty(LOADING) and self.isPlayingVideo():
+            HOME.setProperty(LOADING, str(time.time()))
 
     def onAVStarted(self):
         HOME.setProperty(STARTED, "true")
+        HOME.clearProperty(LOADING)
 
     def onPlayBackEnded(self):
         HOME.clearProperty(STARTED)
+        HOME.clearProperty(LOADING)
         check_soon()
 
     def onPlayBackStopped(self):
         HOME.clearProperty(STARTED)
+        HOME.clearProperty(LOADING)
         check_soon()
+
+    def onPlayBackError(self):
+        HOME.clearProperty(STARTED)
+        HOME.clearProperty(LOADING)
+
+
+# The loading screen ends with the first frame. When nothing comes, such as a choice backed out of
+# or a server that doesn't answer, it ends once Kodi has been idle for a moment, or after a minute.
+LOADING_GRACE, LOADING_LIMIT = 6, 60
+LOADING_IDLE = "!Player.HasMedia + !Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !System.HasActiveModalDialog"
+
+
+class Loading:
+    def __init__(self):
+        self.settle = Settle(int(2 / TICK))
+
+    def tick(self):
+        since = HOME.getProperty(LOADING)
+        if not since:
+            return
+        waited = time.time() - float(since)
+        idle = self.settle.settled(xbmc.getCondVisibility(LOADING_IDLE)) and self.settle.seen
+        if waited > LOADING_LIMIT or (waited > LOADING_GRACE and idle):
+            HOME.clearProperty(LOADING)
 
 
 # Leaving the player stops the video, so nothing plays on behind Home. Kodi keeps playing when Back
@@ -459,6 +489,7 @@ backdrop = Backdrop()
 tab_switch = TabSwitch()
 search = Search()
 left_player = LeftPlayer()
+loading = Loading()
 if not HOME.getProperty("Pneuma.Ready"):
     xbmc.executebuiltin("RunScript(script.pneuma.helper,action=signin)")
 ticks = 0
@@ -472,6 +503,7 @@ while not monitor.waitForAbort(TICK):
     tab_switch.tick()
     search.tick()
     left_player.tick()
+    loading.tick()
     backdrop.tick()
     # The preview under the Live tab, while the guide itself isn't open over it.
     if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility(

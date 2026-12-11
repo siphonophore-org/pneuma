@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import ssl
+import time
 import urllib.parse
 
 import xbmc
@@ -104,7 +105,13 @@ def log(message, level=xbmc.LOGDEBUG):
     xbmc.log("[Pneuma] " + message, level)
 
 
+# Set from pressing Play until the first frame, to the time it was set. The skin shows its black
+# loading screen while this holds, and the service clears it.
+LOADING = "Pneuma.Player.Loading"
+
+
 def start(path):
     """Plays a path. Pneuma's own buttons choose Resume or start over, and JellyCon seeks to match,
     so Kodi's own resume question is skipped."""
+    HOME.setProperty(LOADING, str(time.time()))
     xbmc.executebuiltin("PlayMedia({},noresume)".format(path))

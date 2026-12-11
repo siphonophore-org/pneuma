@@ -5,7 +5,8 @@
 	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 	<controls>
 		<control type="group">
-			<visible>!Window.IsActive(startup) + !Player.Caching</visible>
+			<!-- The loading screen has its own spinner, in the middle. -->
+			<visible>!Window.IsActive(startup) + !Player.Caching + String.IsEmpty(Window(Home).Property(Pneuma.Player.Loading))</visible>
 			<right>48</right>
 			<top>56</top>
 			<width>32</width>

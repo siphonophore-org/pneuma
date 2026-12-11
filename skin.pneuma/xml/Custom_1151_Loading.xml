@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The screen between pressing Play and the first frame: black, with a spinner in the middle.
+     The helper sets Pneuma.Player.Loading as it starts a title and clears it once the picture shows,
+     or when nothing started. Kodi shows and hides this window with that property. -->
+<window type="dialog" id="1151">
+	<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Player.Loading))</visible>
+	<zorder>1</zorder>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="black">pneuma/white.png</texture>
+		</control>
+		<control type="group">
+			<left>928</left>
+			<top>508</top>
+			<width>64</width>
+			<height>64</height>
+			<include content="PneumaSpinner">
+				<param name="size" value="64" />
+			</include>
+		</control>
+	</controls>
+</window>

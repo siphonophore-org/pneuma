@@ -4,6 +4,8 @@ JellyCon plays everything Pneuma starts. It reports progress to the server, so r
 
 ## Video Player
 
+Pressing Play fades the screen to black with a spinner until the first frame shows, so a slow start never looks like nothing happened.
+
 The title or its logo sits at the top, with a seek bar that marks intros, recaps and credits, the time left and when it ends.
 
 | Button | Does |
@@ -25,7 +27,7 @@ Back closes the buttons, and Back again leaves the player. Leaving the player st
 
 ## Skipping Segments
 
-When the server knows a title's segments, such as from the Intro Skipper plugin, a skip button shows while one plays, named for what it skips: **Skip intro**, **Skip recap**, **Skip credits**, **Skip preview** or **Skip ad**. Whether Pneuma asks, skips on its own or does nothing is set per segment under [Settings → Skip segments](Settings.md#skip-segments).
+When the server knows a title's segments, such as from the Intro Skipper plugin, a skip button shows at the top right while one plays, named for what it skips: **Skip intro**, **Skip recap**, **Skip credits**, **Skip preview** or **Skip ad**. Whether Pneuma asks, skips on its own or does nothing is set per segment under [Settings → Skip segments](Settings.md#skip-segments).
 
 ## Up Next
 

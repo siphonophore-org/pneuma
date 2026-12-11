@@ -7,6 +7,7 @@ How to write Pneuma's skin XML and the helper's Python.
 | Path | Holds |
 | :--- | :--- |
 | `skin.pneuma/xml/Home.xml` | The tab bar, hero, home rows, library grids, Libraries, search, settings, and the signed-out welcome. |
+| `skin.pneuma/xml/Custom_1151_Loading.xml` | The black loading screen from pressing Play to the first frame. It shows while `Pneuma.Player.Loading` is set, which `source.start` sets and the service clears. |
 | `skin.pneuma/xml/Custom_1150_Details.xml` | The detail page, for a movie, show, season or episode. The helper fills it before opening it. A page opened from another page reuses the window, and `Pneuma.Details.Stack` holds the ids Back walks through. |
 | `skin.pneuma/xml/Includes_Pneuma.xml` | Every Pneuma include, variable, and expression: backdrop, rows, cards, buttons, the seek bar, the choice list. |
 | `skin.pneuma/xml/DialogSeekBar.xml`, `VideoOSD.xml` | The player: title, seek bar and times in the seek bar dialog, buttons in the OSD. |
