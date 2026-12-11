@@ -48,4 +48,4 @@ The cover sits beside the title, artist and album, with a seek bar, times and wh
 
 ## First Start
 
-A fresh install starts with the safest playback options: the server converts AV1 video, and files play through the server and not from their path. Once playback works, turn on what the device handles under **Settings → Playback**.
+A fresh install starts with the safest playback options: the server converts AV1 and H.265 video, and files play through the server and not from their path. Once playback works, turn on what the device handles under **Settings → Playback**.

@@ -60,10 +60,10 @@ def _jc_set(key, value):
     _jc().setSetting(key, str(value))
 
 
-# What a fresh install starts with, so the first thing played plays on any device. AV1 needs a
-# decoder many Kodi devices lack, and a file's own path only works where Kodi can reach it. Both can
-# be switched back under Settings → Playback.
-SAFE_START = {"force_transcode_av1": "true", "allow_direct_file_play": "false"}
+# What a fresh install starts with, so the first thing played plays on any device. AV1 and H.265
+# need decoders some Kodi devices lack, and a file's own path only works where Kodi can reach it.
+# Each can be switched back under Settings → Playback.
+SAFE_START = {"force_transcode_av1": "true", "force_transcode_h265": "true", "allow_direct_file_play": "false"}
 
 
 def safe_start():
