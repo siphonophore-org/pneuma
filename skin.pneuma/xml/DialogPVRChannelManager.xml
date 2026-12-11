@@ -32,7 +32,7 @@
 					<top>10</top>
 					<width>672</width>
 					<height>910</height>
-					<texture border="40">buttons/dialogbutton-nofo.png</texture>
+					<texture colordiffuse="bg_overlay" border="14">pneuma/rounded.png</texture>
 				</control>
 				<control type="list" id="20">
 					<left>20</left>
@@ -52,7 +52,7 @@
 								<left>0</left>
 								<right>0</right>
 								<bottom>0</bottom>
-								<texture colordiffuse="$VAR[PneumaAccent]">colors/white.png</texture>
+								<texture colordiffuse="pneuma_faint">colors/white.png</texture>
 								<animation effect="fade" end="20" time="0" condition="true">Conditional</animation>
 								<visible>ListItem.Property(Changed)</visible>
 							</control>
@@ -87,7 +87,7 @@
 							<left>0</left>
 							<right>0</right>
 							<bottom>0</bottom>
-							<texture colordiffuse="$VAR[PneumaAccent]">colors/white.png</texture>
+							<texture colordiffuse="pneuma_faint">colors/white.png</texture>
 							<animation effect="fade" end="20" time="0" condition="true">Conditional</animation>
 							<visible>ListItem.Property(Changed)</visible>
 						</control>

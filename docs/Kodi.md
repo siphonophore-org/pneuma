@@ -12,7 +12,7 @@ Pneuma is a Kodi skin, so it follows Kodi's way of doing things and leaves Kodi'
 
 * **Kodi's settings.** Display, audio, subtitles, languages, network and add-ons stay in Kodi's settings, which open from Pneuma's **Settings → System → Kodi settings** or the **Kodi settings** button on the signed-out screen. Their sections, rows and switches look like Pneuma's own settings.
 * **Track pickers.** The subtitle and audio pickers end with **Subtitle settings** and **Audio settings**, which open Kodi's own.
-* **Other dialogs.** Kodi's dialogs, such as the keyboard, confirmations and add-on pages, are Estuary's, restyled in Pneuma's colors and fonts.
+* **Other dialogs.** Kodi's own screens, such as the keyboard, confirmations, the add-on browser, the file manager and its settings, keep Estuary's layout in Pneuma's look: a flat dark page, the clock where Home has it, and focus that turns white with dark text.
 * **The context menu everywhere else.** Outside Pneuma's titles, the context menu key opens Kodi's own menu.
 * **Keys.** Pneuma uses Kodi's standard keys. A remote or keyboard mapped for Kodi works unchanged.
 

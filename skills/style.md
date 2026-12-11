@@ -44,6 +44,17 @@ Noto Sans, from Estuary. Pneuma's fonts are the `pneuma_` set in `Font.xml`. Use
 
 The left edge of every Pneuma screen is 96 pixels in.
 
+## Kodi's Own Windows
+
+Windows Pneuma didn't write keep Estuary's layout and take Pneuma's look from shared pieces, so a change to one of these reaches every window:
+
+* `Defaults.xml`: a focused control is a white rounded box with dark text (`pneuma_glass_focus`, `pneuma_ink`). An idle one is glass.
+* `Font.xml`: Estuary's font names keep their sizes and take Pneuma's weights.
+* `Includes.xml`: `ColoredBackgroundImages` is the flat page, `TopBar` holds the title and the clock where Home has it, and `SettingsPanel` is the settings home's tiles.
+* A focused row in a list is a glass bar (`pneuma_glass` on `lists/focus.png`) under white text. A focused button is white under dark text. An icon on a focused button is `pneuma_ink`.
+* A switch is `pneuma/toggle-on.png` or `toggle-off.png`: a track with a hole for the knob, tinted the accent when on.
+* Colors are named ones from `colors/defaults.xml`. No window writes a hex value.
+
 ## Motion
 
 * Nothing zooms on focus. A focused card's picture shows at once, with no fade, as it is already loaded.

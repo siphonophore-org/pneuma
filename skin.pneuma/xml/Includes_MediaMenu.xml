@@ -8,9 +8,9 @@
 		<radioposx>370</radioposx>
 		<aligny>center</aligny>
 		<invalidcolor>invalid</invalidcolor>
-		<texturefocus colordiffuse="pneuma_glass">lists/focus.png</texturefocus>
+		<texturefocus colordiffuse="pneuma_glass_focus" border="14">pneuma/rounded.png</texturefocus>
 		<texturenofocus />
-		<alttexturefocus colordiffuse="$VAR[PneumaAccent]">lists/focus.png</alttexturefocus>
+		<alttexturefocus colordiffuse="pneuma_glass_focus" border="14">pneuma/rounded.png</alttexturefocus>
 		<alttexturenofocus></alttexturenofocus>
 	</include>
 	<include name="PVRQuickNavItemsCommon">
@@ -22,15 +22,15 @@
 				<align>center</align>
 				<aligny>center</aligny>
 				<font></font>
-				<texturefocus colordiffuse="$VAR[PneumaAccent]">buttons/roundbutton-fo.png</texturefocus>
+				<texturefocus colordiffuse="pneuma_glass_focus">buttons/roundbutton-fo.png</texturefocus>
 				<texturenofocus />
 				<radioposx>26</radioposx>
 				<radioposy>0</radioposy>
 				<radiowidth>40</radiowidth>
 				<radioheight>40</radioheight>
-				<textureradioonfocus>$PARAM[icon]</textureradioonfocus>
+				<textureradioonfocus colordiffuse="pneuma_ink">$PARAM[icon]</textureradioonfocus>
 				<textureradioonnofocus>$PARAM[icon]</textureradioonnofocus>
-				<textureradioofffocus>$PARAM[icon]</textureradioofffocus>
+				<textureradioofffocus colordiffuse="pneuma_ink">$PARAM[icon]</textureradioofffocus>
 				<textureradiooffnofocus>$PARAM[icon]</textureradiooffnofocus>
 				<textureradiooffdisabled colordiffuse="$VAR[PneumaAccent]">$PARAM[icon]</textureradiooffdisabled>
 				<onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TV$PARAM[area])</onclick>
@@ -280,7 +280,7 @@
 			<width>4000</width>
 			<height>100%</height>
 			<aspectratio>scale</aspectratio>
-			<texture colordiffuse="80FFFFFF">colors/black.png</texture>
+			<texture colordiffuse="pneuma_faint">colors/black.png</texture>
 			<visible>$EXP[sidebar_visible] + !System.HasActiveModalDialog</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
 		</control>

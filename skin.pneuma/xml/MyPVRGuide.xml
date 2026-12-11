@@ -21,7 +21,7 @@
 						<top>-10</top>
 						<width>100%</width>
 						<bottom>336</bottom>
-						<texture colordiffuse="E6FFFFFF">dialogs/dialog-bg-nobo.png</texture>
+						<texture colordiffuse="pneuma_text_soft">dialogs/dialog-bg-nobo.png</texture>
 					</control>
 					<control type="group">
 						<visible>Control.IsVisible(50) | Control.IsVisible(51)</visible>
@@ -37,7 +37,7 @@
 							<top>0</top>
 							<width>364</width>
 							<height>50</height>
-							<texture colordiffuse="$VAR[PneumaAccent]">colors/white.png</texture>
+							<texture colordiffuse="pneuma_faint">colors/white.png</texture>
 							<visible>Control.HasFocus(11)</visible>
 						</control>
 						<control type="image">
@@ -76,7 +76,7 @@
 								<top>0</top>
 								<width>366</width>
 								<height>49</height>
-								<texture colordiffuse="60FFFFFF">colors/white50.png</texture>
+								<texture colordiffuse="pneuma_faint">colors/white50.png</texture>
 							</control>
 							<control type="label">
 								<left>5</left>
@@ -94,7 +94,7 @@
 								<top>0</top>
 								<width>366</width>
 								<height>50</height>
-								<texture colordiffuse="$VAR[PneumaAccent]">colors/white.png</texture>
+								<texture colordiffuse="pneuma_faint">colors/white.png</texture>
 								<animation effect="fade" end="30" condition="true">Conditional</animation>
 								<visible>!Control.HasFocus(11)</visible>
 							</control>
@@ -218,7 +218,6 @@
 						<height>170</height>
 						<align>justify</align>
 						<label>$INFO[ListItem.Plot]</label>
-						<autoscroll delay="10000" time="3000" repeat="10000">Skin.HasSetting(AutoScroll)</autoscroll>
 					</control>
 				</control>
 			</control>

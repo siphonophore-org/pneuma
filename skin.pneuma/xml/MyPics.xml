@@ -34,7 +34,7 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<font>font27</font>
-					<textcolor>80FFFFFF</textcolor>
+					<textcolor>pneuma_faint</textcolor>
 					<label>$LOCALIZE[19055]</label>
 					<visible>!ListItem.IsParentFolder + ListItem.IsFolder</visible>
 				</control>

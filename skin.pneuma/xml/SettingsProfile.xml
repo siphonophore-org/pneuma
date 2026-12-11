@@ -4,18 +4,6 @@
 	<backgroundcolor>background</backgroundcolor>
 	<controls>
 		<include>DefaultBackground</include>
-		<control type="multiimage">
-			<depth>DepthBackground</depth>
-			<include>FullScreenDimensions</include>
-			<aspectratio>scale</aspectratio>
-			<fadetime>600</fadetime>
-			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
-			<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
-			<animation effect="fade" time="400">VisibleChange</animation>
-			<imagepath background="true" colordiffuse="bg_overlay">$INFO[Skin.String(HomeFanart.path)]settings$INFO[Skin.String(HomeFanart.ext)]</imagepath>
-			<visible>!Player.HasMedia + !String.IsEmpty(Skin.String(HomeFanart.path))</visible>
-		</control>
 		<control type="group" id="9100">
 			<include>OpenClose_Right</include>
 			<left>472</left>
@@ -23,13 +11,13 @@
 				<top>130</top>
 				<right>0</right>
 				<height>3</height>
-				<texture colordiffuse="$VAR[PneumaAccent]" border="2">dialogs/separator-grey.png</texture>
+				<texture colordiffuse="pneuma_track" border="2">dialogs/separator-grey.png</texture>
 			</control>
 			<control type="image">
 				<bottom>134</bottom>
 				<right>0</right>
 				<height>3</height>
-				<texture colordiffuse="$VAR[PneumaAccent]" border="2">dialogs/separator-grey.png</texture>
+				<texture colordiffuse="pneuma_track" border="2">dialogs/separator-grey.png</texture>
 			</control>
 			<control type="panel" id="2">
 				<top>148</top>
@@ -107,7 +95,7 @@
 							<top>5</top>
 							<width>320</width>
 							<height>380</height>
-							<texture colordiffuse="$VAR[PneumaAccent]">colors/grey.png</texture>
+							<texture colordiffuse="pneuma_faint">colors/grey.png</texture>
 							<bordersize>20</bordersize>
 							<include>Animation_FocusTextureFade</include>
 						</control>
@@ -182,37 +170,41 @@
 			</include>
 			<control type="list" id="9000">
 				<left>0</left>
-				<top>130</top>
+				<top>141</top>
 				<width>470</width>
-				<height>567</height>
+				<height>560</height>
 				<onleft>9100</onleft>
 				<onright>9100</onright>
 				<onup>9000</onup>
 				<ondown>9000</ondown>
 				<scrolltime>300</scrolltime>
-				<itemlayout height="85" width="470">
+				<!-- The same pills as Kodi's settings categories. -->
+				<itemlayout height="80" width="470">
 					<control type="label">
-						<left>30</left>
+						<left>52</left>
 						<right>30</right>
-						<bottom>0</bottom>
+						<height>72</height>
 						<label>$INFO[ListItem.Label]</label>
-						<font>font37</font>
+						<font>pneuma_button</font>
+						<textcolor>pneuma_text</textcolor>
 						<aligny>center</aligny>
 					</control>
 				</itemlayout>
-				<focusedlayout height="85" width="470">
+				<focusedlayout height="80" width="470">
 					<control type="image">
-						<right>0</right>
-						<bottom>0</bottom>
-						<texture colordiffuse="pneuma_glass">lists/focus.png</texture>
+						<left>24</left>
+						<width>422</width>
+						<height>72</height>
+						<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
 						<animation effect="fade" start="100" end="50" time="40" condition="!Control.HasFocus(9000)">Conditional</animation>
 					</control>
 					<control type="label">
-						<left>30</left>
+						<left>52</left>
 						<right>30</right>
-						<bottom>0</bottom>
+						<height>72</height>
 						<label>$INFO[ListItem.Label]</label>
-						<font>font37</font>
+						<font>pneuma_button</font>
+						<textcolor>pneuma_ink</textcolor>
 						<aligny>center</aligny>
 					</control>
 				</focusedlayout>

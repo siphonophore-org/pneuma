@@ -1360,10 +1360,6 @@
 		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">FF$INFO[Skin.String(pneuma.accent)]</value>
 		<value>FFAA5CC3</value>
 	</variable>
-	<variable name="PneumaAccentBack">
-		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">33$INFO[Skin.String(pneuma.accent)]</value>
-		<value>33AA5CC3</value>
-	</variable>
 	<variable name="PneumaAccentTint">
 		<value condition="!String.IsEmpty(Skin.String(pneuma.accent))">30$INFO[Skin.String(pneuma.accent)]</value>
 		<value>30AA5CC3</value>

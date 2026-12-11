@@ -27,7 +27,7 @@
 						<right>-20</right>
 						<top>-20</top>
 						<bottom>-20</bottom>
-						<texture border="40">buttons/dialogbutton-nofo.png</texture>
+						<texture colordiffuse="bg_overlay" border="14">pneuma/rounded.png</texture>
 					</control>
 					<control type="panel" id="3">
 						<onright>9001</onright>
@@ -142,7 +142,7 @@
 							<right>-20</right>
 							<top>-20</top>
 							<bottom>-20</bottom>
-							<texture border="40">buttons/dialogbutton-nofo.png</texture>
+							<texture colordiffuse="bg_overlay" border="14">pneuma/rounded.png</texture>
 						</control>
 						<control type="label">
 							<description>Label for Saved with: text</description>
@@ -216,7 +216,7 @@
 			<control type="image">
 				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
 				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
-				<texture colordiffuse="E6FFFFFF">dialogs/dialog-bg-nobo.png</texture>
+				<texture colordiffuse="pneuma_text_soft">dialogs/dialog-bg-nobo.png</texture>
 			</control>
 			<control type="panel" id="10811">
 				<top>30</top>
@@ -285,7 +285,7 @@
 						<control type="image">
 							<width>444</width>
 							<height>250</height>
-							<texture border="8" colordiffuse="$VAR[PneumaAccent]">buttons/thumbnail_focused.png</texture>
+							<texture border="8" colordiffuse="pneuma_text">buttons/thumbnail_focused.png</texture>
 							<visible>Control.HasFocus(10811)</visible>
 						</control>
 					</control>
@@ -322,7 +322,7 @@
 			<control type="image">
 				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
 				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
-				<texture colordiffuse="E6FFFFFF">dialogs/dialog-bg-nobo.png</texture>
+				<texture colordiffuse="pneuma_text_soft">dialogs/dialog-bg-nobo.png</texture>
 			</control>
 			<control type="panel" id="10811">
 				<top>30</top>
@@ -391,7 +391,7 @@
 						<control type="image">
 							<width>444</width>
 							<height>250</height>
-							<texture border="8" colordiffuse="$VAR[PneumaAccent]">buttons/thumbnail_focused.png</texture>
+							<texture border="8" colordiffuse="pneuma_text">buttons/thumbnail_focused.png</texture>
 							<visible>Control.HasFocus(10811)</visible>
 						</control>
 					</control>
@@ -417,7 +417,7 @@
 			<control type="image">
 				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
 				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
-				<texture colordiffuse="E6FFFFFF">dialogs/dialog-bg-nobo.png</texture>
+				<texture colordiffuse="pneuma_text_soft">dialogs/dialog-bg-nobo.png</texture>
 			</control>
 			<control type="panel" id="10811">
 				<top>30</top>
@@ -498,7 +498,7 @@
 						<control type="image">
 							<width>444</width>
 							<height>250</height>
-							<texture border="8" colordiffuse="$VAR[PneumaAccent]">buttons/thumbnail_focused.png</texture>
+							<texture border="8" colordiffuse="pneuma_text">buttons/thumbnail_focused.png</texture>
 						</control>
 					</control>
 				</focusedlayout>
@@ -541,7 +541,7 @@
 				<top>80</top>
 				<width>920</width>
 				<height>665</height>
-				<texture border="40">buttons/dialogbutton-nofo.png</texture>
+				<texture colordiffuse="bg_overlay" border="14">pneuma/rounded.png</texture>
 			</control>
 			<control type="list" id="3">
 			</control>

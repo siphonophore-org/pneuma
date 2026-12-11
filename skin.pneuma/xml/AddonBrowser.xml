@@ -31,7 +31,7 @@
 						<top>109</top>
 						<width>472</width>
 						<height>472</height>
-						<texture colordiffuse="AAFFFFFF">colors/black.png</texture>
+						<texture colordiffuse="pneuma_dim">colors/black.png</texture>
 					</control>
 					<control type="textbox">
 						<left>75</left>

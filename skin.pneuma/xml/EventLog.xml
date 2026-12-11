@@ -133,9 +133,9 @@
 						<aligny>top</aligny>
 						<textoffsetx>40</textoffsetx>
 						<texturenofocus />
-						<texturefocus colordiffuse="pneuma_glass">lists/focus.png</texturefocus>
+						<texturefocus colordiffuse="pneuma_glass_focus" border="14">pneuma/rounded.png</texturefocus>
 						<alttexturenofocus></alttexturenofocus>
-						<alttexturefocus colordiffuse="$VAR[PneumaAccent]">lists/focus.png</alttexturefocus>
+						<alttexturefocus colordiffuse="pneuma_glass_focus" border="14">pneuma/rounded.png</alttexturefocus>
 						<textoffsety>35</textoffsety>
 						<label>$LOCALIZE[31032]: $LOCALIZE[584]</label>
 						<altlabel>$LOCALIZE[31032]: $LOCALIZE[585]</altlabel>
@@ -149,7 +149,7 @@
 						<height>110</height>
 						<aligny>top</aligny>
 						<texturenofocus />
-						<texturefocus colordiffuse="pneuma_glass">lists/focus.png</texturefocus>
+						<texturefocus colordiffuse="pneuma_glass_focus" border="14">pneuma/rounded.png</texturefocus>
 						<textoffsetx>40</textoffsetx>
 						<textoffsety>35</textoffsety>
 					</control>

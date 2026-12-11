@@ -187,7 +187,7 @@
 			<top>55</top>
 			<width>510</width>
 			<height>855</height>
-			<texture border="40">buttons/dialogbutton-nofo.png</texture>
+			<texture colordiffuse="bg_overlay" border="14">pneuma/rounded.png</texture>
 		</control>
 		<control type="list" id="$PARAM[list_id]">
 			<left>20</left>
@@ -333,7 +333,6 @@
 				<width>830</width>
 				<bottom>list_bottom_offset</bottom>
 				<label>$VAR[FlagLabel,,[CR]]$INFO[ListItem.Genre,[COLOR grey]$LOCALIZE[515]:[/COLOR] ,[CR]]$INFO[ListItem.ParentalRatingCode,[COLOR grey]$LOCALIZE[31017]: [/COLOR],[CR]]$INFO[ListItem.TimerType,[COLOR grey]$LOCALIZE[803]:[/COLOR] ,[CR]]$VAR[RecordingSizeLabel]$VAR[ExpirationDateTimeLabel]$INFO[ListItem.Plot,[CR]]</label>
-				<autoscroll delay="10000" time="3000" repeat="10000">Skin.HasSetting(AutoScroll)</autoscroll>
 			</control>
 		</control>
 		<control type="group">
@@ -546,7 +545,7 @@
 					<control type="image" id="2">
 						<width>58</width>
 						<height>58</height>
-						<texture border="8" colordiffuse="$VAR[PneumaAccent]">buttons/thumbnail_focused.png</texture>
+						<texture border="8" colordiffuse="pneuma_text">buttons/thumbnail_focused.png</texture>
 					</control>
 					<control type="image" id="2">
 						<width>58</width>
@@ -590,7 +589,7 @@
 				<onleft>10</onleft>
 				<onright>10</onright>
 				<orientation>vertical</orientation>
-				<texturesliderbackground colordiffuse="22FFFFFF">colors/white.png</texturesliderbackground>
+				<texturesliderbackground colordiffuse="pneuma_glass">colors/white.png</texturesliderbackground>
 				<animation effect="fade" start="100" end="40" time="0" condition="!system.getbool(input.enablemouse)">Conditional</animation>
 				<visible>Control.IsVisible($PARAM[control_id])</visible>
 			</control>

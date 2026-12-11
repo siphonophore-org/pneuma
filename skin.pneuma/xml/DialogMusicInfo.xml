@@ -56,7 +56,7 @@
 						<width>660</width>
 						<height>370</height>
 						<aspectratio aligny="top">scale</aspectratio>
-						<texture fallback="special://skin/extras/home-images/music.jpg">$INFO[ListItem.Art(fanart)]</texture>
+						<texture>$INFO[ListItem.Art(fanart)]</texture>
 						<visible>String.IsEmpty(Control.GetLabel(400))</visible>
 					</control>
 					<control type="group">
@@ -67,7 +67,7 @@
 							<width>680</width>
 							<height>390</height>
 							<aspectratio>scale</aspectratio>
-							<texture colordiffuse="AAFFFFFF">colors/black.png</texture>
+							<texture colordiffuse="pneuma_dim">colors/black.png</texture>
 						</control>
 						<control type="textbox">
 							<left>16</left>
@@ -107,7 +107,7 @@
 							<width>660</width>
 							<height>370</height>
 							<aspectratio aligny="top">scale</aspectratio>
-							<texture fallback="special://skin/extras/home-images/music.jpg">$INFO[ListItem.Art(fanart)]</texture>
+							<texture>$INFO[ListItem.Art(fanart)]</texture>
 						</control>
 						<control type="group">
 							<visible>String.IsEmpty(ListItem.Art(fanart))</visible>
@@ -117,7 +117,7 @@
 								<width>670</width>
 								<height>380</height>
 								<aspectratio>scale</aspectratio>
-								<texture colordiffuse="AAFFFFFF">colors/black.png</texture>
+								<texture colordiffuse="pneuma_dim">colors/black.png</texture>
 							</control>
 							<control type="textbox">
 								<left>-14</left>
@@ -140,7 +140,7 @@
 							<width>1154</width>
 							<height>277</height>
 							<aspectratio aligny="top">scale</aspectratio>
-							<texture fallback="special://skin/extras/home-images/music.jpg">$INFO[ListItem.Art(fanart)]</texture>
+							<texture>$INFO[ListItem.Art(fanart)]</texture>
 						</control>
 						<control type="group">
 							<visible>String.IsEmpty(ListItem.Art(fanart))</visible>
@@ -150,7 +150,7 @@
 								<width>670</width>
 								<height>380</height>
 								<aspectratio>scale</aspectratio>
-								<texture colordiffuse="AAFFFFFF">colors/black.png</texture>
+								<texture colordiffuse="pneuma_dim">colors/black.png</texture>
 							</control>
 							<control type="textbox">
 								<left>-14</left>
@@ -193,7 +193,7 @@
 							<top>-10</top>
 							<width>595</width>
 							<height>100</height>
-							<texture border="21">buttons/button-nofo.png</texture>
+							<texture colordiffuse="bg_overlay" border="14">pneuma/rounded.png</texture>
 						</control>
 						<control type="label">
 							<left>40</left>
@@ -210,7 +210,7 @@
 							<top>-10</top>
 							<width>595</width>
 							<height>100</height>
-							<texture border="21" colordiffuse="$VAR[PneumaAccent]">buttons/button-fo.png</texture>
+							<texture colordiffuse="pneuma_faint" border="14">pneuma/rounded.png</texture>
 						</control>
 						<control type="label">
 							<left>40</left>
@@ -227,7 +227,7 @@
 							<top>-10</top>
 							<width>595</width>
 							<height>100</height>
-							<texture border="21">buttons/button-nofo.png</texture>
+							<texture colordiffuse="bg_overlay" border="14">pneuma/rounded.png</texture>
 						</control>
 						<control type="label">
 							<left>40</left>
@@ -241,7 +241,6 @@
 						<control type="group">
 							<left>230</left>
 							<top>28</top>
-							<include condition="Skin.HasSetting(circle_rating) | Skin.HasSetting(circle_userrating)">RatingCircle</include>
 						</control>
 					</itemlayout>
 					<focusedlayout height="72.5" width="595" condition="Container.Content(albums)">
@@ -250,7 +249,7 @@
 								<top>-10</top>
 								<width>595</width>
 								<height>100</height>
-								<texture border="21" colordiffuse="$VAR[PneumaAccent]">buttons/button-fo.png</texture>
+								<texture colordiffuse="pneuma_faint" border="14">pneuma/rounded.png</texture>
 							</control>
 							<control type="label">
 								<left>40</left>
@@ -264,7 +263,6 @@
 							<control type="group">
 								<left>230</left>
 								<top>28</top>
-								<include condition="Skin.HasSetting(circle_rating) | Skin.HasSetting(circle_userrating)">RatingCircle</include>
 							</control>
 						</control>
 					</focusedlayout>
@@ -273,7 +271,7 @@
 							<top>-10</top>
 							<width>250</width>
 							<height>312</height>
-							<texture border="21">buttons/button-nofo.png</texture>
+							<texture colordiffuse="bg_overlay" border="14">pneuma/rounded.png</texture>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -298,7 +296,6 @@
 						<control type="group">
 							<left>230</left>
 							<top>28</top>
-							<include condition="Skin.HasSetting(circle_rating) | Skin.HasSetting(circle_userrating)">RatingCircle</include>
 						</control>
 					</itemlayout>
 					<focusedlayout height="360" width="236" condition="Container.Content(artists)">
@@ -309,7 +306,7 @@
 								<top>-10</top>
 								<width>250</width>
 								<height>312</height>
-								<texture border="21">buttons/button-nofo.png</texture>
+								<texture colordiffuse="bg_overlay" border="14">pneuma/rounded.png</texture>
 							</control>
 							<control type="image">
 								<left>30</left>
@@ -335,14 +332,13 @@
 							<control type="group">
 								<left>230</left>
 								<top>28</top>
-								<include condition="Skin.HasSetting(circle_rating) | Skin.HasSetting(circle_userrating)">RatingCircle</include>
 							</control>
 							<control type="image">
 								<left>16</left>
 								<top>6</top>
 								<width>218</width>
 								<height>280</height>
-								<texture border="8" colordiffuse="$VAR[PneumaAccent]">buttons/thumbnail_focused.png</texture>
+								<texture border="8" colordiffuse="pneuma_text">buttons/thumbnail_focused.png</texture>
 								<animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
 							</control>
 						</control>
@@ -358,7 +354,7 @@
 					<onup>130</onup>
 					<ondown>50</ondown>
 					<align>center</align>
-					<itemgap>-15</itemgap>
+					<itemgap>8</itemgap>
 					<orientation>horizontal</orientation>
 					<control type="group" id="420">
 						<width>264</width>
@@ -437,7 +433,7 @@
 						<width>450</width>
 						<height>390</height>
 						<aspectratio>scale</aspectratio>
-						<texture colordiffuse="AAFFFFFF">colors/black.png</texture>
+						<texture colordiffuse="pneuma_dim">colors/black.png</texture>
 					</control>
 					<control type="group">
 						<left>1275</left>

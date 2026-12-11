@@ -41,7 +41,7 @@
 						<width>526</width>
 						<height>801</height>
 						<aspectratio>stretch</aspectratio>
-						<texture colordiffuse="AAFFFFFF" fallback="DefaultVideo.png">colors/black.png</texture>
+						<texture colordiffuse="pneuma_dim" fallback="DefaultVideo.png">colors/black.png</texture>
 					</control>
 					<control type="image">
 						<left>14</left>
@@ -58,13 +58,13 @@
 			<control type="group">
 				<top>154</top>
 				<left>70</left>
-				<visible>String.IsEqual(ListItem.DBType,musicvideo) + !Skin.HasSetting(show_musicvideoposter)</visible>
+				<visible>String.IsEqual(ListItem.DBType,musicvideo)</visible>
 				<include>OpenClose_Left</include>
 				<control type="image">
 					<width>526</width>
 					<height>801</height>
 					<aspectratio>stretch</aspectratio>
-					<texture colordiffuse="FF555555">DefaultVideo.png</texture>
+					<texture colordiffuse="pneuma_faint">DefaultVideo.png</texture>
 				</control>
 				<control type="image">
 					<left>10</left>
@@ -130,7 +130,6 @@
 						<width>670</width>
 						<height>363</height>
 						<label fallback="19055">$INFO[ListItem.Plot]</label>
-						<autoscroll delay="10000" time="5000" repeat="10000">Skin.HasSetting(AutoScroll)</autoscroll>
 						<visible>Integer.IsGreater(Container(4000).NumItems,0)</visible>
 					</control>
 					<control type="textbox">
@@ -139,7 +138,6 @@
 						<width>1165</width>
 						<height>363</height>
 						<label fallback="19055">$INFO[ListItem.Plot]</label>
-						<autoscroll delay="10000" time="5000" repeat="10000">Skin.HasSetting(AutoScroll)</autoscroll>
 						<visible>!Integer.IsGreater(Container(4000).NumItems,0)</visible>
 					</control>
 				</control>
@@ -420,7 +418,7 @@
 								<top>16</top>
 								<width>232</width>
 								<height>285</height>
-								<texture border="8" colordiffuse="$VAR[PneumaAccent]">buttons/thumbnail_focused.png</texture>
+								<texture border="8" colordiffuse="pneuma_text">buttons/thumbnail_focused.png</texture>
 							</control>
 						</control>
 					</focusedlayout>
@@ -513,7 +511,7 @@
 								<top>16</top>
 								<width>194</width>
 								<height>287</height>
-								<texture border="8" colordiffuse="$VAR[PneumaAccent]">buttons/thumbnail_focused.png</texture>
+								<texture border="8" colordiffuse="pneuma_text">buttons/thumbnail_focused.png</texture>
 							</control>
 						</control>
 					</focusedlayout>
@@ -528,7 +526,7 @@
 					<onup>140</onup>
 					<ondown condition="!Integer.IsGreater(Container(5000).Position,4)">SetFocus(50,$INFO[Container(5000).Position])</ondown>
 					<ondown condition="Integer.IsGreater(Container(5000).Position,4)">SetFocus(50,4)</ondown>
-					<itemgap>-18</itemgap>
+					<itemgap>8</itemgap>
 					<align>center</align>
 					<orientation>horizontal</orientation>
 					<scrolltime tween="quadratic">200</scrolltime>
@@ -678,7 +676,7 @@
 				<width>1400</width>
 				<height>44</height>
 				<font>font20_title</font>
-				<textcolor>99FFFFFF</textcolor>
+				<textcolor>pneuma_dim</textcolor>
 				<shadowcolor>text_shadow</shadowcolor>
 				<haspath>true</haspath>
 				<label>$VAR[VideoInfoBottomLabelVar]</label>
