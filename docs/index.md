@@ -1,6 +1,6 @@
 # Pneuma
 
-![Pneuma](brand/logo.svg){ width="96" }
+![Pneuma](https://raw.githubusercontent.com/siphonophore-org/siphonophore/main/brand/pneuma/logo.svg){ width="96" }
 
 Pneuma is a clean, Swiftfin-style Kodi skin for Jellyfin. Home rows, library tabs and detail pages come straight from your Jellyfin server through [JellyCon](https://github.com/jellyfin/jellycon), with no Kodi library scan.
 

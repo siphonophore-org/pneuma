@@ -9,6 +9,12 @@ Documentation describes the release it ships with. It reads as if this version w
 * Write what Pneuma does. Never write what it used to do, what it no longer does, or what it now does.
 * History belongs in each add-on's `<news>` and the GitHub release notes.
 
+## Images
+
+The logo, the banner and every other brand image live in the `siphonophore` repository's `brand/pneuma/` folder, built by its `scripts/build_brand.py`. Pneuma links them by their raw address and keeps no copy. Screenshots stay here, under `docs/screenshots/`. An add-on's own `icon.png` and `fanart.jpg` stay in the add-on, as Kodi reads them from there.
+
+The README follows the other Siphonophore projects: the banner, one paragraph, **What It Does**, **The Name**, **Documentation**, then credits and license.
+
 ## Writing Style
 
 * Short sentences. One idea each.
