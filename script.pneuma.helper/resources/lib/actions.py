@@ -381,11 +381,24 @@ def _play_playlist(api, playlist_id, shuffled=False):
         # Each entry names its own tracks, so JellyCon never stops to ask.
         return play_path(entry["Id"], resume_ticks, tracks=default_tracks(entry))
 
-    start(path(entries[0], 0))
-    # The rest join once the first is playing, as starting a title clears the queue.
-    if len(entries) > 1 and wait_for("Player.HasMedia + !String.IsEmpty(Window(Home).Property(Pneuma.Player.Started))", 60):
-        for entry in entries[1:QUEUE_LIMIT]:
-            xbmc.executebuiltin("RunPlugin({}&action=add_to_playlist)".format(path(entry)), True)
+    # JellyCon stops whatever plays before it handles any request, so entries can't join a title
+    # that's playing. They're all queued first, each through JellyCon so it reports their progress,
+    # and then the queue starts.
+    queue = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+    queue.clear()
+    for count, entry in enumerate(entries[:QUEUE_LIMIT]):
+        xbmc.executebuiltin("RunPlugin({}&action=add_to_playlist)".format(path(entry, 0)))
+        waited = 0
+        while queue.size() <= count and waited < 80:
+            xbmc.sleep(100)
+            waited += 1
+        if queue.size() <= count:
+            break
+    if not queue.size():
+        HOME.clearProperty(LOADING)
+        say(32035)
+        return
+    xbmc.Player().play(queue)
 
 
 def shuffle(item_id):
@@ -484,10 +497,6 @@ def menu():
         choices.append((text(32017), lambda: trailer(item_id)))
     if kind in SHUFFLE_TYPES:
         choices.append((shuffle_label(kind), lambda: shuffle(item_id)))
-    # A queue only exists while something plays, which for Pneuma means music: leaving the video
-    # player stops it.
-    if kind in PLAYABLE + ("Audio",) and xbmc.getCondVisibility("Player.HasMedia"):
-        choices.append((text(32067), lambda: queue(item_id)))
     if kind in PLAYABLE + ("Audio", "MusicAlbum", "Series", "Season"):
         choices.append((text(32069), lambda: add_to_playlist(item_id)))
     entry = xbmc.getInfoLabel("ListItem.Property(pneuma.entry)")
@@ -836,12 +845,6 @@ def open_tag(tag_id, kind, name):
         wait_for("Window.IsActive(home)", 2)
         xbmc.sleep(200)
     _show_other(tag_id, kind.lower(), False, name.replace("|", " ").replace(":", " "))
-
-
-def queue(item_id):
-    """Adds a title to the end of what's playing, through JellyCon's own queue."""
-    xbmc.executebuiltin("RunPlugin({}&action=add_to_playlist)".format(play_path(item_id)))
-    say(32066)
 
 
 def library_back():

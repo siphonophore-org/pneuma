@@ -42,6 +42,8 @@ A library tab is a grid of posters, or square cards for music and playlists. The
 
 ### View Options
 
+![View options](screenshots/pneuma/view.jpg)
+
 The button at the top of the letter column sets how one library sorts and which of its titles show. Each library keeps its own choices.
 
 | Option | Does |
@@ -66,6 +68,8 @@ An album, collection or playlist card on Home or in search opens the same grid, 
 When the server has Live TV, a **Live** tab can join the tab bar under [Settings → Libraries](Settings.md#libraries). It shows the guide: channels down the side and programs across a time line, with a line at the current time. Down moves into the guide, and Up from the first channel returns to the tab bar. The focused program's title, time, episode and overview sit above the grid. Enter on a program that's airing plays its channel. On a later program it says when the program starts.
 
 ## Search
+
+![Suggestions](screenshots/pneuma/suggest.jpg)
 
 ![Search results](screenshots/pneuma/search.jpg)
 
@@ -95,6 +99,8 @@ Under the buttons, a page shows the rows it has something for:
 
 ### People
 
+![A person's page](screenshots/pneuma/person.jpg)
+
 A person's page has their picture, when and where they were born, what's written about them, and rows of the **Movies** and **Shows** on the server they're in. Enter on one opens its page, and Back returns to the person.
 
 ### Seasons and Episodes
@@ -117,7 +123,6 @@ The context menu key on any Pneuma title, or holding Select on it, opens:
 * **Mark show as favorite** or **Remove show from favorites**, named the same way
 * **Play trailer**
 * **Shuffle show**, named the same way, for shows, seasons, albums and playlists
-* **Add to queue**, which adds the title to the end of what's playing
 * **Add to playlist**, into one of your playlists or a playlist named there and then
 * **Remove from playlist**, on a title inside a playlist
 * **Go to** an album's or a track's artist, which lists the artist's albums

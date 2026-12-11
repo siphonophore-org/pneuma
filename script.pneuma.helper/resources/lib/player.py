@@ -464,9 +464,9 @@ def show_queue():
 
 
 def menu():
-    """The player's options button: speed, quality, the queue, and Kodi's own picture settings."""
-    choices = [(items.text(32342), choose_speed), (items.text(32345), choose_quality),
-               (items.text(32347), show_queue), (items.text(32349), None)]
+    """The player's options button: speed, the queue, and Kodi's own picture settings."""
+    # Quality (choose_quality) stays out of the menu until its restart is proven on more streams.
+    choices = [(items.text(32342), choose_speed), (items.text(32347), show_queue), (items.text(32349), None)]
     choice = xbmcgui.Dialog().select(items.text(32341), [label for label, _ in choices])
     if choice < 0:
         return

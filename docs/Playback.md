@@ -34,8 +34,7 @@ The options button at the right of the controls opens:
 | Option | Does |
 | :--- | :--- |
 | **Playback speed** | 0.75x to 2x. Kodi changes speed only for streams it plays in sync with the display, and says so when it can't. |
-| **Quality** | **As it is**, or a bitrate the server converts the title to fit. The title starts again from the same moment. This is JellyCon's own setting. |
-| **Queue** | What's queued, with the title playing marked. Enter on another plays it. |
+| **Queue** | What's queued behind the title playing, such as the rest of a playlist. Enter on another plays it. |
 | **Picture settings** | Kodi's own video settings. |
 
 The previous and next buttons move by chapter when the title has chapters, and otherwise through the queue.
