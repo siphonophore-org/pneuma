@@ -102,12 +102,24 @@
 				</control>
 			</control>
 
+			<!-- A person's page shows their picture beside what's known of them. -->
+			<control type="image">
+				<left>1424</left>
+				<top>110</top>
+				<width>400</width>
+				<height>600</height>
+				<aspectratio aligny="top">keep</aspectratio>
+				<texture background="true">$INFO[Window(Home).Property(Pneuma.Details.Portrait)]</texture>
+				<visible>String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Person)</visible>
+				<animation effect="fade" start="100" end="0" time="250" condition="ControlGroup(200).HasFocus()">Conditional</animation>
+				<animation effect="fade" time="200">VisibleChange</animation>
+			</control>
+
 			<!-- Buttons: Play or Resume in words, then icons. The line under them names the focused
 			     icon, or shows how far in a title is and the time left. -->
 			<control type="group">
 				<left>96</left>
 				<top>630</top>
-				<animation effect="fade" start="100" end="0" time="250" condition="Control.HasFocus(230)">Conditional</animation>
 				<!-- The page opens at once with what its card knew. Its buttons follow when the helper has the rest. -->
 				<control type="group">
 					<top>18</top>
@@ -165,20 +177,16 @@
 				</control>
 			</control>
 
-			<!-- Rows under the buttons -->
+			<!-- Rows under the buttons. Only rows with something to list show, and the list scrolls itself
+			     to the focused one. Includes_DetailsRows.xml has the rows and how focus moves between them. -->
 			<control type="grouplist" id="200">
 				<usecontrolcoords>true</usecontrolcoords>
 				<onup>90</onup>
 				<top>800</top>
 				<width>1920</width>
-				<height>4000</height>
+				<height>810</height>
 				<itemgap>10</itemgap>
-				<!-- On the last row, the rows rise a little more so its titles clear the bottom edge. -->
-				<animation effect="slide" end="0,-120" time="300" tween="cubic" easing="out" condition="Control.HasFocus(230)">Conditional</animation>
-				<!-- The list never scrolls itself. Rows above the focused one slide away, except that the last
-				     row keeps the row above it, so the page never scrolls past its end. -->
-				<animation effect="slide" end="0,-90" time="300" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [Control.HasFocus(220) | Control.HasFocus(230)]">Conditional</animation>
-				<animation effect="slide" end="0,-420" time="300" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [[Control.HasFocus(220) + !$EXP[PneumaDetailsInSeason] + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]] | Control.HasFocus(230)]">Conditional</animation>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
 
 				<!-- Seasons. Wrapped in a group, as the rows are, so Down reaches the episodes. -->
 				<control type="group">
@@ -186,7 +194,7 @@
 					<visible>String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)</visible>
 					<control type="list" id="210">
 						<onup>90</onup>
-						<ondown>211</ondown>
+						<ondown>SetFocus($VAR[PneumaRowBelow210])</ondown>
 						<onclick>SetProperty(Pneuma.Opening,$INFO[ListItem.Property(pneuma.id)],home)</onclick>
 						<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=Season)</onclick>
 						<onback condition="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))">RunScript(script.pneuma.helper,action=pageback)</onback>
@@ -195,7 +203,6 @@
 						<height>80</height>
 						<orientation>horizontal</orientation>
 						<visible>String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series)</visible>
-						<animation effect="fade" start="100" end="0" time="200" condition="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [Control.HasFocus(220) | Control.HasFocus(230)]">Conditional</animation>
 						<itemlayout width="236" height="80">
 							<control type="label">
 								<width>220</width>
@@ -245,37 +252,7 @@
 					</control>
 				</control>
 
-				<include content="PneumaLandscapeRow">
-					<param name="id" value="211" />
-					<param name="onup" value="210" />
-					<param name="ondown" value="220" />
-					<param name="header" value="$LOCALIZE[31908]" />
-					<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
-					<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-					<param name="content" value="plugin://script.pneuma.helper/?row=episodes&amp;id=$INFO[Window(Home).Property(Pneuma.Details.SeriesId)]&amp;season=$VAR[PneumaDetailsSeason]" />
-					<param name="visible" value="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) | $EXP[PneumaDetailsInSeason]" />
-					<param name="passed" value="String.IsEqual(Window(Home).Property(Pneuma.Details.Type),Series) + [[Control.HasFocus(220) + !$EXP[PneumaDetailsInSeason] + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]] | Control.HasFocus(230)]" />
-				</include>
-				<include content="PneumaCastRow">
-					<param name="id" value="220" />
-					<param name="onup" value="211" />
-					<param name="ondown" value="230" />
-					<param name="header" value="$LOCALIZE[31909]" />
-					<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
-					<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-					<param name="content" value="plugin://script.pneuma.helper/?row=cast&amp;id=$INFO[Window(Home).Property(Pneuma.Details.Id)]$VAR[PneumaRefresh]" />
-					<param name="visible" value="Integer.IsGreater(Container(220).NumItems,0) | Container(220).IsUpdating" />
-				</include>
-				<include content="PneumaPosterRow">
-					<param name="id" value="230" />
-					<param name="onup" value="220" />
-					<param name="ondown" value="230" />
-					<param name="header" value="$LOCALIZE[31910]" />
-					<param name="onback" value="RunScript(script.pneuma.helper,action=pageback)" />
-					<param name="onback_condition" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.Stack))" />
-					<param name="content" value="plugin://script.pneuma.helper/?row=similar&amp;id=$INFO[Window(Home).Property(Pneuma.Details.Id)]" />
-					<param name="visible" value="!$EXP[PneumaDetailsInSeason] + [Integer.IsGreater(Container(230).NumItems,0) | Container(230).IsUpdating]" />
-				</include>
+				<include>PneumaDetailsRows</include>
 			</control>
 		</control>
 	</controls>

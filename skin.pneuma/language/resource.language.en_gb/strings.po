@@ -587,3 +587,27 @@ msgstr ""
 msgctxt "#31961"
 msgid "No results"
 msgstr ""
+
+msgctxt "#31962"
+msgid "Chapters"
+msgstr ""
+
+msgctxt "#31963"
+msgid "Extras"
+msgstr ""
+
+msgctxt "#31964"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#31965"
+msgid "Shows"
+msgstr ""
+
+msgctxt "#31966"
+msgid "More from"
+msgstr ""
+
+msgctxt "#31967"
+msgid "Media details"
+msgstr ""

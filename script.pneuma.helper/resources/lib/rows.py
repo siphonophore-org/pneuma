@@ -9,6 +9,11 @@
     ?row=episodes&id=series&season=season
     ?row=cast&id=item
     ?row=similar&id=item
+    ?row=chapters&id=item         a title's chapters, each with its picture and where it starts
+    ?row=extras&id=item           a title's special features
+    ?row=collection&id=boxset     the titles in the collection a movie belongs to
+    ?row=person&id=person&type=Movie|Series   what a person is in
+    ?row=media&id=item&version=   a title's versions and streams, as cards of text
     ?row=library&id=view&type=movies&sort=name&letter=M
     ?row=search&q=text&type=movies|shows|episodes
     ?action=open&id=item          opens the item (items' own path)
@@ -23,7 +28,8 @@ import xbmcgui
 import xbmcplugin
 
 from . import actions
-from .items import LANDSCAPE_WIDTH, list_item
+from .items import (LANDSCAPE_WIDTH, audio_lines, clock, list_item, media_size, subtitle_name, text,
+                    video_lines)
 from .jellyfin import Jellyfin
 from .source import log
 
@@ -77,7 +83,7 @@ def _views(api, params):
 
 
 # Rows about one title, which list nothing until the page names it.
-NEED_ID = ("library", "seasons", "episodes", "similar")
+NEED_ID = ("library", "seasons", "episodes", "similar", "extras", "collection", "person")
 
 
 def _cast(api, params):
@@ -98,6 +104,61 @@ def _cast(api, params):
             li.setArt({"thumb": api.image(person["Id"], "Primary", person["PrimaryImageTag"], 320)})
         li.setProperties({"pneuma.id": person["Id"], "pneuma.type": "Person", "pneuma.subtitle": role})
         yield "", li, False
+
+
+def _chapters(api, params):
+    """A title's chapters. One chapter, or chapters with no names and no pictures, say nothing a
+    progress bar doesn't, so they list nothing."""
+    item = api.item(params.get("id", ""))
+    chapters = item.get("Chapters") or []
+    if len(chapters) < 2 or not any(c.get("ImageTag") for c in chapters):
+        return
+    for index, chapter in enumerate(chapters):
+        ticks = chapter.get("StartPositionTicks", 0)
+        li = xbmcgui.ListItem(chapter.get("Name") or text(32041) % (index + 1), offscreen=True)
+        image = ""
+        if chapter.get("ImageTag"):
+            image = api.image(item["Id"], "Chapter", chapter["ImageTag"], LANDSCAPE_WIDTH, index)
+        li.setArt({"landscape": image, "thumb": image})
+        li.setProperties({"pneuma.id": item["Id"], "pneuma.type": "Chapter", "pneuma.ticks": str(ticks),
+                          "pneuma.subtitle": clock(ticks), "pneuma.meta": clock(ticks)})
+        yield "", li, False
+
+
+def _media(api, params):
+    """A title's versions and streams as cards of text. A version's card picks that version."""
+    item = api.item(params.get("id", ""))
+    sources = item.get("MediaSources") or []
+    if not sources:
+        return
+    chosen = next((s for s in sources if s.get("Id") == params.get("version")), sources[0])
+
+    def card(heading, lines, **properties):
+        li = xbmcgui.ListItem(heading, offscreen=True)
+        li.setProperties(dict({"pneuma.detail": "[CR]".join(line for line in lines if line)}, **properties))
+        return "", li, False
+
+    if len(sources) > 1:
+        for source in sources:
+            yield card(text(32042), [source.get("Name", ""), media_size(source)],
+                       **{"pneuma.id": item["Id"], "pneuma.type": "Version", "pneuma.version": source.get("Id", ""),
+                          "pneuma.on": "true" if source is chosen else ""})
+    streams = chosen.get("MediaStreams") or []
+    for stream in streams:
+        if stream.get("Type") == "Video":
+            yield card(text(32043), video_lines(stream))
+    for stream in streams:
+        if stream.get("Type") == "Audio":
+            yield card(text(32324), audio_lines(stream))
+    subtitles = [s for s in streams if s.get("Type") == "Subtitle"]
+    if subtitles:
+        names = []
+        for stream in subtitles:
+            name = subtitle_name(stream)
+            if name not in names:
+                names.append(name)
+        yield card(text(32320), [", ".join(names[:12]) + ("…" if len(names) > 12 else "")])
+    yield card(text(32044), [(chosen.get("Container") or "").upper(), media_size(chosen)])
 
 
 def _channels(api, params):
@@ -125,6 +186,12 @@ def _items(api, params):
         return api.episodes(item_id, params.get("season", ""))
     if row == "similar":
         return api.similar(item_id)
+    if row == "extras":
+        return api.extras(item_id)
+    if row == "collection":
+        return api.items(item_id, types="children")
+    if row == "person":
+        return api.person_items(item_id, params.get("type", "Movie"))
     if row == "search":
         kind = SEARCH_KINDS.get(params.get("type", ""))
         return api.search(params["q"], kind) if params.get("q") and kind else []
@@ -161,6 +228,10 @@ def run(argv):
                 entries = list(_views(api, params))
             elif row == "cast":
                 entries = list(_cast(api, params))
+            elif row == "chapters":
+                entries = list(_chapters(api, params))
+            elif row == "media":
+                entries = list(_media(api, params))
             elif row == "library" and params.get("type") == "livetv":
                 entries = list(_channels(api, params))
             else:

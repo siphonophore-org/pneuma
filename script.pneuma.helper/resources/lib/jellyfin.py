@@ -34,7 +34,7 @@ GRID_FIELDS = ",".join(f for f in FIELDS.split(",") if f not in ("Overview", "Ge
 GRID = dict(LIST, Fields=GRID_FIELDS)
 
 # Cast, streams, taglines and studios are slow to list across many items, so only one item's page asks for them.
-DETAIL_FIELDS = FIELDS + ",People,MediaStreams,MediaSources,Taglines,Studios"
+DETAIL_FIELDS = FIELDS + ",People,MediaStreams,MediaSources,Taglines,Studios,Chapters,ProviderIds"
 
 CACHE_SECONDS = 300
 # One item's page reads it a few times in a row: the page, its cast row, its Play button.
@@ -277,6 +277,32 @@ class Jellyfin:
     def similar(self, item_id, limit=16):
         return self.get("/Items/{}/Similar".format(item_id), {
             "userId": self.user, "Limit": limit, **LIST,
+        }).get("Items", [])
+
+    def extras(self, item_id):
+        """A title's special features: deleted scenes, interviews and the like."""
+        data = self.get("/Items/{}/SpecialFeatures".format(item_id), {"userId": self.user, **LIST})
+        return data if isinstance(data, list) else []
+
+    def collection_of(self, item):
+        """The collection a movie belongs to, or None. The server has no way to ask which collections
+        hold a title, so this goes by TMDb: a movie names its TMDb collection, and a collection made
+        from TMDb carries that same id."""
+        wanted = (item.get("ProviderIds") or {}).get("TmdbCollection")
+        if not wanted:
+            return None
+        sets = self.get("/Items", {
+            "userId": self.user, "IncludeItemTypes": "BoxSet", "Recursive": "true",
+            "Fields": "ProviderIds", "EnableTotalRecordCount": "false", "EnableImages": "false",
+        }).get("Items", [])
+        return next((s for s in sets if (s.get("ProviderIds") or {}).get("Tmdb") == wanted), None)
+
+    def person_items(self, person_id, kind, limit=60):
+        """What a person is in, newest first."""
+        return self.get("/Items", {
+            "userId": self.user, "PersonIds": person_id, "IncludeItemTypes": kind, "Recursive": "true",
+            "SortBy": "PremiereDate,ProductionYear,SortName", "SortOrder": "Descending", "Limit": limit,
+            **LIST, "EnableTotalRecordCount": "false",
         }).get("Items", [])
 
     def search(self, term, kind, limit=40):

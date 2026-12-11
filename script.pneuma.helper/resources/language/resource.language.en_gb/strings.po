@@ -140,6 +140,38 @@ msgctxt "#32038"
 msgid "Couldn't save that. Check your server."
 msgstr ""
 
+msgctxt "#32041"
+msgid "Chapter %d"
+msgstr ""
+
+msgctxt "#32042"
+msgid "Version"
+msgstr ""
+
+msgctxt "#32043"
+msgid "Video"
+msgstr ""
+
+msgctxt "#32044"
+msgid "File"
+msgstr ""
+
+msgctxt "#32045"
+msgid "Unknown"
+msgstr ""
+
+msgctxt "#32046"
+msgid "Born %s"
+msgstr ""
+
+msgctxt "#32047"
+msgid "%s to %s"
+msgstr ""
+
+msgctxt "#32048"
+msgid "person"
+msgstr ""
+
 msgctxt "#32100"
 msgid "Account"
 msgstr ""

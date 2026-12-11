@@ -10,6 +10,7 @@ import os
 import re
 import urllib.parse
 
+import xbmc
 import xbmcaddon
 import xbmcgui
 
@@ -95,6 +96,78 @@ def clip(words, limit):
 PLOT_DETAILS, PLOT_HERO, PLOT_LINE = 190, 175, 64
 
 
+def clock(ticks):
+    """Where in a title something starts, such as 1:04:30."""
+    seconds = int((ticks or 0) / TICKS_PER_SECOND)
+    hours, rest = divmod(seconds, 3600)
+    return "{}:{:02d}:{:02d}".format(hours, *divmod(rest, 60)) if hours else "{}:{:02d}".format(*divmod(rest, 60))
+
+
+def media_size(source):
+    """A version's size and bitrate, such as 42.1 GB · 58 Mbps."""
+    parts = []
+    size = source.get("Size") or 0
+    if size:
+        parts.append("{:.1f} GB".format(size / 1e9) if size >= 1e9 else "{:.0f} MB".format(size / 1e6))
+    if source.get("Bitrate"):
+        parts.append(text(32154) % "{:.1f}".format(source["Bitrate"] / 1e6))
+    return "  ·  ".join(parts)
+
+
+VIDEO_CODECS = {"hevc": "HEVC", "h264": "H.264", "av1": "AV1", "vp9": "VP9", "mpeg2video": "MPEG-2",
+                "mpeg4": "MPEG-4", "vc1": "VC-1"}
+VIDEO_RANGES = {"HDR10": "HDR10", "HDR10Plus": "HDR10+", "HLG": "HLG", "DOVI": "Dolby Vision",
+                "DOVIWithHDR10": "Dolby Vision", "DOVIWithHLG": "Dolby Vision", "DOVIWithSDR": "Dolby Vision"}
+AUDIO_CODECS = {"aac": "AAC", "ac3": "Dolby Digital", "eac3": "Dolby Digital Plus", "truehd": "Dolby TrueHD",
+                "dts": "DTS", "flac": "FLAC", "opus": "Opus", "mp3": "MP3", "vorbis": "Vorbis"}
+SUBTITLE_CODECS = {"subrip": "SRT", "srt": "SRT", "pgssub": "PGS", "hdmv_pgs_subtitle": "PGS", "ass": "ASS",
+                   "ssa": "SSA", "dvdsub": "VobSub", "dvd_subtitle": "VobSub", "mov_text": "Text",
+                   "webvtt": "WebVTT"}
+
+
+def language_name(code):
+    """The language's name, such as English for eng, or empty when the track has none."""
+    code = (code or "").lower()
+    if code in ("", "und"):
+        return ""
+    return xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or code.upper()
+
+
+def video_lines(stream):
+    width, height = stream.get("Width") or 0, stream.get("Height") or 0
+    size = "4K" if width >= 3800 else "1080p" if width >= 1900 else "720p" if width >= 1260 else (
+        "{}p".format(height) if height else "")
+    codec = (stream.get("Codec") or "").lower()
+    first = [size, VIDEO_CODECS.get(codec, codec.upper()), VIDEO_RANGES.get(stream.get("VideoRangeType") or "", "")]
+    second = []
+    if stream.get("RealFrameRate") or stream.get("AverageFrameRate"):
+        second.append("{:g} fps".format(round(stream.get("RealFrameRate") or stream["AverageFrameRate"], 3)))
+    if stream.get("BitRate"):
+        second.append(text(32154) % "{:.1f}".format(stream["BitRate"] / 1e6))
+    if stream.get("BitDepth"):
+        second.append("{}-bit".format(stream["BitDepth"]))
+    return ["  ·  ".join(p for p in first if p), "  ·  ".join(second)]
+
+
+def audio_lines(stream):
+    codec = (stream.get("Codec") or "").lower()
+    layout = stream.get("ChannelLayout") or ""
+    layout = {"stereo": text(32329), "mono": text(32327)}.get(layout, layout)
+    first = [language_name(stream.get("Language")), AUDIO_CODECS.get(codec, codec.upper()), layout]
+    second = []
+    if stream.get("BitRate"):
+        second.append("{:.0f} kbps".format(stream["BitRate"] / 1000))
+    if stream.get("SampleRate"):
+        second.append("{:g} kHz".format(stream["SampleRate"] / 1000))
+    return ["  ·  ".join(p for p in first if p), "  ·  ".join(second)]
+
+
+def subtitle_name(stream):
+    codec = (stream.get("Codec") or "").lower()
+    return " ".join(p for p in (language_name(stream.get("Language")) or text(32045),
+                                SUBTITLE_CODECS.get(codec, codec.upper())) if p)
+
+
 def episode_code(item):
     season, episode = item.get("ParentIndexNumber"), item.get("IndexNumber")
     if season == 0:
@@ -130,7 +203,7 @@ def meta_line(item):
 
 # What a kind is called in a sentence, such as "Mark show as watched". Anything else is a title.
 KIND_NAMES = {"Movie": 32022, "Series": 32023, "Season": 32024, "Episode": 32025, "Video": 32026, "MusicVideo": 32027,
-              "MusicAlbum": 32032, "Playlist": 32033}
+              "MusicAlbum": 32032, "Playlist": 32033, "Person": 32048}
 
 
 def played_label(kind, played):
@@ -155,7 +228,7 @@ def rating(item):
 # Kinds that are watched one at a time, so an unwatched one gets a corner rather than a count.
 WATCHABLE = ("Movie", "Episode", "Video", "MusicVideo")
 # Kinds Jellyfin can't mark watched as a whole.
-UNMARKABLE = ("Playlist", "TvChannel", "CollectionFolder", "UserView", "MusicAlbum", "Audio")
+UNMARKABLE = ("Playlist", "TvChannel", "CollectionFolder", "UserView", "MusicAlbum", "Audio", "Person")
 # JellyCon plays every episode or track under these in random order.
 SHUFFLE_TYPES = ("Series", "Season", "Playlist", "MusicAlbum")
 

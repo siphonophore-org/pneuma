@@ -38,7 +38,8 @@ PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
           "Fanart", "Logo", "SeriesId", "SeasonId", "Progress", "Remaining", "PlayPath",
           "ResumePath", "PlayLabel", "Rating", "Played", "Markable", "Favorite", "Director",
-          "Shuffle", "Trailer", "PlayedLabel", "FavoriteLabel", "ShuffleLabel", "Loading")
+          "Shuffle", "Trailer", "PlayedLabel", "FavoriteLabel", "ShuffleLabel", "Loading",
+          "Collection", "CollectionId", "Version", "Media", "Portrait")
 YOUTUBE = "plugin.video.youtube"
 
 
@@ -185,9 +186,30 @@ def open_details(item_id, came_back=False, kind=""):
     people = item.get("People") or []
     directors = [p["Name"] for p in people if p.get("Type") == "Director"]
     user = item.get("UserData") or {}
+    collection = api.collection_of(item) if kind == "Movie" else None
+    sources = item.get("MediaSources") or []
+    # A page opened again, such as after playback, keeps the version picked on it.
+    version = HOME.getProperty(PREFIX + "Version") if shown == item_id else ""
+    if version not in [s.get("Id") for s in sources]:
+        version = ""
+    meta = meta_line(item)
+    portrait = ""
+    if kind == "Person":
+        meta = person_line(item)
+        portrait = pictures.get("poster", "")
     if not still_wanted():
         return False
+    # Kodi lists a row again only while the row shows, and rows with nothing to list are hidden. The
+    # page holds its loading state a moment past the new title, which shows every row long enough
+    # to ask for that title's own.
+    loading = HOME.getProperty(PREFIX + "Loading")
     _set({
+        "Loading": loading,
+        "Collection": (collection or {}).get("Name", ""),
+        "CollectionId": (collection or {}).get("Id", ""),
+        "Version": version,
+        "Media": "true" if sources and kind in PLAYABLE else "",
+        "Portrait": portrait,
         "Id": item["Id"],
         "Type": kind,
         "Title": item.get("Name", ""),
@@ -195,7 +217,7 @@ def open_details(item_id, came_back=False, kind=""):
         # A tagline takes the plot box's first line.
         "Plot": clip(item.get("Overview", ""), PLOT_DETAILS - (PLOT_LINE if item.get("Taglines") else 0)),
         "Tagline": (item.get("Taglines") or [""])[0],
-        "Meta": meta_line(item),
+        "Meta": meta,
         "Rating": rating(item),
         "Genres": "  ·  ".join((item.get("Genres") or [])[:3]),
         "Director": ", ".join(directors[:2]),
@@ -217,6 +239,9 @@ def open_details(item_id, came_back=False, kind=""):
         "ShuffleLabel": shuffle_label(kind),
         "Trailer": "true" if has_trailer(item) else "",
     })
+    if loading:
+        xbmc.sleep(250)
+        HOME.clearProperty(PREFIX + "Loading")
     if on_page:
         if shown != item_id:
             # Another page in the same window: focus starts on its first button, as a fresh page's does.
@@ -236,6 +261,37 @@ def open_details(item_id, came_back=False, kind=""):
 
 
 SEASONS_LIST, EPISODES_LIST = 210, 211
+
+
+def person_line(person):
+    """When and where a person was born, and when they died."""
+    born, died = (person.get("PremiereDate") or "")[:4], (person.get("EndDate") or "")[:4]
+    years = text(32047) % (born, died) if born and died else text(32046) % born if born else ""
+    return "  ·  ".join(p for p in [years] + (person.get("ProductionLocations") or [])[:1] if p)
+
+
+def chapter(item_id, ticks):
+    """Plays a title from one of its chapters."""
+    if HOME.getProperty(LOADING):
+        return
+    HOME.setProperty(LOADING, str(time.time()))
+    item = Jellyfin().item(item_id)
+    if not item:
+        HOME.clearProperty(LOADING)
+        say(32034)
+        return
+    start(play_path(item_id, int(ticks or 0), tracks=default_tracks(item), version=_version(item_id)))
+
+
+def _version(item_id):
+    """The version picked on this title's page, when its page is the one showing."""
+    return HOME.getProperty(PREFIX + "Version") if HOME.getProperty(PREFIX + "Id") == item_id else ""
+
+
+def pick_version(item_id, version):
+    """A version's card was pressed: Play starts that version, and the cards show its streams."""
+    if version and HOME.getProperty(PREFIX + "Id") == item_id:
+        HOME.setProperty(PREFIX + "Version", version)
 
 
 def page_back():
@@ -291,7 +347,10 @@ def play(item_id, resume, kind=""):
     position = (target.get("UserData") or {}).get("PlaybackPositionTicks", 0) if resume else 0
     # A list's items carry no streams, so the episode a show or season plays is read once more.
     streams = target if target.get("MediaSources") or target.get("MediaStreams") else api.item(target["Id"])
-    start(play_path(target["Id"], position, tracks=default_tracks(streams)))
+    version = _version(target["Id"])
+    chosen = next((s for s in streams.get("MediaSources") or [] if s.get("Id") == version), None)
+    tracks = default_tracks(dict(streams, MediaSources=[chosen]) if chosen else streams)
+    start(play_path(target["Id"], position, tracks=tracks, version=version if chosen else ""))
 
 
 def shuffle(item_id):
@@ -569,6 +628,10 @@ def _run(params):
     elif action == "audio":
         from . import player
         player.choose_audio()
+    elif action == "chapter":
+        chapter(item_id, params.get("ticks", "0"))
+    elif action == "version":
+        pick_version(item_id, params.get("version", ""))
     elif action == "pageback":
         page_back()
     elif action == "libback":

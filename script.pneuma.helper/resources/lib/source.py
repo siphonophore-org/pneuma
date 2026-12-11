@@ -71,7 +71,7 @@ class Source:
         return "{}-{}".format(client_id, hashlib.md5(self.user_name.encode()).hexdigest())
 
 
-def play_path(item_id, resume_ticks=None, shuffle=False, tracks=None):
+def play_path(item_id, resume_ticks=None, shuffle=False, tracks=None, version=""):
     """The JellyCon path that plays an item. Ticks of 0 starts from the beginning. Shuffle plays a
     show's, season's, album's or playlist's items in random order. Tracks is the audio and subtitle
     stream to use when the server transcodes, so JellyCon has no need to ask."""
@@ -82,6 +82,9 @@ def play_path(item_id, resume_ticks=None, shuffle=False, tracks=None):
         path += "&action=shuffle"
     if tracks:
         path += "&audio_stream_index={}&subtitle_stream_index={}".format(*tracks)
+    if version:
+        # One of a title's versions, such as its 4K file, picked on its page.
+        path += "&media_source_id={}".format(version)
     return path
 
 

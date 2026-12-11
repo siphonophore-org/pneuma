@@ -132,12 +132,7 @@ def _streams(kind):
 LAYOUTS = {1: 32327, 2: 32329, 3: "2.1", 6: "5.1", 7: "6.1", 8: "7.1"}
 
 
-def _language(code):
-    """The language's name, such as English for eng, or empty when the track has none."""
-    code = (code or "").lower()
-    if code in ("", "und"):
-        return ""
-    return xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or code.upper()
+_language = items.language_name
 
 
 def _stream_label(stream):
@@ -183,11 +178,8 @@ def _server_tracks(item_id):
             [s for s in streams if s.get("Type") == "Subtitle"], audio, subtitle)
 
 
-# How the server's codec names read in a track list. Anything else shows in capitals.
-CODECS = {"aac": "AAC", "ac3": "Dolby Digital", "eac3": "Dolby Digital Plus", "truehd": "Dolby TrueHD",
-          "dts": "DTS", "flac": "FLAC", "opus": "Opus", "mp3": "MP3", "vorbis": "Vorbis", "pcm_s16le": "PCM",
-          "subrip": "SRT", "srt": "SRT", "pgssub": "PGS", "hdmv_pgs_subtitle": "PGS", "ass": "ASS",
-          "ssa": "SSA", "dvdsub": "VobSub", "dvd_subtitle": "VobSub", "mov_text": "Text", "webvtt": "WebVTT"}
+# How the server's codec names read in a track list, as on a title's page. Anything else shows in capitals.
+CODECS = dict(items.AUDIO_CODECS, **items.SUBTITLE_CODECS)
 
 
 def _server_label(stream):
