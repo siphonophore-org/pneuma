@@ -40,11 +40,23 @@ Rows update on their own. When a title is watched, favorited or added, from Pneu
 
 A library tab is a grid of posters, or square cards for music and playlists. The letter bar on the right shows only titles starting with that letter, and picking the lit letter again shows everything. Up and Back from the grid always land on the tab. A spinner holds the screen while a tab loads.
 
+### View Options
+
+The button at the top of the letter column sets how one library sorts and which of its titles show. Each library keeps its own choices.
+
+| Option | Does |
+| :--- | :--- |
+| **Sort by** | **Name**, **Date added**, **Release date**, **Rating** or **Random**. **As in Settings** follows [Settings → Libraries](Settings.md#libraries). |
+| **Filter** | **Watched** shows everything, unwatched titles or watched ones. **Favorites only**, **Genre** and **Year** narrow it further. |
+| **Reset** | Puts the library back as it opens: the Settings sort, every title and no letter. |
+
+The button lights in the accent color while a filter is on. When the filters or the letter leave nothing to show, the grid says so and offers **Reset**.
+
 Movie and show libraries get a tab by default, so the tab bar starts as **Home**, your movie and show libraries, **Libraries**, **Search** and **Settings**. Any other library, and Live, can join them under [Settings → Libraries](Settings.md#libraries).
 
 ## Libraries
 
-Every library on the server. Each opens right there in a grid under its name, with the letter bar, and Back returns to Libraries. Collections, playlists and albums open in the same grid under their own name, with no letter bar, and Back goes up one level to the card they opened from. Tracks play. Books stay in the Jellyfin app. Live TV lists its channels with what each is showing, and a channel plays.
+Every library on the server. Each opens right there in a grid under its name, with the letter bar, and Back returns to Libraries. Collections, playlists and albums open in the same grid under their own name, with no letter bar, and Back goes up one level to the card they opened from. An album or a playlist lists one title to a line, with its number, who it's by and how long it runs. Tracks play. Books stay in the Jellyfin app. Live TV lists its channels with what each is showing, and a channel plays.
 
 An album, collection or playlist card on Home or in search opens the same grid, and Back returns to the card it opened from.
 
@@ -56,7 +68,7 @@ When the server has Live TV, a **Live** tab can join the tab bar under [Settings
 
 ![Search results](screenshots/pneuma/search.jpg)
 
-A full-width field. Results fill when typing pauses, in one row each for movies, shows and episodes. Down in the last row, the rows move up and the field fades, so the row clears the bottom of the screen.
+A full-width field. Before anything is typed, **Suggestions** lists titles to try: favorites first, then a random pick of movies, shows and artists. The same list shows under **No results** when a search finds nothing. Results fill when typing pauses, in one row each for movies, shows and episodes. Down in the last row, the rows move up and the field fades, so the row clears the bottom of the screen.
 
 ## Detail Pages
 
@@ -65,6 +77,21 @@ A full-width field. Results fill when typing pauses, in one row each for movies,
 Enter on a title dims its card under a spinner and opens its page at once, with what the card already shows. The buttons follow a moment later. The page has the logo, facts and plot, then **Play**, or **Resume** with how far in and the time left. Round buttons follow for start over, watched, favorite, shuffle for shows, and the trailer, each named under the row as you focus it. Seasons, episodes, cast and similar titles sit below. A show opens on the season and episode **Play** starts, and each person in the cast shows once with every role they play. Moving down into the rows fades the title block, darkens the backdrop and keeps the buttons at the top.
 
 YouTube trailers need Kodi's YouTube add-on, which Kodi offers to install the first time.
+
+Under the buttons, a page shows the rows it has something for:
+
+| Row | Shows |
+| :--- | :--- |
+| **Chapters** | Each chapter with its picture and where it starts. Enter plays from there. |
+| **Extras** | Special features, such as deleted scenes and interviews. Enter plays one. |
+| **Cast and crew** | Enter on a person opens their page. |
+| **More from** a collection | The other movies in the collection a movie belongs to. This goes by TMDb, so it shows for collections made from TMDb. |
+| **More like this** | Similar titles. |
+| **Media details** | The video, audio and subtitle streams and the file. When a title has several versions, each has a card, and Enter on one makes **Play** start that version. |
+
+### People
+
+A person's page has their picture, when and where they were born, what's written about them, and rows of the **Movies** and **Shows** on the server they're in. Enter on one opens its page, and Back returns to the person.
 
 ### Seasons and Episodes
 
@@ -86,6 +113,10 @@ The context menu key on any Pneuma title, or holding Select on it, opens:
 * **Mark show as favorite** or **Remove show from favorites**, named the same way
 * **Play trailer**
 * **Shuffle show**, named the same way, for shows, seasons, albums and playlists
+* **Add to queue**, which adds the title to the end of what's playing
+* **Add to playlist**, into one of your playlists or a playlist named there and then
+* **Remove from playlist**, on a title inside a playlist
+* **Go to** an album's or a track's artist, which lists the artist's albums
 
 Everywhere else, the key opens Kodi's own context menu.
 

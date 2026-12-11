@@ -24,7 +24,8 @@ How to write Pneuma's skin XML and the helper's Python.
 | `script.pneuma.helper/resources/lib/tabs.py` | Which tabs fill the six slots 9011 to 9016, and in what order. Movie and show libraries are on unless switched off, others and Live off unless switched on. A slot of type `livetv` is the Live tab. |
 | `script.pneuma.helper/resources/lib/home_rows.py` | Home's rows: key, list id, card shape, label and item types. `dev/gen_home_rows.py` writes `Includes_HomeRows.xml` from it, so run it after any change here. |
 | `script.pneuma.helper/resources/skins/default/1080i/PneumaGuide.xml` | The guide dialog's focused program. It has no background, so Home's tab bar shows above it. |
-| `script.pneuma.helper/resources/lib/player.py` | What's playing: logo, segments, the skip label, Up next. Subtitle and audio pickers. |
+| `script.pneuma.helper/resources/lib/player.py` | What's playing: logo, segments, the skip label, Up next, scrub thumbnails. Subtitle and audio pickers. |
+| `dev/gen_details_rows.py` | Writes `Includes_DetailsRows.xml`: the rows under a page's buttons and the variables that move focus between whichever of them list something. Run it after changing its `ROWS`. A row is built on the shared `PneumaCardRow`, and a row with nothing to list stays hidden. |
 | `script.pneuma.helper/resources/skins/default/1080i/PneumaSignIn.xml` | The sign-in window's layout. |
 | `script.pneuma.helper/resources/lib/jellyfin.py` | Jellyfin calls with a short file cache. |
 | `script.pneuma.helper/resources/lib/items.py` | Jellyfin items to Kodi list items, with art and `pneuma.*` properties. |

@@ -48,6 +48,8 @@ jobs:
           set -euo pipefail
           python3 dev/gen_home_rows.py
           git diff --exit-code -- skin.pneuma/xml/Includes_HomeRows.xml || { echo "::error::Includes_HomeRows.xml is stale. Run dev/gen_home_rows.py."; exit 1; }
+          python3 dev/gen_details_rows.py
+          git diff --exit-code -- skin.pneuma/xml/Includes_DetailsRows.xml || { echo "::error::Includes_DetailsRows.xml is stale. Run dev/gen_details_rows.py."; exit 1; }
 
       - name: Check Strings
         run: |
