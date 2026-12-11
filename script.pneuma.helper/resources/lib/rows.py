@@ -179,7 +179,8 @@ def _items(api, params):
     if row == "library":
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
         return api.items(item_id, sort, order, types=LIBRARY_TYPES.get(params.get("type", "")),
-                         letter=params.get("letter", ""))
+                         letter=params.get("letter", ""),
+                         only={key: params.get(key, "") for key in ("show", "fav", "genre", "year")})
     if row == "seasons":
         return api.seasons(item_id)
     if row == "episodes":

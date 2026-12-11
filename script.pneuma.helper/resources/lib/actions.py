@@ -21,6 +21,7 @@
     refresh    reload what the server changed
 """
 import time
+import urllib.parse
 
 import xbmc
 import xbmcgui
@@ -449,13 +450,140 @@ def menu():
         choices[pick][1]()
 
 
+# A library's own view options, kept in a skin string named for the library: how it sorts, and
+# which of its titles show. An option left alone follows Settings, or shows everything.
+VIEW_KEYS = ("sort", "show", "fav", "genre", "year")
+VIEW_SORTS = [("", 32051), ("name", 32131), ("added", 32132), ("released", 32133), ("rating", 32134),
+              ("random", 32052)]
+VIEW_SHOWS = [("", 32053), ("unwatched", 32054), ("watched", 32055)]
+
+
+def view_options(library_id):
+    saved = xbmc.getInfoLabel("Skin.String(pneuma.view.{})".format(library_id)).split("|")
+    return dict(zip(VIEW_KEYS, saved + [""] * len(VIEW_KEYS)))
+
+
+def _save_view(library_id, options):
+    value = "|".join(options.get(key, "").replace("|", " ") for key in VIEW_KEYS)
+    if value.strip("|"):
+        xbmc.executebuiltin("Skin.SetString(pneuma.view.{},{})".format(library_id, value), True)
+    else:
+        xbmc.executebuiltin("Skin.Reset(pneuma.view.{})".format(library_id), True)
+
+
 def library_path(n, letter=""):
-    """The listing path for library tab n, sorted by the Sort setting and filtered to a letter."""
+    """The listing path for library tab n: sorted and filtered by the library's own view options,
+    then by the Sort setting, and filtered to a letter."""
+    library_id = HOME.getProperty("Pneuma.Library.{}.Id".format(n))
+    kind = HOME.getProperty("Pneuma.Library.{}.Type".format(n))
+    options = view_options(library_id) if kind != "folder" else {}
     path = "plugin://script.pneuma.helper/?row=library&id={}&type={}&sort={}".format(
-        HOME.getProperty("Pneuma.Library.{}.Id".format(n)),
-        HOME.getProperty("Pneuma.Library.{}.Type".format(n)),
-        xbmc.getInfoLabel("Skin.String(pneuma.sort)"))
+        library_id, kind, options.get("sort") or xbmc.getInfoLabel("Skin.String(pneuma.sort)"))
+    filtered = False
+    for key in VIEW_KEYS[1:]:
+        if options.get(key):
+            path += "&{}={}".format(key, urllib.parse.quote(options[key]))
+            filtered = True
+    # The view button lights while a library shows only some of its titles.
+    HOME.setProperty("Pneuma.Library.{}.Filtered".format(n), "true" if filtered else "")
     return path + ("&letter=" + letter if letter else "")
+
+
+def choose_view():
+    """The view button over a library's letters: how the library sorts, which titles show, and a
+    reset. The menu comes back after each choice, with the grid already changed behind it."""
+    tab = HOME.getProperty("Pneuma.Tab")
+    if not (tab.startswith("lib") and tab[3:].isdigit()):
+        return
+    n = tab[3:]
+    library_id = HOME.getProperty("Pneuma.Library.{}.Id".format(n))
+    pick = 0
+    while True:
+        options = view_options(library_id)
+        rows = ["{}: {}".format(text(32056), text(dict(VIEW_SORTS).get(options["sort"], 32051))),
+                "{}: {}".format(text(32063), _filter_summary(options) or text(32064))]
+        # Reset puts the library back as it opens: the Settings sort, every title, no letter.
+        changed = any(options[key] for key in VIEW_KEYS) or HOME.getProperty("Pneuma.Letter.{}".format(n))
+        if changed:
+            rows.append(text(32062))
+        pick = xbmcgui.Dialog().select(text(32050), rows, preselect=pick)
+        if pick < 0:
+            break
+        if pick == 0:
+            chosen = _pick_from(text(32056), [text(label) for _, label in VIEW_SORTS],
+                                [key for key, _ in VIEW_SORTS], options["sort"])
+            if chosen is None:
+                continue
+            options["sort"] = chosen
+            _apply_view(n, library_id, options)
+        elif pick == 1:
+            _choose_filter(n, library_id)
+        else:
+            HOME.setProperty("Pneuma.Letter.{}".format(n), "")
+            _apply_view(n, library_id, {})
+            pick = 0
+    # Focus goes back to the grid, or to Reset when the choices leave it empty.
+    xbmc.executebuiltin("SetFocus({})".format(grid_control(n)))
+    xbmc.executebuiltin("SetFocus(3098)")
+
+
+def reset_view():
+    """Reset, on a library that shows nothing: its own sort and filters go, and its letter."""
+    tab = HOME.getProperty("Pneuma.Tab")
+    if not (tab.startswith("lib") and tab[3:].isdigit()):
+        return
+    n = tab[3:]
+    HOME.setProperty("Pneuma.Letter.{}".format(n), "")
+    _apply_view(n, HOME.getProperty("Pneuma.Library.{}.Id".format(n)), {})
+    wait_for("Integer.IsGreater(Container({}).NumItems,0)".format(grid_control(n)), 5)
+    xbmc.executebuiltin("SetFocus({})".format(grid_control(n)))
+
+
+def _filter_summary(options):
+    """The filters in use, such as Unwatched · Favorites · Comedy · 2020."""
+    parts = [text(dict(VIEW_SHOWS)[options["show"]]) if options["show"] in dict(VIEW_SHOWS) and options["show"] else "",
+             text(32065) if options["fav"] else "", options["genre"], options["year"]]
+    return "  ·  ".join(p for p in parts if p)
+
+
+def _apply_view(n, library_id, options):
+    _save_view(library_id, options)
+    # The grid lists again under the menu, at the letter it was on.
+    letter(n, "", init=True)
+
+
+def _choose_filter(n, library_id):
+    """Which of a library's titles show: by watched state, favorites, one genre and one year."""
+    api = Jellyfin()
+    pick = 0
+    while True:
+        options = view_options(library_id)
+        rows = ["{}: {}".format(text(32057), text(dict(VIEW_SHOWS).get(options["show"], 32053))),
+                "{}: {}".format(text(32058), text(32180 if options["fav"] else 32145)),
+                "{}: {}".format(text(32059), options["genre"] or text(32060)),
+                "{}: {}".format(text(32061), options["year"] or text(32060))]
+        pick = xbmcgui.Dialog().select(text(32063), rows, preselect=pick)
+        if pick < 0:
+            return
+        if pick == 0:
+            chosen = _pick_from(text(32057), [text(label) for _, label in VIEW_SHOWS],
+                                [key for key, _ in VIEW_SHOWS], options["show"])
+        elif pick == 1:
+            chosen = "" if options["fav"] else "1"
+        else:
+            names = api.genres(library_id) if pick == 2 else api.years(library_id)
+            chosen = _pick_from(text(32059 if pick == 2 else 32061), [text(32060)] + names, [""] + names,
+                                options["genre" if pick == 2 else "year"])
+        if chosen is None:
+            continue
+        options[("show", "fav", "genre", "year")[pick]] = chosen
+        _apply_view(n, library_id, options)
+
+
+def _pick_from(heading, labels, keys, current):
+    """One of the keys, picked by its label, or None when the menu was backed out of."""
+    chosen = xbmcgui.Dialog().select(heading, labels, preselect=keys.index(current) if current in keys else 0)
+    return keys[chosen] if chosen >= 0 else None
 
 
 def letter(n, chosen, init=False):
@@ -632,6 +760,10 @@ def _run(params):
         chapter(item_id, params.get("ticks", "0"))
     elif action == "version":
         pick_version(item_id, params.get("version", ""))
+    elif action == "view":
+        choose_view()
+    elif action == "viewreset":
+        reset_view()
     elif action == "pageback":
         page_back()
     elif action == "libback":

@@ -172,6 +172,70 @@ msgctxt "#32048"
 msgid "person"
 msgstr ""
 
+msgctxt "#32050"
+msgid "View options"
+msgstr ""
+
+msgctxt "#32051"
+msgid "As in Settings"
+msgstr ""
+
+msgctxt "#32052"
+msgid "Random"
+msgstr ""
+
+msgctxt "#32053"
+msgid "Everything"
+msgstr ""
+
+msgctxt "#32054"
+msgid "Unwatched"
+msgstr ""
+
+msgctxt "#32055"
+msgid "Watched"
+msgstr ""
+
+msgctxt "#32056"
+msgid "Sort by"
+msgstr ""
+
+msgctxt "#32057"
+msgid "Watched"
+msgstr ""
+
+msgctxt "#32058"
+msgid "Favorites only"
+msgstr ""
+
+msgctxt "#32059"
+msgid "Genre"
+msgstr ""
+
+msgctxt "#32060"
+msgid "Any"
+msgstr ""
+
+msgctxt "#32061"
+msgid "Year"
+msgstr ""
+
+msgctxt "#32062"
+msgid "Reset"
+msgstr ""
+
+msgctxt "#32063"
+msgid "Filter"
+msgstr ""
+
+msgctxt "#32064"
+msgid "None"
+msgstr ""
+
+msgctxt "#32065"
+msgid "Favorites"
+msgstr ""
+
 msgctxt "#32100"
 msgid "Account"
 msgstr ""

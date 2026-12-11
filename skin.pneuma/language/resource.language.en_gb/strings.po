@@ -611,3 +611,15 @@ msgstr ""
 msgctxt "#31967"
 msgid "Media details"
 msgstr ""
+
+msgctxt "#31968"
+msgid "Nothing matches"
+msgstr ""
+
+msgctxt "#31969"
+msgid "This library's filters or letter leave nothing to show."
+msgstr ""
+
+msgctxt "#31970"
+msgid "Reset"
+msgstr ""

@@ -207,7 +207,7 @@ class Jellyfin:
         types = next((r[4] for r in ROWS if r[0] == key), None)
         return self.recent(types) if types else []
 
-    def items(self, parent_id, sort="SortName", order="Ascending", types=None, letter=""):
+    def items(self, parent_id, sort="SortName", order="Ascending", types=None, letter="", only=None):
         """A whole library in one request. Without cast and streams, thousands of items take a second or two."""
         query = {
             "userId": self.user, "ParentId": parent_id, **GRID,
@@ -226,7 +226,29 @@ class Jellyfin:
         elif letter:
             query["NameStartsWith"] = letter
         query["IncludeItemTypes"] = types or "Movie,Series,BoxSet,MusicVideo,Video"
+        # A library's own view options: unwatched or watched, favorites, one genre, one year.
+        only = only or {}
+        if only.get("show") in ("unwatched", "watched"):
+            query["Filters"] = "IsUnplayed" if only["show"] == "unwatched" else "IsPlayed"
+        if only.get("fav"):
+            query["IsFavorite"] = "true"
+        if only.get("genre"):
+            query["Genres"] = only["genre"]
+        if only.get("year"):
+            query["Years"] = only["year"]
         return self.get("/Items", query).get("Items", [])
+
+    def genres(self, parent_id):
+        return [g.get("Name", "") for g in self.get("/Genres", {
+            "userId": self.user, "ParentId": parent_id, "SortBy": "SortName", "EnableImages": "false",
+            "EnableTotalRecordCount": "false",
+        }).get("Items", []) if g.get("Name")]
+
+    def years(self, parent_id):
+        years = [y.get("Name", "") for y in self.get("/Years", {
+            "userId": self.user, "ParentId": parent_id, "Recursive": "true", "EnableImages": "false",
+        }).get("Items", []) if y.get("Name")]
+        return sorted(years, reverse=True)
 
     def channels(self, cache=False):
         """Live TV channels, in the server's channel order."""
