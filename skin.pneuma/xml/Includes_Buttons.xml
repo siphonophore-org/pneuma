@@ -312,7 +312,8 @@
 				<height>70</height>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textcolor>grey</textcolor>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_text</textcolor>
 				<label>$INFO[ListItem.Label]</label>
 			</control>
 		</itemlayout>
@@ -329,7 +330,7 @@
 				<top>0</top>
 				<width>600</width>
 				<height>70</height>
-				<texture colordiffuse="pneuma_glass">lists/focus.png</texture>
+				<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
 			</control>
 			<control type="label">
 				<left>0</left>
@@ -339,6 +340,8 @@
 				<height>70</height>
 				<align>center</align>
 				<aligny>center</aligny>
+				<font>pneuma_button</font>
+				<textcolor>pneuma_ink</textcolor>
 				<label>$INFO[ListItem.Label]</label>
 			</control>
 		</focusedlayout>
