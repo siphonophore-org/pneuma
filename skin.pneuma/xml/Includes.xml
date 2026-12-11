@@ -4,6 +4,7 @@
 	<include file="Includes_Pneuma.xml" />
 	<include file="Includes_HomeRows.xml" />
 	<include file="Includes_DetailsRows.xml" />
+	<include file="Includes_SearchRows.xml" />
 	<include file="Includes_Home.xml" />
 	<include file="Includes_Animations.xml" />
 	<include file="Includes_Games.xml" />

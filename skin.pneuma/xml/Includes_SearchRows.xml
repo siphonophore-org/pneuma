@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by dev/gen_details_rows.py. Change that, not this. -->
+<includes>
+	<variable name="PneumaSearchBelow4010">
+		<value condition="Integer.IsGreater(Container(4101).NumItems,0)">4101</value>
+		<value condition="Integer.IsGreater(Container(4102).NumItems,0)">4102</value>
+		<value condition="Integer.IsGreater(Container(4103).NumItems,0)">4103</value>
+		<value condition="Integer.IsGreater(Container(4105).NumItems,0)">4105</value>
+		<value condition="Integer.IsGreater(Container(4106).NumItems,0)">4106</value>
+		<value condition="Integer.IsGreater(Container(4107).NumItems,0)">4107</value>
+		<value condition="Integer.IsGreater(Container(4108).NumItems,0)">4108</value>
+		<value condition="Integer.IsGreater(Container(4109).NumItems,0)">4109</value>
+		<value condition="Integer.IsGreater(Container(4110).NumItems,0)">4110</value>
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchAbove4101">
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchBelow4101">
+		<value condition="Integer.IsGreater(Container(4102).NumItems,0)">4102</value>
+		<value condition="Integer.IsGreater(Container(4103).NumItems,0)">4103</value>
+		<value condition="Integer.IsGreater(Container(4105).NumItems,0)">4105</value>
+		<value condition="Integer.IsGreater(Container(4106).NumItems,0)">4106</value>
+		<value condition="Integer.IsGreater(Container(4107).NumItems,0)">4107</value>
+		<value condition="Integer.IsGreater(Container(4108).NumItems,0)">4108</value>
+		<value condition="Integer.IsGreater(Container(4109).NumItems,0)">4109</value>
+		<value condition="Integer.IsGreater(Container(4110).NumItems,0)">4110</value>
+		<value>4101</value>
+	</variable>
+	<variable name="PneumaSearchAbove4102">
+		<value condition="Integer.IsGreater(Container(4101).NumItems,0)">4101</value>
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchBelow4102">
+		<value condition="Integer.IsGreater(Container(4103).NumItems,0)">4103</value>
+		<value condition="Integer.IsGreater(Container(4105).NumItems,0)">4105</value>
+		<value condition="Integer.IsGreater(Container(4106).NumItems,0)">4106</value>
+		<value condition="Integer.IsGreater(Container(4107).NumItems,0)">4107</value>
+		<value condition="Integer.IsGreater(Container(4108).NumItems,0)">4108</value>
+		<value condition="Integer.IsGreater(Container(4109).NumItems,0)">4109</value>
+		<value condition="Integer.IsGreater(Container(4110).NumItems,0)">4110</value>
+		<value>4102</value>
+	</variable>
+	<variable name="PneumaSearchAbove4103">
+		<value condition="Integer.IsGreater(Container(4102).NumItems,0)">4102</value>
+		<value condition="Integer.IsGreater(Container(4101).NumItems,0)">4101</value>
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchBelow4103">
+		<value condition="Integer.IsGreater(Container(4105).NumItems,0)">4105</value>
+		<value condition="Integer.IsGreater(Container(4106).NumItems,0)">4106</value>
+		<value condition="Integer.IsGreater(Container(4107).NumItems,0)">4107</value>
+		<value condition="Integer.IsGreater(Container(4108).NumItems,0)">4108</value>
+		<value condition="Integer.IsGreater(Container(4109).NumItems,0)">4109</value>
+		<value condition="Integer.IsGreater(Container(4110).NumItems,0)">4110</value>
+		<value>4103</value>
+	</variable>
+	<variable name="PneumaSearchAbove4105">
+		<value condition="Integer.IsGreater(Container(4103).NumItems,0)">4103</value>
+		<value condition="Integer.IsGreater(Container(4102).NumItems,0)">4102</value>
+		<value condition="Integer.IsGreater(Container(4101).NumItems,0)">4101</value>
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchBelow4105">
+		<value condition="Integer.IsGreater(Container(4106).NumItems,0)">4106</value>
+		<value condition="Integer.IsGreater(Container(4107).NumItems,0)">4107</value>
+		<value condition="Integer.IsGreater(Container(4108).NumItems,0)">4108</value>
+		<value condition="Integer.IsGreater(Container(4109).NumItems,0)">4109</value>
+		<value condition="Integer.IsGreater(Container(4110).NumItems,0)">4110</value>
+		<value>4105</value>
+	</variable>
+	<variable name="PneumaSearchAbove4106">
+		<value condition="Integer.IsGreater(Container(4105).NumItems,0)">4105</value>
+		<value condition="Integer.IsGreater(Container(4103).NumItems,0)">4103</value>
+		<value condition="Integer.IsGreater(Container(4102).NumItems,0)">4102</value>
+		<value condition="Integer.IsGreater(Container(4101).NumItems,0)">4101</value>
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchBelow4106">
+		<value condition="Integer.IsGreater(Container(4107).NumItems,0)">4107</value>
+		<value condition="Integer.IsGreater(Container(4108).NumItems,0)">4108</value>
+		<value condition="Integer.IsGreater(Container(4109).NumItems,0)">4109</value>
+		<value condition="Integer.IsGreater(Container(4110).NumItems,0)">4110</value>
+		<value>4106</value>
+	</variable>
+	<variable name="PneumaSearchAbove4107">
+		<value condition="Integer.IsGreater(Container(4106).NumItems,0)">4106</value>
+		<value condition="Integer.IsGreater(Container(4105).NumItems,0)">4105</value>
+		<value condition="Integer.IsGreater(Container(4103).NumItems,0)">4103</value>
+		<value condition="Integer.IsGreater(Container(4102).NumItems,0)">4102</value>
+		<value condition="Integer.IsGreater(Container(4101).NumItems,0)">4101</value>
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchBelow4107">
+		<value condition="Integer.IsGreater(Container(4108).NumItems,0)">4108</value>
+		<value condition="Integer.IsGreater(Container(4109).NumItems,0)">4109</value>
+		<value condition="Integer.IsGreater(Container(4110).NumItems,0)">4110</value>
+		<value>4107</value>
+	</variable>
+	<variable name="PneumaSearchAbove4108">
+		<value condition="Integer.IsGreater(Container(4107).NumItems,0)">4107</value>
+		<value condition="Integer.IsGreater(Container(4106).NumItems,0)">4106</value>
+		<value condition="Integer.IsGreater(Container(4105).NumItems,0)">4105</value>
+		<value condition="Integer.IsGreater(Container(4103).NumItems,0)">4103</value>
+		<value condition="Integer.IsGreater(Container(4102).NumItems,0)">4102</value>
+		<value condition="Integer.IsGreater(Container(4101).NumItems,0)">4101</value>
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchBelow4108">
+		<value condition="Integer.IsGreater(Container(4109).NumItems,0)">4109</value>
+		<value condition="Integer.IsGreater(Container(4110).NumItems,0)">4110</value>
+		<value>4108</value>
+	</variable>
+	<variable name="PneumaSearchAbove4109">
+		<value condition="Integer.IsGreater(Container(4108).NumItems,0)">4108</value>
+		<value condition="Integer.IsGreater(Container(4107).NumItems,0)">4107</value>
+		<value condition="Integer.IsGreater(Container(4106).NumItems,0)">4106</value>
+		<value condition="Integer.IsGreater(Container(4105).NumItems,0)">4105</value>
+		<value condition="Integer.IsGreater(Container(4103).NumItems,0)">4103</value>
+		<value condition="Integer.IsGreater(Container(4102).NumItems,0)">4102</value>
+		<value condition="Integer.IsGreater(Container(4101).NumItems,0)">4101</value>
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchBelow4109">
+		<value condition="Integer.IsGreater(Container(4110).NumItems,0)">4110</value>
+		<value>4109</value>
+	</variable>
+	<variable name="PneumaSearchAbove4110">
+		<value condition="Integer.IsGreater(Container(4109).NumItems,0)">4109</value>
+		<value condition="Integer.IsGreater(Container(4108).NumItems,0)">4108</value>
+		<value condition="Integer.IsGreater(Container(4107).NumItems,0)">4107</value>
+		<value condition="Integer.IsGreater(Container(4106).NumItems,0)">4106</value>
+		<value condition="Integer.IsGreater(Container(4105).NumItems,0)">4105</value>
+		<value condition="Integer.IsGreater(Container(4103).NumItems,0)">4103</value>
+		<value condition="Integer.IsGreater(Container(4102).NumItems,0)">4102</value>
+		<value condition="Integer.IsGreater(Container(4101).NumItems,0)">4101</value>
+		<value>4010</value>
+	</variable>
+	<variable name="PneumaSearchBelow4110">
+		<value>4110</value>
+	</variable>
+	<expression name="PneumaSearchNothing">!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + !!String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading)) + !Container(4101).IsUpdating + !Integer.IsGreater(Container(4101).NumItems,0) + !Container(4102).IsUpdating + !Integer.IsGreater(Container(4102).NumItems,0) + !Container(4103).IsUpdating + !Integer.IsGreater(Container(4103).NumItems,0) + !Container(4105).IsUpdating + !Integer.IsGreater(Container(4105).NumItems,0) + !Container(4106).IsUpdating + !Integer.IsGreater(Container(4106).NumItems,0) + !Container(4107).IsUpdating + !Integer.IsGreater(Container(4107).NumItems,0) + !Container(4108).IsUpdating + !Integer.IsGreater(Container(4108).NumItems,0) + !Container(4109).IsUpdating + !Integer.IsGreater(Container(4109).NumItems,0) + !Container(4110).IsUpdating + !Integer.IsGreater(Container(4110).NumItems,0)</expression>
+	<include name="PneumaSearchRows">
+		<include content="PneumaPosterRow">
+			<param name="id" value="4101" />
+			<param name="header" value="$LOCALIZE[31964]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=movies&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
+			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4101).NumItems,0) | Container(4101).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
+			<param name="passed" value="!Integer.IsGreater(Container(4101).NumItems,0)" />
+			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4101])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4101])" />
+			<param name="onback" value="SetFocus(4010)" />
+		</include>
+		<include content="PneumaPosterRow">
+			<param name="id" value="4102" />
+			<param name="header" value="$LOCALIZE[31965]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=shows&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
+			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4102).NumItems,0) | Container(4102).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
+			<param name="passed" value="!Integer.IsGreater(Container(4102).NumItems,0)" />
+			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4102])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4102])" />
+			<param name="onback" value="SetFocus(4010)" />
+		</include>
+		<include content="PneumaLandscapeRow">
+			<param name="id" value="4103" />
+			<param name="header" value="$LOCALIZE[31908]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=episodes&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
+			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4103).NumItems,0) | Container(4103).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
+			<param name="passed" value="!Integer.IsGreater(Container(4103).NumItems,0)" />
+			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4103])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4103])" />
+			<param name="onback" value="SetFocus(4010)" />
+		</include>
+		<include content="PneumaPosterRow">
+			<param name="id" value="4105" />
+			<param name="header" value="$LOCALIZE[31973]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=collections&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
+			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4105).NumItems,0) | Container(4105).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
+			<param name="passed" value="!Integer.IsGreater(Container(4105).NumItems,0)" />
+			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4105])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4105])" />
+			<param name="onback" value="SetFocus(4010)" />
+		</include>
+		<include content="PneumaCastRow">
+			<param name="id" value="4106" />
+			<param name="header" value="$LOCALIZE[31974]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=people&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
+			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4106).NumItems,0) | Container(4106).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
+			<param name="passed" value="!Integer.IsGreater(Container(4106).NumItems,0)" />
+			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4106])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4106])" />
+			<param name="onback" value="SetFocus(4010)" />
+		</include>
+		<include content="PneumaSquareRow">
+			<param name="id" value="4107" />
+			<param name="header" value="$LOCALIZE[31975]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=albums&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
+			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4107).NumItems,0) | Container(4107).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
+			<param name="passed" value="!Integer.IsGreater(Container(4107).NumItems,0)" />
+			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4107])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4107])" />
+			<param name="onback" value="SetFocus(4010)" />
+		</include>
+		<include content="PneumaSquareRow">
+			<param name="id" value="4108" />
+			<param name="header" value="$LOCALIZE[31976]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=artists&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
+			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4108).NumItems,0) | Container(4108).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
+			<param name="passed" value="!Integer.IsGreater(Container(4108).NumItems,0)" />
+			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4108])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4108])" />
+			<param name="onback" value="SetFocus(4010)" />
+		</include>
+		<include content="PneumaSquareRow">
+			<param name="id" value="4109" />
+			<param name="header" value="$LOCALIZE[31977]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=tracks&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
+			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4109).NumItems,0) | Container(4109).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
+			<param name="passed" value="!Integer.IsGreater(Container(4109).NumItems,0)" />
+			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4109])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4109])" />
+			<param name="onback" value="SetFocus(4010)" />
+		</include>
+		<include content="PneumaSquareRow">
+			<param name="id" value="4110" />
+			<param name="header" value="$LOCALIZE[31978]" />
+			<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;type=channels&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]" />
+			<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + [Integer.IsGreater(Container(4110).NumItems,0) | Container(4110).IsUpdating | !String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))]" />
+			<param name="passed" value="!Integer.IsGreater(Container(4110).NumItems,0)" />
+			<param name="onup" value="SetFocus($VAR[PneumaSearchAbove4110])" />
+			<param name="ondown" value="SetFocus($VAR[PneumaSearchBelow4110])" />
+			<param name="onback" value="SetFocus(4010)" />
+		</include>
+	</include>
+</includes>

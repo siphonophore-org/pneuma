@@ -533,7 +533,6 @@
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<!-- The field fades while Episodes holds focus with a row above it, as the rows move up over it. -->
 			<control type="group">
-				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(4103) + [Integer.IsGreater(Container(4101).NumItems,0) | Integer.IsGreater(Container(4102).NumItems,0)]">Conditional</animation>
 				<include content="PneumaEditField">
 					<param name="id" value="4010" />
 					<param name="width" value="1728" />
@@ -542,7 +541,7 @@
 					<top>140</top>
 					<hinttext>$LOCALIZE[31911]</hinttext>
 					<onup>SetFocus($VAR[PneumaTabButton])</onup>
-					<ondown condition="!$EXP[PneumaSearchSuggests]">4101</ondown>
+					<ondown condition="!$EXP[PneumaSearchSuggests]">SetFocus($VAR[PneumaSearchBelow4010])</ondown>
 					<ondown condition="$EXP[PneumaSearchSuggests]">4104</ondown>
 				</include>
 			</control>
@@ -633,59 +632,16 @@
 					<content>plugin://script.pneuma.helper/?row=suggestions$VAR[PneumaRefresh]</content>
 				</control>
 			</control>
+			<!-- Results, one row per kind. Only rows with results show, and the list scrolls itself to the
+			     focused one. Includes_SearchRows.xml has the rows and how focus moves between them. -->
 			<control type="grouplist" id="4100">
 				<top>262</top>
 				<width>1920</width>
-				<height>4000</height>
+				<height>808</height>
 				<itemgap>0</itemgap>
-				<!-- Movies slides away once focus moves below it, unless the focused row is the last one shown:
-				     then the row above it stays, so the stack never scrolls past its end. -->
-				<animation effect="slide" end="0,-490" time="300" tween="cubic" easing="out" condition="Integer.IsGreater(Container(4101).NumItems,0) + [[Control.HasFocus(4102) + Integer.IsGreater(Container(4103).NumItems,0)] | [Control.HasFocus(4103) + Integer.IsGreater(Container(4102).NumItems,0)]]">Conditional</animation>
-				<!-- Episodes, the last row, moves up to clear the bottom of the screen when a row sits above it. -->
-				<animation effect="slide" end="0,-150" time="300" tween="cubic" easing="out" condition="Control.HasFocus(4103) + [Integer.IsGreater(Container(4101).NumItems,0) | Integer.IsGreater(Container(4102).NumItems,0)]">Conditional</animation>
-				<control type="group">
-					<height>490</height>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query))</visible>
-					<animation effect="fade" start="100" end="0" time="150" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
-					<animation effect="fade" start="100" end="0" time="200" condition="Integer.IsGreater(Container(4101).NumItems,0) + [[Control.HasFocus(4102) + Integer.IsGreater(Container(4103).NumItems,0)] | [Control.HasFocus(4103) + Integer.IsGreater(Container(4102).NumItems,0)]]">Conditional</animation>
-					<include content="PneumaPosterRow">
-						<param name="id" value="4101" />
-						<param name="onup" value="4010" />
-						<param name="onback" value="SetFocus($VAR[PneumaTabButton])" />
-						<param name="ondown" value="4102" />
-						<param name="header" value="$LOCALIZE[31952]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]&amp;type=movies" />
-					</include>
-				</control>
-				<control type="group">
-					<height>490</height>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query))</visible>
-					<animation effect="fade" start="100" end="0" time="150" condition="!Integer.IsGreater(Container(4102).NumItems,0) + !Container(4102).IsUpdating">Conditional</animation>
-					<animation effect="slide" end="0,-490" time="0" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
-					<include content="PneumaPosterRow">
-						<param name="id" value="4102" />
-						<param name="onup" value="4101" />
-						<param name="onback" value="SetFocus($VAR[PneumaTabButton])" />
-						<param name="ondown" value="4103" />
-						<param name="header" value="$LOCALIZE[31953]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]&amp;type=shows" />
-					</include>
-				</control>
-				<control type="group">
-					<height>410</height>
-					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query))</visible>
-					<animation effect="fade" start="100" end="0" time="150" condition="!Integer.IsGreater(Container(4103).NumItems,0) + !Container(4103).IsUpdating">Conditional</animation>
-					<animation effect="slide" end="0,-490" time="0" condition="!Integer.IsGreater(Container(4101).NumItems,0) + !Container(4101).IsUpdating">Conditional</animation>
-					<animation effect="slide" end="0,-490" time="0" condition="!Integer.IsGreater(Container(4102).NumItems,0) + !Container(4102).IsUpdating">Conditional</animation>
-					<include content="PneumaLandscapeRow">
-						<param name="id" value="4103" />
-						<param name="onup" value="4102" />
-						<param name="onback" value="SetFocus($VAR[PneumaTabButton])" />
-						<param name="ondown" value="4103" />
-						<param name="header" value="$LOCALIZE[31954]" />
-						<param name="content" value="plugin://script.pneuma.helper/?row=search&amp;q=$INFO[Window(Home).Property(Pneuma.Search.Query)]&amp;type=episodes" />
-					</include>
-				</control>
+				<usecontrolcoords>true</usecontrolcoords>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<include>PneumaSearchRows</include>
 			</control>
 		</control>
 

@@ -464,7 +464,11 @@ def menu():
 
 # A library's own view options, kept in a skin string named for the library: how it sorts, and
 # which of its titles show. An option left alone follows Settings, or shows everything.
-VIEW_KEYS = ("sort", "show", "fav", "genre", "year")
+VIEW_KEYS = ("sort", "show", "fav", "genre", "year", "by")
+# The filters among them, which light the view button.
+VIEW_FILTERS = ("show", "fav", "genre", "year")
+# A music library lists its albums, or the artists who made them.
+VIEW_BY = [("", 31975), ("artists", 31976)]
 VIEW_SORTS = [("", 32051), ("name", 32131), ("added", 32132), ("released", 32133), ("rating", 32134),
               ("random", 32052)]
 VIEW_SHOWS = [("", 32053), ("unwatched", 32054), ("watched", 32055)]
@@ -492,10 +496,12 @@ def library_path(n, letter=""):
     path = "plugin://script.pneuma.helper/?row=library&id={}&type={}&sort={}".format(
         library_id, kind, options.get("sort") or xbmc.getInfoLabel("Skin.String(pneuma.sort)"))
     filtered = False
-    for key in VIEW_KEYS[1:]:
+    for key in VIEW_FILTERS:
         if options.get(key):
             path += "&{}={}".format(key, urllib.parse.quote(options[key]))
             filtered = True
+    if options.get("by") and kind == "music":
+        path += "&by=" + options["by"]
     # The view button lights while a library shows only some of its titles.
     HOME.setProperty("Pneuma.Library.{}.Filtered".format(n), "true" if filtered else "")
     return path + ("&letter=" + letter if letter else "")
@@ -514,6 +520,9 @@ def choose_view():
         options = view_options(library_id)
         rows = ["{}: {}".format(text(32056), text(dict(VIEW_SORTS).get(options["sort"], 32051))),
                 "{}: {}".format(text(32063), _filter_summary(options) or text(32064))]
+        music = HOME.getProperty("Pneuma.Library.{}.Type".format(n)) == "music"
+        if music:
+            rows.append("{}: {}".format(text(32076), xbmc.getLocalizedString(dict(VIEW_BY).get(options["by"], 31975))))
         # Reset puts the library back as it opens: the Settings sort, every title, no letter.
         changed = any(options[key] for key in VIEW_KEYS) or HOME.getProperty("Pneuma.Letter.{}".format(n))
         if changed:
@@ -530,6 +539,9 @@ def choose_view():
             _apply_view(n, library_id, options)
         elif pick == 1:
             _choose_filter(n, library_id)
+        elif music and pick == 2:
+            options["by"] = "" if options["by"] else "artists"
+            _apply_view(n, library_id, options)
         else:
             HOME.setProperty("Pneuma.Letter.{}".format(n), "")
             _apply_view(n, library_id, {})

@@ -631,3 +631,27 @@ msgstr ""
 msgctxt "#31972"
 msgid "Dismiss"
 msgstr ""
+
+msgctxt "#31973"
+msgid "Collections"
+msgstr ""
+
+msgctxt "#31974"
+msgid "People"
+msgstr ""
+
+msgctxt "#31975"
+msgid "Albums"
+msgstr ""
+
+msgctxt "#31976"
+msgid "Artists"
+msgstr ""
+
+msgctxt "#31977"
+msgid "Tracks"
+msgstr ""
+
+msgctxt "#31978"
+msgid "Channels"
+msgstr ""

@@ -1006,8 +1006,6 @@
 	</include>
 	<!-- Grid 7 shows a library or a folder under its name. A folder lists a handful of titles in its
 	     own order, so the letter bar stays out of it. -->
-	<!-- A search that has finished and found nothing. -->
-	<expression name="PneumaSearchNothing">!String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) + !Container(4101).IsUpdating + !Container(4102).IsUpdating + !Container(4103).IsUpdating + !Integer.IsGreater(Container(4101).NumItems,0) + !Integer.IsGreater(Container(4102).NumItems,0) + !Integer.IsGreater(Container(4103).NumItems,0)</expression>
 	<expression name="PneumaSearchSuggests">String.IsEmpty(Window(Home).Property(Pneuma.Search.Query)) | $EXP[PneumaSearchNothing]</expression>
 	<expression name="PneumaTabIsLive">[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + String.IsEqual(Window(Home).Property(Pneuma.Library.2.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + String.IsEqual(Window(Home).Property(Pneuma.Library.3.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + String.IsEqual(Window(Home).Property(Pneuma.Library.4.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + String.IsEqual(Window(Home).Property(Pneuma.Library.5.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + String.IsEqual(Window(Home).Property(Pneuma.Library.6.Type),livetv)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),livetv)]</expression>
 	<!-- A library whose filters or letter match nothing. Its grid can't take focus, so the message

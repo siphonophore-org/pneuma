@@ -15,7 +15,7 @@
     ?row=person&id=person&type=Movie|Series   what a person is in
     ?row=media&id=item&version=   a title's versions and streams, as cards of text
     ?row=library&id=view&type=movies&sort=name&letter=M
-    ?row=search&q=text&type=movies|shows|episodes
+    ?row=search&q=text&type=movies|shows|episodes|collections|people|albums|artists|tracks|channels
     ?row=suggestions              titles to try, for the Search tab before a search and after an empty one
     ?action=open&id=item          opens the item (items' own path)
 
@@ -46,7 +46,9 @@ CONTENT = {"Movie": "movies", "Series": "tvshows", "Episode": "episodes", "Seaso
 
 
 # Search has one row per kind.
-SEARCH_KINDS = {"movies": "Movie", "shows": "Series", "episodes": "Episode"}
+SEARCH_KINDS = {"movies": "Movie", "shows": "Series", "episodes": "Episode", "collections": "BoxSet",
+                "albums": "MusicAlbum", "tracks": "Audio", "channels": "TvChannel", "people": "Person",
+                "artists": "MusicArtist"}
 
 # A library's grid shows only its own top-level kind, so a Movies library never lists shows.
 LIBRARY_TYPES = {
@@ -181,6 +183,8 @@ def _items(api, params):
         return api.artist_albums(item_id)
     if row == "library" and params.get("type") == "playlist":
         return api.playlist_items(item_id)
+    if row == "library" and params.get("by") == "artists":
+        return api.artists(item_id, params.get("letter", ""))
     if row == "library":
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
         return api.items(item_id, sort, order, types=LIBRARY_TYPES.get(params.get("type", "")),

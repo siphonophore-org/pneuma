@@ -541,15 +541,27 @@ SEARCH_TICKS = 3
 
 
 class Search:
+    # Kodi lists a row again only while it shows, and rows with no results are hidden. A new search
+    # shows every row, unseen, for this many ticks: long enough for each to ask for its results.
+    LOADING_TICKS = 4
+
     def __init__(self):
         self.settle = Settle(SEARCH_TICKS)
+        self.query = None
+        self.loading = 0
 
     def tick(self):
         if HOME.getProperty("Pneuma.Tab") != "search" or not xbmc.getCondVisibility("Window.IsActive(home)"):
             return
         typed = xbmc.getInfoLabel(SEARCH_FIELD).strip()
-        if self.settle.settled(typed):
-            set_props("Pneuma.Search.", {"Query": urllib.parse.quote(typed, safe="")})
+        if self.loading:
+            self.loading -= 1
+            if not self.loading:
+                HOME.clearProperty("Pneuma.Search.Loading")
+        if self.settle.settled(typed) and typed != self.query:
+            self.query = typed
+            self.loading = self.LOADING_TICKS
+            set_props("Pneuma.Search.", {"Query": urllib.parse.quote(typed, safe=""), "Loading": "true" if typed else ""})
 
 
 SKIN = "skin.pneuma"

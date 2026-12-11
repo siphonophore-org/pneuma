@@ -254,6 +254,16 @@ class Jellyfin:
             query["Years"] = only["year"]
         return self.get("/Items", query).get("Items", [])
 
+    def artists(self, parent_id, letter=""):
+        """The artists with albums in a music library, by name."""
+        query = {"userId": self.user, "ParentId": parent_id, "SortBy": "SortName", "ImageTypeLimit": 1,
+                 "EnableImageTypes": "Primary", "EnableTotalRecordCount": "false"}
+        if letter == "num":
+            query["NameLessThan"] = "A"
+        elif letter:
+            query["NameStartsWith"] = letter
+        return self.get("/Artists/AlbumArtists", query).get("Items", [])
+
     def artist_albums(self, artist_id):
         """An artist's albums, newest first."""
         return self.get("/Items", {
@@ -372,7 +382,13 @@ class Jellyfin:
         }).get("Items", [])
 
     def search(self, term, kind, limit=40):
-        """Search one kind of item, so each kind gets its own row."""
+        """Search one kind of item, so each kind gets its own row. People and artists aren't items
+        of a library, so the server has its own lists of them to search."""
+        if kind in ("Person", "MusicArtist"):
+            return self.get("/Persons" if kind == "Person" else "/Artists", {
+                "userId": self.user, "searchTerm": term, "Limit": limit, "ImageTypeLimit": 1,
+                "EnableImageTypes": "Primary", "EnableTotalRecordCount": "false",
+            }, cache=False).get("Items", [])
         return self.get("/Items", {
             "userId": self.user, "SearchTerm": term, "Recursive": "true",
             "Limit": limit, **LIST, "IncludeItemTypes": kind,

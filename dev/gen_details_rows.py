@@ -1,4 +1,5 @@
-"""Writes skin.pneuma/xml/Includes_DetailsRows.xml: the rows under a page's buttons.
+"""Writes skin.pneuma/xml/Includes_DetailsRows.xml, the rows under a page's buttons, and
+Includes_SearchRows.xml, the Search tab's rows of results.
 
 A page shows whichever of its rows have something to list, so Up and Down can't name a fixed
 neighbor. Each row gets two variables, the nearest row above and below that lists something, and
@@ -63,6 +64,67 @@ def neighbor(name, control, candidates, fallback):
     return lines
 
 
+# The Search tab's rows, one per kind of result: id, include, header, kind.
+SEARCH_FIELD = 4010
+SEARCH = [
+    (4101, "PneumaPosterRow", "$LOCALIZE[31964]", "movies"),
+    (4102, "PneumaPosterRow", "$LOCALIZE[31965]", "shows"),
+    (4103, "PneumaLandscapeRow", "$LOCALIZE[31908]", "episodes"),
+    (4105, "PneumaPosterRow", "$LOCALIZE[31973]", "collections"),
+    (4106, "PneumaCastRow", "$LOCALIZE[31974]", "people"),
+    (4107, "PneumaSquareRow", "$LOCALIZE[31975]", "albums"),
+    (4108, "PneumaSquareRow", "$LOCALIZE[31976]", "artists"),
+    (4109, "PneumaSquareRow", "$LOCALIZE[31977]", "tracks"),
+    (4110, "PneumaSquareRow", "$LOCALIZE[31978]", "channels"),
+]
+SEARCH_OUT = os.path.join(HERE, "..", "skin.pneuma", "xml", "Includes_SearchRows.xml")
+QUERY = "Window(Home).Property(Pneuma.Search.Query)"
+SEARCHING = "!String.IsEmpty(Window(Home).Property(Pneuma.Search.Loading))"
+
+
+def has(control):
+    return "Integer.IsGreater(Container({}).NumItems,0)".format(control)
+
+
+def search():
+    """Writes the Search tab's rows. They work as a page's rows do: only rows with results show,
+    and each moves focus to the nearest row above and below that has some."""
+    ids = [row[0] for row in SEARCH]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           "<!-- Written by dev/gen_details_rows.py. Change that, not this. -->",
+           "<includes>"]
+
+    def nearest(name, control, candidates, fallback):
+        lines = ['\t<variable name="{}{}">'.format(name, control)]
+        lines += ['\t\t<value condition="{}">{}</value>'.format(has(other), other) for other in candidates]
+        return lines + ["\t\t<value>{}</value>".format(fallback), "\t</variable>"]
+
+    out += nearest("PneumaSearchBelow", SEARCH_FIELD, ids, SEARCH_FIELD)
+    for index, control in enumerate(ids):
+        out += nearest("PneumaSearchAbove", control, reversed(ids[:index]), SEARCH_FIELD)
+        out += nearest("PneumaSearchBelow", control, ids[index + 1:], control)
+    # A search that has finished and found nothing, in any row.
+    nothing = ["!String.IsEmpty({})".format(QUERY), "!" + SEARCHING]
+    nothing += ["!Container({0}).IsUpdating + !{1}".format(control, has(control)) for control in ids]
+    out.append('\t<expression name="PneumaSearchNothing">{}</expression>'.format(" + ".join(nothing)))
+    out.append('\t<include name="PneumaSearchRows">')
+    for control, include, header, kind in SEARCH:
+        visible = "!String.IsEmpty({}) + [{} | Container({}).IsUpdating | {}]".format(QUERY, has(control), control, SEARCHING)
+        out.append('\t\t<include content="{}">'.format(include))
+        for name, value in [("id", control), ("header", header),
+                            ("content", PLUGIN + "search&amp;type={}&amp;q=$INFO[{}]".format(kind, QUERY)),
+                            ("visible", visible), ("passed", "!" + has(control)),
+                            ("onup", "SetFocus($VAR[PneumaSearchAbove{}])".format(control)),
+                            ("ondown", "SetFocus($VAR[PneumaSearchBelow{}])".format(control)),
+                            ("onback", "SetFocus({})".format(SEARCH_FIELD))]:
+            out.append('\t\t\t<param name="{}" value="{}" />'.format(name, value))
+        out.append("\t\t</include>")
+    out += ["\t</include>", "</includes>", ""]
+    with open(SEARCH_OUT, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(out))
+    print("wrote", os.path.relpath(SEARCH_OUT, os.path.join(HERE, "..")))
+
+
 def main():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            "<!-- Written by dev/gen_details_rows.py. Change that, not this. -->",
@@ -95,3 +157,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    search()
