@@ -700,6 +700,8 @@ def open_item(item_id, kind=""):
             HOME.setProperty(CAME_FROM_FOCUS, xbmc.getInfoLabel("System.CurrentControlId"))
         _show_other(item_id, "playlist" if kind == "Playlist" else "folder", kind in SQUARE_FOLDERS,
                     _focused_name(), rows=kind in ROW_FOLDERS)
+    elif kind == "MusicArtist":
+        open_artist(item_id, xbmc.getInfoLabel("ListItem.Label"))
     elif kind in DIRECT:
         start(play_path(item_id))
     elif kind == "Book":

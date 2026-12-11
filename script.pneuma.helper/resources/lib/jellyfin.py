@@ -362,11 +362,13 @@ class Jellyfin:
             **LIST, "EnableTotalRecordCount": "false",
         }).get("Items", [])
 
-    def suggestions(self, limit=24):
-        """Titles to try from the Search tab: favorites first, then a random pick."""
+    def suggestions(self, limit=20):
+        """Titles to try from the Search tab, as Jellyfin's own search suggests them: favorites
+        first, then a random pick of movies, shows and artists."""
         return self.get("/Items", {
-            "userId": self.user, "IncludeItemTypes": "Movie,Series", "Recursive": "true",
-            "SortBy": "IsFavoriteOrLiked,Random", "Limit": limit, **LIST, "EnableTotalRecordCount": "false",
+            "userId": self.user, "IncludeItemTypes": "Movie,Series,MusicArtist", "Recursive": "true",
+            "SortBy": "IsFavoriteOrLiked,Random", "Limit": limit, "EnableImages": "false",
+            "EnableTotalRecordCount": "false",
         }).get("Items", [])
 
     def search(self, term, kind, limit=40):

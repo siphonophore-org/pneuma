@@ -17,7 +17,7 @@ from resources.lib import items
 from resources.lib.items import TICKS_PER_SECOND
 from resources.lib.ui import HOME, set_props
 from resources.lib.jellyfin import Jellyfin
-from resources.lib.source import NO_SUBTITLES, TRACKS, default_tracks, play_path, start
+from resources.lib.source import NO_SUBTITLES, TRACKS, default_tracks, log, play_path, start
 
 NOW_PLAYING = "plugin.video.jellycon-now_playing"
 PREFIX = "Pneuma.Player."
@@ -58,10 +58,12 @@ class Thumbnails:
         try:
             from PIL import Image  # noqa: F401
         except ImportError:
+            log("no Pillow module, so no scrub thumbnails", xbmc.LOGINFO)
             return
         every = api.trickplay(item_id)
         widths = every.get(source_id) or next(iter(every.values()), None)
         if not widths:
+            log("no scrub thumbnails for this title", xbmc.LOGINFO)
             return
         width = min(widths, key=lambda w: abs(int(w) - self.WIDTH))
         self.item_id, self.source, self.info = item_id, source_id if source_id in every else "", dict(widths[width], Key=width)
