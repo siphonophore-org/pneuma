@@ -67,7 +67,7 @@ On a show's page, moving across the season pills changes the episodes below.
 
 ## Title Menu
 
-The context menu key on any Pneuma title opens: Holding Select opens it too, as Kodi maps a long press to the context menu.
+The context menu key on any Pneuma title, or holding Select on it, opens:
 
 * **Play** or **Resume**
 * **Mark show as watched** or **Mark show as unwatched**, naming the kind of title: movie, show, season or episode
