@@ -28,6 +28,11 @@ FIELDS = ",".join([
 # Every list asks for the card fields and one image of each kind a card draws.
 LIST = {"Fields": FIELDS, "ImageTypeLimit": 1, "EnableImageTypes": "Primary,Backdrop,Thumb,Logo"}
 
+# A library's grid lists thousands of titles at once, so it leaves out what only a row's hero or a
+# page shows: plots, genres and trailers are most of what the server sends for a title.
+GRID_FIELDS = ",".join(f for f in FIELDS.split(",") if f not in ("Overview", "Genres", "RemoteTrailers", "LocalTrailerCount"))
+GRID = dict(LIST, Fields=GRID_FIELDS)
+
 # Cast, streams, taglines and studios are slow to list across many items, so only one item's page asks for them.
 DETAIL_FIELDS = FIELDS + ",People,MediaStreams,MediaSources,Taglines,Studios"
 
@@ -189,7 +194,7 @@ class Jellyfin:
     def items(self, parent_id, sort="SortName", order="Ascending", types=None, letter=""):
         """A whole library in one request. Without cast and streams, thousands of items take a second or two."""
         query = {
-            "userId": self.user, "ParentId": parent_id, **LIST,
+            "userId": self.user, "ParentId": parent_id, **GRID,
             "SortBy": sort, "SortOrder": order, "Recursive": "true",
             "EnableTotalRecordCount": "false",
         }
