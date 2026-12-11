@@ -4,7 +4,7 @@ This guide starts from a fresh Kodi 21 on Estuary, its default skin, and ends at
 
 ![A fresh Kodi](screenshots/setup/01-first-start.jpg)
 
-Pneuma installs from the Siphonophore repository at `kodi.siphonophore.org`. The repository brings JellyCon along with Pneuma, and Kodi keeps all of them up to date from it.
+Pneuma installs from the Siphonophore Kodi repository, at the address `kodi.siphonophore.org`. The repository brings JellyCon along with Pneuma, and Kodi keeps all of them up to date from it.
 
 The steps in order:
 
@@ -40,7 +40,7 @@ Kodi reads the repository's zip from a file source.
 3. Pick `<None>` and type this address, then **OK**:
 
     ```
-    https://kodi.siphonophore.org/repo/
+    https://kodi.siphonophore.org
     ```
 
     ![The address](screenshots/setup/07-source-address.jpg)

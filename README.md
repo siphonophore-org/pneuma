@@ -16,15 +16,15 @@ The [pneumatophore](https://en.wikipedia.org/wiki/Pneumatophore_(Cnidaria)) is t
 
 ## Documentation
 
-Installation from a fresh Kodi, sign-in, browsing, playback and every setting are covered in the **[Pneuma documentation](https://kodi.siphonophore.org)**.
+Installation from a fresh Kodi, sign-in, browsing, playback and every setting are covered in the **[Pneuma documentation](https://pneuma.siphonophore.org)**.
 
 Pneuma installs from the Siphonophore Kodi repository, which brings JellyCon along and keeps everything up to date. Add this as a source in Kodi's file manager, then install `repository.siphonophore.zip` from it:
 
 ```
-https://kodi.siphonophore.org/repo/
+https://kodi.siphonophore.org
 ```
 
-Working on Pneuma is covered in [Develop](https://kodi.siphonophore.org/Develop/) and the guides in [skills/](skills/).
+Working on Pneuma is covered in [Develop](https://pneuma.siphonophore.org/Develop/) and the guides in [skills/](skills/).
 
 ## Credits
 

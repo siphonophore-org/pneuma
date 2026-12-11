@@ -7,7 +7,7 @@ How work moves between `unstable` and `main`.
 | Branch | Holds | Releases from it |
 | :--- | :--- | :--- |
 | `unstable` | Feature work, until it is tested in the dev Kodi. | Nothing |
-| `main` | What is released, and patch fixes. | The Siphonophore repository and the docs, at `kodi.siphonophore.org` |
+| `main` | What is released, and patch fixes. | The docs at `pneuma.siphonophore.org`, and the Kodi repository that `kodi.siphonophore.org` forwards to |
 
 No other branch lives on the remote. Work on `unstable` directly. A short branch for parallel work is fine, but merge it back and delete it the same day.
 
@@ -33,7 +33,7 @@ The **Sync Branches** workflow keeps the two in step, as it does in the other Si
 | :--- | :--- | :--- |
 | **Test Skin** | every push and pull request to either branch | XML parses, Python compiles, Home's generated rows are current, strings are well formed, versions agree, the repository and the docs build. |
 | **Run CodeQL** | every push and pull request, and weekly | Scans the helper's Python. |
-| **Publish Docs** | pushes to `main` | Builds the docs and the Kodi repository and publishes both to `kodi.siphonophore.org`. |
+| **Publish Docs** | pushes to `main` | Builds the docs and the Kodi repository and publishes both to `pneuma.siphonophore.org`. |
 | **Sync Branches** | pushes to `main`, and by hand | Sync and promote, above. |
 
 Renovate opens one pull request against `unstable` for dependency updates.

@@ -15,7 +15,7 @@
         <platform>all</platform>
         <license>GPL-3.0-or-later</license>
         <source>https://github.com/siphonophore-org/pneuma</source>
-        <website>https://kodi.siphonophore.org</website>
+        <website>https://pneuma.siphonophore.org</website>
         <news>0.1.0: the first release.</news>
         <assets>
             <icon>resources/icon.png</icon>

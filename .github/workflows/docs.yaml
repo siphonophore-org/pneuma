@@ -1,7 +1,8 @@
 name: '📚 Publish Docs'
 
 # Publishes the docs and the Siphonophore Kodi repository from the default branch, the one readers
-# and every installed Kodi follow. The repository lands at kodi.siphonophore.org/repo/. A version it
+# and every installed Kodi follow. The docs land at pneuma.siphonophore.org and the repository under /repo/ there, which
+# kodi.siphonophore.org forwards to. A version it
 # already holds is copied over as published, so a push changes what Kodi installs only with a version raise.
 
 on:

@@ -21,7 +21,7 @@ Both add-ons share one `MAJOR.MINOR.PATCH` version, starting at `0.1.0`.
 
 ## Publish
 
-Pneuma ships through the Siphonophore repository at `kodi.siphonophore.org/repo/`. `tools/package.py` builds it into `dist/repo`, and the docs workflow builds and publishes it with the docs on every push to the default branch.
+Pneuma ships through the Siphonophore Kodi repository, published beside the docs at `pneuma.siphonophore.org/repo/`. People type the short address `kodi.siphonophore.org` into Kodi. Two Cloudflare redirects make that work, as `repo.siphonophore.org` does for the Jellyfin plugins: `kodi.siphonophore.org/` forwards to `/repo/` (the page Kodi lists), and `kodi.siphonophore.org/repository.siphonophore.zip` forwards to that zip. Once installed, the repository reads `pneuma.siphonophore.org/repo/` itself. `tools/package.py` builds it into `dist/repo`, and the docs workflow builds and publishes it with the docs on every push to the default branch.
 
 Kodi installs an update when `addons.xml` lists a higher version than the one installed. The workflow builds with `--keep`, so a version that is published stays as it was published, and work merged since reaches no one until the version is raised. A release is a version raise merged to the default branch: every Kodi with the repository picks it up on its next check, with nothing for the user to do.
 
@@ -31,7 +31,7 @@ Kodi installs an update when `addons.xml` lists a higher version than the one in
 
 1. Raise the versions on `unstable` and let **Test Skin** pass.
 2. Run **Sync Branches** with **promote** from the Actions tab. `main` moves to `unstable`, and **Publish Docs** publishes the docs and the repository.
-3. Check `https://kodi.siphonophore.org/repo/addons.xml` lists the new version.
+3. Check `https://pneuma.siphonophore.org/repo/addons.xml` lists the new version.
 
 ## Checklist
 

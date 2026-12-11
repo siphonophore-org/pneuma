@@ -27,7 +27,7 @@ Then open http://localhost:8080/pneuma.html. Arrows move, Enter selects, holding
 python3 tools/package.py
 ```
 
-It builds the Siphonophore repository into `dist/repo`: each add-on's zip, `addons.xml` with its checksum, and `repository.siphonophore.zip` for **Install from zip file**. The docs workflow publishes that folder at `kodi.siphonophore.org/repo/`, with `--keep` so a version that is already published is copied over unchanged. Building the same files twice gives the same zips.
+It builds the Siphonophore repository into `dist/repo`: each add-on's zip, `addons.xml` with its checksum, and `repository.siphonophore.zip` for **Install from zip file**. The docs workflow publishes that folder at `pneuma.siphonophore.org/repo/`, which `kodi.siphonophore.org` forwards to, with `--keep` so a version that is already published is copied over unchanged. Building the same files twice gives the same zips.
 
 To try it in a dev Kodi, serve `dist/` and build against that address:
 

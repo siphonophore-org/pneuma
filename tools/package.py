@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Builds Pneuma's Kodi repository into dist/repo, as kodi.siphonophore.org/repo serves it.
+"""Builds Pneuma's Kodi repository into dist/repo, as pneuma.siphonophore.org/repo serves it.
+
+People add kodi.siphonophore.org as their source in Kodi. That address forwards to index.html and to
+the repository zip here, and the installed repository then reads this folder directly.
 
     dist/repo/
         index.html                          the page Kodi's file browser reads: one link, the zip below
@@ -33,7 +36,7 @@ OUT = os.path.join(ROOT, "dist", "repo")
 SKIP_DIRS = {"__pycache__"}
 SKIP_FILES = {".DS_Store"}
 STABLE_ZIP = "repository.siphonophore.zip"
-PUBLISHED = "https://kodi.siphonophore.org/repo/"
+PUBLISHED = "https://pneuma.siphonophore.org/repo/"
 
 
 def read_addon(addon, url):
