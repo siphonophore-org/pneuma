@@ -71,15 +71,37 @@ class Source:
         return "{}-{}".format(client_id, hashlib.md5(self.user_name.encode()).hexdigest())
 
 
-def play_path(item_id, resume_ticks=None, shuffle=False):
+def play_path(item_id, resume_ticks=None, shuffle=False, tracks=None):
     """The JellyCon path that plays an item. Ticks of 0 starts from the beginning. Shuffle plays a
-    show's, season's, album's or playlist's items in random order."""
+    show's, season's, album's or playlist's items in random order. Tracks is the audio and subtitle
+    stream to use when the server transcodes, so JellyCon has no need to ask."""
     path = "plugin://{}/?mode=PLAY&item_id={}".format(JELLYCON, item_id)
     if resume_ticks is not None:
         path += "&auto_resume={}".format(int(resume_ticks))
     if shuffle:
         path += "&action=shuffle"
+    if tracks:
+        path += "&audio_stream_index={}&subtitle_stream_index={}".format(*tracks)
     return path
+
+
+# The audio and subtitle streams the title on screen was started with, as "audio,subtitle".
+TRACKS = "Pneuma.Player.Tracks"
+NO_SUBTITLES = -1
+
+
+def default_tracks(item):
+    """The audio and subtitle streams Jellyfin picks for this user: their language and subtitle
+    preferences, applied by the server. No subtitles is -1."""
+    source = (item.get("MediaSources") or [{}])[0]
+    streams = source.get("MediaStreams") or item.get("MediaStreams") or []
+    audio = source.get("DefaultAudioStreamIndex")
+    if audio is None:
+        audio = next((s["Index"] for s in streams if s.get("Type") == "Audio"), None)
+    if audio is None:
+        return None
+    subtitle = source.get("DefaultSubtitleStreamIndex")
+    return audio, NO_SUBTITLES if subtitle is None else subtitle
 
 
 def header_value(words):
@@ -114,4 +136,9 @@ def start(path):
     """Plays a path. Pneuma's own buttons choose Resume or start over, and JellyCon seeks to match,
     so Kodi's own resume question is skipped."""
     HOME.setProperty(LOADING, str(time.time()))
+    query = dict(urllib.parse.parse_qsl(path.partition("?")[2]))
+    if "audio_stream_index" in query:
+        HOME.setProperty(TRACKS, "{},{}".format(query["audio_stream_index"], query["subtitle_stream_index"]))
+    else:
+        HOME.clearProperty(TRACKS)
     xbmc.executebuiltin("PlayMedia({},noresume)".format(path))

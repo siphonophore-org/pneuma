@@ -52,7 +52,7 @@ A full-width field. Results fill when typing pauses, in one row each for movies,
 
 ## Detail Pages
 
-Enter on a title opens its page: logo, facts and plot, then **Play**, or **Resume** with how far in and the time left. Round buttons follow for start over, watched, favorite, shuffle for shows, and the trailer, each named under the row as you focus it. Seasons, episodes, cast and similar titles sit below. A show opens on the season and episode **Play** starts, and each person in the cast shows once with every role they play. Moving down into the rows fades the title block, darkens the backdrop and keeps the buttons at the top.
+Enter on a title dims its card under a spinner and opens its page at once, with what the card already shows. The buttons follow a moment later. The page has the logo, facts and plot, then **Play**, or **Resume** with how far in and the time left. Round buttons follow for start over, watched, favorite, shuffle for shows, and the trailer, each named under the row as you focus it. Seasons, episodes, cast and similar titles sit below. A show opens on the season and episode **Play** starts, and each person in the cast shows once with every role they play. Moving down into the rows fades the title block, darkens the backdrop and keeps the buttons at the top.
 
 YouTube trailers need Kodi's YouTube add-on, which Kodi offers to install the first time.
 

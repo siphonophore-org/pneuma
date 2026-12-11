@@ -99,9 +99,18 @@
 				<left>96</left>
 				<top>630</top>
 				<animation effect="fade" start="100" end="0" time="250" condition="Control.HasFocus(230)">Conditional</animation>
+				<!-- The page opens at once with what its card knew. Its buttons follow when the helper has the rest. -->
+				<control type="group">
+					<top>18</top>
+					<width>48</width>
+					<height>48</height>
+					<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Details.Loading))</visible>
+					<include content="PneumaSpinner" />
+				</control>
 				<include content="PneumaTitleButtons">
 					<param name="id" value="90" />
 					<param name="props" value="Pneuma.Details" />
+					<param name="visible" value="String.IsEmpty(Window(Home).Property(Pneuma.Details.Loading))" />
 					<param name="play_label" value="$INFO[Window(Home).Property(Pneuma.Details.PlayLabel)]" />
 					<param name="play_visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.PlayPath))" />
 					<param name="restart_visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Details.ResumePath))" />

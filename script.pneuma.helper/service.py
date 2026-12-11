@@ -215,8 +215,13 @@ LOADING_IDLE = "!Player.HasMedia + !Window.IsVisible(busydialog) + !Window.IsVis
 class Loading:
     def __init__(self):
         self.settle = Settle(int(2 / TICK))
+        self.pressed = Settle(int(15 / TICK))
 
     def tick(self):
+        # A pressed card's spinner clears when the helper finishes. If the helper never ran, it clears here.
+        opening = HOME.getProperty("Pneuma.Opening")
+        if self.pressed.settled(opening) and opening:
+            HOME.clearProperty("Pneuma.Opening")
         since = HOME.getProperty(LOADING)
         if not since:
             return

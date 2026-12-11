@@ -13,6 +13,7 @@ from resources.lib import items
 from resources.lib.items import TICKS_PER_SECOND
 from resources.lib.ui import HOME, set_props
 from resources.lib.jellyfin import Jellyfin
+from resources.lib.source import NO_SUBTITLES, TRACKS, default_tracks, play_path, start
 
 NOW_PLAYING = "plugin.video.jellycon-now_playing"
 PREFIX = "Pneuma.Player."
@@ -156,7 +157,69 @@ def _stream_label(stream):
     return label or items.text(32323) % (stream.get("index", 0) + 1)
 
 
+# A transcoded stream carries one audio track and no switchable subtitles, so Kodi has nothing to
+# switch between. Its tracks are the server's, and picking one starts the title again from where it is.
+
+def _transcoded():
+    """The id of the title playing, when the server is transcoding it."""
+    try:
+        playing = json.loads(HOME.getProperty(NOW_PLAYING) or "{}")
+    except ValueError:
+        return ""
+    return playing.get("item_id", "") if playing.get("playback_type") == "Transcode" else ""
+
+
+def _server_tracks(item_id):
+    """The title's audio and subtitle streams on the server, and the pair in use."""
+    item = Jellyfin().item(item_id)
+    source = (item.get("MediaSources") or [{}])[0]
+    streams = source.get("MediaStreams") or item.get("MediaStreams") or []
+    try:
+        audio, subtitle = (int(n) for n in HOME.getProperty(TRACKS).split(","))
+    except ValueError:
+        audio, subtitle = default_tracks(item) or (None, NO_SUBTITLES)
+    return ([s for s in streams if s.get("Type") == "Audio"],
+            [s for s in streams if s.get("Type") == "Subtitle"], audio, subtitle)
+
+
+def _server_label(stream):
+    return stream.get("DisplayTitle") or items.text(32323) % (stream.get("Index", 0) + 1)
+
+
+def _restart_with(item_id, audio, subtitle):
+    try:
+        position = int(xbmc.Player().getTime() * TICKS_PER_SECOND)
+    except RuntimeError:
+        position = 0
+    start(play_path(item_id, position, tracks=(audio, subtitle)))
+
+
+def _choose_server_subtitles(item_id):
+    _, subtitles, audio, current = _server_tracks(item_id)
+    labels = [items.text(32321)] + [_server_label(s) for s in subtitles]
+    preselect = next((n + 1 for n, s in enumerate(subtitles) if s.get("Index") == current), 0)
+    choice = xbmcgui.Dialog().select(items.text(32320), labels, preselect=preselect)
+    if choice < 0 or choice == preselect or audio is None:
+        return
+    _restart_with(item_id, audio, NO_SUBTITLES if choice == 0 else subtitles[choice - 1]["Index"])
+
+
+def _choose_server_audio(item_id):
+    audios, _, current, subtitle = _server_tracks(item_id)
+    if not audios:
+        return
+    preselect = next((n for n, s in enumerate(audios) if s.get("Index") == current), 0)
+    choice = xbmcgui.Dialog().select(items.text(32324), [_server_label(s) for s in audios], preselect=preselect)
+    if choice < 0 or choice == preselect:
+        return
+    _restart_with(item_id, audios[choice]["Index"], subtitle)
+
+
 def choose_subtitles():
+    transcoded = _transcoded()
+    if transcoded:
+        _choose_server_subtitles(transcoded)
+        return
     found = _streams("subtitle")
     streams = found.get("subtitles") or []
     current = (found.get("currentsubtitle") or {}).get("index")
@@ -180,6 +243,10 @@ def choose_subtitles():
 
 
 def choose_audio():
+    transcoded = _transcoded()
+    if transcoded:
+        _choose_server_audio(transcoded)
+        return
     found = _streams("audiostream")
     streams = found.get("audiostreams") or []
     if not streams:

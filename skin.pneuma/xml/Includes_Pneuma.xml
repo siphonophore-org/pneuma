@@ -123,6 +123,8 @@
 					<onback condition="$PARAM[onback_condition]">$PARAM[onback]</onback>
 					<scrolltime tween="cubic" easing="out">300</scrolltime>
 					<preloaditems>2</preloaditems>
+					<!-- Select answers at once: the card dims with a spinner while the helper starts. -->
+					<onclick>SetProperty(Pneuma.Opening,$INFO[ListItem.Property(pneuma.id)],home)</onclick>
 					<onclick>$PARAM[onclick]</onclick>
 					<itemlayout width="$PARAM[item_width]" height="$PARAM[list_height]">
 						<include content="$PARAM[card]">
@@ -208,6 +210,22 @@
 					<height>248</height>
 					<texture border="20">pneuma/ring.png</texture>
 					<visible>$PARAM[focused]</visible>
+				</control>
+				<!-- Pressed: the card dims under a spinner from Select until its page or contents show. -->
+				<control type="group">
+					<visible>$PARAM[focused] + !String.IsEmpty(Window(Home).Property(Pneuma.Opening)) + String.IsEqual(Window(Home).Property(Pneuma.Opening),ListItem.Property(pneuma.id))</visible>
+					<control type="image">
+						<width>420</width>
+						<height>236</height>
+						<texture colordiffuse="pneuma_scrim_soft" border="14">pneuma/rounded.png</texture>
+					</control>
+					<control type="group">
+						<left>186</left>
+						<top>94</top>
+						<width>48</width>
+						<height>48</height>
+						<include content="PneumaSpinner" />
+					</control>
 				</control>
 				<control type="label">
 					<left>20</left>
@@ -478,6 +496,7 @@
 		<param name="focused" />
 		<param name="fade" default="160" />
 		<param name="art_height" default="342" />
+		<param name="press_top" default="147" />
 		<param name="ring_height" default="354" />
 		<param name="bar_top" default="316" />
 		<param name="title_top" default="356" />
@@ -533,6 +552,22 @@
 					<texture border="20">pneuma/ring.png</texture>
 					<visible>$PARAM[focused]</visible>
 				</control>
+				<!-- Pressed: the card dims under a spinner from Select until its page or contents show. -->
+				<control type="group">
+					<visible>$PARAM[focused] + !String.IsEmpty(Window(Home).Property(Pneuma.Opening)) + String.IsEqual(Window(Home).Property(Pneuma.Opening),ListItem.Property(pneuma.id))</visible>
+					<control type="image">
+						<width>228</width>
+						<height>$PARAM[art_height]</height>
+						<texture colordiffuse="pneuma_scrim_soft" border="14">pneuma/rounded.png</texture>
+					</control>
+					<control type="group">
+						<left>90</left>
+						<top>$PARAM[press_top]</top>
+						<width>48</width>
+						<height>48</height>
+						<include content="PneumaSpinner" />
+					</control>
+				</control>
 				<include content="PneumaCardMarks">
 					<param name="card_width" value="228" />
 					<param name="bar_top" value="$PARAM[bar_top]" />
@@ -568,6 +603,7 @@
 				<param name="focused" value="$PARAM[focused]" />
 				<param name="fade" value="$PARAM[fade]" />
 				<param name="art_height" value="228" />
+				<param name="press_top" value="90" />
 				<param name="ring_height" value="240" />
 				<param name="bar_top" value="202" />
 				<param name="title_top" value="242" />
@@ -803,6 +839,7 @@
 				<onright>3100</onright>
 				<onup>SetFocus($VAR[PneumaTabButton])</onup>
 				<onback condition="$PARAM[onback_condition]">$PARAM[onback]</onback>
+				<onclick>SetProperty(Pneuma.Opening,$INFO[ListItem.Property(pneuma.id)],home)</onclick>
 				<onclick>RunScript(script.pneuma.helper,action=open,id=$INFO[ListItem.Property(pneuma.id)],type=$INFO[ListItem.Property(pneuma.type)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n])</visible>
 				<itemlayout width="250" height="376" condition="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Square))">
@@ -1281,8 +1318,10 @@
 		<param name="ondown" default="noop" />
 		<param name="onback" default="noop" />
 		<param name="onback_condition" default="true" />
+		<param name="visible" default="true" />
 		<definition>
 			<control type="grouplist" id="$PARAM[id]">
+				<visible>$PARAM[visible]</visible>
 				<width>1700</width>
 				<height>90</height>
 				<orientation>horizontal</orientation>

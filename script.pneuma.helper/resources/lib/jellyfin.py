@@ -29,7 +29,7 @@ FIELDS = ",".join([
 LIST = {"Fields": FIELDS, "ImageTypeLimit": 1, "EnableImageTypes": "Primary,Backdrop,Thumb,Logo"}
 
 # Cast, streams, taglines and studios are slow to list across many items, so only one item's page asks for them.
-DETAIL_FIELDS = FIELDS + ",People,MediaStreams,Taglines,Studios"
+DETAIL_FIELDS = FIELDS + ",People,MediaStreams,MediaSources,Taglines,Studios"
 
 CACHE_SECONDS = 300
 # One item's page reads it a few times in a row: the page, its cast row, its Play button.

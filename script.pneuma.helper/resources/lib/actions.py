@@ -29,7 +29,7 @@ from .items import (art, clip, episode_code, favorite_label, has_trailer, meta_l
                     CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE,
                     SHUFFLE_TYPES, TICKS_PER_SECOND, UNMARKABLE)
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
-from .source import play_path, start
+from .source import LOADING, default_tracks, play_path, start
 from .ui import HOME, focus, set_props, wait_for
 
 DETAILS_WINDOW = 1150
@@ -37,7 +37,7 @@ PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
           "Fanart", "Logo", "SeriesId", "SeasonId", "Progress", "Remaining", "PlayPath",
           "ResumePath", "PlayLabel", "Rating", "Played", "Markable", "Favorite", "Director",
-          "Shuffle", "Trailer", "PlayedLabel", "FavoriteLabel", "ShuffleLabel")
+          "Shuffle", "Trailer", "PlayedLabel", "FavoriteLabel", "ShuffleLabel", "Loading")
 YOUTUBE = "plugin.video.youtube"
 
 
@@ -88,18 +88,51 @@ def _play_target(api, item):
 PAGES = "Pneuma.Details.Stack"
 
 
-def open_details(item_id, came_back=False):
+def _preview(item_id, kind, on_page):
+    """What the focused card already shows of this title, so its page can open at once and fill in
+    when the server answers. None when focus isn't on the title's card."""
+    get = xbmc.getInfoLabel
+    if get("ListItem.Property(pneuma.id)") != item_id:
+        return None
+    kind = kind or get("ListItem.Property(pneuma.type)")
+    series, season = "", ""
+    if kind == "Series":
+        series = item_id
+    elif on_page and kind in ("Episode", "Season"):
+        # Opened from a show's or season's page, whose episodes row stays as it is.
+        series = HOME.getProperty(PREFIX + "SeriesId")
+        season = item_id if kind == "Season" else (
+            get("Container({}).ListItem.Property(pneuma.id)".format(SEASONS_LIST))
+            if HOME.getProperty(PREFIX + "Type") == "Series" else HOME.getProperty(PREFIX + "SeasonId"))
+    return {
+        "Id": item_id, "Type": kind, "Title": get("ListItem.Label"),
+        "Subtitle": get("ListItem.Property(pneuma.subtitle)") if kind in ("Episode", "Season") else "",
+        "Plot": clip(get("ListItem.Plot"), PLOT_DETAILS), "Meta": get("ListItem.Property(pneuma.meta)"),
+        "Fanart": get("ListItem.Art(fanart)"), "Logo": get("ListItem.Art(clearlogo)"),
+        "SeriesId": series, "SeasonId": season, "Loading": "true",
+    }
+
+
+def open_details(item_id, came_back=False, kind=""):
+    """Opens a title's page. From a card, the page opens at once with what the card shows and its
+    buttons follow when the server has answered."""
     api = Jellyfin()
-    item = api.item(item_id)
-    if not item:
-        return
-    kind = item.get("Type")
     on_page = xbmcgui.getCurrentWindowId() == 10000 + DETAILS_WINDOW
     shown = HOME.getProperty(PREFIX + "Id")
     if not on_page:
         HOME.clearProperty(PAGES)
     elif shown and shown != item_id and not came_back:
         HOME.setProperty(PAGES, "|".join(x for x in (HOME.getProperty(PAGES), shown) if x))
+    preview = _preview(item_id, kind, on_page) if not (on_page and shown == item_id) else None
+    if preview:
+        _set(preview)
+        if not on_page:
+            xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
+    item = api.item(item_id)
+    if not item:
+        HOME.clearProperty(PREFIX + "Loading")
+        return
+    kind = item.get("Type")
 
     pictures = art(api, item)
     target = _play_target(api, item)
@@ -155,7 +188,12 @@ def open_details(item_id, came_back=False):
             # Another page in the same window: focus starts on its first button, as a fresh page's does.
             focus(100 if play else 103)
     else:
-        xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
+        if preview:
+            # The page opened before its buttons were there. Focus goes to them unless it moved to the rows.
+            if not xbmc.getCondVisibility("ControlGroup(200).HasFocus()"):
+                focus(100 if play else 103)
+        else:
+            xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
         if kind == "Series" and target is not None and target is not item:
             if _select(SEASONS_LIST, target.get("SeasonId")):
                 # The episodes row loads again for the season it moved to.
@@ -197,6 +235,8 @@ def _select(control, item_id, timeout=3.0):
 def play(item_id, resume, kind=""):
     """Plays a title, a show's next episode, or a season, album or playlist from its start."""
     api = Jellyfin()
+    # The loading screen answers the press, before the server is asked what to play.
+    HOME.setProperty(LOADING, str(time.time()))
     item = {} if kind in DIRECT + PLAYS_ALL else api.item(item_id)
     kind = kind or item.get("Type", "")
     if kind in DIRECT + PLAYS_ALL:
@@ -204,9 +244,12 @@ def play(item_id, resume, kind=""):
         return
     target = _play_target(api, item) if item else None
     if not target:
+        HOME.clearProperty(LOADING)
         return
     position = (target.get("UserData") or {}).get("PlaybackPositionTicks", 0) if resume else 0
-    start(play_path(target["Id"], position))
+    # A list's items carry no streams, so the episode a show or season plays is read once more.
+    streams = target if target.get("MediaSources") or target.get("MediaStreams") else api.item(target["Id"])
+    start(play_path(target["Id"], position, tracks=default_tracks(streams)))
 
 
 def shuffle(item_id):
@@ -239,26 +282,33 @@ def trailer(item_id):
 
 
 def toggle(item_id, field):
+    """Marks a title watched or favorite, or takes the mark off. The button on screen flips at once,
+    before the server is told, so the press is answered straight away."""
     api = Jellyfin()
-    item = api.item(item_id)
-    if not item:
-        return
-    user = item.get("UserData") or {}
-    if field == "played":
-        path = "/UserPlayedItems/{}?userId={}".format(item_id, api.user)
-        on = user.get("Played")
+    name = "Played" if field == "played" else "Favorite"
+    on_page = HOME.getProperty(PREFIX + "Id") == item_id
+    on_hero = HOME.getProperty("Pneuma.Hero.Id") == item_id
+    if on_page:
+        on = bool(HOME.getProperty(PREFIX + name))
+    elif on_hero:
+        on = bool(HOME.getProperty("Pneuma.Hero." + name))
     else:
-        path = "/UserFavoriteItems/{}?userId={}".format(item_id, api.user)
-        on = user.get("IsFavorite")
+        user = api.item(item_id).get("UserData") or {}
+        on = bool(user.get("Played" if field == "played" else "IsFavorite"))
+    if on_page:
+        kind = HOME.getProperty(PREFIX + "Type")
+        HOME.setProperty(PREFIX + name, "" if on else "true")
+        HOME.setProperty(PREFIX + name + "Label", (played_label if field == "played" else favorite_label)(kind, not on))
+    if on_hero:
+        HOME.setProperty("Pneuma.Hero." + name, "" if on else "true")
+    path = "/{}/{}?userId={}".format("UserPlayedItems" if field == "played" else "UserFavoriteItems", item_id, api.user)
     if on:
         api.delete(path)
     else:
         api.post(path)
-    # The hero follows its row once the row reloads. Its button changes here, at once.
-    if HOME.getProperty("Pneuma.Hero.Id") == item_id:
-        HOME.setProperty("Pneuma.Hero." + ("Played" if field == "played" else "Favorite"), "" if on else "true")
     refresh()
-    if HOME.getProperty(PREFIX + "Id") == item_id:
+    if on_page:
+        # The rest of the page follows: a show's Play moves to its next episode.
         open_details(item_id, came_back=True)
 
 
@@ -385,7 +435,7 @@ def open_item(item_id, kind=""):
     elif kind == "Book":
         xbmcgui.Dialog().notification(xbmc.getInfoLabel("ListItem.Label"), text(32007), time=3000)
     elif kind not in FOLDERS:
-        open_details(item_id)
+        open_details(item_id, kind=kind)
 
 
 def library_back():
@@ -409,6 +459,14 @@ def library_back():
 
 
 def run(params):
+    try:
+        _run(params)
+    finally:
+        # The card that was pressed stops showing its spinner.
+        HOME.clearProperty("Pneuma.Opening")
+
+
+def _run(params):
     action = params.get("action")
     item_id = params.get("id", "")
     if action == "open":

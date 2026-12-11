@@ -6,6 +6,8 @@ JellyCon plays everything Pneuma starts. It reports progress to the server, so r
 
 Pressing Play fades the screen to black with a spinner until the first frame shows, so a slow start never looks like nothing happened.
 
+A title starts with the audio and subtitles your Jellyfin user prefers, with no questions first. Change either from the player's **Audio** and **Subtitles** buttons. When the server is transcoding, picking another track starts the title again from the same moment with that track.
+
 The title or its logo sits at the top, with a seek bar that marks intros, recaps and credits, the time left and when it ends.
 
 | Button | Does |
