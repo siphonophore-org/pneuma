@@ -230,9 +230,23 @@
 			<include content="PneumaLibraryGrid">
 				<param name="n" value="7" />
 				<param name="onback" value="RunScript(script.pneuma.helper,action=libback)" />
+				<param name="named" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Name))" />
 			</include>
+			<control type="label">
+				<left>96</left>
+				<top>136</top>
+				<width>1700</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>pneuma_header</font>
+				<textcolor>pneuma_text</textcolor>
+				<label>$INFO[Window(Home).Property(Pneuma.Library.7.Name)]</label>
+				<visible>String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Name))</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+			</control>
 			<!-- Letter bar: shows only titles that start with the letter. # is numbers and symbols. Picking the lit letter again shows everything. -->
 			<control type="list" id="3100">
+				<visible>!$EXP[PneumaInFolder]</visible>
 				<onback>SetFocus($VAR[PneumaTabButton])</onback>
 				<left>1848</left>
 				<top>150</top>

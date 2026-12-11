@@ -20,13 +20,6 @@
 				<left>96</left>
 				<top>110</top>
 				<animation effect="fade" start="100" end="0" time="250" condition="ControlGroup(200).HasFocus()">Conditional</animation>
-				<control type="label">
-					<width>1200</width>
-					<height>40</height>
-					<font>pneuma_meta</font>
-					<textcolor>pneuma_dim</textcolor>
-					<label>$INFO[Window(Home).Property(Pneuma.Details.Subtitle)]</label>
-				</control>
 				<control type="image">
 					<top>40</top>
 					<width>760</width>
@@ -36,15 +29,30 @@
 					<!-- An episode shows its own title here, and its show's name above. -->
 					<visible>!$EXP[PneumaDetailsInSeason]</visible>
 				</control>
-				<control type="textbox">
-					<top>40</top>
+				<!-- A title in text sits on the line above the details, as a logo does, with the show's
+				     name over it on a season or an episode. -->
+				<control type="grouplist">
 					<width>1200</width>
-					<height>220</height>
-					<aligny>bottom</aligny>
-					<font>pneuma_title</font>
-					<textcolor>pneuma_text</textcolor>
-					<label>$INFO[Window(Home).Property(Pneuma.Details.Title)]</label>
-					<visible>String.IsEmpty(Window(Home).Property(Pneuma.Details.Logo)) | $EXP[PneumaDetailsInSeason]</visible>
+					<height>264</height>
+					<orientation>vertical</orientation>
+					<align>bottom</align>
+					<itemgap>0</itemgap>
+					<control type="label">
+						<width>1200</width>
+						<height>40</height>
+						<font>pneuma_meta</font>
+						<textcolor>pneuma_dim</textcolor>
+						<label>$INFO[Window(Home).Property(Pneuma.Details.Subtitle)]</label>
+						<visible>!String.IsEmpty(Window(Home).Property(Pneuma.Details.Subtitle))</visible>
+					</control>
+					<control type="textbox">
+						<width>1200</width>
+						<height min="80" max="180">auto</height>
+						<font>pneuma_title</font>
+						<textcolor>pneuma_text</textcolor>
+						<label>$INFO[Window(Home).Property(Pneuma.Details.Title)]</label>
+						<visible>String.IsEmpty(Window(Home).Property(Pneuma.Details.Logo)) | $EXP[PneumaDetailsInSeason]</visible>
+					</control>
 				</control>
 				<control type="grouplist">
 					<top>282</top>

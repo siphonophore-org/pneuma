@@ -1,6 +1,6 @@
 <img src="https://raw.githubusercontent.com/siphonophore-org/siphonophore/main/brand/pneuma/banner.svg" alt="Pneuma: Part of the Siphonophore project" width="100%">
 
-A clean, Swiftfin-style Kodi skin for Jellyfin. Home rows, library tabs and detail pages come straight from your Jellyfin server through [JellyCon](https://github.com/jellyfin/jellycon), with no library scan. Pneuma is in beta. Version 0.1.0 runs on Kodi 21.
+A clean, Swiftfin-style Kodi skin for Jellyfin. Home rows, library tabs and detail pages come straight from your Jellyfin server through [JellyCon](https://github.com/jellyfin/jellycon), with no library scan. Pneuma is in beta and runs on Kodi 21.
 
 ## What It Does
 

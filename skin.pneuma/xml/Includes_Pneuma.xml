@@ -823,13 +823,18 @@
 	<expression name="PneumaHeroHasLogo">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Logo))</expression>
 	<expression name="PneumaHeroHasPlot">!String.IsEmpty(Window(Home).Property(Pneuma.Hero.Plot))</expression>
 	<!-- Library grid n (1 to 6 for the tab slots, 7 for a folder). Music and playlists get square cards. -->
+	<!-- Grid 7 shows a library or a folder under its name. A folder lists a handful of titles in its
+	     own order, so the letter bar stays out of it. -->
+	<expression name="PneumaInFolder">String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.Type),folder)</expression>
 	<include name="PneumaLibraryGrid">
 		<param name="n" />
 		<param name="onback" default="SetFocus($VAR[PneumaTabButton])" />
 		<param name="onback_condition" default="true" />
+		<param name="named" default="false" />
 		<definition>
 			<control type="panel" id="300$PARAM[n]">
 				<animation effect="fade" time="200">VisibleChange</animation>
+				<animation effect="slide" end="0,72" time="0" condition="$PARAM[named]">Conditional</animation>
 				<left>60</left>
 				<top>140</top>
 				<width>1790</width>

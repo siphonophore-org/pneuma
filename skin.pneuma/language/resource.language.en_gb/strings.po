@@ -212,7 +212,7 @@ msgstr ""
 
 #: /xml/DialogButtonMenu.xml /xml/LoginScreen.xml
 msgctxt "#31072"
-msgid "Power Options"
+msgid "Power"
 msgstr ""
 
 #: /xml/MyPlaylist.xml

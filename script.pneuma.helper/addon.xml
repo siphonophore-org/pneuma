@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.pneuma.helper" name="Pneuma Helper" version="0.1.0" provider-name="Siphonophore">
+<addon id="script.pneuma.helper" name="Pneuma Helper" version="0.1.1" provider-name="Siphonophore">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="plugin.video.jellycon" version="1.0.0"/>
@@ -16,7 +16,7 @@
         <license>GPL-3.0-or-later</license>
         <source>https://github.com/siphonophore-org/pneuma</source>
         <website>https://pneuma.siphonophore.org</website>
-        <news>0.1.0: the first beta release.</news>
+        <news>0.1.1: folders show their name and return to the card they opened from. The movies row lists only movies.</news>
         <assets>
             <icon>resources/icon.png</icon>
         </assets>

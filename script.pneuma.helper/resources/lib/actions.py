@@ -430,7 +430,13 @@ def grid_control(n):
     return 3000 + int(n)
 
 
-def _show_other(item_id, kind, square):
+def _focused_name():
+    """The focused card's name, as grid 7's heading. The stack keeps it, so it holds no separator."""
+    return xbmc.getInfoLabel("ListItem.Label").replace("|", " ").replace(":", " ")
+
+
+def _show_other(item_id, kind, square, name=""):
+    HOME.setProperty("Pneuma.Library.{}.Name".format(OTHER), name)
     HOME.setProperty("Pneuma.Library.{}.Id".format(OTHER), item_id)
     HOME.setProperty("Pneuma.Library.{}.Type".format(OTHER), kind)
     HOME.setProperty("Pneuma.Library.{}.Square".format(OTHER), "true" if square else "")
@@ -459,7 +465,7 @@ def open_library(view_id, kind):
     Live TV lists its channels, each with what it's showing now."""
     HOME.setProperty(CAME_FROM, "")
     HOME.setProperty(STACK, "")
-    _show_other(view_id, kind, kind in SQUARE_LIBRARIES)
+    _show_other(view_id, kind, kind in SQUARE_LIBRARIES, _focused_name())
 
 
 def open_item(item_id, kind=""):
@@ -473,14 +479,17 @@ def open_item(item_id, kind=""):
     on_page = xbmcgui.getCurrentWindowId() == 10000 + DETAILS_WINDOW
     if kind in FOLDERS and not on_page:
         if tab == "lib{}".format(OTHER):
-            here = ":".join(HOME.getProperty("Pneuma.Library.7." + key) for key in ("Id", "Type", "Square"))
+            # Where Back returns to: the grid as it is, and the card that was opened.
+            here = ":".join([HOME.getProperty("Pneuma.Library.7." + key) for key in ("Id", "Type", "Square")]
+                            + [xbmc.getInfoLabel("Container(3007).CurrentItem") or "1",
+                               HOME.getProperty("Pneuma.Library.7.Name")])
             HOME.setProperty(STACK, "|".join(x for x in (HOME.getProperty(STACK), here) if x))
         else:
             # A folder opened from a tab's own cards opens in grid 7, and Back returns to that card.
             HOME.setProperty(STACK, "")
             HOME.setProperty(CAME_FROM, tab)
             HOME.setProperty(CAME_FROM_FOCUS, xbmc.getInfoLabel("System.CurrentControlId"))
-        _show_other(item_id, "folder", kind in SQUARE_FOLDERS)
+        _show_other(item_id, "folder", kind in SQUARE_FOLDERS, _focused_name())
     elif kind in DIRECT:
         start(play_path(item_id))
     elif kind == "Book":
@@ -493,9 +502,14 @@ def library_back():
     """Back in grid 7: up one folder, or out to the tab it was opened from."""
     stack = [x for x in HOME.getProperty(STACK).split("|") if x]
     if stack:
-        item_id, kind, square = stack.pop().split(":", 2)
+        item_id, kind, square, position, name = (stack.pop().split(":", 4) + ["", ""])[:5]
         HOME.setProperty(STACK, "|".join(stack))
-        _show_other(item_id, kind, square)
+        _show_other(item_id, kind, square, name)
+        # The grid lists again, and focus goes back to the card the folder was opened from.
+        if position.isdigit() and int(position) > 1:
+            wait_for("Container(3007).IsUpdating", 0.3)
+            wait_for("!Container(3007).IsUpdating", 3)
+            xbmc.executebuiltin("SetFocus(3007,{},absolute)".format(int(position) - 1))
         return
     came_from = HOME.getProperty(CAME_FROM)
     if came_from in LIBRARY_TABS:

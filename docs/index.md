@@ -4,7 +4,7 @@
 
 Pneuma is a clean, Swiftfin-style Kodi skin for Jellyfin. Home rows, library tabs and detail pages come straight from your Jellyfin server through [JellyCon](https://github.com/jellyfin/jellycon), with no Kodi library scan.
 
-Pneuma is in beta. Version 0.1.0 runs on Kodi 21.
+Pneuma is in beta and runs on Kodi 21.
 
 ![Pneuma's Home](screenshots/pneuma/home.jpg)
 

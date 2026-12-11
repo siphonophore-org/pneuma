@@ -44,7 +44,7 @@ Movie and show libraries get a tab by default, so the tab bar starts as **Home**
 
 ## Libraries
 
-Every library on the server. Each opens right there in a grid with the letter bar, and Back returns to Libraries. Collections, playlists and albums open in the same grid, and Back goes up one level. Tracks play. Books stay in the Jellyfin app. Live TV lists its channels with what each is showing, and a channel plays.
+Every library on the server. Each opens right there in a grid under its name, with the letter bar, and Back returns to Libraries. Collections, playlists and albums open in the same grid under their own name, with no letter bar, and Back goes up one level to the card they opened from. Tracks play. Books stay in the Jellyfin app. Live TV lists its channels with what each is showing, and a channel plays.
 
 An album, collection or playlist card on Home or in search opens the same grid, and Back returns to the card it opened from.
 
