@@ -8,8 +8,10 @@
 	<zorder>2</zorder>
 	<animation effect="fade" time="200">WindowOpen</animation>
 	<animation effect="fade" time="200">WindowClose</animation>
-	<!-- Play and pause hides for a stream that can't pause, so focus starts on the next button. -->
-	<onload condition="!Player.PauseEnabled">SetFocus(603)</onload>
+	<!-- Play and pause hides for a stream that can't pause, so focus starts on the next button, or on
+	     stop when the stream can't seek either. -->
+	<onload condition="!Player.PauseEnabled + Player.SeekEnabled + !VideoPlayer.Content(livetv)">SetFocus(603)</onload>
+	<onload condition="!Player.PauseEnabled + [!Player.SeekEnabled | VideoPlayer.Content(livetv)]">SetFocus(614)</onload>
 	<onunload>ClearProperty(Pneuma.Player.Scrub,home)</onunload>
 	<controls>
 		<control type="group">
@@ -28,7 +30,9 @@
 				<onleft>Action(StepBack)</onleft>
 				<onright>Action(StepForward)</onright>
 				<onup>noop</onup>
-				<ondown>602</ondown>
+				<ondown condition="Player.PauseEnabled">SetFocus(602)</ondown>
+				<ondown condition="!Player.PauseEnabled + Player.SeekEnabled + !VideoPlayer.Content(livetv)">SetFocus(603)</ondown>
+				<ondown condition="!Player.PauseEnabled + [!Player.SeekEnabled | VideoPlayer.Content(livetv)]">SetFocus(614)</ondown>
 				<onclick>PlayerControl(Play)</onclick>
 				<!-- The seek bar is another window, so it reads this to draw the bar thick while scrubbing. -->
 				<onfocus>SetProperty(Pneuma.Player.Scrub,true,home)</onfocus>

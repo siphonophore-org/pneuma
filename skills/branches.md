@@ -27,11 +27,13 @@ The **Sync Branches** workflow keeps the two in step, as it does in the other Si
 * **Sync** runs on every push to `main` and merges it into `unstable`, so a fix is never lost in the next feature release. A merge that conflicts opens a pull request from `sync/main-into-unstable` to resolve by hand.
 * **Promote** is started by hand from the Actions tab for a release. It fast-forwards `main` to `unstable`, then starts the test, scan and publish runs on `main`.
 
+Without the `SYNC_TOKEN` repository secret, both push with the workflow's own token and start the other workflows by hand. GitHub refuses that token a push that changes a workflow file, such as one of Renovate's action updates. `SYNC_TOKEN` lifts that: a fine-grained token for this repository with **Contents**, **Pull requests** and **Workflows** set to read and write. Its pushes start the other workflows themselves.
+
 ## Workflows
 
 | Workflow | Runs on | Does |
 | :--- | :--- | :--- |
-| **Test Skin** | every push and pull request to either branch | XML parses, Python compiles, Home's generated rows are current, strings are well formed, versions agree, the repository and the docs build. |
+| **Test Skin** | every push and pull request to either branch | XML parses, Python compiles, Home's generated rows are current, the helper's unit tests pass, strings are well formed, versions agree, the repository and the docs build. The helper also compiles and passes its tests on Python 3.11, the one Kodi 21 brings on some platforms. |
 | **Run CodeQL** | every push and pull request, and weekly | Scans the helper's Python. |
 | **Publish Docs** | pushes to `main` | Builds the docs and the Kodi repository and publishes both to `pneuma.siphonophore.org`. |
 | **Sync Branches** | pushes to `main`, and by hand | Sync and promote, above. |

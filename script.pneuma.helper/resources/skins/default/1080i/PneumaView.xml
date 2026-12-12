@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A library's view options: the options on the left, each with what it is set to, and the choices
+     of the option in focus on the right. view.py fills both lists and applies a choice as it is picked. -->
+<window>
+	<defaultcontrol always="true">100</defaultcontrol>
+	<animation effect="fade" time="150">WindowOpen</animation>
+	<animation effect="fade" time="150">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="pneuma_scrim">pneuma/white.png</texture>
+		</control>
+		<control type="group">
+			<left>360</left>
+			<top>130</top>
+			<control type="image">
+				<width>1200</width>
+				<height>820</height>
+				<texture colordiffuse="dialog_tint" border="30">pneuma/rounded.png</texture>
+			</control>
+			<control type="label">
+				<left>48</left>
+				<top>36</top>
+				<width>1100</width>
+				<height>56</height>
+				<font>pneuma_header</font>
+				<textcolor>pneuma_text</textcolor>
+				<selectedcolor>pneuma_text</selectedcolor>
+				<label>$INFO[Window.Property(heading)]</label>
+			</control>
+			<!-- The options. The one whose choices show stays marked while focus is among its choices. -->
+			<control type="list" id="100">
+				<left>40</left>
+				<top>120</top>
+				<width>540</width>
+				<height>560</height>
+				<onup>100</onup>
+				<ondown condition="!String.IsEmpty(Window.Property(changed))">102</ondown>
+				<ondown condition="String.IsEmpty(Window.Property(changed))">103</ondown>
+				<onright>200</onright>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="540" height="80">
+					<control type="label">
+						<left>36</left>
+						<width>300</width>
+						<height>72</height>
+						<aligny>center</aligny>
+						<font>pneuma_button</font>
+						<textcolor>pneuma_text</textcolor>
+						<selectedcolor>pneuma_text</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<right>32</right>
+						<width>260</width>
+						<height>72</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>pneuma_meta</font>
+						<textcolor>pneuma_dim</textcolor>
+						<selectedcolor>pneuma_dim</selectedcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="540" height="80">
+					<control type="image">
+						<width>540</width>
+						<height>72</height>
+						<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+						<visible>Control.HasFocus(100)</visible>
+					</control>
+					<control type="image">
+						<width>540</width>
+						<height>72</height>
+						<texture colordiffuse="pneuma_glass" border="30">pneuma/pill.png</texture>
+						<visible>!Control.HasFocus(100)</visible>
+					</control>
+					<control type="group">
+						<visible>Control.HasFocus(100)</visible>
+					<control type="label">
+							<left>36</left>
+							<width>300</width>
+							<height>72</height>
+							<aligny>center</aligny>
+							<font>pneuma_button</font>
+							<textcolor>pneuma_ink</textcolor>
+							<selectedcolor>pneuma_ink</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<right>32</right>
+							<width>260</width>
+							<height>72</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>pneuma_meta</font>
+							<textcolor>pneuma_ink_dim</textcolor>
+							<selectedcolor>pneuma_ink_dim</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+					</control>
+					<control type="group">
+						<visible>!Control.HasFocus(100)</visible>
+					<control type="label">
+							<left>36</left>
+							<width>300</width>
+							<height>72</height>
+							<aligny>center</aligny>
+							<font>pneuma_button</font>
+							<textcolor>pneuma_text</textcolor>
+							<selectedcolor>pneuma_text</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<right>32</right>
+							<width>260</width>
+							<height>72</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>pneuma_meta</font>
+							<textcolor>pneuma_dim</textcolor>
+							<selectedcolor>pneuma_dim</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="image">
+				<left>599</left>
+				<top>120</top>
+				<width>2</width>
+				<height>552</height>
+				<texture colordiffuse="pneuma_glass">pneuma/white.png</texture>
+			</control>
+			<!-- The choices of the option in focus. The one in use carries a check. -->
+			<control type="list" id="200">
+				<left>620</left>
+				<top>120</top>
+				<width>540</width>
+				<height>560</height>
+				<onup>200</onup>
+				<ondown condition="!String.IsEmpty(Window.Property(changed))">102</ondown>
+				<ondown condition="String.IsEmpty(Window.Property(changed))">103</ondown>
+				<onleft>100</onleft>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="540" height="80">
+					<control type="label">
+						<left>36</left>
+						<width>440</width>
+						<height>72</height>
+						<aligny>center</aligny>
+						<font>pneuma_button</font>
+						<textcolor>pneuma_text</textcolor>
+						<selectedcolor>pneuma_text</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="image">
+						<right>28</right>
+						<top>22</top>
+						<width>28</width>
+						<height>28</height>
+						<texture colordiffuse="$VAR[PneumaAccent]">pneuma/check.png</texture>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="540" height="80">
+					<control type="image">
+						<width>540</width>
+						<height>72</height>
+						<texture colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texture>
+						<visible>Control.HasFocus(200)</visible>
+					</control>
+					<control type="group">
+						<visible>Control.HasFocus(200)</visible>
+					<control type="label">
+							<left>36</left>
+							<width>440</width>
+							<height>72</height>
+							<aligny>center</aligny>
+							<font>pneuma_button</font>
+							<textcolor>pneuma_ink</textcolor>
+							<selectedcolor>pneuma_ink</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="image">
+							<right>28</right>
+							<top>22</top>
+							<width>28</width>
+							<height>28</height>
+							<texture colordiffuse="pneuma_ink">pneuma/check.png</texture>
+							<visible>ListItem.IsSelected</visible>
+						</control>
+					</control>
+					<control type="group">
+						<visible>!Control.HasFocus(200)</visible>
+					<control type="label">
+							<left>36</left>
+							<width>440</width>
+							<height>72</height>
+							<aligny>center</aligny>
+							<font>pneuma_button</font>
+							<textcolor>pneuma_text</textcolor>
+							<selectedcolor>pneuma_text</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="image">
+							<right>28</right>
+							<top>22</top>
+							<width>28</width>
+							<height>28</height>
+							<texture colordiffuse="$VAR[PneumaAccent]">pneuma/check.png</texture>
+							<visible>ListItem.IsSelected</visible>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="group">
+				<left>866</left>
+				<top>372</top>
+				<visible>!String.IsEmpty(Window.Property(loading))</visible>
+				<include content="PneumaSpinner" />
+			</control>
+			<!-- Reset is the destructive button: red, leading, and there only while something is set.
+			     Dismiss trails it, and the two share the width of the window. Alone, Dismiss runs all of it. -->
+			<control type="group">
+				<left>40</left>
+				<top>704</top>
+				<include content="PneumaButton">
+					<param name="width" value="552" />
+					<param name="id" value="101" />
+					<param name="label" value="$LOCALIZE[31970]" />
+					<param name="textcolor" value="pneuma_destructive" />
+					<param name="focus" value="pneuma_destructive" />
+					<param name="focusedcolor" value="pneuma_text" />
+					<param name="visible" value="!String.IsEmpty(Window.Property(changed))" />
+					<onup>100</onup>
+					<onright>102</onright>
+					<onleft>102</onleft>
+				</include>
+			</control>
+			<control type="group">
+				<left>608</left>
+				<top>704</top>
+				<include content="PneumaButton">
+					<param name="width" value="552" />
+					<param name="id" value="102" />
+					<param name="label" value="$LOCALIZE[31972]" />
+					<param name="visible" value="!String.IsEmpty(Window.Property(changed))" />
+					<onup>100</onup>
+					<onleft>101</onleft>
+					<onright>101</onright>
+				</include>
+			</control>
+			<control type="group">
+				<left>40</left>
+				<top>704</top>
+				<include content="PneumaButton">
+					<param name="width" value="1120" />
+					<param name="id" value="103" />
+					<param name="label" value="$LOCALIZE[31972]" />
+					<param name="visible" value="String.IsEmpty(Window.Property(changed))" />
+					<onup>100</onup>
+				</include>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,6 +1,6 @@
 # Browsing
 
-Pneuma moves like a remote: arrows move, Enter selects and Back goes back. The context menu key opens the title menu.
+Pneuma moves like a remote: arrows move, Enter selects and Back goes back. On a keyboard, Backspace and Esc are both Back on Home. The context menu key opens the title menu.
 
 ## Tab Bar
 
@@ -14,7 +14,7 @@ A tab shows once focus rests on it, so moving across the bar skips the tabs in b
 
 ![Home's rows](screenshots/pneuma/rows.jpg)
 
-Home is rows, in this order:
+Home is rows. A fresh install shows them in this order:
 
 1. **Continue watching**
 2. **Next up**
@@ -26,7 +26,7 @@ Home is rows, in this order:
 8. **Recently added music videos**
 9. **Recently added home videos**
 
-Each row has a switch under [Settings → Home](Settings.md#home). A row shows only once it has titles, so the first row with titles is the top of Home.
+Each row has a switch under [Settings → Home](Settings.md#home), and **Change row order** there puts them in any order. A row shows only once it has titles, so the first row with titles is the top of Home.
 
 Above the rows, the **hero** shows the focused title's backdrop, logo, facts and plot once focus rests on it. Its buttons match a title's page: **Play** or **Resume**, then start over, watched, favorite, shuffle and trailer. From the tab bar, the hero shows the title Down lands on. When that title is played or marked from the hero and its row moves on, such as **Next up** to the following episode, the hero and its buttons move on with it.
 
@@ -46,14 +46,23 @@ A library tab is a grid of posters, or square cards for music and playlists. The
 
 The button at the top of the letter column sets how one library sorts and which of its titles show. Each library keeps its own choices.
 
-| Option | Does |
-| :--- | :--- |
-| **Sort by** | **Name**, **Date added**, **Release date**, **Rating** or **Random**. **Default** follows [Settings → Libraries](Settings.md#libraries). |
-| **Filter** | **Watched** shows everything, unwatched titles or watched ones. **Favorites only**, **Genre** and **Year** narrow it further. |
-| **List** | In a music library, **Albums** or **Artists**. Enter on an artist lists their albums. |
-| **Reset** | Puts the library back as it opens: the Settings sort, every title and no letter. |
+The options are listed on the left, each with what it is set to. The choices of the option in focus are on the right, with a check on the one in use. Right or Enter moves into the choices, Enter picks one, and the library lists again behind the window. Back returns to the options, then closes the window.
 
-The button lights in the accent color while a filter is on. When the filters or the letter leave nothing to show, the grid says so and offers **Reset**.
+| Option | Choices |
+| :--- | :--- |
+| **Sort by** | **Name**, **Date added**, **Release date**, **Rating**, **Critic rating**, **Runtime**, **Play count** or **Random**. **Default** follows [Settings → Libraries](Settings.md#libraries). |
+| **Order** | **Ascending** or **Descending**. **Default** runs each sort its usual way: names from A, dates from the newest. |
+| **List** | In a music library, **Albums** or **Artists**. Enter on an artist lists their albums. |
+| **Watched** | **Everything**, **Unwatched** or **Watched**. |
+| **Favorited** | **Everything**, **Favorites** or **Non-favorites**. |
+| **Genre**, **Year**, **Tag**, **Studio**, **Parental rating** | **Any**, or one of the library's own. |
+| **Video** | In a library of movies or videos: **Any**, **4K**, **HD** or **SD**. |
+
+**Reset**, the red button at the bottom left, shows once something is set. It puts the library back as it opens: the Settings sort, every title and no letter. **Dismiss** closes the window.
+
+Every filter is one the server applies, so a filtered library lists as fast as a whole one.
+
+The button lights in the accent color while a filter is on. When the filters or the letter leave nothing to show, the grid says **No content** and offers **Reset**. A library with no titles at all says **No content** too, as does Home when it has no row to show.
 
 Movie and show libraries get a tab by default, so the tab bar starts as **Home**, your movie and show libraries, **Libraries**, **Search** and **Settings**. Any other library, and Live, can join them under [Settings → Libraries](Settings.md#libraries).
 
@@ -79,7 +88,7 @@ A full-width field. Before anything is typed, **Suggestions** lists titles to tr
 
 ![A movie's page](screenshots/pneuma/movie.jpg)
 
-Enter on a title dims its card under a spinner and opens its page at once, with what the card already shows. The buttons follow a moment later. The page has the logo, facts (with the viewers' score and the critics' when the server has one) and plot, then **Play**, or **Resume** with the time left on the button, such as **Resume · 18m**. Round buttons follow for start over, watched, favorite, shuffle for shows, and the trailer, each named under the row as you focus it. Seasons, episodes, cast and similar titles sit below. A show opens on the season and episode **Play** starts, and each person in the cast shows once with every role they play. Moving down into the rows fades the title block, darkens the backdrop and keeps the buttons at the top.
+Enter on a title dims its card under a spinner and opens its page at once, with what the card already shows. The buttons follow a moment later. The page has the logo, facts (with the viewers' score and the critics' when the server has one) and plot, then **Play**, or **Resume** with the time left on the button, such as **Resume · 18m**. Round buttons follow for start over, watched, favorite, shuffle for shows, and the trailer, each named under the row as you focus it. A title that plays on its own, such as a movie or an episode, has an audio button when it has more than one audio track and a subtitles button when it has subtitles. Each names the track **Play** starts with, such as **Audio: English · AC3 · 5.1**, and Enter on one picks another. Seasons, episodes, cast and similar titles sit below. A show opens on the season and episode **Play** starts, and each person in the cast shows once with every role they play. Moving down into the rows fades the title block, darkens the backdrop and keeps the buttons at the top.
 
 YouTube trailers need Kodi's YouTube add-on, which Kodi offers to install the first time.
 
@@ -123,9 +132,15 @@ The context menu key on any Pneuma title, or holding Select on it, opens:
 * **Mark show as favorite** or **Remove show from favorites**, named the same way
 * **Play trailer**
 * **Shuffle show**, named the same way, for shows, seasons, albums and playlists
+* **Play next**, once the queue holds something, which puts the title at its front
+* **Add to queue**, for a movie, an episode, a video or a track
+* **Play queue (3)**, with how many titles wait in it
+* **Play on**, which lists the other devices ready to play and plays the title on the one picked
 * **Add to playlist**, into one of your playlists or a playlist named there and then
 * **Remove from playlist**, on a title inside a playlist
 * **Go to** an album's or a track's artist, which lists the artist's albums
+
+The three queue entries show while nothing is playing, as JellyCon stops what is playing to add to the queue. **Play** on a title starts that title alone and leaves the queue behind.
 
 Everywhere else, the key opens Kodi's own context menu.
 

@@ -26,7 +26,6 @@
 	<include file="Variables.xml" />
 	<constant name="DepthDialog">0.50</constant>
 	<constant name="DepthDialog+">0.52</constant>
-	<constant name="DepthDialog-">0.48</constant>
 	<constant name="DepthMax">0.54</constant>
 	<constant name="DepthOSD">0.40</constant>
 	<constant name="DepthOSD+">0.44</constant>

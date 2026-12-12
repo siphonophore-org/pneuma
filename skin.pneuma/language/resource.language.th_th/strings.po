@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "แสดงไอคอน"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "การตั้งค่าทั่วไปที่ถูกนำไปใช้ในทุกพื้นที่ของหน้าตา"
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "เมนูที่เกี่ยวข้องกับตั้งค่าเมนูหลัก: การกำหนดค่าหน้าจอหลักตามความชอบของคุณ"
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr ""
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "การเปลี่ยนแปลงสำหรับรุ่น"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "ความเร็วการเล่น"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "หมวดหมู่"
@@ -310,26 +298,6 @@ msgstr "ยังไม่มีที่คั่นหน้าที่ถู
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "แป้นตัวเลข"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "ชื่อ ข้อมูลส่วนตัว"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr ""
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr ""
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr ""
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

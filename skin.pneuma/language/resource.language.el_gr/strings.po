@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Εμφάνιση εικονιδίων"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Γενικές ρυθμίσεις που εφαρμόζονται σε όλες τις περιοχές του κελύφους"
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Ρυθμίσεις βασικού μενού: Ρυθμίστε την αρχική οθόνη βάσει των προτιμήσεών σας."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr ""
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Αλλαγές έκδοσης"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Ταχύτητα αναπαραγωγής"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Κατηγορίες"
@@ -310,26 +298,6 @@ msgstr "Δεν έχουν δημιουργηθεί σελιδοδείκτες α
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Αριθμητικό πληκτρολόγιο"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Όνομα προφίλ"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr ""
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr ""
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr ""
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

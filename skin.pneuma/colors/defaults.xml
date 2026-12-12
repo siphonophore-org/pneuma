@@ -25,6 +25,7 @@
 	     (Includes_Pneuma.xml), which read Settings → Appearance → Accent color. -->
 	<!-- Favorites are red whatever the accent. -->
 	<color name="pneuma_favorite">FFE5484D</color>
+	<color name="pneuma_destructive">FFE5484D</color>
 	<color name="pneuma_card">FF24242A</color>
 	<color name="pneuma_glass">33FFFFFF</color>
 	<color name="pneuma_glass_focus">F2F5F5F7</color>

@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Zobrazit ikony"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Obecná nastavení použitá na všechny oblasti vzhledu."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Nastavení související s hlavní nabídkou: Konfigurujte domovskou obrazovku podle svých představ."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "Binární"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Změny pro verzi"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Rychlost přehrávání"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Kategorie"
@@ -310,26 +298,6 @@ msgstr "Zatím nebyly vytvořeny žádné záložky."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Číselná klávesnice"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Název profilu"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Avatar profilu"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "Nastavení související s grafikou alb."
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "Nastavení k nabídce na obrazovce (OSD)"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

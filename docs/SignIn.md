@@ -4,11 +4,11 @@ Sign-in opens on its own the first time Pneuma starts, and whenever no one is si
 
 ## Connect to Your Server
 
-Type your server's address, such as `jellyfin.example.com` or `192.168.1.20:8096`, and pick **Connect**. Servers found on your network show under **Servers on your network**; pick one to skip typing.
+Type your server's address, such as `jellyfin.example.com` or `192.168.1.20:8096`, and pick **Connect**. Servers found on your network show under **Servers on your network**. Pick one to skip typing.
 
 An address with no `http://` or `https://` in front is tried over https first, then http. If the server can't be reached, Pneuma says so and keeps the address so you can fix it.
 
-A server with a self-signed certificate needs JellyCon's certificate check switched off first, under **Settings → System → JellyCon settings**.
+A server with a self-signed certificate needs JellyCon's certificate check switched off first, under **Settings → System → More JellyCon settings**.
 
 ## Who's Watching
 

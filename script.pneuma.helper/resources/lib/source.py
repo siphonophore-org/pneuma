@@ -56,7 +56,9 @@ class Source:
         except ValueError as error:
             log("JellyCon's saved sign-in can't be read: {}".format(error), xbmc.LOGWARNING)
             return
-        entry = users.get(self.user_name) or {}
+        entry = users.get(self.user_name) if isinstance(users, dict) else None
+        if not isinstance(entry, dict):
+            entry = {}
         self.user_id = entry.get("user_id", "")
         self.token = entry.get("token", "")
         self.device_id = self._device_id()

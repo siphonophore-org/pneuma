@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Hiển thị biểu tượng"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Cài đặt chung áp dụng cho tất cả các khu vực của giao diện."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Cài đặt liên quan đến menu chính: Định cấu hình màn hình chính theo ý thích của bạn."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr ""
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Thay đổi phiên bản"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Tốc độ phát"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Danh mục"
@@ -310,26 +298,6 @@ msgstr "Chưa có đánh dấu nào được tạo."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Bàn phím số"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Tên tài khoản"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Ảnh đại diện hồ sơ"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr ""
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "Cài đặt liên quan đến hiển thị trên màn hình (OSD)"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

@@ -44,3 +44,10 @@ class Settle:
             return False
         self.steady += 1
         return self.steady >= self.ticks
+
+
+def set_skin_string(name, value):
+    """Saves a skin string whole. Kodi splits what a builtin is given at each comma, so the value
+    goes in quotes, and holds none of its own."""
+    value = value.replace('"', "'").rstrip("\\")
+    xbmc.executebuiltin('Skin.SetString({},"{}")'.format(name, value), True)

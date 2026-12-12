@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Ikonok megjelenítése"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Általános beállítások a felszín minden egyes területére vonatkozóan."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Főmenüvel kapcsolatos beállítások: állítsa be a főképernyőt az ízlésének megfelelően."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "Bináris"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Változások a verzióban"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Lejátszási sebesség"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Kategóriák"
@@ -310,26 +298,6 @@ msgstr "Még nincs létrehozva könyvjelző."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Numerikus billentyűzet"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Profilnév"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Profilkép"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "Illusztrációval kapcsolatos beállítások."
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "A képernyőn megjelenő (OSD) beállítások"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

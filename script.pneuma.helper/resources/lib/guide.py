@@ -75,10 +75,14 @@ def clock(seconds):
 
 
 def load():
-    """Channels and their programs from the server, from now through the next few hours."""
+    """Channels and their programs from the server, from now through the next few hours. None when
+    the server gave no answer."""
     api = Jellyfin()
     channels = []
-    for item in api.channels(cache=True):
+    found = api.channels(cache=True)
+    if api.failed:
+        return None
+    for item in found:
         logo = ""
         if (item.get("ImageTags") or {}).get("Primary"):
             logo = api.image(item["Id"], "Primary", item["ImageTags"]["Primary"], 200)
@@ -100,6 +104,8 @@ def load():
                 "start": _parse(item.get("StartDate")),
                 "end": _parse(item.get("EndDate")),
             })
+    if api.failed:
+        return None
     for listing in programs.values():
         listing.sort(key=lambda p: p["start"])
     return channels, programs
@@ -149,7 +155,7 @@ class Grid:
         now = time.time()
         self.start = now - now % 3600
         self.row, self.top = 0, 0
-        self.index = self._at(0, now)
+        self.index = self._near(0, self._at(0, now))
         self._draw()
 
     # Positions
@@ -167,6 +173,23 @@ class Grid:
         if later:
             return later[0]
         return len(listing) - 1 if listing else -1
+
+    @staticmethod
+    def _fits(program):
+        """Whether a program runs long enough to get a cell. Focus only lands on one that does."""
+        return (program["end"] - program["start"]) / 60 * PIXELS_PER_MINUTE - CELL_GAP >= MIN_CELL
+
+    def _near(self, row, index, step=1):
+        """The program at index when it has a cell, or the nearest one that does: first the way
+        focus is moving, then the other way. The index as it is when none has one."""
+        listing = self._listing(row)
+        for way in (step, -step):
+            n = index
+            while 0 <= n < len(listing):
+                if self._fits(listing[n]):
+                    return n
+                n += way
+        return index
 
     def _x(self, moment):
         return GRID_LEFT + (moment - self.start) / 60 * PIXELS_PER_MINUTE
@@ -304,7 +327,10 @@ class Grid:
         if program:
             end = self.start + WINDOW_MINUTES * 60
             if program["start"] < self.start and program["end"] <= self.start + 600:
-                self.start = max(program["start"] - program["start"] % 1800, self.start - STEP_MINUTES * 60)
+                # Back a step, or as far as it takes to show the program's last half hour.
+                shows_end = program["end"] - 1800 - program["end"] % 1800
+                self.start = max(program["start"] - program["start"] % 1800,
+                                 min(self.start - STEP_MINUTES * 60, shows_end))
                 redraw = True
             elif program["start"] >= end - 1800:
                 self.start = program["start"] - program["start"] % 1800 - 1800
@@ -343,13 +369,16 @@ class Guide(Grid, xbmcgui.WindowXMLDialog):
             step = {ACTION_UP: -1, ACTION_DOWN: 1, ACTION_PAGE_UP: -ROWS, ACTION_PAGE_DOWN: ROWS}[action_id]
             row = min(max(self.row + step, 0), len(self.channels) - 1)
             if row != self.row:
-                self._move_to(row, self._at(row, self._anchor()))
-        elif action_id == ACTION_LEFT:
-            if self.index > 0:
-                self._move_to(self.row, self.index - 1)
-        elif action_id == ACTION_RIGHT:
-            if self.index + 1 < len(self._listing(self.row)):
-                self._move_to(self.row, self.index + 1)
+                self._move_to(row, self._near(row, self._at(row, self._anchor())))
+        elif action_id in (ACTION_LEFT, ACTION_RIGHT):
+            step = -1 if action_id == ACTION_LEFT else 1
+            listing = self._listing(self.row)
+            index = self.index + step
+            # Past a program too short for a cell, on to the next one that has one.
+            while 0 <= index < len(listing) and not self._fits(listing[index]):
+                index += step
+            if 0 <= index < len(listing):
+                self._move_to(self.row, index)
         elif action_id == ACTION_SELECT:
             self._choose()
 
@@ -413,8 +442,13 @@ class Preview(Grid):
         """Loads the listing and draws the grid. Runs on the service's worker, off the GUI loop."""
         try:
             now = time.time()
+            listing = load()
+            if listing is None and self.channels and HOME.getProperty(self.DRAWN):
+                # No answer: what's drawn stays, and the server is asked again in a minute.
+                self.loaded, self.hour = now - self.STALE + 60, int(now // 3600)
+                return
             self.loaded, self.hour, self.moved = now, int(now // 3600), now
-            self.show_listing(*load())
+            self.show_listing(*(listing or ([], {})))
             self._begin()
             HOME.setProperty(self.DRAWN, "true")
         finally:
@@ -435,7 +469,7 @@ def show(channels=None, programs=None):
     if channels is None:
         xbmc.executebuiltin("ActivateWindow(busydialognocancel)")
         try:
-            channels, programs = load()
+            channels, programs = load() or ([], {})
         finally:
             xbmc.executebuiltin("Dialog.Close(busydialognocancel)")
     window.show_listing(channels, programs or {})

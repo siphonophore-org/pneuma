@@ -2,6 +2,7 @@
 
 Importing this module puts them in place. Strings come from the real strings files, so a test
 reads what a viewer would."""
+import json
 import os
 import re
 import sys
@@ -73,6 +74,20 @@ class ListItem:
             "setDuration", "setTvShowTitle", "setSeason", "setEpisode", "setPlaycount", "setResumePoint")})
 
 
+class PlayList:
+    """Kodi's video playlist, as a list of paths a test fills."""
+    paths = []
+
+    def size(self):
+        return len(self.paths)
+
+    def clear(self):
+        del self.paths[:]
+
+    def __getitem__(self, position):
+        return types.SimpleNamespace(getPath=lambda: self.paths[position])
+
+
 class Addon:
     def __init__(self, addon_id="script.pneuma.helper"):
         self.settings = {}
@@ -108,7 +123,8 @@ _module("xbmc",
         convertLanguage=lambda code, form: LANGUAGES.get(code, ""),
         getSkinDir=lambda: "skin.pneuma",
         sleep=lambda ms: None,
-        Player=lambda: types.SimpleNamespace(isPlayingVideo=lambda: False, getTime=lambda: 0.0),
+        Player=lambda: types.SimpleNamespace(isPlayingVideo=lambda: False, isPlaying=lambda: False, getTime=lambda: 0.0),
+        PLAYLIST_VIDEO=1, PlayList=lambda kind: PlayList(),
         Monitor=type("Monitor", (), {"waitForAbort": lambda self, seconds=0: False}))
 _module("xbmcgui", Window=Window, ListItem=ListItem, NOTIFICATION_INFO="info",
         getCurrentWindowId=lambda: 10000,

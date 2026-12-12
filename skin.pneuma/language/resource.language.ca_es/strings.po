@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Mostra les icones"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Les opcions generals que s'apliquen a totes les àrees de l'aparença."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Opcions que estan relacionades amb el menú principal: Configureu la pantalla d'inici segons els vostres gustos."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "Binari"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Canvis per versió"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Velocitat de reproducció"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Categories"
@@ -310,26 +298,6 @@ msgstr "Encara no s'ha creat cap marcador."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Teclat numèric"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Nom del perfil"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Avatar del perfil"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "Configuració relacionada amb les obres d'art."
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "Configuració relacionada amb la visualització en pantalla (OSD, On Screen Display)"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Simgeleri göster"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Genel ayarlar dış görünümün tüm alanlarına uygulanır."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Ana menü ile ilgili ayarlar: Ana ekranı kendi zevkinize göre yapılandırın."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "Binary"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Sürümdeki değişiklikler:"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Oynatma hızı"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Kategoriler"
@@ -310,26 +298,6 @@ msgstr "Henüz yer işareti oluşturulmadı."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Sayısal tuş takımı"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Profil adı"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Profil avatarı"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "Resimle ilgili ayarlar."
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "Ekran menüsü (OSD) ile ilgili ayarlar"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

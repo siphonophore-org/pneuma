@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Показывать значки"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Общие параметры, применяемые во всех местах обложки."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Основные настройки меню: Настройка главного экрана в соответствии с Вашими предпочтениями."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "Бинарный"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Изменения в версии"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Скорость воспроизведения"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Категории"
@@ -310,26 +298,6 @@ msgstr "Нет закладок."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Цифровая клавиатура"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Название профиля"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Аватар профиля"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "Параметры, относящиеся к иллюстрациям."
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "Настройки, относящиеся к экранному меню (OSD)"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

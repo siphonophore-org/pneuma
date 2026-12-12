@@ -6,9 +6,8 @@ server has Live TV, Live is one of these tabs too, off until switched on. Home c
 last, so only these tabs move. The Libraries tab lists every library either way.
 """
 import xbmc
-import xbmcgui
 
-from .ui import HOME
+from .ui import HOME, set_skin_string
 from .items import text
 from .jellyfin import Jellyfin
 
@@ -45,26 +44,20 @@ def toggle(view_id):
 
 
 def reorder():
-    """Pick a tab, then the place it moves to. Repeats until cancelled. Only tabs that are on are
-    listed, and tabs that are off keep their place after them."""
-    picked = 0
-    while True:
-        views = entries()
-        on = [v for v in views if shown(v)]
-        if len(on) < 2:
-            return
-        names = [v.get("Name", "") for v in on]
-        picked = xbmcgui.Dialog().select(text(32108), names, preselect=picked)
-        if picked < 0:
-            return
-        place = xbmcgui.Dialog().select(text(32109) % names[picked], names, preselect=picked)
-        if place < 0 or place == picked:
-            continue
-        on.insert(place, on.pop(picked))
-        order = ",".join(v["Id"] for v in on + [v for v in views if not shown(v)])
-        xbmc.executebuiltin("Skin.SetString({},{})".format(ORDER, order), True)
+    """Opens the reorder menu on the tabs that are on. The tab bar follows each move, and tabs that
+    are off keep their place after the others."""
+    from . import reorder as menu
+    views = entries()
+    on = [v for v in views if shown(v)]
+    if len(on) < 2:
+        return
+    off = [v["Id"] for v in views if not shown(v)]
+
+    def save(order):
+        set_skin_string(ORDER, ",".join(order + off))
         publish()
-        picked = place
+
+    menu.show(text(32116), [(v["Id"], v.get("Name", "")) for v in on], save)
 
 
 def publish():

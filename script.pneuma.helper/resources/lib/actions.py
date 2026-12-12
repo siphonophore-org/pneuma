@@ -15,11 +15,19 @@
     guide      open the Live TV guide
     subtitles  pick a subtitle track while playing
     audio      pick an audio track while playing
+    playermenu the player's options: speed, quality, queue, sleep timer, playback info
+    playerskip the player's previous and next buttons (step=): a chapter, or a title in the queue
+    chapter    play a title from one of its chapters (ticks=)
+    version    pick which of a title's versions Play starts (version=)
+    picktrack  pick the audio or subtitle track Play starts with (kind=)
+    view       a library's view options: sort, order and filters
+    viewreset  put a library back as it opens
     setting    change the Settings row with this key
     signin     open sign-in
     expired    the server turned the saved sign-in away
     refresh    reload what the server changed
 """
+import json
 import random
 import time
 import urllib.parse
@@ -32,14 +40,14 @@ from .items import (art, clip, episode_code, favorite_label, has_trailer, meta_l
                     CAN_PLAY, DIRECT, FOLDERS, PLAYABLE, PLAYS_ALL, PLOT_DETAILS, PLOT_LINE, SHUFFLE_TYPES,
                     UNMARKABLE)
 from .jellyfin import Jellyfin, REFRESH_PROPERTY
-from .source import LOADING, default_tracks, play_path, start
-from .ui import HOME, focus, set_props, wait_for
+from .source import LOADING, default_tracks, log, play_path, start
+from .ui import HOME, focus, set_props, set_skin_string, wait_for
 
 DETAILS_WINDOW = 1150
 PREFIX = "Pneuma.Details."
 FIELDS = ("Id", "Type", "Title", "Subtitle", "Plot", "Tagline", "Meta", "Genres",
-          "Fanart", "Logo", "SeriesId", "SeasonId", "Progress", "Remaining", "PlayPath",
-          "ResumePath", "PlayLabel", "Rating", "Played", "Markable", "Favorite", "Director",
+          "Fanart", "Logo", "SeriesId", "SeasonId", "PlayPath",
+          "ResumePath", "PlayLabel", "Rating", "Audio", "Subtitles", "AudioLabel", "SubtitleLabel", "Played", "Markable", "Favorite", "Director",
           "Shuffle", "Trailer", "PlayedLabel", "FavoriteLabel", "ShuffleLabel", "Loading",
           "Collection", "CollectionId", "Version", "Media", "Portrait", "Critic")
 YOUTUBE = "plugin.video.youtube"
@@ -171,14 +179,13 @@ def open_details(item_id, came_back=False, kind=""):
 
     pictures = art(api, item)
     target = _play_target(api, item)
-    play, resume, label, progress, remaining = "", "", text(32000), "", ""
+    play, resume, label, remaining = "", "", text(32000), ""
     if target:
         user = target.get("UserData") or {}
         position = user.get("PlaybackPositionTicks", 0)
         play = play_path(target["Id"], 0)
         if position and target.get("RunTimeTicks"):
             resume = play_path(target["Id"], position)
-            progress = str(int(position * 100 / target["RunTimeTicks"]))
             # The button says how much is left, such as Resume · 18m.
             remaining = runtime(target["RunTimeTicks"] - position)
             label = text(32001)
@@ -231,11 +238,10 @@ def open_details(item_id, came_back=False, kind=""):
         "Logo": pictures.get("clearlogo", ""),
         "SeriesId": item.get("SeriesId") or (item["Id"] if kind == "Series" else ""),
         "SeasonId": item["Id"] if kind == "Season" else item.get("SeasonId", ""),
-        "Progress": progress,
-        "Remaining": remaining,
         "PlayPath": play,
         "ResumePath": resume,
         "PlayLabel": label,
+        **_track_props(item, target),
         "Played": "true" if user.get("Played") else "",
         "PlayedLabel": played_label(kind, user.get("Played")),
         "Markable": "" if kind in UNMARKABLE else "true",
@@ -259,11 +265,13 @@ def open_details(item_id, came_back=False, kind=""):
                 focus(100 if play else 103)
         else:
             xbmc.executebuiltin("ActivateWindow({})".format(DETAILS_WINDOW))
-        if kind == "Series" and target is not None and target is not item:
-            if _select(SEASONS_LIST, target.get("SeasonId")):
-                # The episodes row loads again for the season it moved to.
-                wait_for("Container({}).IsUpdating".format(EPISODES_LIST), 0.5)
-            _select(EPISODES_LIST, target.get("Id"))
+    # A show's page opens on the season and episode Play starts, from a card or from another page.
+    # A page that only read its title again keeps the place it has.
+    if kind == "Series" and target is not None and target is not item and (not on_page or shown != item_id):
+        if _select(SEASONS_LIST, target.get("SeasonId")):
+            # The episodes row loads again for the season it moved to.
+            wait_for("Container({}).IsUpdating".format(EPISODES_LIST), 0.5)
+        _select(EPISODES_LIST, target.get("Id"))
 
 
 SEASONS_LIST, EPISODES_LIST = 210, 211
@@ -286,7 +294,86 @@ def chapter(item_id, ticks):
         HOME.clearProperty(LOADING)
         say(32034)
         return
-    start(play_path(item_id, int(ticks or 0), tracks=default_tracks(item), version=_version(item_id)))
+    _, source = _page_streams(item)
+    tracks = _picked(item_id) or default_tracks(dict(item, MediaSources=[source]) if source else item)
+    start(play_path(item_id, int(ticks or 0), tracks=tracks, version=_version(item_id)))
+
+
+# The audio and subtitle streams picked on a title's page, as "item:version:audio,subtitle", for Play
+# to start with. Streams are numbered within a version, so a pick holds only for the version it was made on.
+PICKED = PREFIX + "Tracks"
+
+
+def _page_streams(item):
+    """The streams of the version a title's page would play."""
+    sources = item.get("MediaSources") or []
+    version = _version(item.get("Id", ""))
+    source = next((s for s in sources if s.get("Id") == version), sources[0] if sources else {})
+    return source.get("MediaStreams") or item.get("MediaStreams") or [], source
+
+
+def _picked(item_id):
+    """The audio and subtitle streams picked for this title on its page, or None."""
+    owner, version, pair = (HOME.getProperty(PICKED).split(":") + ["", ""])[:3]
+    try:
+        audio, subtitle = (int(n) for n in pair.split(","))
+    except ValueError:
+        return None
+    return (audio, subtitle) if owner == item_id and version == _version(item_id) else None
+
+
+def _track_props(item, target):
+    """The audio and subtitle buttons on a page whose Play starts the title itself: each shows when
+    there is a choice to make, and names the stream Play would use."""
+    from . import player
+    empty = {"Audio": "", "Subtitles": "", "AudioLabel": "", "SubtitleLabel": ""}
+    if not target or target is not item:
+        return empty
+    streams, source = _page_streams(item)
+    audios = [s for s in streams if s.get("Type") == "Audio"]
+    subtitles = [s for s in streams if s.get("Type") == "Subtitle"]
+    chosen = _picked(item["Id"]) or default_tracks(dict(item, MediaSources=[source]) if source else item)
+    if not chosen:
+        return empty
+    audio = next((s for s in audios if s.get("Index") == chosen[0]), None)
+    subtitle = next((s for s in subtitles if s.get("Index") == chosen[1]), None)
+    return {
+        "Audio": "true" if len(audios) > 1 else "",
+        "Subtitles": "true" if subtitles else "",
+        "AudioLabel": "{}: {}".format(text(32324), player._server_label(audio)) if audio else "",
+        "SubtitleLabel": "{}: {}".format(text(32320), player._server_label(subtitle) if subtitle else text(32321)),
+    }
+
+
+def pick_track(item_id, kind):
+    """The audio or subtitle button on a title's page: picks the stream Play starts with."""
+    from . import player
+    item = Jellyfin().item(item_id)
+    if not item:
+        say(32034)
+        return
+    streams, source = _page_streams(item)
+    chosen = _picked(item_id) or default_tracks(dict(item, MediaSources=[source]) if source else item)
+    if not chosen:
+        return
+    audio, subtitle = chosen
+    if kind == "audio":
+        tracks = [s for s in streams if s.get("Type") == "Audio"]
+        current = next((n for n, s in enumerate(tracks) if s.get("Index") == audio), 0)
+        pick = xbmcgui.Dialog().select(text(32324), [player._server_label(s) for s in tracks], preselect=current)
+        if pick < 0:
+            return
+        audio = tracks[pick]["Index"]
+    else:
+        tracks = [s for s in streams if s.get("Type") == "Subtitle"]
+        current = next((n + 1 for n, s in enumerate(tracks) if s.get("Index") == subtitle), 0)
+        pick = xbmcgui.Dialog().select(text(32320), [text(32321)] + [player._server_label(s) for s in tracks],
+                                       preselect=current)
+        if pick < 0:
+            return
+        subtitle = tracks[pick - 1]["Index"] if pick else -1
+    HOME.setProperty(PICKED, "{}:{}:{},{}".format(item_id, _version(item_id), audio, subtitle))
+    set_props(PREFIX, _track_props(item, item))
 
 
 def _version(item_id):
@@ -298,6 +385,11 @@ def pick_version(item_id, version):
     """A version's card was pressed: Play starts that version, and the cards show its streams."""
     if version and HOME.getProperty(PREFIX + "Id") == item_id:
         HOME.setProperty(PREFIX + "Version", version)
+        # Streams are numbered within a version, so a pick made for another version goes.
+        HOME.clearProperty(PICKED)
+        item = Jellyfin().item(item_id)
+        if item:
+            set_props(PREFIX, _track_props(item, item))
 
 
 def page_back():
@@ -306,12 +398,12 @@ def page_back():
     if not pages:
         return
     before = pages[-1]
-    # The buttons give way to the spinner at once, and the page before is forgotten only once it's back.
+    # The buttons give way to the spinner at once.
     HOME.setProperty(PREFIX + "Loading", "true")
-    if open_details(before, came_back=True) is not False:
-        HOME.setProperty(PAGES, "|".join(pages[:-1]))
-    else:
+    if open_details(before, came_back=True) is False:
         HOME.clearProperty(PREFIX + "Loading")
+    # A page the server gave no answer for is forgotten too, so Back never stays on a page for good.
+    HOME.setProperty(PAGES, "|".join(pages[:-1]))
 
 
 def _select(control, item_id, timeout=3.0):
@@ -358,7 +450,7 @@ def play(item_id, resume, kind=""):
     streams = target if target.get("MediaSources") or target.get("MediaStreams") else api.item(target["Id"])
     version = _version(target["Id"])
     chosen = next((s for s in streams.get("MediaSources") or [] if s.get("Id") == version), None)
-    tracks = default_tracks(dict(streams, MediaSources=[chosen]) if chosen else streams)
+    tracks = _picked(target["Id"]) or default_tracks(dict(streams, MediaSources=[chosen]) if chosen else streams)
     start(play_path(target["Id"], position, tracks=tracks, version=version if chosen else ""))
 
 
@@ -401,8 +493,82 @@ def _play_playlist(api, playlist_id, shuffled=False):
     xbmc.Player().play(queue)
 
 
+# Pneuma's own queue: titles lined up from the title menu while nothing plays. It's Kodi's video
+# playlist, which JellyCon fills, and this notes what it held when Pneuma last added to it, so
+# whatever a later Play left there is never taken for the queue.
+QUEUE = "Pneuma.Queue"
+QUEUE_KINDS = PLAYABLE + ("Audio",)
+
+
+def _queue_mark(queue):
+    size = queue.size()
+    return "{}|{}|{}".format(size, queue[0].getPath(), queue[size - 1].getPath()) if size else ""
+
+
+def queued():
+    """How many titles wait in Pneuma's queue."""
+    queue = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+    mark = HOME.getProperty(QUEUE)
+    return queue.size() if mark and mark == _queue_mark(queue) else 0
+
+
+def enqueue(item_id, first=False):
+    """Adds a title to the queue, at its end or as the next to play. JellyCon makes the entry, so
+    it reports the title's progress as it does for any other."""
+    queue = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+    if not queued():
+        queue.clear()
+    before = queue.size()
+    item = Jellyfin().item(item_id)
+    xbmc.executebuiltin("RunPlugin({}&action=add_to_playlist)".format(play_path(item_id, 0, tracks=default_tracks(item))))
+    waited = 0
+    while queue.size() <= before and waited < 80:
+        xbmc.sleep(100)
+        waited += 1
+    if queue.size() <= before:
+        say(32396)
+        return
+    if first:
+        # The entry joins at the end, and changes places with each one before it until it leads.
+        for position in range(before, 0, -1):
+            xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Playlist.Swap", "params": {
+                "playlistid": xbmc.PLAYLIST_VIDEO, "position1": position, "position2": position - 1}}))
+    HOME.setProperty(QUEUE, _queue_mark(queue))
+    say(32365)
+
+
+def play_queue():
+    queue = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+    if not queued() or HOME.getProperty(LOADING):
+        return
+    HOME.setProperty(LOADING, str(time.time()))
+    HOME.clearProperty(QUEUE)
+    xbmc.Player().play(queue)
+
+
+def play_on(item_id):
+    """Plays a title on another device signed in to the server, such as a phone or another television."""
+    api = Jellyfin()
+    sessions = api.sessions()
+    if not sessions:
+        say(32369)
+        return
+    names = ["  ·  ".join(part for part in (s.get("DeviceName", ""), s.get("Client", "")) if part) for s in sessions]
+    pick = xbmcgui.Dialog().select(text(32368), names)
+    if pick < 0:
+        return
+    sent = api.post("/Sessions/{}/Playing?playCommand=PlayNow&itemIds={}".format(sessions[pick]["Id"], item_id))
+    if sent:
+        xbmcgui.Dialog().notification("Pneuma", text(32370) % sessions[pick].get("DeviceName", ""),
+                                      xbmcgui.NOTIFICATION_INFO, 4000, False)
+    else:
+        say(32038)
+
+
 def shuffle(item_id):
     api = Jellyfin()
+    if HOME.getProperty(LOADING):
+        return
     if api.item(item_id).get("Type") == "Playlist":
         HOME.setProperty(LOADING, str(time.time()))
         _play_playlist(api, item_id, shuffled=True)
@@ -474,6 +640,10 @@ def toggle(item_id, field):
         open_details(item_id, came_back=True)
 
 
+# Cards that aren't titles: the menu offers no watched or favorite mark for them.
+NOT_TITLES = ("Chapter", "Version", "Genre", "Studio")
+
+
 def menu():
     """Pneuma's menu for the focused title, opened by the context menu key: play, watched, favorite,
     trailer and shuffle, as the title allows."""
@@ -490,13 +660,27 @@ def menu():
     choices = []
     if kind in CAN_PLAY:
         choices.append((text(32001) if resumes else text(32000), lambda: play(item_id, resumes, kind)))
-    if kind not in UNMARKABLE:
+    # A library's card carries the kind of library it is, in lower case, and a chapter's or a version's
+    # card carries its title's id. None of them is a title to mark.
+    title = kind[:1].isupper() and kind not in NOT_TITLES
+    if title and kind not in UNMARKABLE:
         choices.append((played_label(kind, played), lambda: toggle(item_id, "played")))
-    choices.append((favorite_label(kind, favorite), lambda: toggle(item_id, "favorite")))
+    if title:
+        choices.append((favorite_label(kind, favorite), lambda: toggle(item_id, "favorite")))
     if xbmc.getInfoLabel("ListItem.Property(pneuma.trailer)") == "true":
         choices.append((text(32017), lambda: trailer(item_id)))
     if kind in SHUFFLE_TYPES:
         choices.append((shuffle_label(kind), lambda: shuffle(item_id)))
+    if kind in QUEUE_KINDS and not xbmc.Player().isPlaying():
+        # JellyCon stops what plays before it adds to the queue, so the queue is built while nothing does.
+        waiting = queued()
+        if waiting:
+            choices.append((text(32362), lambda: enqueue(item_id, first=True)))
+        choices.append((text(32363), lambda: enqueue(item_id)))
+        if waiting:
+            choices.append((text(32364) % waiting, play_queue))
+    if kind in CAN_PLAY:
+        choices.append((text(32368), lambda: play_on(item_id)))
     if kind in PLAYABLE + ("Audio", "MusicAlbum", "Series", "Season"):
         choices.append((text(32069), lambda: add_to_playlist(item_id)))
     entry = xbmc.getInfoLabel("ListItem.Property(pneuma.entry)")
@@ -507,6 +691,8 @@ def menu():
     artist_name = xbmc.getInfoLabel("ListItem.Property(pneuma.artistname)")
     if artist and HOME.getProperty("Pneuma.Library.7.Id") != artist:
         choices.append((text(32068) % artist_name, lambda: open_artist(artist, artist_name)))
+    if not choices:
+        return
     pick = xbmcgui.Dialog().select(xbmc.getInfoLabel("ListItem.Label"), [label for label, _ in choices])
     if pick >= 0:
         choices[pick][1]()
@@ -514,14 +700,20 @@ def menu():
 
 # A library's own view options, kept in a skin string named for the library: how it sorts, and
 # which of its titles show. An option left alone follows Settings, or shows everything.
-VIEW_KEYS = ("sort", "show", "fav", "genre", "year", "by")
+VIEW_KEYS = ("sort", "show", "fav", "genre", "year", "by", "order", "tag", "studio", "mpaa", "video")
 # The filters among them, which light the view button.
-VIEW_FILTERS = ("show", "fav", "genre", "year")
+VIEW_FILTERS = ("show", "fav", "genre", "year", "tag", "studio", "mpaa", "video")
 # A music library lists its albums, or the artists who made them.
 VIEW_BY = [("", 31975), ("artists", 31976)]
 VIEW_SORTS = [("", 32051), ("name", 32131), ("added", 32132), ("released", 32133), ("rating", 32134),
-              ("random", 32052)]
+              ("critics", 32355), ("runtime", 32353), ("plays", 32354), ("random", 32052)]
+# Which way a sort runs. Left alone, each sort runs its usual way: names from A, dates from the newest.
+VIEW_ORDERS = [("", 32051), ("asc", 32357), ("desc", 32358)]
+# What a library's video is, for the kinds of library that hold single videos. These read the same in every language.
+VIEW_VIDEOS = [("", 32060), ("4k", "4K"), ("hd", "HD"), ("sd", "SD")]
+VIDEO_LIBRARIES = ("movies", "musicvideos", "homevideos")
 VIEW_SHOWS = [("", 32053), ("unwatched", 32054), ("watched", 32055)]
+VIEW_FAVORITES = [("", 32053), ("1", 32397), ("0", 32398)]
 
 
 def view_options(library_id):
@@ -532,7 +724,7 @@ def view_options(library_id):
 def _save_view(library_id, options):
     value = "|".join(options.get(key, "").replace("|", " ") for key in VIEW_KEYS)
     if value.strip("|"):
-        xbmc.executebuiltin("Skin.SetString(pneuma.view.{},{})".format(library_id, value), True)
+        set_skin_string("pneuma.view.{}".format(library_id), value)
     else:
         xbmc.executebuiltin("Skin.Reset(pneuma.view.{})".format(library_id), True)
 
@@ -545,6 +737,8 @@ def library_path(n, letter=""):
     options = view_options(library_id) if kind not in INSIDE else {}
     path = "plugin://script.pneuma.helper/?row=library&id={}&type={}&sort={}".format(
         library_id, kind, options.get("sort") or xbmc.getInfoLabel("Skin.String(pneuma.sort)"))
+    if options.get("order"):
+        path += "&order=" + options["order"]
     filtered = False
     for key in VIEW_FILTERS:
         if options.get(key):
@@ -560,44 +754,13 @@ def library_path(n, letter=""):
 
 
 def choose_view():
-    """The view button over a library's letters: how the library sorts, which titles show, and a
-    reset. The menu comes back after each choice, with the grid already changed behind it."""
+    """The view button over a library's letters opens the library's view options."""
     tab = HOME.getProperty("Pneuma.Tab")
     if not (tab.startswith("lib") and tab[3:].isdigit()):
         return
     n = tab[3:]
-    library_id = HOME.getProperty("Pneuma.Library.{}.Id".format(n))
-    pick = 0
-    while True:
-        options = view_options(library_id)
-        rows = ["{}: {}".format(text(32056), text(dict(VIEW_SORTS).get(options["sort"], 32051))),
-                "{}: {}".format(text(32063), _filter_summary(options) or text(32064))]
-        music = HOME.getProperty("Pneuma.Library.{}.Type".format(n)) == "music"
-        if music:
-            rows.append("{}: {}".format(text(32076), xbmc.getLocalizedString(dict(VIEW_BY).get(options["by"], 31975))))
-        # Reset puts the library back as it opens: the Settings sort, every title, no letter.
-        changed = any(options[key] for key in VIEW_KEYS) or HOME.getProperty("Pneuma.Letter.{}".format(n))
-        if changed:
-            rows.append(text(32062))
-        pick = xbmcgui.Dialog().select(text(32050), rows, preselect=pick)
-        if pick < 0:
-            break
-        if pick == 0:
-            chosen = _pick_from(text(32056), [text(label) for _, label in VIEW_SORTS],
-                                [key for key, _ in VIEW_SORTS], options["sort"])
-            if chosen is None:
-                continue
-            options["sort"] = chosen
-            _apply_view(n, library_id, options)
-        elif pick == 1:
-            _choose_filter(n, library_id)
-        elif music and pick == 2:
-            options["by"] = "" if options["by"] else "artists"
-            _apply_view(n, library_id, options)
-        else:
-            HOME.setProperty("Pneuma.Letter.{}".format(n), "")
-            _apply_view(n, library_id, {})
-            pick = 0
+    from . import view
+    view.show(n)
     # Focus goes back to the grid, or to Reset when the choices leave it empty.
     xbmc.executebuiltin("SetFocus({})".format(grid_control(n)))
     xbmc.executebuiltin("SetFocus(3098)")
@@ -610,56 +773,20 @@ def reset_view():
         return
     n = tab[3:]
     HOME.setProperty("Pneuma.Letter.{}".format(n), "")
-    _apply_view(n, HOME.getProperty("Pneuma.Library.{}.Id".format(n)), {})
+    apply_view(n, HOME.getProperty("Pneuma.Library.{}.Id".format(n)), {})
     wait_for("Integer.IsGreater(Container({}).NumItems,0)".format(grid_control(n)), 5)
     xbmc.executebuiltin("SetFocus({})".format(grid_control(n)))
 
 
-def _filter_summary(options):
-    """The filters in use, such as Unwatched · Favorites · Comedy · 2020."""
-    parts = [text(dict(VIEW_SHOWS)[options["show"]]) if options["show"] in dict(VIEW_SHOWS) and options["show"] else "",
-             text(32065) if options["fav"] else "", options["genre"], options["year"]]
-    return "  ·  ".join(p for p in parts if p)
+def video_label(key):
+    label = dict(VIEW_VIDEOS).get(key, "")
+    return text(label) if isinstance(label, int) else label
 
 
-def _apply_view(n, library_id, options):
+def apply_view(n, library_id, options):
     _save_view(library_id, options)
     # The grid lists again under the menu, at the letter it was on.
     letter(n, "", init=True)
-
-
-def _choose_filter(n, library_id):
-    """Which of a library's titles show: by watched state, favorites, one genre and one year."""
-    api = Jellyfin()
-    pick = 0
-    while True:
-        options = view_options(library_id)
-        rows = ["{}: {}".format(text(32057), text(dict(VIEW_SHOWS).get(options["show"], 32053))),
-                "{}: {}".format(text(32058), text(32180 if options["fav"] else 32145)),
-                "{}: {}".format(text(32059), options["genre"] or text(32060)),
-                "{}: {}".format(text(32061), options["year"] or text(32060))]
-        pick = xbmcgui.Dialog().select(text(32063), rows, preselect=pick)
-        if pick < 0:
-            return
-        if pick == 0:
-            chosen = _pick_from(text(32057), [text(label) for _, label in VIEW_SHOWS],
-                                [key for key, _ in VIEW_SHOWS], options["show"])
-        elif pick == 1:
-            chosen = "" if options["fav"] else "1"
-        else:
-            names = api.genres(library_id) if pick == 2 else api.years(library_id)
-            chosen = _pick_from(text(32059 if pick == 2 else 32061), [text(32060)] + names, [""] + names,
-                                options["genre" if pick == 2 else "year"])
-        if chosen is None:
-            continue
-        options[("show", "fav", "genre", "year")[pick]] = chosen
-        _apply_view(n, library_id, options)
-
-
-def _pick_from(heading, labels, keys, current):
-    """One of the keys, picked by its label, or None when the menu was backed out of."""
-    chosen = xbmcgui.Dialog().select(heading, labels, preselect=keys.index(current) if current in keys else 0)
-    return keys[chosen] if chosen >= 0 else None
 
 
 def letter(n, chosen, init=False):
@@ -875,6 +1002,9 @@ def library_back():
 def run(params):
     try:
         _run(params)
+    except Exception as error:  # an action that fails says so in the log, never in Kodi's error dialog
+        log("{} failed: {}".format(params.get("action"), error), xbmc.LOGERROR)
+        HOME.clearProperty(LOADING)
     finally:
         # The card that was pressed stops showing its spinner.
         HOME.clearProperty("Pneuma.Opening")
@@ -928,13 +1058,10 @@ def _run(params):
         chapter(item_id, params.get("ticks", "0"))
     elif action == "version":
         pick_version(item_id, params.get("version", ""))
+    elif action == "picktrack":
+        pick_track(item_id, params.get("kind", "audio"))
     elif action == "view":
-        # Each choice in these menus applies at once, so their button reads Dismiss.
-        HOME.setProperty("Pneuma.Menu.Applies", "true")
-        try:
-            choose_view()
-        finally:
-            HOME.clearProperty("Pneuma.Menu.Applies")
+        choose_view()
     elif action == "viewreset":
         reset_view()
     elif action == "pageback":

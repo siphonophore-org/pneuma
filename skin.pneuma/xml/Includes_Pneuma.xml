@@ -930,6 +930,9 @@
 		<!-- Idle color: glass on a page, darker over video, none for a quiet link-style button. -->
 		<param name="idle" default="pneuma_glass" />
 		<param name="textcolor" default="pneuma_text" />
+		<!-- In focus: a white pill with dark text. A destructive button turns red with white text. -->
+		<param name="focus" default="pneuma_glass_focus" />
+		<param name="focusedcolor" default="pneuma_ink" />
 		<param name="font" default="pneuma_button" />
 		<param name="align" default="center" />
 		<definition>
@@ -941,9 +944,9 @@
 				<aligny>center</aligny>
 				<font>$PARAM[font]</font>
 				<textcolor>$PARAM[textcolor]</textcolor>
-				<focusedcolor>pneuma_ink</focusedcolor>
+				<focusedcolor>$PARAM[focusedcolor]</focusedcolor>
 				<texturenofocus colordiffuse="$PARAM[idle]" border="30">pneuma/pill.png</texturenofocus>
-				<texturefocus colordiffuse="pneuma_glass_focus" border="30">pneuma/pill.png</texturefocus>
+				<texturefocus colordiffuse="$PARAM[focus]" border="30">pneuma/pill.png</texturefocus>
 				<label>$PARAM[label]</label>
 				<onclick>$PARAM[press]</onclick>
 				<onclick>$PARAM[onclick]</onclick>
@@ -1089,11 +1092,13 @@
 	<!-- A library whose filters or letter match nothing. Its grid can't take focus, so the message
 	     that says so carries a Reset, and focus bound for the grid lands there. -->
 	<expression name="PneumaGridEmptied">[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + Integer.IsEqual(Container(3001).NumItems,0) + !Container(3001).IsUpdating + [!String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Filtered)) | !String.IsEmpty(Window(Home).Property(Pneuma.Letter.1))]] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + Integer.IsEqual(Container(3002).NumItems,0) + !Container(3002).IsUpdating + [!String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Filtered)) | !String.IsEmpty(Window(Home).Property(Pneuma.Letter.2))]] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + Integer.IsEqual(Container(3003).NumItems,0) + !Container(3003).IsUpdating + [!String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Filtered)) | !String.IsEmpty(Window(Home).Property(Pneuma.Letter.3))]] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + Integer.IsEqual(Container(3004).NumItems,0) + !Container(3004).IsUpdating + [!String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Filtered)) | !String.IsEmpty(Window(Home).Property(Pneuma.Letter.4))]] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + Integer.IsEqual(Container(3005).NumItems,0) + !Container(3005).IsUpdating + [!String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Filtered)) | !String.IsEmpty(Window(Home).Property(Pneuma.Letter.5))]] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + Integer.IsEqual(Container(3006).NumItems,0) + !Container(3006).IsUpdating + [!String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Filtered)) | !String.IsEmpty(Window(Home).Property(Pneuma.Letter.6))]] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + Integer.IsEqual(Container(3007).NumItems,0) + !Container(3007).IsUpdating + [!String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Filtered)) | !String.IsEmpty(Window(Home).Property(Pneuma.Letter.7))]]</expression>
+	<!-- A library with no titles at all, and no filter or letter in the way. -->
+	<expression name="PneumaGridEmpty">[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Id)) + Integer.IsEqual(Container(3001).NumItems,0) + !Container(3001).IsUpdating + String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Filtered)) + String.IsEmpty(Window(Home).Property(Pneuma.Letter.1))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Id)) + Integer.IsEqual(Container(3002).NumItems,0) + !Container(3002).IsUpdating + String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Filtered)) + String.IsEmpty(Window(Home).Property(Pneuma.Letter.2))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Id)) + Integer.IsEqual(Container(3003).NumItems,0) + !Container(3003).IsUpdating + String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Filtered)) + String.IsEmpty(Window(Home).Property(Pneuma.Letter.3))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Id)) + Integer.IsEqual(Container(3004).NumItems,0) + !Container(3004).IsUpdating + String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Filtered)) + String.IsEmpty(Window(Home).Property(Pneuma.Letter.4))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Id)) + Integer.IsEqual(Container(3005).NumItems,0) + !Container(3005).IsUpdating + String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Filtered)) + String.IsEmpty(Window(Home).Property(Pneuma.Letter.5))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Id)) + Integer.IsEqual(Container(3006).NumItems,0) + !Container(3006).IsUpdating + String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Filtered)) + String.IsEmpty(Window(Home).Property(Pneuma.Letter.6))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Id)) + Integer.IsEqual(Container(3007).NumItems,0) + !Container(3007).IsUpdating + String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Filtered)) + String.IsEmpty(Window(Home).Property(Pneuma.Letter.7))]</expression>
 	<expression name="PneumaTabFiltered">[String.IsEqual(Window(Home).Property(Pneuma.Tab),lib1) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.1.Filtered))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib2) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.2.Filtered))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib3) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.3.Filtered))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib4) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.4.Filtered))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib5) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.5.Filtered))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib6) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.6.Filtered))] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Filtered))]</expression>
 	<variable name="PneumaViewIcon">
 		<value condition="Control.HasFocus(3099)">pneuma_ink</value>
 		<value condition="$EXP[PneumaTabFiltered]">pneuma_text</value>
-		<value>pneuma_faint</value>
+		<value>pneuma_dim</value>
 	</variable>
 	<expression name="PneumaInFolder">String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + !String.IsEmpty(Window(Home).Property(Pneuma.Library.7.Inside))</expression>
 	<include name="PneumaLibraryGrid">
@@ -1257,10 +1262,11 @@
 				<param name="label" value="$INFO[Window(Home).Property(Pneuma.Library.$PARAM[n].Name)]" />
 				<param name="selected" value="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib$PARAM[n]) | [String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + String.IsEqual(Window(Home).Property(Pneuma.Tab),live)] | [String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib$PARAM[n])]" />
 				<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Library.$PARAM[n].Id))" />
-				<!-- A folder opened from this tab shows in grid 7. Up from it lands here, and the folder stays. -->
-				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.TabNext,lib$PARAM[n],Home)</onfocus>
+				<!-- A folder opened from this tab shows in grid 7. Up from it lands here, and the folder stays.
+				     A folder opened from anywhere else gives way to this tab. -->
+				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + [!String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) | !String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib$PARAM[n])]">SetProperty(Pneuma.TabNext,lib$PARAM[n],Home)</onfocus>
 				<!-- A grid that holds its titles shows as focus reaches its tab. -->
-				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + Integer.IsGreater(Container(300$PARAM[n]).NumItems,0) + !String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7)">SetProperty(Pneuma.Tab,lib$PARAM[n],Home)</onfocus>
+				<onfocus condition="!String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv) + Integer.IsGreater(Container(300$PARAM[n]).NumItems,0) + [!String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) | !String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib$PARAM[n])]">SetProperty(Pneuma.Tab,lib$PARAM[n],Home)</onfocus>
 				<onfocus condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">SetProperty(Pneuma.TabNext,live,Home)</onfocus>
 				<!-- Down and Select show the grid at once. When it isn't on screen yet, the service focuses it once it can. -->
 				<onclick condition="String.IsEqual(Window(Home).Property(Pneuma.Library.$PARAM[n].Type),livetv)">RunScript(script.pneuma.helper,action=guide)</onclick>
@@ -1299,6 +1305,9 @@
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib4)">9014</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib5)">9015</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),lib6)">9016</value>
+		<!-- A folder opened from Home or from Search goes back to that tab, as Back does. -->
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),home)">9001</value>
+		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) + String.IsEqual(Window(Home).Property(Pneuma.Library.7.From),search)">9020</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),lib7) | String.IsEqual(Window(Home).Property(Pneuma.Tab),libraries)">9025</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),search)">9020</value>
 		<value condition="String.IsEqual(Window(Home).Property(Pneuma.Tab),live) + String.IsEqual(Window(Home).Property(Pneuma.Library.1.Type),livetv)">9011</value>
@@ -1604,7 +1613,7 @@
 	</include>
 	<!-- A title's buttons, shared by the detail page and Home's hero: Play or Resume in words, then start
 	     over, watched, favorite, shuffle and trailer as icons. props names the window properties the title's
-	     state comes from, such as Pneuma.Details. The icons keep ids 101 to 105 so PneumaDetailsHint names them. -->
+	     state comes from, such as Pneuma.Details. The icons keep ids 101 to 107 so PneumaDetailsHint names them. -->
 	<include name="PneumaTitleButtons">
 		<param name="id" />
 		<param name="props" />
@@ -1681,16 +1690,34 @@
 					<param name="on_color" value="$VAR[PneumaAccent]" />
 					<param name="on_icon" value="$VAR[PneumaAccent]" />
 				</include>
+				<!-- The audio and subtitle streams Play starts with, on a page with a choice to make. -->
+				<include content="PneumaRoundButton">
+					<param name="id" value="106" />
+					<param name="icon" value="pneuma/player/audio.png" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=picktrack,kind=audio,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Audio))" />
+					<param name="on_color" value="$VAR[PneumaAccent]" />
+					<param name="on_icon" value="$VAR[PneumaAccent]" />
+				</include>
+				<include content="PneumaRoundButton">
+					<param name="id" value="107" />
+					<param name="icon" value="pneuma/player/subtitles.png" />
+					<param name="onclick" value="RunScript(script.pneuma.helper,action=picktrack,kind=subtitle,id=$INFO[Window(Home).Property($PARAM[props].Id)])" />
+					<param name="visible" value="!String.IsEmpty(Window(Home).Property($PARAM[props].Subtitles))" />
+					<param name="on_color" value="$VAR[PneumaAccent]" />
+					<param name="on_icon" value="$VAR[PneumaAccent]" />
+				</include>
 			</control>
 		</definition>
 	</include>
-	<expression name="PneumaDetailsIconFocused">Control.HasFocus(101) | Control.HasFocus(102) | Control.HasFocus(103) | Control.HasFocus(104) | Control.HasFocus(105)</expression>
 	<variable name="PneumaDetailsHint">
 		<value condition="Control.HasFocus(101)">$LOCALIZE[31903]</value>
 		<value condition="Control.HasFocus(102)">$INFO[Window(Home).Property(Pneuma.Details.PlayedLabel)]</value>
 		<value condition="Control.HasFocus(103)">$INFO[Window(Home).Property(Pneuma.Details.FavoriteLabel)]</value>
 		<value condition="Control.HasFocus(104)">$INFO[Window(Home).Property(Pneuma.Details.ShuffleLabel)]</value>
 		<value condition="Control.HasFocus(105)">$LOCALIZE[31923]</value>
+		<value condition="Control.HasFocus(106)">$INFO[Window(Home).Property(Pneuma.Details.AudioLabel)]</value>
+		<value condition="Control.HasFocus(107)">$INFO[Window(Home).Property(Pneuma.Details.SubtitleLabel)]</value>
 	</variable>
 	<variable name="PneumaSkipLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(Pneuma.Player.Skip))">$INFO[Window(Home).Property(Pneuma.Player.Skip)]</value>
@@ -1997,20 +2024,21 @@
 					<param name="width" value="220" />
 					<param name="id" value="8" />
 				</include>
+				<!-- The button that closes the menu trails the others when there are others. Alone, it runs
+				     the width of the menu. Kodi gives focus to its own Cancel, 7, when a menu has nothing
+				     to list, so that one shows then. -->
 				<include content="PneumaButton">
 					<param name="width" value="220" />
 					<param name="id" value="7" />
 					<param name="label" value="$LOCALIZE[222]" />
-					<param name="visible" value="String.IsEmpty(Window(Home).Property(Pneuma.Menu.Applies))" />
+					<param name="visible" value="[[Control.IsVisible(5) | Control.IsVisible(8)] | [Integer.IsEqual(Container(3).NumItems,0) + Integer.IsEqual(Container(6).NumItems,0)]]" />
 				</include>
-				<!-- A menu whose choices take effect as they're made has nothing to cancel. Kodi labels
-				     its own button Cancel whatever the skin says, so such a menu gets a button of Pneuma's. -->
 				<include content="PneumaButton">
-					<param name="width" value="220" />
-					<param name="id" value="8007" />
-					<param name="label" value="$LOCALIZE[31972]" />
+					<param name="width" value="680" />
+					<param name="id" value="8017" />
+					<param name="label" value="$LOCALIZE[222]" />
 					<param name="onclick" value="Action(Close)" />
-					<param name="visible" value="!String.IsEmpty(Window(Home).Property(Pneuma.Menu.Applies))" />
+					<param name="visible" value="![Control.IsVisible(5) | Control.IsVisible(8)] + ![Integer.IsEqual(Container(3).NumItems,0) + Integer.IsEqual(Container(6).NumItems,0)]" />
 				</include>
 			</control>
 		</control>

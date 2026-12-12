@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Symbole anzeigen"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Allgemeine Einstellungen, die für den gesamten Skin gelten."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Einstellungen für das Hauptmenü. Der Hauptbildschirm kann gemäß persönlicher Vorlieben angepasst werden."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "Binär"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Änderungen für Version"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Wiedergabegeschwindigkeit"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Kategorien"
@@ -310,26 +298,6 @@ msgstr "Es wurden noch keine Lesezeichen angelegt."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Zifferneingabe"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Profilname"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Profil-Avatar"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "Einstellungen für Artwork"
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "Einstellungen für das Bildschirmmenü (OSD)"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

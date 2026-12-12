@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Birta táknmyndir"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Almennar stillingar sem eiga við alla þætti skinnsins."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Stillingar sem tengjast aðalvalmynd: Stilltu upphafsskjáinn eins og þér finnst henta."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "Tvíundakerfis"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Breytingar í útgáfunni"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Hraði afspilunar"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Flokkar"
@@ -310,26 +298,6 @@ msgstr "Engin bókamerki útbúin ennþá."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Talnaborð"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Nafn notanda"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Notandatáknmynd"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "Stillingar tengdar myndefni."
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "Stillingar tengdar stjórntexta (OSD)"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

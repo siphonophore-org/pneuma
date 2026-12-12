@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "显示图标"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "常规设置用于皮肤的所有区域。"
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "主菜单相关设置：按喜好设置主界面。"
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "二进制"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "更改于版本"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "播放速度"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "类别"
@@ -310,26 +298,6 @@ msgstr "尚未创建书签。"
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "数字键盘"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "用户配置名称"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "用户配置头像"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "艺术图片相关的设置。"
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "屏幕菜单式调节（OSD）相关设置"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

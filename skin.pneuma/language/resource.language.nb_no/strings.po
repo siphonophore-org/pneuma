@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Vis ikoner"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Generelle innstillinger gjelder for alle deler av drakten"
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Hovedmenyrelaterte innstillinger. Tilpass hjemmeskjermen slik du ønsker."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr ""
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Endringer for denne utgaven"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Avspillingshastighet"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Kategorier"
@@ -310,26 +298,6 @@ msgstr "Ingen bokmerker opprettet enda."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Talltastatur"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Profilnavn"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Profil avatar"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr ""
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr ""
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

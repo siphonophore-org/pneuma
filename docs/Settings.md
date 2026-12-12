@@ -23,12 +23,14 @@ A switch for each Home row: **Continue watching**, **Next up**, and **Recently a
 
 **Plot on Home** shows the focused title's plot in the hero.
 
+**Change row order** opens the reorder menu on Home's rows. Select picks a row up, Up and Down carry it, and Select puts it down. Home follows each move.
+
 ## Libraries
 
 | Row | Does |
 | :--- | :--- |
 | **Sort libraries by** | How library tabs and grids sort: **Name**, **Date added**, **Release date** or **Rating**. |
-| **Change tab order** | Moves library tabs and Live along the tab bar. |
+| **Change tab order** | Opens the reorder menu on the library tabs and Live that are on. Select picks a tab up, Up and Down carry it, and Select puts it down. It needs two tabs on. |
 | One switch per library | Shows or hides the library's tab. Live has a switch when the server has Live TV. The tab bar holds the first six that are on. |
 
 ## Appearance
@@ -59,6 +61,7 @@ Every Playback row is *JellyCon*.
 | **Ask before the next episode** | On, the Up next card asks. Off, the next episode plays on its own. |
 | **Pick external subtitles** | When to ask which subtitle file to load: **Never**, **When there are several** or **Always**. |
 | **Cinema intros** | Plays the server's cinema intros before a movie. |
+| **Remote control** | On, other Jellyfin apps can pick this Kodi under **Play on** and control what it plays. A change takes effect the next time Kodi starts. |
 
 ## Skip Segments
 

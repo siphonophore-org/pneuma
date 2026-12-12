@@ -9,7 +9,10 @@ name: '🔀 Sync Branches'
 #          then starts the test, scan and publish runs on main.
 #
 # A push made with a workflow's own token starts no other workflow, so both jobs here start the runs a
-# push would have started themselves.
+# push would have started themselves. GitHub also refuses that token a push that changes a workflow file,
+# such as one of Renovate's action updates. The SYNC_TOKEN secret, a fine-grained token for this
+# repository with Contents, Pull requests and Workflows set to read and write, lifts that. Its pushes start the other
+# workflows themselves, so the jobs start none by hand while it is set.
 
 on:
   push:
@@ -44,10 +47,12 @@ jobs:
         with:
           ref: unstable
           fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Merge main into unstable
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          STARTS_RUNS: ${{ secrets.SYNC_TOKEN == '' }}
         run: |
           set -euo pipefail
           git config user.name 'GitHub Action'
@@ -63,9 +68,11 @@ jobs:
           fi
           if git merge --no-ff --no-edit -m "Merge main into unstable" origin/main; then
             git push origin HEAD:unstable
-            for WORKFLOW in test.yaml scan-codeql.yaml; do
-              gh workflow run "${WORKFLOW}" --ref unstable || true
-            done
+            if [ "${STARTS_RUNS}" = "true" ]; then
+              for WORKFLOW in test.yaml scan-codeql.yaml; do
+                gh workflow run "${WORKFLOW}" --ref unstable || true
+              done
+            fi
             exit 0
           fi
           git merge --abort
@@ -87,10 +94,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Move main to unstable
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          STARTS_RUNS: ${{ secrets.SYNC_TOKEN == '' }}
         run: |
           set -euo pipefail
           git fetch origin main unstable
@@ -103,7 +112,9 @@ jobs:
             exit 0
           fi
           git push origin origin/unstable:refs/heads/main
-          for WORKFLOW in test.yaml docs.yaml scan-codeql.yaml; do
-            gh workflow run "${WORKFLOW}" --ref main || true
-          done
+          if [ "${STARTS_RUNS}" = "true" ]; then
+            for WORKFLOW in test.yaml docs.yaml scan-codeql.yaml; do
+              gh workflow run "${WORKFLOW}" --ref main || true
+            done
+          fi
           echo "main is at $(git rev-parse --short origin/unstable)."

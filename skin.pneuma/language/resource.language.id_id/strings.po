@@ -255,14 +255,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Tampilkan ikon"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Pengaturan umum berlaku untuk semua area skin."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Pengaturan terkait menu utama: Konfigurasikan layar beranda sesuai keinginan Anda."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "Biner"
@@ -295,10 +287,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Perubahan untuk versi"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Kecepatan putar"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Kategori"
@@ -318,26 +306,6 @@ msgstr "Belum ada penanda yang dibuat."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Papan nomor"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Nama profil"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Gambar profil"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "Pengaturan terkait karya seni."
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "Pengaturan terkait Pada Tampilan Layar (OSD)"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

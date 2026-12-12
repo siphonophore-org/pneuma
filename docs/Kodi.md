@@ -14,11 +14,11 @@ Pneuma is a Kodi skin, so it follows Kodi's way of doing things and leaves Kodi'
 * **Track pickers.** The subtitle and audio pickers end with **Subtitle settings** and **Audio settings**, which open Kodi's own.
 * **Other dialogs.** Kodi's own screens, such as the keyboard, confirmations, the add-on browser, the file manager and its settings, keep Estuary's layout in Pneuma's look: a flat dark page, the clock where Home has it, and focus that turns white with dark text.
 * **The context menu everywhere else.** Outside Pneuma's titles, the context menu key opens Kodi's own menu.
-* **Keys.** Pneuma uses Kodi's standard keys. A remote or keyboard mapped for Kodi works unchanged.
+* **Keys.** Pneuma uses Kodi's standard keys. A remote or keyboard mapped for Kodi works unchanged. Pneuma adds one keymap, `keymaps/pneuma.xml` in Kodi's userdata, which makes Esc act as Back on Home, in any skin. Pneuma's helper writes the file again each time Kodi starts.
 
 ## What JellyCon Keeps
 
-JellyCon plays everything. It reports progress to the server, resumes, picks between direct play and transcoding, and skips segments. Pneuma's Playback and Skip segments rows are JellyCon's settings, so changing one changes JellyCon. Anything else lives under Pneuma's **Settings → System → More JellyCon settings**.
+JellyCon plays everything. It reports progress to the server, resumes, picks between direct play and transcoding, and skips segments. It also answers other Jellyfin apps that pick this Kodi under **Play on**. Pneuma's Playback and Skip segments rows are JellyCon's settings, so changing one changes JellyCon. Anything else lives under Pneuma's **Settings → System → More JellyCon settings**.
 
 Pneuma reads the server directly to draw its rows and pages, using JellyCon's sign-in. It never asks for a password of its own after sign-in.
 

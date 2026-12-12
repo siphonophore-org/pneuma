@@ -329,16 +329,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr ""
 
-#: /xml/Variables.xml
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr ""
-
-#: /xml/Variables.xml
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr ""
-
 #: /xml/DialogAddonInfo.xml
 msgctxt "#31135"
 msgid "Binary"
@@ -378,11 +368,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr ""
 
-#: /xml/Variables.xml
-msgctxt "#31142"
-msgid "Play speed"
-msgstr ""
-
 #: /xml/Home.xml
 msgctxt "#31148"
 msgid "Categories"
@@ -406,30 +391,6 @@ msgstr ""
 #: /xml/DialogNumeric.xml
 msgctxt "#31161"
 msgid "Numeric pad"
-msgstr ""
-
-#. Label for the kind of profile identification
-#: /xml/SkinSettings.xml
-msgctxt "#31165"
-msgid "Profile name"
-msgstr ""
-
-#. Label for the kind of profile identification
-#: /xml/SkinSettings.xml
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr ""
-
-#. Description label for skin settings area
-#: /xml/Variables.xml
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr ""
-
-#: /xml/SkinSettings.xml
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
 msgstr ""
 
 #empty strings from id 31177 to 31599
@@ -564,18 +525,6 @@ msgctxt "#31935"
 msgid "Version"
 msgstr ""
 
-msgctxt "#31952"
-msgid "Movies"
-msgstr ""
-
-msgctxt "#31953"
-msgid "Shows"
-msgstr ""
-
-msgctxt "#31954"
-msgid "Episodes"
-msgstr ""
-
 msgctxt "#31955"
 msgid "Libraries"
 msgstr ""
@@ -613,7 +562,7 @@ msgid "Media details"
 msgstr ""
 
 msgctxt "#31968"
-msgid "Nothing matches"
+msgid "No content"
 msgstr ""
 
 msgctxt "#31969"
@@ -666,4 +615,12 @@ msgstr ""
 
 msgctxt "#31981"
 msgid "Genres, studios and directors"
+msgstr ""
+
+msgctxt "#31983"
+msgid "Titles you start or add on the server show here. Rows are switched on under Settings, in Home."
+msgstr ""
+
+msgctxt "#31985"
+msgid "Titles added to this library on the server show here."
 msgstr ""

@@ -3,6 +3,7 @@
 The session is saved the way JellyCon saves its own (its settings, auth.json and device id), so
 JellyCon plays with the same sign-in and the server sees one device.
 """
+import http.client
 import json
 import os
 import socket
@@ -19,12 +20,14 @@ import xbmcvfs
 
 from .ui import HOME, focus, wait_for
 from .items import text
-from .source import device_suffix, header_value, ssl_context, verify_setting
+from .source import device_suffix, header_value, log, ssl_context, verify_setting
 
 JELLYCON = "plugin.video.jellycon"
 ADDON_PATH = xbmcaddon.Addon("script.pneuma.helper").getAddonInfo("path")
 # Sign-in waits less than JellyCon's request timeout, as someone is watching the screen.
 TIMEOUT = 8
+# What a request can fail with: no answer, an address that isn't one, or an answer that isn't Jellyfin's.
+ERRORS = (urllib.error.URLError, ValueError, OSError, http.client.HTTPException)
 
 # Window controls, matching PneumaSignIn.xml.
 SERVER_EDIT, SERVER_CONNECT, SERVER_FOUND = 101, 102, 103
@@ -69,7 +72,7 @@ class Server:
     def users(self):
         try:
             return self.call("/Users/Public")
-        except (urllib.error.URLError, ValueError, OSError):
+        except ERRORS:
             return []
 
     def avatar(self, user):
@@ -139,6 +142,33 @@ def device_id(user_name=""):
     return "{}-{}".format(client_id(), suffix)
 
 
+def read_users(handle):
+    """The users in an open auth.json: name to entry. Anything else the file holds counts as no one."""
+    try:
+        users = json.load(handle)
+    except ValueError:
+        return {}
+    if not isinstance(users, dict):
+        return {}
+    return {name: entry for name, entry in users.items() if isinstance(entry, dict)}
+
+
+def write_users(path, users):
+    """Saves auth.json whole: written beside itself, then swapped in, so a reader never sees half a file."""
+    partial = path + ".pneuma"
+    try:
+        with open(partial, "w", encoding="utf-8") as handle:
+            json.dump(users, handle, sort_keys=True, indent=4, ensure_ascii=False)
+        os.replace(partial, path)
+    except OSError:
+        # Nothing half-written stays behind.
+        try:
+            os.remove(partial)
+        except OSError:
+            pass
+        raise
+
+
 def discover(wait=1.5):
     """Servers that answer Jellyfin's local network broadcast."""
     found = []
@@ -149,8 +179,11 @@ def discover(wait=1.5):
         sock.sendto(b"who is JellyfinServer?", ("255.255.255.255", 7359))
         while True:
             data, _ = sock.recvfrom(4096)
-            server = json.loads(data.decode())
-            if server.get("Address") and server["Address"] not in [s["Address"] for s in found]:
+            try:
+                server = json.loads(data.decode())
+            except ValueError:  # something else answered on the port
+                continue
+            if isinstance(server, dict) and server.get("Address") and server["Address"] not in [s["Address"] for s in found]:
                 found.append(server)
     except (OSError, ValueError):
         pass
@@ -170,30 +203,31 @@ def saved_users():
         return {}
     try:
         with open(os.path.join(xbmcvfs.translatePath(addon.getAddonInfo("profile")), "auth.json"), "rb") as handle:
-            return {name: entry for name, entry in json.load(handle).items() if entry.get("token")}
-    except (OSError, ValueError):
+            return {name: entry for name, entry in read_users(handle).items() if entry.get("token")}
+    except OSError:
         return {}
 
 
 def save(server, user_name, user_id, token):
     """Saves the session as JellyCon's own, then tells Pneuma it's signed in."""
     addon = xbmcaddon.Addon(JELLYCON)
-    addon.setSetting("server_address", server.address)
-    addon.setSetting("save_user_to_settings", "true")
-    addon.setSetting("username", user_name)
-    # JellyCon offers a speed test for a server it hasn't seen; this is its own mark for "skipped".
-    addon.setSetting("server_speed_check_data", server.address + "-skipped")
     profile = xbmcvfs.translatePath(addon.getAddonInfo("profile"))
     os.makedirs(profile, exist_ok=True)
     path = os.path.join(profile, "auth.json")
     try:
         with open(path, "rb") as handle:
-            users = json.load(handle)
+            users = read_users(handle)
     except (OSError, ValueError):
         users = {}
     users[user_name] = {"user_id": user_id, "token": token}
-    with open(path, "w", encoding="utf-8") as handle:
-        json.dump(users, handle, sort_keys=True, indent=4, ensure_ascii=False)
+    # The token is saved first. If it can't be, JellyCon's settings stay as they were, and whoever
+    # was signed in still is.
+    write_users(path, users)
+    addon.setSetting("server_address", server.address)
+    addon.setSetting("save_user_to_settings", "true")
+    addon.setSetting("username", user_name)
+    # JellyCon offers a speed test for a server it hasn't seen; this is its own mark for "skipped".
+    addon.setSetting("server_speed_check_data", server.address + "-skipped")
     HOME.setProperty(JELLYCON + "-user_name", user_name)
     from . import actions
     actions.refresh()
@@ -212,10 +246,9 @@ def forget(user_name):
     path = os.path.join(xbmcvfs.translatePath(addon.getAddonInfo("profile")), "auth.json")
     try:
         with open(path, "rb") as handle:
-            users = json.load(handle)
+            users = read_users(handle)
         users.pop(user_name, None)
-        with open(path, "w", encoding="utf-8") as handle:
-            json.dump(users, handle, sort_keys=True, indent=4, ensure_ascii=False)
+        write_users(path, users)
     except (OSError, ValueError):
         pass
     current = HOME.getProperty(JELLYCON + "-user_name") or addon.getSetting("username")
@@ -240,7 +273,7 @@ def expired():
     except urllib.error.HTTPError as error:
         if error.code == 401:
             sign_out(revoke=False)
-    except (urllib.error.URLError, ValueError, OSError):
+    except ERRORS:
         pass
 
 
@@ -257,10 +290,9 @@ def sign_out(revoke=True):
     path = os.path.join(xbmcvfs.translatePath(addon.getAddonInfo("profile")), "auth.json")
     try:
         with open(path, "rb") as handle:
-            users = json.load(handle)
+            users = read_users(handle)
         users.pop(user_name, None)
-        with open(path, "w", encoding="utf-8") as handle:
-            json.dump(users, handle, sort_keys=True, indent=4, ensure_ascii=False)
+        write_users(path, users)
     except (OSError, ValueError):
         pass
     addon.setSetting("username", "")
@@ -283,6 +315,7 @@ class SignIn(xbmcgui.WindowXMLDialog):
         self.people = []
         self.kept = {}
         self.attempt = 0
+        self.connecting = 0
         self.user = None
         self.quick = None
         self.done = False
@@ -328,14 +361,19 @@ class SignIn(xbmcgui.WindowXMLDialog):
         if not tries:
             return
         self.setProperty("busy", "true")
+        # The saved server is tried beside the window. An address picked since then is the one that counts.
+        self.connecting += 1
+        mine = self.connecting
         server = info = None
         for address in tries:
             try:
                 server = Server(address, device_id())
                 info = server.info()
                 break
-            except (urllib.error.URLError, ValueError, OSError):
+            except ERRORS:
                 server = None
+        if mine != self.connecting:
+            return
         if not server:
             self.setProperty("busy", "")
             self.step("server", SERVER_EDIT)
@@ -407,7 +445,7 @@ class SignIn(xbmcgui.WindowXMLDialog):
         gone.token = entry["token"]
         try:
             gone.call("/Sessions/Logout", {})
-        except (urllib.error.URLError, ValueError, OSError):
+        except ERRORS:
             pass  # the sign-in is forgotten here either way
         forget(name)
         self.setProperty("busy", "")
@@ -425,7 +463,7 @@ class SignIn(xbmcgui.WindowXMLDialog):
         self.server.token = entry["token"]
         try:
             me = self.server.call("/Users/Me")
-        except (urllib.error.URLError, ValueError, OSError):
+        except ERRORS:
             self.server.token = ""
             self.setProperty("busy", "")
             return False
@@ -455,7 +493,7 @@ class SignIn(xbmcgui.WindowXMLDialog):
             self.setProperty("error", text(32204))
             self.setFocusId(PASSWORD_EDIT)
             return
-        except (urllib.error.URLError, ValueError, OSError):
+        except ERRORS:
             self.setProperty("busy", "")
             self.setProperty("error", text(32203))
             return
@@ -466,7 +504,7 @@ class SignIn(xbmcgui.WindowXMLDialog):
         try:
             self.server.device_id = device_id()
             self.quick = self.server.call("/QuickConnect/Initiate", {})
-        except (urllib.error.URLError, ValueError, OSError):
+        except ERRORS:
             self.setProperty("busy", "")
             self.setProperty("error", text(32208))
             return
@@ -484,23 +522,26 @@ class SignIn(xbmcgui.WindowXMLDialog):
                 return
             try:
                 state = self.server.call("/QuickConnect/Connect?secret=" + urllib.parse.quote(secret))
-            except urllib.error.HTTPError:
+            except urllib.error.HTTPError as error:
+                if error.code != 404:
+                    continue
                 # The server no longer knows the code: it ran out, or was turned down.
                 if attempt == self.attempt and self.getProperty("step") == "quick":
                     self.step("users", USERS)
                     self.setProperty("error", text(32218))
                 return
-            except (urllib.error.URLError, ValueError, OSError):
+            except ERRORS:
                 continue
             if attempt != self.attempt:
                 return
             if state.get("Authenticated"):
                 try:
                     auth = self.server.call("/Users/AuthenticateWithQuickConnect", {"Secret": secret})
-                except (urllib.error.URLError, ValueError, OSError):
+                except ERRORS:
                     self.setProperty("error", text(32208))
                     return
-                self.finish(auth)
+                if attempt == self.attempt and not self.done:
+                    self.finish(auth)
                 return
 
     def finish(self, auth):
@@ -510,7 +551,13 @@ class SignIn(xbmcgui.WindowXMLDialog):
             self.setProperty("busy", "")
             self.setProperty("error", text(32204))
             return
-        save(self.server, user.get("Name", ""), user["Id"], token)
+        try:
+            save(self.server, user.get("Name", ""), user["Id"], token)
+        except OSError as error:
+            log("sign-in can't be saved: {}".format(error), xbmc.LOGERROR)
+            self.setProperty("busy", "")
+            self.setProperty("error", text(32350))
+            return
         self.done = True
         self.close()
 

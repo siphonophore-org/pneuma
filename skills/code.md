@@ -30,7 +30,9 @@ How to write Pneuma's skin XML and the helper's Python.
 | `script.pneuma.helper/resources/lib/jellyfin.py` | Jellyfin calls with a short file cache. |
 | `script.pneuma.helper/resources/lib/items.py` | Jellyfin items to Kodi list items, with art and `pneuma.*` properties. |
 | `script.pneuma.helper/resources/lib/rows.py` | The `?row=` plugin paths the skin's lists read. |
-| `script.pneuma.helper/resources/lib/actions.py` | `RunScript` actions, listed at the top of the file: open, play, restart, shuffle, trailer, played, favorite, menu, library, libback, letter, guide, subtitles, audio, setting, signin, expired, refresh. |
+| `script.pneuma.helper/resources/lib/actions.py` | `RunScript` actions, listed at the top of the file: open, play, restart, shuffle, trailer, played, favorite, menu, library, libback, letter, guide, subtitles, audio, setting, signin, expired, refresh, playermenu, playerskip, chapter, version, picktrack, view, viewreset. |
+| `script.pneuma.helper/resources/lib/reorder.py` | The reorder menu (`PneumaReorder.xml`), which arranges the tabs and Home's rows. |
+| `script.pneuma.helper/resources/lib/view.py` | A library's view options (`PneumaView.xml`): the options on the left, the choices of the one in focus on the right. |
 | `script.pneuma.helper/service.py` | Publishes library tabs and Home row counts, fills Home's hero once focus rests and holds the backdrop the same way, draws the Live tab's guide, fills the player's properties, and opens sign-in when signed out. |
 | `dev/` | The Docker Kodi. See [testing.md](testing.md). |
 
@@ -116,6 +118,14 @@ Kodi runs every plugin path in a fresh Python process, and a skin can open ten o
 
 * Ask Jellyfin for images at the size the card draws, through `maxWidth`. Never load an original backdrop into a card.
 * Mark every remote texture `background="true"`, so Kodi loads it off the GUI thread.
+
+## Kodi Traps
+
+* A builtin splits what it is given at each comma, so `Skin.SetString(name,a,b)` saves `a`. Save a skin string with `ui.set_skin_string`, which quotes the value.
+* A `WindowXML` or `WindowXMLDialog` keeps control ids under 10 for buttons of Kodi's own. A list with id 3 never reaches `onClick`. Give a helper window's controls ids from 100.
+* Esc on a keyboard is Kodi's "previous menu", which `<onback>` never sees. `settings.keymap` maps it to Back on Home.
+* JellyCon stops whatever plays before it handles any request, `action=add_to_playlist` included. Pneuma's queue is built while nothing plays.
+* `$ADDON[script.pneuma.helper n]` in a window reads strings Kodi loaded as it started, so a string added since then shows empty until Kodi restarts.
 
 ## Checklist
 

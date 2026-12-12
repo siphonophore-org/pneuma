@@ -40,6 +40,9 @@ SORTS = {
     "added": ("DateCreated", "Descending"),
     "released": ("PremiereDate", "Descending"),
     "rating": ("CommunityRating", "Descending"),
+    "critics": ("CriticRating", "Descending"),
+    "runtime": ("Runtime", "Ascending"),
+    "plays": ("PlayCount", "Descending"),
     "random": ("Random", "Ascending"),
 }
 CONTENT = {"Movie": "movies", "Series": "tvshows", "Episode": "episodes", "Season": "seasons"}
@@ -212,9 +215,10 @@ def _items(api, params):
         return api.artists(item_id, params.get("letter", ""))
     if row == "library":
         sort, order = SORTS.get(params.get("sort", "name"), SORTS["name"])
+        order = {"asc": "Ascending", "desc": "Descending"}.get(params.get("order", ""), order)
         return api.items(item_id, sort, order, types=LIBRARY_TYPES.get(params.get("type", "")),
                          letter=params.get("letter", ""),
-                         only={key: params.get(key, "") for key in ("show", "fav", "genre", "year")})
+                         only={key: params.get(key, "") for key in actions.VIEW_FILTERS})
     if row == "seasons":
         return api.seasons(item_id)
     if row == "episodes":

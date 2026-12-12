@@ -25,8 +25,8 @@ JellyCon plays everything. Resume points, progress, transcoding and segment skip
 * **Home in rows.** Continue watching, Next up, then recently added movies, shows, music, books, collections, music videos and home videos. Above the rows, the hero shows the focused title with its buttons.
 * **A tab for each library.** Each library gets a tab of posters with a letter bar. Live TV gets a guide.
 * **Search.** Results fill when typing pauses, in rows for movies, shows and episodes.
-* **Detail pages.** Logo, facts, plot and buttons, then seasons, episodes, cast and similar titles.
-* **A player of its own.** Segment marks on the seek bar, Skip intro and Skip credits, and Up next.
+* **Detail pages.** Logo, facts, plot and buttons with a choice of audio and subtitles, then seasons, episodes, cast and similar titles.
+* **A player of its own.** Segment marks on the seek bar, Skip intro and Skip credits, Up next, a sleep timer and playback info.
 * **One settings page.** Pneuma's own settings and JellyCon's playback settings in one place. See [Settings](Settings.md).
 
 See [Browsing](Browsing.md) and [Playback](Playback.md) for the full tour.

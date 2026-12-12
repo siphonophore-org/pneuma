@@ -1,4 +1,4 @@
-"""Home's rows, top to bottom: the one list the service, Settings, the row listings and the skin's
+"""Home's rows, top to bottom as a fresh install shows them: the one list the service, Settings, the row listings and the skin's
 generated Includes_HomeRows.xml all read. After changing it, run dev/gen_home_rows.py.
 
 No Kodi imports here, so the generator can read it outside Kodi.
@@ -21,3 +21,11 @@ ROWS = [
 
 # Each card shape's row height, which the skin slides the rows by as focus passes them.
 HEIGHTS = {"landscape": 410, "poster": 490, "square": 376}
+
+
+def ordered(saved):
+    """Home's rows in the viewer's order. Saved is the row keys as they were last arranged, and a
+    row it doesn't name follows in the order above."""
+    keys = [row[0] for row in ROWS]
+    rank = {key: n for n, key in enumerate(key for key in saved if key in keys)}
+    return sorted(ROWS, key=lambda row: (rank.get(row[0], len(rank)), keys.index(row[0])))

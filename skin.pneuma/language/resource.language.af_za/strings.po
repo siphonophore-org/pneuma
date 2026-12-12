@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "Wys ikone"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "Algemene verstellings van toepassing op alle areas van die oortreksel."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "Hoof kieslys verwante verstellings: Stel die tuis skerm op na jou smaak."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "Binêr"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "Veranderinge vir weergawe"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "Speel spoed"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "Kategorieë"
@@ -310,26 +298,6 @@ msgstr "Nog geen boekmerke geskep."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "Nommer blok"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "Profiel naam"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "Profiel avatar"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "Kunswerk verwante verstellings."
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr ""
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

@@ -13,10 +13,10 @@ import urllib.parse
 import xbmc
 
 from resources.lib import actions, guide, jellyfin, settings, tabs
-from resources.lib.home_rows import ROWS
+from resources.lib.home_rows import ordered
 from resources.lib.items import PLOT_HERO, clip, say
 from resources.lib.jellyfin import REFRESH_PROPERTY, UNAUTHORIZED, Jellyfin
-from resources.lib.player import NowPlaying
+from resources.lib.player import SLEEP_AT_END, NowPlaying
 from resources.lib.source import LOADING, Source, log
 from resources.lib.ui import HOME, Settle, set_props
 
@@ -88,16 +88,19 @@ def sync_rows(fresh=False):
     api = Jellyfin()
     api.fresh = fresh
     counts = {}
-    changed = False
-    for key, *_ in ROWS:
+    changed = unanswered = False
+    # Counted in the viewer's order, so Home fills from the top.
+    for key, *_ in ordered(xbmc.getInfoLabel("Skin.String(pneuma.home_order)").split(",")):
         api.failed = False
         items = api.home_row(key) if api.ready else []
         if api.failed:
-            # No answer isn't an empty row. The row keeps what it shows, and the server is asked again soon.
+            # No answer isn't an empty row. The rows keep what they show, and the server is asked again
+            # soon. The rest wait for that too, so a server that is away costs one request's wait.
             retry_soon()
-            continue
+            unanswered = True
+            break
         counts[key] = len(items)
-        # Each row shows as soon as it's counted, so Home fills from the top and doesn't wait for the last row.
+        # Each row shows as soon as it's counted, so Home doesn't wait for the last row.
         set_props("Pneuma.Count.", {key: counts[key]})
         publish_row_order()
         mark = fingerprint(items)
@@ -106,11 +109,14 @@ def sync_rows(fresh=False):
             changed = True
         shown[key] = mark
     api.failed = False
-    channels = api.channels(cache=True) if api.ready else []
-    if not api.failed:
+    channels = api.channels(cache=True) if api.ready and not unanswered else []
+    if not api.failed and not unanswered:
         counts["live"] = len(channels)
     set_props("Pneuma.Count.", counts)
     publish_row_order()
+    if api.ready and not unanswered:
+        # Home says it has nothing to show only once every row has been counted for whoever is signed in.
+        HOME.setProperty("Pneuma.Home.Counted", "true")
     return changed
 
 
@@ -140,17 +146,35 @@ def check_rows():
         actions.open_details(shown_page, came_back=True)
 
 
+# The hero's row of buttons. Focus sent to it lands on the first one showing.
+HERO_ROW = "2050"
+
+
 def publish_row_order():
-    """Which Home rows show, in order: the first is where Down from the tab bar lands, and the last
-    two let Home stop scrolling at its end (Includes_HomeRows.xml compares focus with these)."""
-    shown_rows = [str(control) for key, control, *_ in ROWS
+    """Home's rows in the viewer's order, for Includes_HomeRows.xml: which row sits above which, the
+    row Up and Down reach from each, the first, where Down from the tab bar lands, and the last
+    two, which let Home stop scrolling at its end."""
+    saved = xbmc.getInfoLabel("Skin.String(pneuma.home_order)").split(",")
+    rows = ordered(saved)
+    values = {}
+    for n, (above, *_) in enumerate(rows):
+        for m, (below, *_) in enumerate(rows):
+            if n != m:
+                values["Before.{}.{}".format(above, below)] = "true" if n < m else ""
+    shown_rows = [str(control) for key, control, *_ in rows
                   if not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key))
                   and int(HOME.getProperty("Pneuma.Count." + key) or 0) > 0]
-    set_props("Pneuma.Home.", {
+    for n, control in enumerate(shown_rows):
+        # Up from the first row reaches the hero's buttons, whichever of them show, and Down from the
+        # last stays on it.
+        values["Up." + control] = shown_rows[n - 1] if n else HERO_ROW
+        values["Down." + control] = shown_rows[n + 1] if n + 1 < len(shown_rows) else control
+    values.update({
         "First": shown_rows[0] if shown_rows else "",
         "Last": shown_rows[-1] if shown_rows else "",
         "BeforeLast": shown_rows[-2] if len(shown_rows) > 1 else "",
     })
+    set_props("Pneuma.Home.", values)
 
 
 def update_status():
@@ -192,6 +216,7 @@ class Monitor(xbmc.Monitor):
             update_status()
             set_props("Pneuma.Search.", {"Query": ""})
             HOME.clearProperty("Pneuma.Guide.Drawn")
+            HOME.clearProperty("Pneuma.Home.Counted")
             HOME.setProperty("Pneuma.Settings.Rev", str(time.time()))
             schedule("rows")
             schedule("tabs")
@@ -233,6 +258,9 @@ class Player(xbmc.Player):
     def onPlayBackStopped(self):
         HOME.clearProperty(STARTED)
         HOME.clearProperty(LOADING)
+        # A title the viewer stopped ends a sleep timer set to its end. One that ran out keeps it,
+        # for the episode that follows on its own.
+        HOME.clearProperty(SLEEP_AT_END)
         check_soon()
 
     def onPlayBackError(self):
@@ -586,6 +614,7 @@ monitor = Monitor()
 player = Player()
 wait_for_skin(monitor)
 settings.safe_start()
+settings.keymap()
 threading.Thread(target=work, args=(monitor,), daemon=True).start()
 actions.refresh()
 update_status()
@@ -626,52 +655,55 @@ while not monitor.waitForAbort(TICK):
         backdrop.tick()
     except Exception as error:  # one bad tick never ends the loop that everything on screen leans on
         log("loop: {}".format(error), xbmc.LOGWARNING)
-    # Sign-in marks itself open. If its script died, the mark goes once its window is gone.
-    if ticks % STATUS_TICKS == 1 and HOME.getProperty("Pneuma.SignIn.Open") and not xbmc.getCondVisibility("Window.IsVisible(PneumaSignIn.xml)"):
-        stale_signin += 1
-        if stale_signin > 1:
-            HOME.clearProperty("Pneuma.SignIn.Open")
+    try:
+        # Sign-in marks itself open. If its script died, the mark goes once its window is gone.
+        if ticks % STATUS_TICKS == 1 and HOME.getProperty("Pneuma.SignIn.Open") and not xbmc.getCondVisibility("Window.IsVisible(PneumaSignIn.xml)"):
+            stale_signin += 1
+            if stale_signin > 1:
+                HOME.clearProperty("Pneuma.SignIn.Open")
+                stale_signin = 0
+        elif ticks % STATUS_TICKS == 1:
             stale_signin = 0
-    elif ticks % STATUS_TICKS == 1:
-        stale_signin = 0
-    # The preview under the Live tab, while the guide itself isn't open over it.
-    if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility(
-            "Window.IsActive(home) + !Window.IsVisible(PneumaGuide.xml)"):
-        if live.due():
-            live.busy = True
-            schedule("live")
-        else:
-            live.move_now_line()
-    if ticks % PLAYER_TICKS == 0 and now_playing.tick():
-        schedule("player")
-    if now_playing.thumbnail_due():
-        schedule("thumb")
-    if HOME.getProperty(UNAUTHORIZED):
-        # The server turned the token away. Sign-in checks, and asks again when it's dead.
-        HOME.clearProperty(UNAUTHORIZED)
-        xbmc.executebuiltin("RunScript(script.pneuma.helper,action=expired)")
-    if ticks < GUARD_TICKS:
-        guard_prompts()
-    if checks and time.time() >= min(checks):
-        checks[:] = [c for c in checks if c > time.time()]
-        schedule("check")
-    if HOME.getProperty(REFRESH_PROPERTY) != counted:
-        # Changed elsewhere, such as watched marked from a menu: the cache is gone, so this reads fresh.
-        counted = HOME.getProperty(REFRESH_PROPERTY)
-        schedule("rows")
-    if HOME.getProperty(JELLYCON_CHANGED) != jellycon_changed:
-        jellycon_changed = HOME.getProperty(JELLYCON_CHANGED)
-        schedule("check")
-    if HOME.getProperty(HOME_SETTINGS) != home_settings:
-        home_settings = HOME.getProperty(HOME_SETTINGS)
-        publish_row_order()
-    if ticks % STATUS_TICKS:
-        continue
-    was_ready = HOME.getProperty("Pneuma.Ready")
-    update_status()
-    if HOME.getProperty("Pneuma.Ready") != was_ready:
-        actions.refresh()
-        schedule("tabs")
-    elif ticks % (STATUS_TICKS * 60) == 0:
-        schedule("tabs")
-        schedule("check")
+        # The preview under the Live tab, while the guide itself isn't open over it.
+        if HOME.getProperty("Pneuma.Tab") == "live" and xbmc.getCondVisibility(
+                "Window.IsActive(home) + !Window.IsVisible(PneumaGuide.xml)"):
+            if live.due():
+                live.busy = True
+                schedule("live")
+            else:
+                live.move_now_line()
+        if ticks % PLAYER_TICKS == 0 and now_playing.tick():
+            schedule("player")
+        if now_playing.thumbnail_due():
+            schedule("thumb")
+        if HOME.getProperty(UNAUTHORIZED):
+            # The server turned the token away. Sign-in checks, and asks again when it's dead.
+            HOME.clearProperty(UNAUTHORIZED)
+            xbmc.executebuiltin("RunScript(script.pneuma.helper,action=expired)")
+        if ticks < GUARD_TICKS:
+            guard_prompts()
+        if checks and time.time() >= min(checks):
+            checks[:] = [c for c in checks if c > time.time()]
+            schedule("check")
+        if HOME.getProperty(REFRESH_PROPERTY) != counted:
+            # Changed elsewhere, such as watched marked from a menu: the cache is gone, so this reads fresh.
+            counted = HOME.getProperty(REFRESH_PROPERTY)
+            schedule("rows")
+        if HOME.getProperty(JELLYCON_CHANGED) != jellycon_changed:
+            jellycon_changed = HOME.getProperty(JELLYCON_CHANGED)
+            schedule("check")
+        if HOME.getProperty(HOME_SETTINGS) != home_settings:
+            home_settings = HOME.getProperty(HOME_SETTINGS)
+            publish_row_order()
+        if ticks % STATUS_TICKS:
+            continue
+        was_ready = HOME.getProperty("Pneuma.Ready")
+        update_status()
+        if HOME.getProperty("Pneuma.Ready") != was_ready:
+            actions.refresh()
+            schedule("tabs")
+        elif ticks % (STATUS_TICKS * 60) == 0:
+            schedule("tabs")
+            schedule("check")
+    except Exception as error:  # the same for everything else a tick does
+        log("loop: {}".format(error), xbmc.LOGWARNING)

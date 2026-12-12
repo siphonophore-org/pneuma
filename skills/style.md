@@ -44,6 +44,14 @@ Noto Sans, from Estuary. Pneuma's fonts are the `pneuma_` set in `Font.xml`. Use
 
 The left edge of every Pneuma screen is 96 pixels in.
 
+## Buttons in a Dialog
+
+* A dialog's only button runs the full width of the dialog, across the bottom.
+* A button sits at the trailing edge only when another button leads it: the leading one acts, the trailing one closes.
+* A destructive action, such as **Reset**, is a button and never a row in the list. It leads, in red (`pneuma_destructive`): red text at rest, a red pill with white text in focus. Down from the list lands on the trailing button, never on the destructive one.
+* A window whose choices take effect as they're made closes with **Dismiss**. A menu that can be backed out of closes with **Cancel**.
+* An option with choices never opens a menu on top of a menu. The options sit on the left and the choices of the one in focus on the right, as in a library's view options.
+
 ## Kodi's Own Windows
 
 Windows Pneuma didn't write keep Estuary's layout and take Pneuma's look from shared pieces, so a change to one of these reaches every window:

@@ -12,14 +12,6 @@ msgctxt "#32001"
 msgid "Resume"
 msgstr ""
 
-msgctxt "#32002"
-msgid "%sm left"
-msgstr ""
-
-msgctxt "#32003"
-msgid "%sh %sm left"
-msgstr ""
-
 msgctxt "#32004"
 msgid "%s season"
 msgstr ""
@@ -42,10 +34,6 @@ msgstr ""
 
 msgctxt "#32009"
 msgid "Starts at %s"
-msgstr ""
-
-msgctxt "#32010"
-msgid "Guide"
 msgstr ""
 
 msgctxt "#32011"
@@ -205,7 +193,7 @@ msgid "Watched"
 msgstr ""
 
 msgctxt "#32058"
-msgid "Favorites only"
+msgid "Favorited"
 msgstr ""
 
 msgctxt "#32059"
@@ -218,30 +206,6 @@ msgstr ""
 
 msgctxt "#32061"
 msgid "Year"
-msgstr ""
-
-msgctxt "#32062"
-msgid "Reset"
-msgstr ""
-
-msgctxt "#32063"
-msgid "Filter"
-msgstr ""
-
-msgctxt "#32064"
-msgid "None"
-msgstr ""
-
-msgctxt "#32065"
-msgid "Favorites"
-msgstr ""
-
-msgctxt "#32066"
-msgid "Added to the queue"
-msgstr ""
-
-msgctxt "#32067"
-msgid "Add to queue"
 msgstr ""
 
 msgctxt "#32068"
@@ -334,14 +298,6 @@ msgstr ""
 
 msgctxt "#32106"
 msgid "Appearance"
-msgstr ""
-
-msgctxt "#32108"
-msgid "Move which tab?"
-msgstr ""
-
-msgctxt "#32109"
-msgid "Move %s to"
 msgstr ""
 
 msgctxt "#32110"
@@ -652,6 +608,10 @@ msgctxt "#32204"
 msgid "That username or password didn't work."
 msgstr ""
 
+msgctxt "#32350"
+msgid "Couldn't save the sign-in on this device."
+msgstr ""
+
 msgctxt "#32205"
 msgid "Password"
 msgstr ""
@@ -874,4 +834,192 @@ msgstr ""
 
 msgctxt "#32305"
 msgid "Skip"
+msgstr ""
+
+msgctxt "#32351"
+msgid "%sh %sm"
+msgstr ""
+
+msgctxt "#32352"
+msgid "%sm"
+msgstr ""
+
+msgctxt "#32353"
+msgid "Runtime"
+msgstr ""
+
+msgctxt "#32354"
+msgid "Play count"
+msgstr ""
+
+msgctxt "#32355"
+msgid "Critic rating"
+msgstr ""
+
+msgctxt "#32356"
+msgid "Order"
+msgstr ""
+
+msgctxt "#32357"
+msgid "Ascending"
+msgstr ""
+
+msgctxt "#32358"
+msgid "Descending"
+msgstr ""
+
+msgctxt "#32359"
+msgid "Tag"
+msgstr ""
+
+msgctxt "#32360"
+msgid "Parental rating"
+msgstr ""
+
+msgctxt "#32361"
+msgid "Video"
+msgstr ""
+
+msgctxt "#32362"
+msgid "Play next"
+msgstr ""
+
+msgctxt "#32363"
+msgid "Add to queue"
+msgstr ""
+
+msgctxt "#32364"
+msgid "Play queue (%s)"
+msgstr ""
+
+msgctxt "#32365"
+msgid "Added to the queue"
+msgstr ""
+
+msgctxt "#32366"
+msgid "Remote control"
+msgstr ""
+
+msgctxt "#32367"
+msgid "This takes effect the next time Kodi starts."
+msgstr ""
+
+msgctxt "#32368"
+msgid "Play on"
+msgstr ""
+
+msgctxt "#32369"
+msgid "No other device is ready to play."
+msgstr ""
+
+msgctxt "#32370"
+msgid "Sent to %s"
+msgstr ""
+
+msgctxt "#32372"
+msgid "Playback info"
+msgstr ""
+
+msgctxt "#32373"
+msgid "Sleep timer"
+msgstr ""
+
+msgctxt "#32374"
+msgid "%s minutes"
+msgstr ""
+
+msgctxt "#32375"
+msgid "When this title ends"
+msgstr ""
+
+msgctxt "#32376"
+msgid "Direct play"
+msgstr ""
+
+msgctxt "#32377"
+msgid "Direct stream"
+msgstr ""
+
+msgctxt "#32378"
+msgid "Transcode"
+msgstr ""
+
+msgctxt "#32379"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#32380"
+msgid "Why"
+msgstr ""
+
+msgctxt "#32381"
+msgid "The file's container isn't supported"
+msgstr ""
+
+msgctxt "#32382"
+msgid "The video format isn't supported"
+msgstr ""
+
+msgctxt "#32383"
+msgid "The audio format isn't supported"
+msgstr ""
+
+msgctxt "#32384"
+msgid "The subtitle format isn't supported"
+msgstr ""
+
+msgctxt "#32385"
+msgid "The bitrate is over the limit"
+msgstr ""
+
+msgctxt "#32386"
+msgid "The video's profile or level isn't supported"
+msgstr ""
+
+msgctxt "#32387"
+msgid "The HDR format isn't supported"
+msgstr ""
+
+msgctxt "#32388"
+msgid "The resolution isn't supported"
+msgstr ""
+
+msgctxt "#32389"
+msgid "The audio channels aren't supported"
+msgstr ""
+
+msgctxt "#32390"
+msgid "The video's bit depth isn't supported"
+msgstr ""
+
+msgctxt "#32391"
+msgid "Direct play failed"
+msgstr ""
+
+msgctxt "#32392"
+msgid "Sent as"
+msgstr ""
+
+msgctxt "#32393"
+msgid "Change row order"
+msgstr ""
+
+msgctxt "#32394"
+msgid "Select a row to move it."
+msgstr ""
+
+msgctxt "#32395"
+msgid "Up and Down move it. Select puts it down."
+msgstr ""
+
+msgctxt "#32396"
+msgid "Couldn't add that to the queue."
+msgstr ""
+
+msgctxt "#32397"
+msgid "Favorites"
+msgstr ""
+
+msgctxt "#32398"
+msgid "Non-favorites"
 msgstr ""

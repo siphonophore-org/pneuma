@@ -247,14 +247,6 @@ msgctxt "#31127"
 msgid "Show icons"
 msgstr "아이콘 표시"
 
-msgctxt "#31129"
-msgid "General settings applying to all areas of the skin."
-msgstr "모든 스킨 영역에 적용되는 일반 설정입니다."
-
-msgctxt "#31130"
-msgid "Main menu-related settings: Configure the home screen to your likings."
-msgstr "메인 메뉴 관련 설정: 원하는 대로 홈 화면을 설정합니다."
-
 msgctxt "#31135"
 msgid "Binary"
 msgstr "바이너리"
@@ -287,10 +279,6 @@ msgctxt "#31141"
 msgid "Changes for version"
 msgstr "버전 변경 사항"
 
-msgctxt "#31142"
-msgid "Play speed"
-msgstr "재생 속도"
-
 msgctxt "#31148"
 msgid "Categories"
 msgstr "카테고리"
@@ -310,26 +298,6 @@ msgstr "생성된 북마크가 없습니다."
 msgctxt "#31161"
 msgid "Numeric pad"
 msgstr "숫자 패드"
-
-#. Label for the kind of profile identification
-msgctxt "#31165"
-msgid "Profile name"
-msgstr "프로파일 이름"
-
-#. Label for the kind of profile identification
-msgctxt "#31166"
-msgid "Profile avatar"
-msgstr "프로파일 아바타"
-
-#. Description label for skin settings area
-msgctxt "#31169"
-msgid "Artwork related settings."
-msgstr "아트워크 관련 설정."
-
-#. Helper text for the label of OSD settings category
-msgctxt "#31171"
-msgid "On screen display (OSD) related settings"
-msgstr "온스크린 디스플레이(OSD) 관련 설정"
 
 # empty strings from id 31170 to 31599
 #. Label to show the video codec name

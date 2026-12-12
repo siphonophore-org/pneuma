@@ -53,6 +53,9 @@ A shot lands in `dev/shots/`. `kodi.py log` tails `kodi.log`.
 * Home with an empty row: the next row is the top, and the hero and rows don't move between the tab bar and the first row.
 * Up from every tab's titles lands on that tab, never the one beside it.
 * The guide: every arrow, paging past the last row shown, and scrolling the time line both ways.
+* Home with its rows in another order (**Settings → Home → Change row order**): the rows sit and scroll as they do in the first order, and Up and Down reach each one.
+* A library with a filter that matches nothing: **No content** sits in the middle with **Reset** under it.
+* The player's **Options**: quality, the sleep timer and playback info, on a title that plays as it is and on one the server converts.
 
 ### The Guide Without Channels
 

@@ -18,7 +18,7 @@ import xbmcgui
 import xbmcvfs
 
 from .ui import HOME, wait_for
-from .home_rows import ROWS
+from .home_rows import ROWS, ordered
 from .items import text
 
 JELLYCON = "plugin.video.jellycon"
@@ -60,6 +60,11 @@ def _jc_set(key, value):
     _jc().setSetting(key, str(value))
 
 
+def set_jellycon(key, value):
+    """Changes one of JellyCon's settings for the rest of the helper, which writes none itself."""
+    _jc_set(key, value)
+
+
 # What a fresh install starts with, so the first thing played plays on any device. AV1 and H.265
 # need decoders some Kodi devices lack, and a file's own path only works where Kodi can reach it.
 # Each can be switched back under Settings → Playback.
@@ -79,6 +84,48 @@ def safe_start():
         open(marker, "w").close()
     except (RuntimeError, OSError):
         pass  # JellyCon isn't installed yet: the next start tries again
+
+
+HOME_ORDER = "pneuma.home_order"
+
+
+def home_order():
+    """Home's rows in the viewer's order."""
+    return ordered(xbmc.getInfoLabel("Skin.String({})".format(HOME_ORDER)).split(","))
+
+
+# On a keyboard, Kodi sends Esc as its "previous menu", which Home has no use for, and Backspace as
+# Back. This keymap makes Esc Back on Home, so both return to the tab. It names Home alone, and
+# says nothing about any other key or window.
+KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by Pneuma's helper each time Kodi starts: Esc is Back on Home. -->
+<keymap>
+  <Home>
+    <keyboard>
+      <escape>Back</escape>
+    </keyboard>
+  </Home>
+</keymap>
+"""
+
+
+def keymap():
+    """Puts Pneuma's keymap in place when it is missing or differs, and has Kodi read it."""
+    folder = xbmcvfs.translatePath("special://profile/keymaps/")
+    path = os.path.join(folder, "pneuma.xml")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            if handle.read() == KEYMAP:
+                return
+    except OSError:
+        pass
+    try:
+        os.makedirs(folder, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(KEYMAP)
+    except OSError:
+        return  # a profile that can't be written keeps Kodi's own keys
+    xbmc.executebuiltin("Action(reloadkeymaps)")
 
 
 def _toggle(key, label, on):
@@ -137,8 +184,11 @@ def rows(section):
             _action("signout", 32113),
         ]
     if section == "home":
-        return [_toggle("home." + key, label, not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)))
-                for key, label in HOME_ROWS]
+        # The rows in the order Home shows them, then how to change that order.
+        labels = dict(HOME_ROWS)
+        listed = [row[0] for row in home_order()] + ["heroplot"]
+        return [_toggle("home." + key, labels[key], not xbmc.getCondVisibility("Skin.HasSetting(pneuma.hide_{})".format(key)))
+                for key in listed] + [_action("homeorder", 32393)]
     if section == "appearance":
         quality = xbmc.getInfoLabel("Skin.String(pneuma.image_quality)") or "standard"
         return [
@@ -167,6 +217,7 @@ def rows(section):
             _toggle("nextprompt", 32146, _jc_get("promptPlayNextEpisodePercentage_prompt", "true") == "true"),
             _choice("subprompt", 32149, text(SUBTITLE_PROMPT[min(int(_jc_get("direct_stream_sub_select", "0")), 2)])),
             _toggle("intros", 32148, _jc_get("play_cinema_intros") == "true"),
+            _toggle("remote", 32366, _jc_get("websocket_enabled", "true") == "true"),
         ]
     if section == "skips":
         return [_choice("skip." + key, label, text(SKIP_ACTIONS[min(int(_jc_get(key + "_skipper_action", "0")), 2)]))
@@ -185,7 +236,7 @@ def change(key):
     position = int(xbmc.getInfoLabel("Container(6002).CurrentItem") or 1) - 1
     if not _apply(key):
         return
-    HOME.setProperty(REV, str(int(HOME.getProperty(REV) or 0) + 1))
+    HOME.setProperty(REV, str(time.time()))
     # The list reloads with the new values. Focus goes back once it has.
     wait_for("Container(6002).IsUpdating", 0.3)
     wait_for("!Container(6002).IsUpdating", 2)
@@ -202,6 +253,16 @@ def _apply(key):
         from . import tabs
         tabs.toggle(key[4:])
         tabs.publish()
+    elif key == "homeorder":
+        from . import reorder
+        from .ui import set_skin_string
+
+        def save(order):
+            set_skin_string(HOME_ORDER, ",".join(order))
+            # The service places the rows again.
+            HOME.setProperty("Pneuma.Home.Settings", str(time.time()))
+
+        reorder.show(text(32393), [(row[0], text(row[3])) for row in home_order()], save)
     elif key.startswith("home."):
         xbmc.executebuiltin("Skin.ToggleSetting(pneuma.hide_{})".format(key[5:]), True)
         # The service works out Home's first row again.
@@ -254,6 +315,10 @@ def _apply(key):
                    "nextprompt": "promptPlayNextEpisodePercentage_prompt", "intros": "play_cinema_intros"}[key]
         default = "true" if key == "nextprompt" else "false"
         _jc_set(setting, "false" if _jc_get(setting, default) == "true" else "true")
+    elif key == "remote":
+        _jc_set("websocket_enabled", "false" if _jc_get("websocket_enabled", "true") == "true" else "true")
+        # JellyCon reads this as it starts.
+        xbmcgui.Dialog().notification("Pneuma", text(32367), xbmcgui.NOTIFICATION_INFO, 4000, False)
     elif key == "jumpback":
         current = int(_jc_get("jump_back_amount", "15") or 0)
         options = [_seconds(s) for s in JUMP_BACK]

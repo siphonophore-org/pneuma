@@ -6,7 +6,7 @@ JellyCon plays everything Pneuma starts. It reports progress to the server, so r
 
 Pressing Play fades the screen to black with a spinner until the first frame shows, so a slow start never looks like nothing happened.
 
-A title starts with the audio and subtitles your Jellyfin user prefers, with no questions first. Change either from the player's **Audio** and **Subtitles** buttons. When the server is transcoding, picking another track starts the title again from the same moment with that track.
+A title starts with the audio and subtitles your Jellyfin user prefers, or the ones picked on its page, with no questions first. Change either from the player's **Audio** and **Subtitles** buttons. When the server is transcoding, picking another track starts the title again from the same moment with that track.
 
 The title or its logo sits at the top, with a seek bar that marks intros, recaps and credits, the time left and when it ends. With the seek bar focused, a picture travels along the bar to show where it is, when the server has made scrub thumbnails for the title (Jellyfin calls them trickplay images) and Kodi has its Pillow module.
 
@@ -34,7 +34,10 @@ The options button at the right of the controls opens:
 | Option | Does |
 | :--- | :--- |
 | **Playback speed** | 0.75x to 2x. Kodi changes speed only for streams it plays in sync with the display, and says so when it can't. |
-| **Queue** | What's queued behind the title playing, such as the rest of a playlist. Enter on another plays it. |
+| **Quality** | **As it is**, or a bitrate the server converts the title to fit. The title starts again from the same moment. |
+| **Queue** | What's queued behind the title playing, such as the rest of a playlist or the queue built from the [title menu](Browsing.md#title-menu). Enter on another plays it. |
+| **Sleep timer** | Stops playback after 15 to 120 minutes, or **When this title ends**. **Off** cancels it. |
+| **Playback info** | How the title reaches this Kodi: **Direct play**, **Direct stream** or **Transcode**, why the server converts it, and the video and audio being sent. |
 | **Picture settings** | Kodi's own video settings. |
 
 The previous and next buttons move by chapter when the title has chapters, and otherwise through the queue.

@@ -76,7 +76,7 @@ def runtime(ticks):
     if minutes <= 0:
         return ""
     hours, minutes = divmod(minutes, 60)
-    return "{}h {}m".format(hours, minutes) if hours else "{}m".format(minutes)
+    return text(32351) % (hours, minutes) if hours else text(32352) % minutes
 
 
 def clip(words, limit):
@@ -237,11 +237,15 @@ def youtube_trailers(item):
     """The title's trailers on YouTube, as (name, video id). Other sites can't be played."""
     trailers = []
     for trailer in item.get("RemoteTrailers") or []:
-        address = urllib.parse.urlparse(trailer.get("Url") or "")
+        try:
+            address = urllib.parse.urlparse(trailer.get("Url") or "")
+        except ValueError:  # not an address at all
+            continue
         video = urllib.parse.parse_qs(address.query).get("v", [""])[0]
         if not video and address.netloc.endswith("youtu.be"):
             video = address.path.strip("/")
-        if video:
+        # The id goes into a Kodi command, so only what YouTube's ids are made of gets through.
+        if re.fullmatch(r"[A-Za-z0-9_-]{6,}", video):
             trailers.append((trailer.get("Name") or "", video))
     return trailers
 

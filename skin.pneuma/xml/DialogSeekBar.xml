@@ -183,7 +183,7 @@
 					<control type="image">
 						<width>320</width>
 						<height>180</height>
-						<texture colordiffuse="FF000000">pneuma/landscape.png</texture>
+						<texture colordiffuse="black">pneuma/landscape.png</texture>
 					</control>
 					<control type="image">
 						<width>320</width>

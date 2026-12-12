@@ -51,6 +51,7 @@ UNAUTHORIZED = "Pneuma.Unauthorized"
 CHANNELS_PER_REQUEST = 50
 
 
+
 class Jellyfin:
     def __init__(self, source=None):
         self.source = source or Source()
@@ -247,16 +248,29 @@ class Jellyfin:
         elif letter:
             query["NameStartsWith"] = letter
         query["IncludeItemTypes"] = types or "Movie,Series,BoxSet,MusicVideo,Video"
-        # A library's own view options: unwatched or watched, favorites, one genre, one year.
+        # A library's own view options. Each is a filter the server applies itself.
         only = only or {}
         if only.get("show") in ("unwatched", "watched"):
             query["Filters"] = "IsUnplayed" if only["show"] == "unwatched" else "IsPlayed"
-        if only.get("fav"):
-            query["IsFavorite"] = "true"
+        if only.get("fav") in ("1", "0"):
+            query["IsFavorite"] = "true" if only["fav"] == "1" else "false"
         if only.get("genre"):
             query["Genres"] = only["genre"]
         if only.get("year"):
             query["Years"] = only["year"]
+        if only.get("tag"):
+            query["Tags"] = only["tag"]
+        if only.get("studio"):
+            query["Studios"] = only["studio"]
+        if only.get("mpaa"):
+            query["OfficialRatings"] = only["mpaa"]
+        video = only.get("video")
+        if video == "4k":
+            query["Is4K"] = "true"
+        elif video == "hd":
+            query.update(IsHD="true", Is4K="false")
+        elif video == "sd":
+            query["IsHD"] = "false"
         return self.get("/Items", query).get("Items", [])
 
     def tagged(self, kind, tag_id):
@@ -302,6 +316,28 @@ class Jellyfin:
             "userId": self.user, "ParentId": parent_id, "SortBy": "SortName", "EnableImages": "false",
             "EnableTotalRecordCount": "false",
         }).get("Items", []) if g.get("Name")]
+
+    def sessions(self):
+        """The other devices this user can play on, such as a phone or another television."""
+        found = self.get("/Sessions", {"ControllableByUserId": self.user}, cache=False)
+        return [s for s in found if isinstance(s, dict) and s.get("SupportsRemoteControl")
+                and s.get("DeviceId") != self.source.device_id] if isinstance(found, list) else []
+
+    def own_session(self):
+        """This Kodi's session on the server, which says how the title playing is being sent."""
+        found = self.get("/Sessions", {"DeviceId": self.source.device_id}, cache=False)
+        return found[0] if isinstance(found, list) and found and isinstance(found[0], dict) else {}
+
+    def filters(self, parent_id, kind):
+        """A library's tags or parental ratings (kind is Tags or OfficialRatings), as the server lists them."""
+        found = self.get("/Items/Filters", {"userId": self.user, "ParentId": parent_id}).get(kind) or []
+        return sorted(name for name in found if name)
+
+    def studios(self, parent_id):
+        return [s.get("Name", "") for s in self.get("/Studios", {
+            "userId": self.user, "ParentId": parent_id, "SortBy": "SortName", "EnableImages": "false",
+            "EnableTotalRecordCount": "false",
+        }).get("Items", []) if s.get("Name")]
 
     def years(self, parent_id):
         years = [y.get("Name", "") for y in self.get("/Years", {
