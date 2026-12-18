@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.pneuma.helper" name="Pneuma Helper" version="21.12.3" provider-name="Siphonophore">
+<addon id="script.pneuma.helper" name="Pneuma Helper" version="21.12.4" provider-name="Siphonophore">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="plugin.video.jellycon" version="1.0.0"/>
@@ -17,7 +17,7 @@
         <license>GPL-3.0-or-later</license>
         <source>https://github.com/siphonophore-org/pneuma</source>
         <website>https://pneuma.siphonophore.org</website>
-        <news>21.12.3: a library&apos;s view options in one window, with sort order and filters by tag, studio, parental rating and video. Home&apos;s rows and the tabs reorder from one menu. Audio and subtitle choices on a title&apos;s page. A queue, Play on, a sleep timer, quality and playback info. Fixes across sign-in, the guide, the player and Settings.</news>
+        <news>21.12.4: an AirPlay switch and password under Settings → System, using Kodi&apos;s own AirPlay.</news>
         <assets>
             <icon>resources/icon.png</icon>
         </assets>
