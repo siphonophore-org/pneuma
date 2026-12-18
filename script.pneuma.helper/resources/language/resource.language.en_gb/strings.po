@@ -504,6 +504,26 @@ msgctxt "#32173"
 msgid "Power"
 msgstr ""
 
+msgctxt "#32174"
+msgid "AirPlay"
+msgstr ""
+
+msgctxt "#32175"
+msgid "AirPlay password"
+msgstr ""
+
+msgctxt "#32176"
+msgid "Change password"
+msgstr ""
+
+msgctxt "#32177"
+msgid "Remove password"
+msgstr ""
+
+msgctxt "#32178"
+msgid "AirPlay couldn't start on this device."
+msgstr ""
+
 msgctxt "#32180"
 msgid "On"
 msgstr ""

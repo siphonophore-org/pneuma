@@ -35,3 +35,7 @@ Raise **Settings → Playback → Max streaming quality**. The server transcodes
 ## Logs
 
 Kodi writes `kodi.log` to its log folder, which differs by device. See [Kodi's log file guide](https://kodi.wiki/view/Log_file). Most of Pneuma's lines are debug lines, so turn on **Enable debug logging** under Kodi's **Settings → System → Logging** first. Pneuma's lines start with `[Pneuma]`.
+
+## AirPlay Doesn't Find This Kodi
+
+Check **Settings → System → AirPlay** is on, and that the phone and Kodi are on the same network. Kodi finds its way onto the network through Avahi on Linux and Bonjour on Windows, so AirPlay needs one of them running. LibreELEC and CoreELEC run Avahi already. Screen mirroring and AirPlay 2 don't work with Kodi.

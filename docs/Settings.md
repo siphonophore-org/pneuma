@@ -73,6 +73,8 @@ Skipping needs the server to know each title's segments, such as from the Intro 
 
 | Row | Does |
 | :--- | :--- |
+| **AirPlay** | Lets an iPhone, iPad or Mac send music, photos and some videos to this Kodi. It uses Kodi's own AirPlay, which has no screen mirroring or AirPlay 2. The row shows only where Kodi has AirPlay. |
+| **AirPlay password** | Shows while AirPlay is on. Sets a password that devices ask for before they send, or changes or removes it. |
 | **Kodi settings** | Opens Kodi's own settings. |
 | **More JellyCon settings** | Opens JellyCon's full settings. |
 | **System info** | Opens Kodi's system info. |

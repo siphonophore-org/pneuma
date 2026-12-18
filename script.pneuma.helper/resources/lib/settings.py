@@ -9,6 +9,7 @@ how the app looks and plays. Each row is a dict:
     on       for toggles, whether it is on
 """
 
+import json
 import os
 import time
 
@@ -128,6 +129,55 @@ def keymap():
     xbmc.executebuiltin("Action(reloadkeymaps)")
 
 
+def _kodi_get(setting):
+    """One of Kodi's own settings, or None where this Kodi has no such setting."""
+    reply = json.loads(xbmc.executeJSONRPC(json.dumps(
+        {"jsonrpc": "2.0", "id": 1, "method": "Settings.GetSettingValue", "params": {"setting": setting}})))
+    return (reply.get("result") or {}).get("value")
+
+
+def _kodi_set(setting, value):
+    """Changes one of Kodi's own settings. Returns whether Kodi took it."""
+    reply = json.loads(xbmc.executeJSONRPC(json.dumps(
+        {"jsonrpc": "2.0", "id": 1, "method": "Settings.SetSettingValue", "params": {"setting": setting, "value": value}})))
+    return reply.get("result") is True
+
+
+def _airplay_rows():
+    """AirPlay's switch, and its password once it is on. None where this Kodi has no AirPlay."""
+    on = _kodi_get("services.airplay")
+    if on is None:
+        return []
+    found = [_toggle("airplay", 32174, on)]
+    if on:
+        found.append(_action("airplaypassword", 32175, text(32180) if _kodi_get("services.useairplaypassword") else text(32145)))
+    return found
+
+
+def _airplay():
+    """Turns Kodi's AirPlay on or off. It needs Zeroconf on, so phones find this Kodi."""
+    if _kodi_get("services.airplay"):
+        return _kodi_set("services.airplay", False)
+    if _kodi_set("services.zeroconf", True) and _kodi_set("services.airplay", True):
+        return True
+    xbmcgui.Dialog().notification("Pneuma", text(32178), xbmcgui.NOTIFICATION_INFO, 4000, False)
+    return False
+
+
+def _airplay_password():
+    """Sets a password, or on a password that is set, offers to change or remove it."""
+    if _kodi_get("services.useairplaypassword"):
+        chosen = _pick(text(32175), [text(32176), text(32177)], 0)
+        if chosen < 0:
+            return False
+        if chosen == 1:
+            return _kodi_set("services.useairplaypassword", False)
+    password = xbmcgui.Dialog().input(text(32175), option=xbmcgui.ALPHANUM_HIDE_INPUT)
+    if not password:
+        return False
+    return _kodi_set("services.airplaypassword", password) and _kodi_set("services.useairplaypassword", True)
+
+
 def _toggle(key, label, on):
     return {"key": key, "label": text(label), "kind": "toggle", "on": on, "value": text(32180) if on else text(32145)}
 
@@ -223,7 +273,8 @@ def rows(section):
         return [_choice("skip." + key, label, text(SKIP_ACTIONS[min(int(_jc_get(key + "_skipper_action", "0")), 2)]))
                 for key, label in SKIPS]
     if section == "system":
-        return [_action("kodi", 32170), _action("jellycon", 32171), _action("sysinfo", 32172), _action("power", 32173)]
+        return _airplay_rows() + [_action("kodi", 32170), _action("jellycon", 32171), _action("sysinfo", 32172),
+                                  _action("power", 32173)]
     return []
 
 
@@ -359,6 +410,10 @@ def _apply(key):
         if xbmcgui.Dialog().yesno(text(32113), text(32182) % HOME.getProperty("Pneuma.Server")):
             signin.sign_out()
         return False
+    elif key == "airplay":
+        return _airplay()
+    elif key == "airplaypassword":
+        return _airplay_password()
     elif key == "kodi":
         xbmc.executebuiltin("ActivateWindow(Settings)")
         return False

@@ -6,7 +6,7 @@ A clean, Swiftfin-style Kodi skin for Jellyfin. Home rows, library tabs and deta
 
 * **Signs in on its own screen**, with a password or Quick Connect, and shares that sign-in with JellyCon.
 * **Home in rows** under a hero with the focused title's backdrop, logo and buttons: Continue watching, Next up and what was added lately.
-* **A tab for each library**, with a letter bar, plus Libraries, Search, a Live TV guide and one Settings page for Pneuma and JellyCon.
+* **A tab for each library**, with a letter bar, plus Libraries, Search, a Live TV guide and one Settings page for Pneuma, JellyCon and Kodi's AirPlay.
 * **Pages for shows, seasons, episodes and movies**, with Play, watched, favorite, shuffle, trailers and a choice of audio and subtitles.
 * **A player of its own**, with a seek bar that marks intros and credits, a skip button, Up next, a sleep timer and playback info. Playback itself stays JellyCon's job.
 

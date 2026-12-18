@@ -695,6 +695,48 @@ class SignInSave(unittest.TestCase):
         self.assertEqual(list(self.saved()), ["bo"])
         self.assertEqual(self.addon.getSetting("username"), "bo")
 
+class AirPlay(unittest.TestCase):
+    """The AirPlay rows, against a stand-in for Kodi's own settings."""
+
+    def setUp(self):
+        import json
+        import xbmc
+        self.kodi = {"services.airplay": False, "services.zeroconf": False, "services.useairplaypassword": False}
+        self.rpc = xbmc.executeJSONRPC
+
+        def rpc(request):
+            call = json.loads(request)
+            setting = call["params"]["setting"]
+            if setting not in self.kodi and setting != "services.airplaypassword":
+                return json.dumps({"error": {"code": -32602}})
+            if call["method"] == "Settings.SetSettingValue":
+                self.kodi[setting] = call["params"]["value"]
+                return json.dumps({"result": True})
+            return json.dumps({"result": {"value": self.kodi[setting]}})
+
+        xbmc.executeJSONRPC = rpc
+
+    def tearDown(self):
+        import xbmc
+        xbmc.executeJSONRPC = self.rpc
+
+    def keys(self):
+        from resources.lib import settings
+        return [row["key"] for row in settings.rows("system")]
+
+    def test_on_turns_on_zeroconf_and_shows_the_password(self):
+        from resources.lib import settings
+        self.assertEqual(self.keys()[:2], ["airplay", "kodi"])
+        self.assertTrue(settings._apply("airplay"))
+        self.assertTrue(self.kodi["services.zeroconf"] and self.kodi["services.airplay"])
+        self.assertEqual(self.keys()[:2], ["airplay", "airplaypassword"])
+        self.assertTrue(settings._apply("airplay"))
+        self.assertFalse(self.kodi["services.airplay"])
+
+    def test_no_row_where_kodi_has_no_airplay(self):
+        del self.kodi["services.airplay"]
+        self.assertEqual(self.keys()[0], "kodi")
+
 
 if __name__ == "__main__":
     unittest.main()
