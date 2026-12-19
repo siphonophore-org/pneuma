@@ -504,9 +504,14 @@ class SignIn(xbmcgui.WindowXMLDialog):
         try:
             self.server.device_id = device_id()
             self.quick = self.server.call("/QuickConnect/Initiate", {})
+        except urllib.error.HTTPError as error:
+            self.setProperty("busy", "")
+            # The server answers 401 when Quick Connect is off. Anything else is the server failing.
+            self.setProperty("error", text(32208 if error.code == 401 else 32203))
+            return
         except ERRORS:
             self.setProperty("busy", "")
-            self.setProperty("error", text(32208))
+            self.setProperty("error", text(32203))
             return
         self.setProperty("busy", "")
         self.setProperty("code", " ".join(self.quick.get("Code", "")))
@@ -516,6 +521,18 @@ class SignIn(xbmcgui.WindowXMLDialog):
         threading.Thread(target=self._wait_quick, args=(self.quick.get("Secret", ""), self.attempt), daemon=True).start()
 
     def _wait_quick(self, secret, attempt):
+        """Watches one code. A failure here goes back to the users with an error, so the code
+        never sits on screen after the watcher has stopped."""
+        try:
+            self._watch_quick(secret, attempt)
+        except Exception as error:  # pylint: disable=broad-except
+            log("Quick Connect stopped: {!r}".format(error), xbmc.LOGERROR)
+            if attempt == self.attempt and not self.done:
+                self.setProperty("busy", "")
+                self.step("users", USERS)
+                self.setProperty("error", text(32203))
+
+    def _watch_quick(self, secret, attempt):
         monitor = xbmc.Monitor()
         for _ in range(300):
             if monitor.waitForAbort(2) or self.done or attempt != self.attempt or self.getProperty("step") != "quick":
@@ -538,7 +555,8 @@ class SignIn(xbmcgui.WindowXMLDialog):
                 try:
                     auth = self.server.call("/Users/AuthenticateWithQuickConnect", {"Secret": secret})
                 except ERRORS:
-                    self.setProperty("error", text(32208))
+                    self.step("users", USERS)
+                    self.setProperty("error", text(32203))
                     return
                 if attempt == self.attempt and not self.done:
                     self.finish(auth)

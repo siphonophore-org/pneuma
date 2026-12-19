@@ -112,8 +112,9 @@ def device_suffix(user_name):
     """The part of the device id that names the user, made as JellyCon makes it: the MD5 of the
     user name. It has to match JellyCon's exactly, or the server sees two devices and a sign-in
     saved for one doesn't belong to the other. It labels a device and protects nothing, so MD5's
-    weakness as a security hash doesn't come into it."""
-    return hashlib.md5(user_name.encode(), usedforsecurity=False).hexdigest()
+    weakness as a security hash doesn't come into it. Kodi 21 builds for Windows and Xbox before
+    21.3 run Python 3.8, which has no usedforsecurity, so the call is made the way JellyCon makes it."""
+    return hashlib.md5(user_name.encode()).hexdigest()  # nosec - a label, not a secret
 
 
 def header_value(words):

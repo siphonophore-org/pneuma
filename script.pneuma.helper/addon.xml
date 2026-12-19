@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.pneuma.helper" name="Pneuma Helper" version="21.12.4" provider-name="Siphonophore">
+<addon id="script.pneuma.helper" name="Pneuma Helper" version="21.12.5" provider-name="Siphonophore">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="plugin.video.jellycon" version="1.0.0"/>
@@ -17,7 +17,7 @@
         <license>GPL-3.0-or-later</license>
         <source>https://github.com/siphonophore-org/pneuma</source>
         <website>https://pneuma.siphonophore.org</website>
-        <news>21.12.4: an AirPlay switch and password under Settings → System, using Kodi&apos;s own AirPlay.</news>
+        <news>21.12.5: Quick Connect and sign-in work on Kodi for Windows and Xbox before 21.3. Quick Connect shows an error in place of a stuck code.</news>
         <assets>
             <icon>resources/icon.png</icon>
         </assets>

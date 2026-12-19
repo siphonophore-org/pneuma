@@ -70,8 +70,10 @@ Pneuma writes Home, Details, the player, the choice list, toasts and JellyCon's 
 ## Python
 
 * Python 3 and the standard library only. No `requests`, so the helper adds no dependency beyond JellyCon.
+* Write for Python 3.8, the one Kodi 21 for Windows and Xbox brings before 21.3. Nothing newer, such as `hashlib`'s `usedforsecurity` or `str.removeprefix`. Test Skin checks it.
 * Use Kodi's `InfoTagVideo` setters, never `setInfo`.
 * A failed Jellyfin call returns an empty row and logs at debug level. A plugin run never raises into Kodi.
+* A background thread catches everything it can raise and puts the screen back with an error. One that dies leaves the screen waiting forever.
 * Comments say why, never what.
 
 ## Inside Kodi

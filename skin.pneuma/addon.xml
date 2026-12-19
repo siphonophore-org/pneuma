@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.pneuma" version="21.12.4" name="Pneuma" provider-name="Siphonophore">
+<addon id="skin.pneuma" version="21.12.5" name="Pneuma" provider-name="Siphonophore">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="script.pneuma.helper" version="21.12.4"/>
+		<import addon="script.pneuma.helper" version="21.12.5"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -14,7 +14,7 @@
 		<license>GPL-3.0-or-later. Estuary parts: GPL-2.0-or-later and CC BY-SA 4.0</license>
 		<source>https://github.com/siphonophore-org/pneuma</source>
 		<website>https://pneuma.siphonophore.org</website>
-		<news>21.12.4: an AirPlay switch and password under Settings → System, using Kodi&apos;s own AirPlay.</news>
+		<news>21.12.5: Quick Connect and sign-in work on Kodi for Windows and Xbox before 21.3. Quick Connect shows an error in place of a stuck code.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -33,7 +33,7 @@ Without the `SYNC_TOKEN` repository secret, both push with the workflow's own to
 
 | Workflow | Runs on | Does |
 | :--- | :--- | :--- |
-| **Test Skin** | every push and pull request to either branch | XML parses, Python compiles, Home's generated rows are current, the helper's unit tests pass, strings are well formed, versions agree, the repository and the docs build. The helper also compiles and passes its tests on Python 3.11, the one Kodi 21 brings on some platforms. |
+| **Test Skin** | every push and pull request to either branch | XML parses, Python compiles, Home's generated rows are current, the helper's unit tests pass, strings are well formed, versions agree, the repository and the docs build. The helper also compiles and passes its tests on Python 3.8, the one Kodi 21 for Windows and Xbox brings before 21.3. |
 | **Run CodeQL** | every push and pull request, and weekly | Scans the helper's Python. |
 | **Publish Docs** | pushes to `main` | Builds the docs and the Kodi repository and publishes both to `pneuma.siphonophore.org`. |
 | **Sync Branches** | pushes to `main`, and by hand | Sync and promote, above. |

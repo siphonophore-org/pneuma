@@ -3,7 +3,7 @@ name: '🧪 Test Skin'
 # Checks the skin and the helper on every change to main and unstable, and on pull requests to them: every XML
 # file parses, every Python file compiles, Home's generated rows match their source, the helper's unit tests
 # pass, the strings files are well formed, the versions agree, the Kodi repository builds, and the docs build
-# with no warnings. The helper also compiles and passes its tests on Python 3.11.
+# with no warnings. The helper also compiles and passes its tests on Python 3.8.
 
 on:
   push:
@@ -84,10 +84,10 @@ jobs:
           pip install -r .github/docs/requirements.txt
           mkdocs build --strict
 
-  # Kodi 21 brings its own Python on some platforms, and it is older than the one above. The helper
-  # has to compile and pass its tests there too.
+  # Kodi 21 for Windows and Xbox before 21.3 brings Python 3.8, the oldest Kodi 21 has. The helper
+  # has to compile and pass its tests there too. Ubuntu 22.04 is the newest runner with 3.8.
   kodi-python:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -95,7 +95,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.8'
 
       - name: Check Python
         run: python3 -m compileall -q script.pneuma.helper
